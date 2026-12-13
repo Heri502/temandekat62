@@ -286,15 +286,15 @@ nav.bottom button svg{width:22px;height:22px}
 select:focus{border-color:#db2777}
 
 /* ===== gaya WhatsApp (Heri: seperti whaty) ===== */
-:root{--wa-teal:#075E54;--wa-teal2:#128C7E;--wa-green:#25D366;--wa-accent:#00A884;--ink:#111B21;--mut:#667781;--bg:#F0F2F5;--card:#FFFFFF;--line:#E9EDEF;--grad:linear-gradient(135deg,#128C7E,#00A884)}
+:root{--wa-teal:#0A2E4F;--wa-teal2:#0B3C5D;--wa-green:#2196C9;--wa-accent:#1B9AAA;--ink:#0A2438;--mut:#667781;--bg:#F0F2F5;--card:#FFFFFF;--line:#E9EDEF;--grad:linear-gradient(135deg,#0B3C5D,#1B9AAA)}
 body{background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 input,textarea,select{background:#fff;border:1.5px solid #D1D7DB;border-radius:12px}
 input:focus,textarea:focus,select:focus{border-color:var(--wa-accent);box-shadow:0 0 0 3px rgba(0,168,132,.18)}
 .btn{background:var(--wa-accent);box-shadow:0 8px 18px rgba(0,168,132,.3);border-radius:999px}
-.btn.ghost{background:#E7F6F1;color:#02735C;box-shadow:none}
-.tabs{background:#E7F6F1}.tabs button.on{background:var(--wa-accent);box-shadow:0 6px 14px rgba(0,168,132,.35)}
+.btn.ghost{background:#E3F2FA;color:#0B5A7A;box-shadow:none}
+.tabs{background:#E3F2FA}.tabs button.on{background:var(--wa-accent);box-shadow:0 6px 14px rgba(0,168,132,.35)}
 .agecheck input{accent-color:var(--wa-accent)}
-.photobtn{border-color:#8FD8C7;background:#E7F6F1;color:#02735C}
+.photobtn{border-color:#9AD1E8;background:#E3F2FA;color:#0B5A7A}
 /* header hijau teal + tab atas */
 #app{padding-bottom:24px}
 header.top{background:var(--wa-teal);box-shadow:none;padding:12px 8px 12px 16px;gap:2px;min-height:58px}
@@ -319,8 +319,8 @@ main{max-width:560px}
 .switchrow,.panel{background:#fff;border:0;border-radius:14px;box-shadow:0 1px 2px rgba(11,20,26,.1)}
 .sw{background:#D1D7DB}.sw.on{background:var(--wa-accent)}
 .filterrow input[type=range]{accent-color:var(--wa-accent)}
-.filterrow output{background:#E7F6F1;color:#02735C}
-.chip{background:#E7F6F1;border:0;color:#02735C}
+.filterrow output{background:#E3F2FA;color:#0B5A7A}
+.chip{background:#E3F2FA;border:0;color:#0B5A7A}
 .chip.on{background:var(--wa-accent);color:#fff;box-shadow:none}
 .card{background:#fff;border:0;border-radius:14px;box-shadow:0 1px 2px rgba(11,20,26,.1);padding:13px 14px}
 .card:hover{transform:none;box-shadow:0 1px 3px rgba(11,20,26,.14)}
@@ -328,10 +328,10 @@ main{max-width:560px}
 .card .ava{width:60px;height:60px;font-size:23px;box-shadow:none}
 .ava .dot{border-color:#fff}
 .card .nm{font-weight:600;font-size:16.5px}
-.onbadge{color:#02735C;background:#E7F6F1}
-.dist{color:#02735C;background:#E7F6F1;box-shadow:none}
+.onbadge{color:#0B5A7A;background:#E3F2FA}
+.dist{color:#0B5A7A;background:#E3F2FA;box-shadow:none}
 .chatbtn{background:var(--wa-accent);border-radius:999px;box-shadow:none;font-weight:700}
-.chatbtn:active{background:#02735C}
+.chatbtn:active{background:#0B5A7A}
 #view-chats{margin:-14px -14px 0}
 #chatList{background:#fff;border-radius:0;box-shadow:none;overflow:hidden;min-height:calc(100dvh - 210px)}
 .chatrow{background:#fff;border:0;border-radius:0;box-shadow:none;margin:0;padding:11px 14px;gap:13px}
@@ -339,86 +339,144 @@ main{max-width:560px}
 .chatrow .ava{width:52px;height:52px;font-size:20px}
 .chatrow .inf{border-bottom:1px solid var(--line);padding-bottom:11px}
 .chatrow:last-child .inf{border-bottom:0}
-.chatrow .nm{font-weight:600;font-size:16.5px;color:#111B21}
+.chatrow .nm{font-weight:600;font-size:16.5px;color:#0A2438}
 .chatrow .last{font-size:14px;color:#667781}
-.chatrow .last.unread{color:#111B21;font-weight:600}
+.chatrow .last.unread{color:#0A2438;font-weight:600}
 .chatrow .side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
 .chatrow .when{font-size:12px;color:#667781}
-.chatrow .when.unread{color:#25D366;font-weight:700}
-.unreadbadge{background:#25D366;color:#fff;font-size:11.5px;font-weight:800;min-width:21px;height:21px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.chatrow .when.unread{color:#2196C9;font-weight:700}
+.unreadbadge{background:#2196C9;color:#fff;font-size:11.5px;font-weight:800;min-width:21px;height:21px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
 .profhead .ava{box-shadow:0 6px 18px rgba(0,168,132,.3)}
-.panel h3{color:#02735C}
+.panel h3{color:#0B5A7A}
 .phonebanner{background:#FEF9E7;border:1px solid #F5E6B8;border-radius:14px}
-.pkg{border-color:#E9EDEF}.pkg.sel{border-color:var(--wa-accent);background:#E7F6F1}
+.pkg{border-color:#E9EDEF}.pkg.sel{border-color:var(--wa-accent);background:#E3F2FA}
 .pkg.best{background:#FFF8E6}
-.pkg .pr{color:#02735C}
-.paybox{background:#E7F6F1;border-color:#8FD8C7}
-.paybox .big{color:#02735C}
+.pkg .pr{color:#0B5A7A}
+.paybox{background:#E3F2FA;border-color:#9AD1E8}
+.paybox .big{color:#0B5A7A}
 .sheet{background:#fff}
-.toast{background:#111B21}
+.toast{background:#0A2438}
 /* layar chat gaya WhatsApp */
-#chatscreen{background:#ECE5DD}
-#msgs{background-color:#ECE5DD;background-image:radial-gradient(rgba(11,20,26,.055) 1.2px,transparent 1.3px),radial-gradient(rgba(11,20,26,.04) 1px,transparent 1.1px);background-size:26px 26px,18px 18px;background-position:0 0,9px 12px;padding:16px 12px 10px;gap:5px}
+#chatscreen{background:#EAF2F8}
+#msgs{background-color:#EAF2F8;background-image:radial-gradient(rgba(11,20,26,.055) 1.2px,transparent 1.3px),radial-gradient(rgba(11,20,26,.04) 1px,transparent 1.1px);background-size:26px 26px,18px 18px;background-position:0 0,9px 12px;padding:16px 12px 10px;gap:5px}
 .chathead{background:var(--wa-teal);padding:8px 8px 8px 4px;gap:8px;box-shadow:0 1px 3px rgba(11,20,26,.3)}
 .chathead .ava{width:42px;height:42px;font-size:17px}
 .chathead .nm{font-weight:600;font-size:16.5px}
 .chathead .st{font-size:12.5px;opacity:.88}
 .backbtn{font-size:28px;padding:2px 4px 6px}
 .bub{position:relative;max-width:80%;padding:7px 9px 6px 11px;border-radius:8px;font-size:15px;line-height:1.45;box-shadow:0 1px 1px rgba(11,20,26,.13)}
-.bub.me{align-self:flex-end;background:#DCF8C6;color:#111B21;border-top-right-radius:0}
-.bub.them{align-self:flex-start;background:#fff;color:#111B21;border:0;border-top-left-radius:0}
-.bub.me::after{content:"";position:absolute;top:0;right:-8px;border-style:solid;border-width:0 0 10px 9px;border-color:transparent transparent transparent #DCF8C6}
+.bub.me{align-self:flex-end;background:#D6EAF8;color:#0A2438;border-top-right-radius:0}
+.bub.them{align-self:flex-start;background:#fff;color:#0A2438;border:0;border-top-left-radius:0}
+.bub.me::after{content:"";position:absolute;top:0;right:-8px;border-style:solid;border-width:0 0 10px 9px;border-color:transparent transparent transparent #D6EAF8}
 .bub.them::after{content:"";position:absolute;top:0;left:-8px;border-style:solid;border-width:0 9px 10px 0;border-color:transparent #fff transparent transparent}
 .bub .tm{display:inline-block;float:right;margin:10px 0 0 10px;font-size:11px;color:#667781;opacity:1}
-.bub .ticks{color:#53BDEB;font-weight:800;letter-spacing:-2px}
+.bub .ticks{color:#2196C9;font-weight:800;letter-spacing:-2px}
 .bub.me .tm{color:#667781}
 .sysmsg{background:#FEF3C7;border:0;color:#5B4A12;border-radius:8px;box-shadow:0 1px 1px rgba(11,20,26,.13)}
 .composer{background:transparent;border-top:0;padding:6px 8px calc(8px + env(safe-area-inset-bottom));gap:7px;align-items:flex-end}
 .composer input{background:#fff;border:0;border-radius:999px;padding:13px 18px;box-shadow:0 1px 2px rgba(11,20,26,.18);font-size:15.5px}
 .composer input:focus{box-shadow:0 1px 3px rgba(11,20,26,.22)}
 .sendbtn{background:var(--wa-accent);width:48px;height:48px;box-shadow:0 1px 3px rgba(11,20,26,.3)}
-.sendbtn:active{background:#02735C}
+.sendbtn:active{background:#0B5A7A}
 @media(max-width:380px){.card .ava{width:54px;height:54px}header.top .ttl{font-size:18px}.hicon{width:38px;height:38px}}
 /* mode gelap WhatsApp */
 @media (prefers-color-scheme:dark){
- :root{--ink:#E9EDEF;--mut:#8696A0;--bg:#0B141A;--card:#1F2C34;--line:#222D34}
- body{background:#0B141A}
- input,textarea,select{background:#2A3942;color:#E9EDEF;border-color:#2A3942}
- .authcard,.sheet{background:#1F2C34;color:#E9EDEF}
- .tabs{background:#111B21}.btn.ghost{background:#233138;color:#00A884}
- .photobtn{background:#233138;border-color:#00A884;color:#00A884}
- header.top,nav.bottom{background:#1F2C34}
- nav.bottom button{color:#8696A0}nav.bottom button.on{color:#00A884;border-bottom-color:#00A884}
- .tabbadge{background:#00A884;color:#0B141A}
- .searchbar{background:#0B141A}.searchbar input{background:#1F2C34;color:#E9EDEF}
- #view-near .banner,.phonebanner{background:#1F2C34;border-color:#2A3942;color:#F5E6B8}
+ :root{--ink:#E9EDEF;--mut:#8696A0;--bg:#071A2B;--card:#0E2A42;--line:#16324A}
+ body{background:#071A2B}
+ input,textarea,select{background:#16324A;color:#E9EDEF;border-color:#16324A}
+ .authcard,.sheet{background:#0E2A42;color:#E9EDEF}
+ .tabs{background:#0A2438}.btn.ghost{background:#12344D;color:#1B9AAA}
+ .photobtn{background:#12344D;border-color:#1B9AAA;color:#1B9AAA}
+ header.top,nav.bottom{background:#0E2A42}
+ nav.bottom button{color:#8696A0}nav.bottom button.on{color:#1B9AAA;border-bottom-color:#1B9AAA}
+ .tabbadge{background:#1B9AAA;color:#071A2B}
+ .searchbar{background:#071A2B}.searchbar input{background:#0E2A42;color:#E9EDEF}
+ #view-near .banner,.phonebanner{background:#0E2A42;border-color:#16324A;color:#F5E6B8}
  #view-near .banner b{color:#F5E6B8}
- .switchrow,.panel,.card{background:#1F2C34;box-shadow:none}
- .sw{background:#374248}
- .chip{background:#233138;color:#00A884}.chip.on{background:#00A884;color:#0B141A}
- .filterrow output{background:#233138;color:#00A884}
- .onbadge,.dist{background:#233138;color:#00A884;box-shadow:none}
- #chatList{background:#111B21;box-shadow:none}
- .chatrow{background:#111B21}.chatrow:active{background:#202C33}
+ .switchrow,.panel,.card{background:#0E2A42;box-shadow:none}
+ .sw{background:#1D4059}
+ .chip{background:#12344D;color:#1B9AAA}.chip.on{background:#1B9AAA;color:#071A2B}
+ .filterrow output{background:#12344D;color:#1B9AAA}
+ .onbadge,.dist{background:#12344D;color:#1B9AAA;box-shadow:none}
+ #chatList{background:#0A2438;box-shadow:none}
+ .chatrow{background:#0A2438}.chatrow:active{background:#12344D}
  .chatrow .nm{color:#E9EDEF}.chatrow .last{color:#8696A0}.chatrow .last.unread{color:#E9EDEF}
- .chatrow .inf{border-bottom-color:#222D34}
- .chatrow .when{color:#8696A0}.chatrow .when.unread{color:#00A884}
- .unreadbadge{background:#00A884;color:#0B141A}
- .ava .dot{border-color:#111B21}
- #chatscreen{background:#0B141A}
- #msgs{background-color:#0B141A;background-image:radial-gradient(rgba(233,237,239,.05) 1.2px,transparent 1.3px),radial-gradient(rgba(233,237,239,.035) 1px,transparent 1.1px)}
- .chathead{background:#1F2C34}
- .bub.me{background:#005C4B;color:#E9EDEF}
- .bub.me::after{border-left-color:#005C4B}
- .bub.them{background:#1F2C34;color:#E9EDEF}
- .bub.them::after{border-right-color:#1F2C34}
+ .chatrow .inf{border-bottom-color:#16324A}
+ .chatrow .when{color:#8696A0}.chatrow .when.unread{color:#1B9AAA}
+ .unreadbadge{background:#1B9AAA;color:#071A2B}
+ .ava .dot{border-color:#0A2438}
+ #chatscreen{background:#071A2B}
+ #msgs{background-color:#071A2B;background-image:radial-gradient(rgba(233,237,239,.05) 1.2px,transparent 1.3px),radial-gradient(rgba(233,237,239,.035) 1px,transparent 1.1px)}
+ .chathead{background:#0E2A42}
+ .bub.me{background:#144E73;color:#E9EDEF}
+ .bub.me::after{border-left-color:#144E73}
+ .bub.them{background:#0E2A42;color:#E9EDEF}
+ .bub.them::after{border-right-color:#0E2A42}
  .bub .tm,.bub.me .tm{color:#8696A0}
  .sysmsg{background:#182229;color:#F5E6B8}
- .composer input{background:#1F2C34;color:#E9EDEF}
- .pkg{background:#1F2C34;border-color:#2A3942}.pkg.sel{background:#233138}.pkg.best{background:#2A2410}
- .paybox{background:#233138;border-color:#00A884}.paybox .big{color:#00A884}
+ .composer input{background:#0E2A42;color:#E9EDEF}
+ .pkg{background:#0E2A42;border-color:#16324A}.pkg.sel{background:#12344D}.pkg.best{background:#2A2410}
+ .paybox{background:#12344D;border-color:#1B9AAA}.paybox .big{color:#1B9AAA}
  .ownerpanel{background:#241E0D}
- .toast{background:#233138;color:#E9EDEF}
+ .toast{background:#12344D;color:#E9EDEF}
+}
+
+/* ===== Status gaya WhatsApp ===== */
+nav.bottom button{font-size:13px;gap:4px;padding-left:2px;padding-right:2px}
+nav.bottom button svg{width:17px;height:17px}
+#view-status{margin:-14px -14px 0}
+.statuswrap{background:#fff;min-height:calc(100dvh - 210px);padding:6px 0 22px}
+.statussec{padding:16px 16px 7px;color:#667781;font-size:13px;font-weight:700;letter-spacing:.2px}
+.statusrow{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:9px 16px;background:#fff}
+.statusrow:active{background:#F0F2F5}
+.statusava{position:relative;width:56px;height:56px;flex:none;border-radius:50%;padding:3px;background:#D1D7DB}
+.statusava.unseen{background:conic-gradient(from 210deg,#2196C9,#1B9AAA,#2196C9)}
+.statusava .ava{width:100%;height:100%;border:2px solid #fff;font-size:20px}
+.statusplus{position:absolute;right:-1px;bottom:-1px;width:22px;height:22px;border-radius:50%;background:#2196C9;color:#fff;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;line-height:1}
+.statusrow .inf{flex:1;min-width:0;border-bottom:1px solid var(--line);padding-bottom:11px}
+.statusrow:last-child .inf{border-bottom:0}
+.statusrow .nm{font-size:16.5px;font-weight:600;color:#0A2438;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statusrow .when{font-size:13.5px;color:#667781;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statusactions{display:flex;gap:10px;padding:12px 16px 2px}
+.statusactions button{flex:1;padding:12px 8px;border-radius:999px;background:#E3F2FA;color:#0B5A7A;font-weight:800}
+.statusactions button.primary{background:#1B9AAA;color:#fff}
+.statusempty{padding:26px 28px;text-align:center;color:#667781;line-height:1.6}
+.statusempty .big{font-size:42px;margin-bottom:8px}
+.statuspreview{height:300px;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:30px;font-weight:800;line-height:1.35;padding:28px;overflow:hidden;white-space:pre-wrap;word-break:break-word}
+.statuspreview img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.swatches{display:flex;gap:10px;margin-top:14px}
+.swatch{width:42px;height:42px;border-radius:50%;border:3px solid transparent;flex:none}
+.swatch.on{border-color:#1B9AAA;box-shadow:0 0 0 2px #fff,0 0 0 4px #1B9AAA}
+#statusViewer{position:fixed;inset:0;z-index:80;background:#000;color:#fff;display:none;flex-direction:column}
+#statusViewer.on{display:flex}
+.sv-progress{display:flex;gap:5px;padding:12px 12px 8px}
+.sv-progress span{flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden}
+.sv-progress i{display:block;height:100%;width:0;background:#fff;border-radius:99px}
+.sv-progress span.done i{width:100%}
+.sv-progress span.active i{animation:svfill 5s linear forwards}
+@keyframes svfill{from{width:0}to{width:100%}}
+.sv-head{display:flex;align-items:center;gap:11px;padding:4px 14px 12px}
+.sv-head .ava{width:44px;height:44px;font-size:17px;border:2px solid rgba(255,255,255,.8)}
+.sv-head .inf{flex:1;min-width:0}.sv-head .nm{font-weight:700;font-size:16.5px}.sv-head .when{font-size:13px;opacity:.85}
+.sv-icon{width:42px;height:42px;border-radius:50%;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center}
+.sv-body{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#svContent{position:absolute;inset:0}
+.sv-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.sv-caption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 20px;text-align:center;font-size:18px;font-weight:600;line-height:1.45;background:linear-gradient(transparent,rgba(0,0,0,.72));white-space:pre-wrap;word-break:break-word}
+.sv-text{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:34px;font-size:clamp(30px,9vw,46px);font-weight:800;line-height:1.32;white-space:pre-wrap;word-break:break-word}
+.sv-zone{position:absolute;top:0;bottom:0;width:34%;z-index:3}
+.sv-zone.prev{left:0}.sv-zone.next{right:0}
+.sv-reply{display:flex;gap:8px;align-items:center;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#000}
+.sv-reply input{flex:1;background:transparent;border:1.5px solid rgba(255,255,255,.65);color:#fff;border-radius:999px;padding:12px 17px}
+.sv-reply input::placeholder{color:rgba(255,255,255,.75)}
+.sv-send{width:48px;height:48px;flex:none;border-radius:50%;background:#1B9AAA;color:#fff;font-size:19px}
+@media (prefers-color-scheme:dark){
+ .statuswrap,.statusrow{background:#0A2438}.statusrow:active{background:#12344D}
+ .statusrow .nm{color:#E9EDEF}.statusrow .when,.statussec,.statusempty{color:#8696A0}
+ .statusava{background:#1D4059}.statusava.unseen{background:conic-gradient(from 210deg,#1B9AAA,#2196C9,#1B9AAA)}
+ .statusava .ava{border-color:#0A2438}.statusplus{border-color:#0A2438}
+ .statusactions button{background:#12344D;color:#1B9AAA}.statusactions button.primary{background:#1B9AAA;color:#071A2B}
+ .swatch.on{box-shadow:0 0 0 2px #0E2A42,0 0 0 4px #1B9AAA}
 }
 
 </style>
@@ -512,6 +570,22 @@ main{max-width:560px}
       <div id="chatList"></div>
     </div>
 
+
+    <!-- STATUS -->
+    <div class="view" id="view-status">
+      <div class="statuswrap">
+        <div class="statussec">Status saya</div>
+        <div id="myStatusRow"></div>
+        <div class="statusactions">
+          <button class="primary" id="statusAddPhoto" type="button">📷 Status foto</button>
+          <button id="statusAddText" type="button">✏️ Status tulisan</button>
+        </div>
+        <input id="statusPhotoInput" type="file" accept="image/*" class="hidden">
+        <div class="statussec">Pembaruan terkini</div>
+        <div id="statusList"></div>
+      </div>
+    </div>
+
     <!-- PROFIL -->
     <div class="view" id="view-profile">
       <div class="profhead">
@@ -519,22 +593,6 @@ main{max-width:560px}
         <h2 id="myName">—</h2>
         <p class="meta" id="myMeta">—</p>
         <p style="margin-top:8px"><span class="badge hidden" id="ownerBadge">👑 Pemilik</span></p>
-      </div>
-      <div class="phonebanner hidden" id="phoneBanner">
-        <h3>📱 Lengkapi nomor HP</h3>
-        <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:4px">Akunmu belum punya nomor HP. Tambahkan sekarang, tidak perlu daftar ulang. Nomor ini tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.</p>
-        <label>Nomor HP (WhatsApp)</label>
-        <input id="bannerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="mis. 081234567890">
-        <button class="btn" id="bannerPhoneBtn" type="button">Simpan nomor HP</button>
-      </div>
-      <div class="banner" style="margin-top:14px">🎁 <b>Promo pengguna awal:</b> kamu dapat <b>100 coin gratis</b>. Membuka profil &amp; chat orang baru = 5 coin, chat lanjutan gratis.</div>
-      <div class="panel">
-        <h3>Coin saya: <span id="profCoin">0</span> ¢</h3>
-        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Coin dipakai membuka profil lengkap &amp; memulai chat dengan orang baru.</p>
-        <button class="btn" id="buyBtn" type="button">Beli coin</button>
-        <label>Kode aktivasi dari admin</label>
-        <input id="redeemInput" placeholder="TD62-300-XXXXXX" style="text-transform:uppercase">
-        <button class="btn ghost" id="redeemBtn" type="button">Tukar kode jadi coin</button>
       </div>
       <div class="panel ownerpanel hidden" id="ownerPanel">
         <h3>👑 ACC Pembeli Coin</h3>
@@ -554,6 +612,22 @@ main{max-width:560px}
           <button class="btn ghost" id="accCopy" type="button">📋 Salin Kode</button>
           <p class="note" id="accNote" style="text-align:center"></p>
         </div>
+      </div>
+      <div class="phonebanner hidden" id="phoneBanner">
+        <h3>📱 Lengkapi nomor HP</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:4px">Akunmu belum punya nomor HP. Tambahkan sekarang, tidak perlu daftar ulang. Nomor ini tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.</p>
+        <label>Nomor HP (WhatsApp)</label>
+        <input id="bannerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="mis. 081234567890">
+        <button class="btn" id="bannerPhoneBtn" type="button">Simpan nomor HP</button>
+      </div>
+      <div class="banner" style="margin-top:14px">🎁 <b>Promo pengguna awal:</b> kamu dapat <b>100 coin gratis</b>. Membuka profil &amp; chat orang baru = 5 coin, chat lanjutan gratis.</div>
+      <div class="panel">
+        <h3>Coin saya: <span id="profCoin">0</span> ¢</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Coin dipakai membuka profil lengkap &amp; memulai chat dengan orang baru.</p>
+        <button class="btn" id="buyBtn" type="button">Beli coin</button>
+        <label>Kode aktivasi dari admin</label>
+        <input id="redeemInput" placeholder="TD62-300-XXXXXX" style="text-transform:uppercase">
+        <button class="btn ghost" id="redeemBtn" type="button">Tukar kode jadi coin</button>
       </div>
       <div class="panel">
         <h3>Edit profil</h3>
@@ -586,6 +660,7 @@ main{max-width:560px}
   <nav class="bottom">
     <button data-view="near" class="on" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Terdekat</button>
     <button data-view="chats" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg>Chat<span class="tabbadge hidden" id="chatTabBadge"></span></button>
+    <button data-view="status" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5" stroke-dasharray="4.5 3.2"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>Status</button>
     <button data-view="profile" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</button>
   </nav>
 </section>
@@ -602,6 +677,27 @@ main{max-width:560px}
   <form class="composer" id="composer">
     <input id="msgInput" placeholder="Ketik pesan…" autocomplete="off" maxlength="1000">
     <button class="sendbtn" type="submit" aria-label="Kirim">➤</button>
+  </form>
+</section>
+
+
+<!-- ================= STATUS VIEWER ================= -->
+<section id="statusViewer" aria-label="Lihat status">
+  <div class="sv-progress" id="svProgress"></div>
+  <div class="sv-head">
+    <div class="ava" id="svAva">?</div>
+    <div class="inf"><div class="nm" id="svName">—</div><div class="when" id="svWhen">—</div></div>
+    <button class="sv-icon hidden" id="svDelete" type="button" aria-label="Hapus status">🗑</button>
+    <button class="sv-icon" id="svClose" type="button" aria-label="Tutup">✕</button>
+  </div>
+  <div class="sv-body" id="svBody">
+    <div id="svContent"></div>
+    <button class="sv-zone prev" id="svPrev" type="button" aria-label="Status sebelumnya"></button>
+    <button class="sv-zone next" id="svNext" type="button" aria-label="Status berikutnya"></button>
+  </div>
+  <form class="sv-reply" id="svReplyForm">
+    <input id="svReplyInput" placeholder="Balas status…" autocomplete="off" maxlength="1000">
+    <button class="sv-send" type="submit" aria-label="Kirim balasan">➤</button>
   </form>
 </section>
 
@@ -2297,10 +2393,15 @@ var sharedCache={};
 var msgSeen={};
 var heartbeat=null;
 var myPhone="";
+var statuses={};       // pub -> [status items]
+var statusSeen={};     // pub -> latest seen ts
+var statusWatched={};
 
 /* ---------- coin (local) ---------- */
-function ck(k){return "td62_"+k+"_"+(me?me.alias:"")}
-function isOwner(){return me&&me.alias===OWNER}
+function ck(k){return "td62_"+k+"_"+myAlias()}
+function validAlias(a){return /^[a-z0-9_]{3,20}$/i.test(a||"")}
+function myAlias(){var a=(me&&me.alias)||(myProfile&&myProfile.username)||"";return validAlias(a)?a.toLowerCase():""}
+function isOwner(){return myAlias()===OWNER}
 function getCoins(){if(isOwner())return Infinity;var v=localStorage.getItem(ck("coins"));return v===null?0:parseInt(v,10)||0}
 function setCoins(n){localStorage.setItem(ck("coins"),String(n));renderCoins()}
 function addTx(label,delta){
@@ -2389,25 +2490,26 @@ function loadPhone(){
 
 /* ---------- foto profil ---------- */
 var pendingRegPhoto="",pendingEditPhoto=null;
-function processPhoto(file,cb){
+function processPhoto(file,cb,opt){
+  opt=opt||{};
   if(!file)return cb(null);
   if(!/^image\//.test(file.type||""))return cb("File itu bukan gambar. Pilih foto JPG/PNG dari galeri.");
   if(file.size>15*1024*1024)return cb("Foto terlalu besar (maks 15 MB). Pilih foto lain.");
   var url=URL.createObjectURL(file),img=new Image();
   img.onload=function(){
     try{
-      var dim=512,q=0.82,out="";
+      var dim=opt.dim||512,q=0.82,out="";
       for(var i=0;i<6;i++){
         var scale=Math.min(1,dim/Math.max(img.width,img.height));
         var c=document.createElement("canvas");
         c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
         c.getContext("2d").drawImage(img,0,0,c.width,c.height);
         out=c.toDataURL("image/jpeg",q);
-        if(out.length<200*1024)break;
+        if(out.length<(opt.max||200*1024))break;
         if(q>0.5)q-=0.12;else dim=Math.round(dim*0.75);
       }
       URL.revokeObjectURL(url);
-      if(out.length>280*1024)return cb("Foto masih terlalu besar setelah dikecilkan. Coba foto lain.");
+      if(out.length>(opt.hard||280*1024))return cb("Foto masih terlalu besar setelah dikecilkan. Coba foto lain.");
       cb(null,out);
     }catch(e){URL.revokeObjectURL(url);cb("Foto gagal diproses. Coba foto lain.")}
   };
@@ -2496,10 +2598,15 @@ $("formLogin").addEventListener("submit",function(ev){
 
 /* ---------- after login ---------- */
 function onLoggedIn(alias,freshProfile){
+  if(!validAlias(alias)){
+    var last="";try{last=localStorage.getItem("td62_last_alias")||""}catch(e){}
+    alias=validAlias(last)?last:"";
+  }
+  alias=alias.toLowerCase();
   me={alias:alias,pub:user.is.pub,epub:user._.sea.epub};
-  localStorage.setItem("td62_last_alias",alias);
+  if(alias)localStorage.setItem("td62_last_alias",alias);
   $("auth").style.display="none";$("app").style.display="block";
-  initCoins();loadBlocked();
+  initCoins();loadBlocked();loadStatusSeen();
   if(isOwner())$("ownerBadge").classList.remove("hidden");
   $("ownerPanel").classList.toggle("hidden",!isOwner());
   // profile: write fresh or load existing
@@ -2514,15 +2621,17 @@ function onLoggedIn(alias,freshProfile){
       if(data&&data.name){myProfile=cleanProfile(data);}
       else{myProfile={username:alias,name:alias,age:18,city:"",bio:"",photo:"",epub:me.epub,visible:0,lat:0,lng:0,lastSeen:Date.now()};profRef.put(myProfile);}
       myProfile.epub=me.epub;
+      if(!me.alias&&myProfile.username){me.alias=myProfile.username;localStorage.setItem("td62_last_alias",me.alias);initCoins();loadBlocked();loadStatusSeen()}
+      if(!myProfile.username&&me.alias)myProfile.username=me.alias;
       afterProfile();
     });
     // also keep listening for own profile updates from other device
-    profRef.on(function(data){if(data&&data.name&&!freshProfile){var v=visible;myProfile=cleanProfile(data);myProfile.epub=me.epub;visible=!!data.visible&&v;renderMyProfile();}});
+    profRef.on(function(data){if(data&&data.name&&!freshProfile){var v=visible;myProfile=cleanProfile(data);myProfile.epub=me.epub;if(!me.alias&&myProfile.username)me.alias=myProfile.username;if(!myProfile.username&&me.alias)myProfile.username=me.alias;visible=!!data.visible&&v;renderMyProfile();renderStatus();}});
   }
   // announce membership
-  gun.get(ROOT+"/members").get(me.pub).put({pub:me.pub,u:alias,ts:Date.now()});
+  gun.get(ROOT+"/members").get(me.pub).put({pub:me.pub,u:myAlias(),ts:Date.now()});
   loadPhone();
-  watchMembers();watchChats();watchUnlocked();
+  watchMembers();watchChats();watchUnlocked();watchStatus(me.pub);renderStatus();
   getLocalLocation(false);
   clearInterval(heartbeat);
   heartbeat=setInterval(function(){touchPresence()},30000);
@@ -2530,13 +2639,13 @@ function onLoggedIn(alias,freshProfile){
   window.addEventListener("beforeunload",function(){touchPresence()});
 }
 function cleanProfile(d){
-  return {username:d.username||"",name:d.name||"",age:d.age||"",city:d.city||"",bio:d.bio||"",photo:(typeof d.photo==="string"&&/^data:image\//.test(d.photo))?d.photo:"",epub:d.epub||"",
+  return {username:validAlias(d.username)?d.username.toLowerCase():"",name:d.name||"",age:d.age||"",city:d.city||"",bio:d.bio||"",photo:(typeof d.photo==="string"&&/^data:image\//.test(d.photo))?d.photo:"",epub:d.epub||"",
     visible:d.visible?1:0,lat:typeof d.lat==="number"?d.lat:0,lng:typeof d.lng==="number"?d.lng:0,lastSeen:d.lastSeen||0};
 }
 function afterProfile(){
   visible=!!myProfile.visible;
   $("visSw").classList.toggle("on",visible);
-  renderMyProfile();touchPresence();
+  renderMyProfile();renderStatus();touchPresence();
   if(visible)getLocalLocation(true);
 }
 function renderMyProfile(){
@@ -2545,16 +2654,18 @@ function renderMyProfile(){
   $("myAva").setAttribute("style",avaBg(myProfile));
   if(pendingEditPhoto===null)setPhotoPrev("edPhotoPrev",myProfile.photo||"");
   $("myName").textContent=myProfile.name+(isOwner()?" 👑":"");
-  $("myMeta").textContent="@"+me.alias+(myProfile.age?" • "+myProfile.age+" th":"")+(myProfile.city?" • "+myProfile.city:"")+(myPhone?" • 📱 "+myPhone:"");
+  $("myMeta").textContent="@"+(myAlias()||"pengguna")+(myProfile.age?" • "+myProfile.age+" th":"")+(myProfile.city?" • "+myProfile.city:"")+(myPhone?" • 📱 "+myPhone:"");
   $("edName").value=myProfile.name||"";$("edCity").value=myProfile.city||"";$("edBio").value=myProfile.bio||"";
   if(document.activeElement!==$("edPhone"))$("edPhone").value=myPhone||"";
   $("phoneBanner").classList.toggle("hidden",!!myPhone);
+  $("ownerBadge").classList.toggle("hidden",!isOwner());
+  $("ownerPanel").classList.toggle("hidden",!isOwner());
   renderCoins();
 }
 function touchPresence(){
   if(!me||!myProfile)return;
   myProfile.lastSeen=Date.now();
-  var p={username:me.alias,name:myProfile.name,age:myProfile.age,city:myProfile.city,bio:myProfile.bio,photo:myProfile.photo||"",epub:me.epub,
+  var p={username:myAlias(),name:myProfile.name,age:myProfile.age,city:myProfile.city,bio:myProfile.bio,photo:myProfile.photo||"",epub:me.epub,
     visible:visible?1:0,lastSeen:myProfile.lastSeen,
     lat:visible&&myLoc?round2(myLoc.lat):0,lng:visible&&myLoc?round2(myLoc.lng):0};
   user.get("td62").get("profile").put(p);
@@ -2602,6 +2713,7 @@ function watchMembers(){
   gun.get(ROOT+"/members").map().on(function(data,key){
     if(!data||!data.pub||watchedPubs[data.pub])return;
     watchedPubs[data.pub]=1;
+    watchStatus(data.pub);
     gun.user(data.pub).get("td62").get("profile").on(function(p){
       if(!p||!p.name)return;
       people[data.pub]=cleanProfile(p);
@@ -2609,7 +2721,7 @@ function watchMembers(){
       if(!people[data.pub].username&&data.u)people[data.pub].username=data.u;
       renderNear();
       if(curChat===data.pub)renderChatHead();
-      renderChats();
+      renderChats();renderStatus();
       if(me&&data.pub!==me.pub&&people[data.pub].epub)listenDm(data.pub);
     });
   });
@@ -2641,7 +2753,7 @@ function renderNear(){
   box.innerHTML=list.map(function(p){
     var un=unlocked[p.pub]||isOwner();
     return '<div class="card"><div class="ava" style="'+avaBg(p)+'">'+avaTxt(p)+'<span class="dot'+(isOnline(p)?" on":"")+'"></span></div>'+
-      '<div class="inf"><div class="nm">'+esc(p.name)+(p.username===OWNER?' <span class="badge">👑 Pemilik</span>':"")+'</div>'+
+      '<div class="inf"><div class="nm">'+esc(p.name)+((p.username||"").toLowerCase()===OWNER?' <span class="badge">👑 Pemilik</span>':"")+'</div>'+
       '<div class="meta">'+(p.age?esc(p.age)+" tahun":"")+(p.city?" • "+esc(p.city):"")+' • '+esc(ago(p.lastSeen))+(isOnline(p)?' <span class="onbadge">● online</span>':"")+'</div>'+
       (p.bio?'<div class="bio">'+esc(p.bio)+'</div>':"")+
       (p._dl?'<span class="dist">📍 '+esc(p._dl)+' dari kamu</span>':'<span class="dist">📍 di sekitar</span>')+
@@ -2662,12 +2774,12 @@ function personMenu(pub){
     '<button class="btn ghost" id="mReport">⚠️ Laporkan &amp; sembunyikan</button>'+
     '<button class="btn" id="mClose">Tutup</button>');
   $("mClose").onclick=closeSheet;
-  $("mBlock").onclick=function(){blocked[pub]=p.name;saveBlocked();closeSheet();renderNear();renderChats();toast(p.name+" diblokir")};
+  $("mBlock").onclick=function(){blocked[pub]=p.name;saveBlocked();closeSheet();renderNear();renderChats();renderStatus();toast(p.name+" diblokir")};
   $("mReport").onclick=function(){
     var reps=[];try{reps=JSON.parse(localStorage.getItem(ck("reports"))||"[]")}catch(e){}
     reps.push({pub:pub,name:p.name,ts:Date.now()});
     localStorage.setItem(ck("reports"),JSON.stringify(reps));
-    blocked[pub]=p.name;saveBlocked();closeSheet();renderNear();renderChats();
+    blocked[pub]=p.name;saveBlocked();closeSheet();renderNear();renderChats();renderStatus();
     toast("Laporan tersimpan & pengguna disembunyikan");
   };
 }
@@ -2705,7 +2817,7 @@ function watchChats(){
     if(!v||!v.pub)return;
     if(!chats[k])chats[k]={pub:k,name:v.name||"",ts:v.ts||0,last:v.last||""};
     else{chats[k].ts=Math.max(chats[k].ts||0,v.ts||0);if(v.last)chats[k].last=v.last;if(v.name)chats[k].name=v.name}
-    renderChats();
+    renderChats();renderStatus();
   });
 }
 function noteChat(pub,last){
@@ -2759,7 +2871,7 @@ function listenDm(pub){
         storeMsg(pub,msg);
         if(curChat===pub)appendMsg(msg,true);
         else if(m.from!==me.pub){var uk=ck("unread_"+pub.slice(0,24));localStorage.setItem(uk,String((parseInt(localStorage.getItem(uk)||"0",10)||0)+1));renderChats()}
-        noteChat(pub,(m.from===me.pub?"Kamu: ":"")+msg.text.slice(0,60));
+        noteChat(pub,(m.from===me.pub?"Kamu: ":"")+msg.text.split("\n").pop().slice(0,60));
       });
     }).catch(function(){});
   });
@@ -2797,7 +2909,7 @@ function renderChatHead(){
   var p=people[curChat],name=(p&&p.name)||(chats[curChat]&&chats[curChat].name)||"Teman";
   $("chatAva").textContent=(p&&p.photo)?"":initials(name);
   $("chatAva").setAttribute("style",avaBg(p||{name:name}));
-  $("chatName").textContent=name+(p&&p.username===OWNER?" 👑":"");
+  $("chatName").textContent=name+(p&&(p.username||"").toLowerCase()===OWNER?" 👑":"");
   $("chatStatus").textContent=p?(isOnline(p)?"online":ago(p.lastSeen))+(p.city?" • "+p.city:""):"";
 }
 function appendMsg(m,scroll){
@@ -2809,11 +2921,8 @@ function appendMsg(m,scroll){
 }
 $("chatBack").onclick=function(){$("chatscreen").classList.remove("on");curChat=null;renderChats()};
 $("chatMenu").onclick=function(){if(curChat)personMenu(curChat)};
-$("composer").addEventListener("submit",function(ev){
-  ev.preventDefault();
-  var text=$("msgInput").value.trim();
-  if(!text||!curChat)return;
-  var pub=curChat;$("msgInput").value="";
+function sendDm(pub,text,after){
+  listenDm(pub);
   sharedSecret(pub).then(function(sec){
     if(!sec){toast("Profil teman belum termuat, coba lagi sebentar.");return}
     return SEA.encrypt(text,sec).then(function(enc){
@@ -2822,10 +2931,19 @@ $("composer").addEventListener("submit",function(ev){
       dmRef(pub).get(id).put(m);
       msgSeen[id]=1;
       var msg={id:id,from:me.pub,text:text,ts:m.ts};
-      storeMsg(pub,msg);appendMsg(msg,true);
-      noteChat(pub,"Kamu: "+text.slice(0,60));
+      storeMsg(pub,msg);
+      if(curChat===pub)appendMsg(msg,true);
+      noteChat(pub,"Kamu: "+text.split("\n").pop().slice(0,60));
+      if(after)after();
     });
   }).catch(function(){toast("Gagal mengirim, periksa internetmu.")});
+}
+$("composer").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var text=$("msgInput").value.trim();
+  if(!text||!curChat)return;
+  var pub=curChat;$("msgInput").value="";
+  sendDm(pub,text);
 });
 
 /* ---------- coin shop + activation code ---------- */
@@ -2913,6 +3031,226 @@ $("accCopy").onclick=function(){
   }
 };
 
+
+/* ---------- Status (foto/tulisan, 24 jam) ---------- */
+var STATUS_COLORS=[
+  "linear-gradient(150deg,#0A2E4F,#1B9AAA)",
+  "linear-gradient(150deg,#7C3AED,#DB2777)",
+  "linear-gradient(150deg,#F97316,#EF4444)",
+  "linear-gradient(150deg,#2563EB,#06B6D4)",
+  "linear-gradient(150deg,#0A2438,#1D4059)",
+  "linear-gradient(150deg,#B45309,#F59E0B)"
+];
+var pendingStatusPhoto="",selStatusColor=0;
+var svQueue=[],svPerson=0,svItem=0,svTimer=null;
+function loadStatusSeen(){try{statusSeen=JSON.parse(localStorage.getItem(ck("status_seen"))||"{}")}catch(e){statusSeen={}}}
+function saveStatusSeen(){try{localStorage.setItem(ck("status_seen"),JSON.stringify(statusSeen))}catch(e){}}
+function cleanStatus(d,id){
+  if(!d||d.deleted||!d.ts)return null;
+  if(Date.now()-d.ts>24*3600*1000)return null;
+  var type=d.type==="photo"?"photo":"text";
+  var photo=(typeof d.photo==="string"&&/^data:image\//.test(d.photo)&&d.photo.length<900*1024)?d.photo:"";
+  if(type==="photo"&&!photo)return null;
+  var color=parseInt(d.color,10);if(!(color>=0&&color<STATUS_COLORS.length))color=0;
+  return {id:id,type:type,text:String(d.text||"").slice(0,280),photo:photo,color:color,ts:d.ts};
+}
+function watchStatus(pub){
+  if(!pub||statusWatched[pub])return;statusWatched[pub]=1;
+  gun.user(pub).get("td62").get("status").map().on(function(d,id){
+    var arr=(statuses[pub]||[]).filter(function(x){return x.id!==id});
+    var st=cleanStatus(d,id);
+    if(st)arr.push(st);
+    arr.sort(function(a,b){return a.ts-b.ts});
+    statuses[pub]=arr.slice(-20);
+    renderStatus();
+  });
+}
+function liveStatuses(pub){
+  return (statuses[pub]||[]).filter(function(st){return Date.now()-st.ts<=24*3600*1000});
+}
+function statusAgo(ts){
+  var s=Math.max(0,Math.floor((Date.now()-ts)/1000));
+  if(s<60)return "baru saja";
+  if(s<3600)return Math.floor(s/60)+" menit lalu";
+  if(s<86400)return Math.floor(s/3600)+" jam lalu";
+  return "kemarin";
+}
+function statusPersonVisible(pub){
+  if(pub===me.pub)return true;
+  if(blocked[pub])return false;
+  if(chats[pub]||unlocked[pub])return true;
+  var p=people[pub];
+  return !!(p&&p.visible&&p.lat&&(Date.now()-(p.lastSeen||0)<10*60*1000));
+}
+function statusRowHtml(pub,items,isMine){
+  var p=isMine?myProfile:(people[pub]||{name:(chats[pub]&&chats[pub].name)||"Teman"});
+  var latest=items[items.length-1];
+  var unseen=!isMine&&latest&&(statusSeen[pub]||0)<latest.ts;
+  var sub=isMine?(items.length?statusAgo(latest.ts)+" • ketuk untuk melihat":"Ketuk untuk menambah pembaruan status")
+    :statusAgo(latest.ts)+(items.length>1?" • "+items.length+" status":"");
+  return '<button class="statusrow" data-status="'+esc(pub)+'" type="button">'+
+    '<span class="statusava'+(unseen?" unseen":"")+'"><span class="ava" style="'+avaBg(p)+'">'+avaTxt(p)+'</span>'+(isMine&&!items.length?'<span class="statusplus">+</span>':"")+'</span>'+
+    '<span class="inf"><span class="nm">'+esc(isMine?"Status saya":p.name)+'</span><div class="when">'+esc(sub)+'</div></span></button>';
+}
+function renderStatus(){
+  var mineBox=$("myStatusRow"),box=$("statusList");
+  if(!mineBox||!box||!me||!myProfile)return;
+  var mine=liveStatuses(me.pub);
+  mineBox.innerHTML=statusRowHtml(me.pub,mine,true);
+  var pubs=Object.keys(statuses).filter(function(pub){
+    return pub!==me.pub&&liveStatuses(pub).length&&statusPersonVisible(pub);
+  });
+  pubs.sort(function(a,b){
+    var la=liveStatuses(a),lb=liveStatuses(b);
+    return lb[lb.length-1].ts-la[la.length-1].ts;
+  });
+  box.innerHTML=pubs.length?pubs.map(function(pub){return statusRowHtml(pub,liveStatuses(pub),false)}).join("")
+    :'<div class="statusempty"><div class="big">⭕</div><b>Belum ada status teman</b><br>Status dari teman yang pernah chat atau tampil di sekitarmu akan muncul di sini selama 24 jam.</div>';
+  Array.prototype.forEach.call(document.querySelectorAll("[data-status]"),function(b){
+    b.onclick=function(){
+      var pub=b.getAttribute("data-status");
+      if(pub===me.pub&&!liveStatuses(pub).length){openStatusChoices();return}
+      openStatusViewer(pub);
+    };
+  });
+}
+function openStatusChoices(){
+  openSheet('<h3>Pasang status</h3><p>Status terlihat teman selama 24 jam, lalu hilang otomatis.</p>'+
+    '<button class="btn" id="stChoosePhoto">📷 Status foto</button>'+
+    '<button class="btn ghost" id="stChooseText">✏️ Status tulisan</button>'+
+    '<button class="btn ghost" id="stChooseClose">Tutup</button>');
+  $("stChoosePhoto").onclick=function(){closeSheet();$("statusPhotoInput").click()};
+  $("stChooseText").onclick=openStatusTextComposer;
+  $("stChooseClose").onclick=closeSheet;
+}
+$("statusAddPhoto").onclick=function(){$("statusPhotoInput").click()};
+$("statusAddText").onclick=openStatusTextComposer;
+$("statusPhotoInput").addEventListener("change",function(){
+  var f=this.files&&this.files[0];this.value="";if(!f)return;
+  toast("Memproses foto status…");
+  processPhoto(f,function(err,data){
+    if(err)return toast(err);
+    pendingStatusPhoto=data;
+    openSheet('<h3>Status foto</h3><div class="statuspreview" style="padding:0"><img id="stPhotoPrev" alt="Foto status"></div>'+
+      '<label>Keterangan (boleh kosong)</label><input id="stCaption" maxlength="140" placeholder="Tulis keterangan…">'+
+      '<button class="btn" id="stPostPhoto">Kirim status</button>'+
+      '<button class="btn ghost" id="stCancelPhoto">Batal</button>');
+    $("stPhotoPrev").src=data;
+    $("stCancelPhoto").onclick=closeSheet;
+    $("stPostPhoto").onclick=function(){
+      postStatus({type:"photo",photo:pendingStatusPhoto,text:$("stCaption").value.trim(),color:0});
+    };
+  },{dim:720,max:360*1024,hard:520*1024});
+});
+function openStatusTextComposer(){
+  openSheet('<h3>Status tulisan</h3>'+
+    '<div class="statuspreview" id="stTextPrev" style="background:'+STATUS_COLORS[selStatusColor]+'">Tulis statusmu…</div>'+
+    '<label>Tulisan status</label><textarea id="stText" rows="3" maxlength="280" placeholder="Apa yang sedang kamu pikirkan?"></textarea>'+
+    '<div class="swatches" id="stSwatches">'+STATUS_COLORS.map(function(c,i){
+      return '<button class="swatch'+(i===selStatusColor?" on":"")+'" data-color="'+i+'" type="button" aria-label="Warna '+(i+1)+'" style="background:'+c+'"></button>';
+    }).join("")+'</div>'+
+    '<button class="btn" id="stPostText">Kirim status</button>'+
+    '<button class="btn ghost" id="stCancelText">Batal</button>');
+  var ta=$("stText");
+  ta.addEventListener("input",function(){$("stTextPrev").textContent=ta.value.trim()||"Tulis statusmu…"});
+  Array.prototype.forEach.call(document.querySelectorAll("#stSwatches .swatch"),function(b){
+    b.onclick=function(){
+      selStatusColor=parseInt(b.getAttribute("data-color"),10);
+      $("stTextPrev").style.background=STATUS_COLORS[selStatusColor];
+      Array.prototype.forEach.call(document.querySelectorAll("#stSwatches .swatch"),function(x){x.classList.toggle("on",x===b)});
+    };
+  });
+  $("stCancelText").onclick=closeSheet;
+  $("stPostText").onclick=function(){
+    var text=ta.value.trim();
+    if(!text)return toast("Tulis statusnya dulu ya.");
+    postStatus({type:"text",text:text,photo:"",color:selStatusColor});
+  };
+  setTimeout(function(){ta.focus()},200);
+}
+function postStatus(st){
+  var id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  var item={type:st.type,text:st.text||"",photo:st.photo||"",color:st.color||0,ts:Date.now()};
+  user.get("td62").get("status").get(id).put(item);
+  var arr=liveStatuses(me.pub);arr.push(Object.assign({id:id},item));
+  statuses[me.pub]=arr;
+  pendingStatusPhoto="";
+  closeSheet();renderStatus();
+  toast("Status terpasang ✓ Hilang otomatis setelah 24 jam");
+}
+function deleteMyStatus(id){
+  user.get("td62").get("status").get(id).put({deleted:1,ts:Date.now()});
+  statuses[me.pub]=liveStatuses(me.pub).filter(function(x){return x.id!==id});
+  renderStatus();toast("Status dihapus");
+}
+function openStatusViewer(pub){
+  var pubs=[];
+  if(liveStatuses(me.pub).length)pubs.push(me.pub);
+  Object.keys(statuses).filter(function(p){
+    return p!==me.pub&&liveStatuses(p).length&&statusPersonVisible(p);
+  }).sort(function(a,b){
+    var la=liveStatuses(a),lb=liveStatuses(b);return lb[lb.length-1].ts-la[la.length-1].ts;
+  }).forEach(function(p){pubs.push(p)});
+  svQueue=pubs;svPerson=Math.max(0,pubs.indexOf(pub));svItem=0;
+  $("statusViewer").classList.add("on");
+  renderStatusViewer();
+}
+function closeStatusViewer(){
+  var pub=svQueue[svPerson],items=pub?liveStatuses(pub):[];
+  if(pub&&pub!==me.pub&&items.length){statusSeen[pub]=Math.max(statusSeen[pub]||0,items[Math.min(svItem,items.length-1)].ts);saveStatusSeen()}
+  clearTimeout(svTimer);svTimer=null;
+  $("statusViewer").classList.remove("on");
+  renderStatus();
+}
+function renderStatusViewer(){
+  clearTimeout(svTimer);
+  var pub=svQueue[svPerson];
+  if(!pub)return closeStatusViewer();
+  var items=liveStatuses(pub);
+  if(!items.length){svPerson++;svItem=0;return renderStatusViewer()}
+  if(svItem>=items.length){svPerson++;svItem=0;return renderStatusViewer()}
+  if(svItem<0){svPerson--;if(svPerson<0)return closeStatusViewer();svItem=liveStatuses(svQueue[svPerson]).length-1;return renderStatusViewer()}
+  var st=items[svItem],isMine=pub===me.pub;
+  var p=isMine?myProfile:(people[pub]||{name:(chats[pub]&&chats[pub].name)||"Teman"});
+  $("svAva").textContent=p.photo?"":initials(p.name);
+  $("svAva").setAttribute("style",avaBg(p));
+  $("svName").textContent=isMine?"Status saya":p.name;
+  $("svWhen").textContent=statusAgo(st.ts)+" • "+new Date(st.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+  $("svProgress").innerHTML=items.map(function(_,i){
+    return '<span class="'+(i<svItem?"done":i===svItem?"active":"")+'"><i></i></span>';
+  }).join("");
+  $("svContent").innerHTML=st.type==="photo"
+    ?'<img class="sv-photo" alt="Foto status">'+(st.text?'<div class="sv-caption">'+esc(st.text)+'</div>':"")
+    :'<div class="sv-text" style="background:'+STATUS_COLORS[st.color]+'">'+esc(st.text)+'</div>';
+  if(st.type==="photo")$("svContent").querySelector("img").src=st.photo;
+  $("svDelete").classList.toggle("hidden",!isMine);
+  $("svReplyForm").style.display=isMine?"none":"flex";
+  if(!isMine){statusSeen[pub]=Math.max(statusSeen[pub]||0,st.ts);saveStatusSeen()}
+  svTimer=setTimeout(function(){svItem++;renderStatusViewer()},5000);
+}
+$("svClose").onclick=closeStatusViewer;
+$("svNext").onclick=function(){svItem++;renderStatusViewer()};
+$("svPrev").onclick=function(){svItem--;renderStatusViewer()};
+$("svDelete").onclick=function(){
+  var pub=svQueue[svPerson],items=liveStatuses(pub),st=items[svItem];
+  if(!st)return;
+  deleteMyStatus(st.id);
+  if(!liveStatuses(pub).length){closeStatusViewer();return}
+  if(svItem>=liveStatuses(pub).length)svItem=liveStatuses(pub).length-1;
+  renderStatusViewer();
+};
+$("svReplyForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var pub=svQueue[svPerson],items=liveStatuses(pub),st=items[svItem];
+  var text=$("svReplyInput").value.trim();
+  if(!pub||pub===me.pub||!text)return;
+  $("svReplyInput").value="";
+  var quote=st?(st.type==="photo"?(st.text||"foto status"):st.text):"status";
+  var msg="↩️ Membalas status: \""+quote.slice(0,80)+"\"\n"+text;
+  closeStatusViewer();
+  sendDm(pub,msg,function(){openChat(pub);toast("Balasan status terkirim (gratis)")});
+});
+
 /* ---------- modal + nav ---------- */
 function openSheet(html){$("sheet").innerHTML=html;$("modal").classList.add("on")}
 function closeSheet(){$("modal").classList.remove("on")}
@@ -2925,10 +3263,11 @@ Array.prototype.forEach.call(document.querySelectorAll("nav.bottom button"),func
     $("view-"+b.getAttribute("data-view")).classList.add("on");
     if(b.getAttribute("data-view")==="near")renderNear();
     if(b.getAttribute("data-view")==="chats")renderChats();
+    if(b.getAttribute("data-view")==="status")renderStatus();
     if(b.getAttribute("data-view")==="profile"){renderCoins();renderTx();renderBlocked()}
   };
 });
-setInterval(function(){if(me){renderNear();if(curChat)renderChatHead()}},60000);
+setInterval(function(){if(me){renderNear();renderStatus();if(curChat)renderChatHead()}},60000);
 
 /* ---------- header search + menu (WhatsApp style) ---------- */
 $("searchBtn").onclick=function(){
@@ -2938,7 +3277,7 @@ $("searchBtn").onclick=function(){
 };
 function applySearch(q){
   q=(q||"").toLowerCase();
-  Array.prototype.forEach.call(document.querySelectorAll("#nearList .card, #chatList .chatrow"),function(el){
+  Array.prototype.forEach.call(document.querySelectorAll("#nearList .card, #chatList .chatrow, #statusList .statusrow"),function(el){
     el.style.display=(!q||el.textContent.toLowerCase().indexOf(q)>-1)?"":"none";
   });
 }
@@ -2959,11 +3298,12 @@ $("menuBtn").onclick=function(){
 try{
   user.recall({sessionStorage:true},function(){
     if(user.is&&user.is.alias){
-      onLoggedIn(user.is.alias,null);
+      var last="";try{last=localStorage.getItem("td62_last_alias")||""}catch(e){}
+      onLoggedIn(validAlias(last)?last:user.is.alias,null);
     }
   });
 }catch(e){}
-window.__td62={gun:gun,user:user,people:function(){return people},me:function(){return me}};
+window.__td62={gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats}};
 })();
 </script>
 <script>if(navigator.userAgent.indexOf("TemanDekat62App")>-1){document.querySelectorAll(".apkdl").forEach(function(el){el.style.display="none"})}</script>
