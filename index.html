@@ -284,6 +284,143 @@ nav.bottom button svg{width:22px;height:22px}
 .ownerpanel .warn{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.5;margin-top:8px}
 .acccode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(19px,5.6vw,26px);font-weight:900;letter-spacing:1px;text-align:center;background:#241430;color:#fde68a;border-radius:14px;padding:16px 8px;margin-top:14px;word-break:break-all;user-select:all}
 select:focus{border-color:#db2777}
+
+/* ===== gaya WhatsApp (Heri: seperti whaty) ===== */
+:root{--wa-teal:#075E54;--wa-teal2:#128C7E;--wa-green:#25D366;--wa-accent:#00A884;--ink:#111B21;--mut:#667781;--bg:#F0F2F5;--card:#FFFFFF;--line:#E9EDEF;--grad:linear-gradient(135deg,#128C7E,#00A884)}
+body{background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+input,textarea,select{background:#fff;border:1.5px solid #D1D7DB;border-radius:12px}
+input:focus,textarea:focus,select:focus{border-color:var(--wa-accent);box-shadow:0 0 0 3px rgba(0,168,132,.18)}
+.btn{background:var(--wa-accent);box-shadow:0 8px 18px rgba(0,168,132,.3);border-radius:999px}
+.btn.ghost{background:#E7F6F1;color:#02735C;box-shadow:none}
+.tabs{background:#E7F6F1}.tabs button.on{background:var(--wa-accent);box-shadow:0 6px 14px rgba(0,168,132,.35)}
+.agecheck input{accent-color:var(--wa-accent)}
+.photobtn{border-color:#8FD8C7;background:#E7F6F1;color:#02735C}
+/* header hijau teal + tab atas */
+#app{padding-bottom:24px}
+header.top{background:var(--wa-teal);box-shadow:none;padding:12px 8px 12px 16px;gap:2px;min-height:58px}
+header.top .ttl{font-size:20px;font-weight:600;letter-spacing:.2px}
+header.top .ttl small{font-size:11.5px;font-weight:400;opacity:.85}
+.hicon{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.hicon:active{background:rgba(255,255,255,.18)}
+.hicon svg{width:23px;height:23px}
+.coinpill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 11px;margin-left:2px}
+nav.bottom{top:58px;bottom:auto;background:var(--wa-teal);border-top:0;box-shadow:0 2px 6px rgba(11,20,26,.22);padding:0}
+nav.bottom button{position:relative;flex-direction:row;justify-content:center;gap:7px;color:rgba(255,255,255,.72);font-size:14.5px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;padding:13px 0 11px;border-radius:0;border-bottom:3px solid transparent}
+nav.bottom button svg{width:19px;height:19px}
+nav.bottom button.on{color:#fff;background:transparent;box-shadow:none;border-bottom:3px solid #fff}
+.tabbadge{background:#fff;color:var(--wa-teal);font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+main{padding-top:60px}
+.searchbar{position:fixed;top:106px;left:0;right:0;z-index:25;background:var(--bg);padding:10px 14px 8px;max-width:520px;margin:0 auto;box-shadow:0 8px 16px rgba(11,20,26,.12)}
+.searchbar input{border-radius:999px;border:0;background:#fff;box-shadow:0 1px 3px rgba(11,20,26,.14);padding:12px 18px}
+/* daftar datar gaya WhatsApp */
+main{max-width:560px}
+#view-near .banner{background:#FEF9E7;border:1px solid #F5E6B8;color:#5B4A12;border-radius:12px}
+#view-near .banner b{color:#5B4A12}
+.switchrow,.panel{background:#fff;border:0;border-radius:14px;box-shadow:0 1px 2px rgba(11,20,26,.1)}
+.sw{background:#D1D7DB}.sw.on{background:var(--wa-accent)}
+.filterrow input[type=range]{accent-color:var(--wa-accent)}
+.filterrow output{background:#E7F6F1;color:#02735C}
+.chip{background:#E7F6F1;border:0;color:#02735C}
+.chip.on{background:var(--wa-accent);color:#fff;box-shadow:none}
+.card{background:#fff;border:0;border-radius:14px;box-shadow:0 1px 2px rgba(11,20,26,.1);padding:13px 14px}
+.card:hover{transform:none;box-shadow:0 1px 3px rgba(11,20,26,.14)}
+.card .ava,.chatrow .ava,.chathead .ava,.profhead .ava{border-radius:50%}
+.card .ava{width:60px;height:60px;font-size:23px;box-shadow:none}
+.ava .dot{border-color:#fff}
+.card .nm{font-weight:600;font-size:16.5px}
+.onbadge{color:#02735C;background:#E7F6F1}
+.dist{color:#02735C;background:#E7F6F1;box-shadow:none}
+.chatbtn{background:var(--wa-accent);border-radius:999px;box-shadow:none;font-weight:700}
+.chatbtn:active{background:#02735C}
+#view-chats{margin:-14px -14px 0}
+#chatList{background:#fff;border-radius:0;box-shadow:none;overflow:hidden;min-height:calc(100dvh - 210px)}
+.chatrow{background:#fff;border:0;border-radius:0;box-shadow:none;margin:0;padding:11px 14px;gap:13px}
+.chatrow:active{background:#F0F2F5}
+.chatrow .ava{width:52px;height:52px;font-size:20px}
+.chatrow .inf{border-bottom:1px solid var(--line);padding-bottom:11px}
+.chatrow:last-child .inf{border-bottom:0}
+.chatrow .nm{font-weight:600;font-size:16.5px;color:#111B21}
+.chatrow .last{font-size:14px;color:#667781}
+.chatrow .last.unread{color:#111B21;font-weight:600}
+.chatrow .side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
+.chatrow .when{font-size:12px;color:#667781}
+.chatrow .when.unread{color:#25D366;font-weight:700}
+.unreadbadge{background:#25D366;color:#fff;font-size:11.5px;font-weight:800;min-width:21px;height:21px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.profhead .ava{box-shadow:0 6px 18px rgba(0,168,132,.3)}
+.panel h3{color:#02735C}
+.phonebanner{background:#FEF9E7;border:1px solid #F5E6B8;border-radius:14px}
+.pkg{border-color:#E9EDEF}.pkg.sel{border-color:var(--wa-accent);background:#E7F6F1}
+.pkg.best{background:#FFF8E6}
+.pkg .pr{color:#02735C}
+.paybox{background:#E7F6F1;border-color:#8FD8C7}
+.paybox .big{color:#02735C}
+.sheet{background:#fff}
+.toast{background:#111B21}
+/* layar chat gaya WhatsApp */
+#chatscreen{background:#ECE5DD}
+#msgs{background-color:#ECE5DD;background-image:radial-gradient(rgba(11,20,26,.055) 1.2px,transparent 1.3px),radial-gradient(rgba(11,20,26,.04) 1px,transparent 1.1px);background-size:26px 26px,18px 18px;background-position:0 0,9px 12px;padding:16px 12px 10px;gap:5px}
+.chathead{background:var(--wa-teal);padding:8px 8px 8px 4px;gap:8px;box-shadow:0 1px 3px rgba(11,20,26,.3)}
+.chathead .ava{width:42px;height:42px;font-size:17px}
+.chathead .nm{font-weight:600;font-size:16.5px}
+.chathead .st{font-size:12.5px;opacity:.88}
+.backbtn{font-size:28px;padding:2px 4px 6px}
+.bub{position:relative;max-width:80%;padding:7px 9px 6px 11px;border-radius:8px;font-size:15px;line-height:1.45;box-shadow:0 1px 1px rgba(11,20,26,.13)}
+.bub.me{align-self:flex-end;background:#DCF8C6;color:#111B21;border-top-right-radius:0}
+.bub.them{align-self:flex-start;background:#fff;color:#111B21;border:0;border-top-left-radius:0}
+.bub.me::after{content:"";position:absolute;top:0;right:-8px;border-style:solid;border-width:0 0 10px 9px;border-color:transparent transparent transparent #DCF8C6}
+.bub.them::after{content:"";position:absolute;top:0;left:-8px;border-style:solid;border-width:0 9px 10px 0;border-color:transparent #fff transparent transparent}
+.bub .tm{display:inline-block;float:right;margin:10px 0 0 10px;font-size:11px;color:#667781;opacity:1}
+.bub .ticks{color:#53BDEB;font-weight:800;letter-spacing:-2px}
+.bub.me .tm{color:#667781}
+.sysmsg{background:#FEF3C7;border:0;color:#5B4A12;border-radius:8px;box-shadow:0 1px 1px rgba(11,20,26,.13)}
+.composer{background:transparent;border-top:0;padding:6px 8px calc(8px + env(safe-area-inset-bottom));gap:7px;align-items:flex-end}
+.composer input{background:#fff;border:0;border-radius:999px;padding:13px 18px;box-shadow:0 1px 2px rgba(11,20,26,.18);font-size:15.5px}
+.composer input:focus{box-shadow:0 1px 3px rgba(11,20,26,.22)}
+.sendbtn{background:var(--wa-accent);width:48px;height:48px;box-shadow:0 1px 3px rgba(11,20,26,.3)}
+.sendbtn:active{background:#02735C}
+@media(max-width:380px){.card .ava{width:54px;height:54px}header.top .ttl{font-size:18px}.hicon{width:38px;height:38px}}
+/* mode gelap WhatsApp */
+@media (prefers-color-scheme:dark){
+ :root{--ink:#E9EDEF;--mut:#8696A0;--bg:#0B141A;--card:#1F2C34;--line:#222D34}
+ body{background:#0B141A}
+ input,textarea,select{background:#2A3942;color:#E9EDEF;border-color:#2A3942}
+ .authcard,.sheet{background:#1F2C34;color:#E9EDEF}
+ .tabs{background:#111B21}.btn.ghost{background:#233138;color:#00A884}
+ .photobtn{background:#233138;border-color:#00A884;color:#00A884}
+ header.top,nav.bottom{background:#1F2C34}
+ nav.bottom button{color:#8696A0}nav.bottom button.on{color:#00A884;border-bottom-color:#00A884}
+ .tabbadge{background:#00A884;color:#0B141A}
+ .searchbar{background:#0B141A}.searchbar input{background:#1F2C34;color:#E9EDEF}
+ #view-near .banner,.phonebanner{background:#1F2C34;border-color:#2A3942;color:#F5E6B8}
+ #view-near .banner b{color:#F5E6B8}
+ .switchrow,.panel,.card{background:#1F2C34;box-shadow:none}
+ .sw{background:#374248}
+ .chip{background:#233138;color:#00A884}.chip.on{background:#00A884;color:#0B141A}
+ .filterrow output{background:#233138;color:#00A884}
+ .onbadge,.dist{background:#233138;color:#00A884;box-shadow:none}
+ #chatList{background:#111B21;box-shadow:none}
+ .chatrow{background:#111B21}.chatrow:active{background:#202C33}
+ .chatrow .nm{color:#E9EDEF}.chatrow .last{color:#8696A0}.chatrow .last.unread{color:#E9EDEF}
+ .chatrow .inf{border-bottom-color:#222D34}
+ .chatrow .when{color:#8696A0}.chatrow .when.unread{color:#00A884}
+ .unreadbadge{background:#00A884;color:#0B141A}
+ .ava .dot{border-color:#111B21}
+ #chatscreen{background:#0B141A}
+ #msgs{background-color:#0B141A;background-image:radial-gradient(rgba(233,237,239,.05) 1.2px,transparent 1.3px),radial-gradient(rgba(233,237,239,.035) 1px,transparent 1.1px)}
+ .chathead{background:#1F2C34}
+ .bub.me{background:#005C4B;color:#E9EDEF}
+ .bub.me::after{border-left-color:#005C4B}
+ .bub.them{background:#1F2C34;color:#E9EDEF}
+ .bub.them::after{border-right-color:#1F2C34}
+ .bub .tm,.bub.me .tm{color:#8696A0}
+ .sysmsg{background:#182229;color:#F5E6B8}
+ .composer input{background:#1F2C34;color:#E9EDEF}
+ .pkg{background:#1F2C34;border-color:#2A3942}.pkg.sel{background:#233138}.pkg.best{background:#2A2410}
+ .paybox{background:#233138;border-color:#00A884}.paybox .big{color:#00A884}
+ .ownerpanel{background:#241E0D}
+ .toast{background:#233138;color:#E9EDEF}
+}
+
 </style>
 </head>
 <body>
@@ -343,8 +480,11 @@ select:focus{border-color:#db2777}
 <section id="app">
   <header class="top">
     <div class="ttl">TemanDekat62<small>Teman baru di sekitarmu</small></div>
+    <button class="hicon" id="searchBtn" type="button" aria-label="Cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+    <button class="hicon" id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
     <button class="coinpill" id="coinPill" type="button"><span class="c">¢</span><span id="coinBal">0</span></button>
   </header>
+  <div class="searchbar hidden" id="searchBar"><input id="searchInput" placeholder="Cari nama teman…" autocomplete="off"></div>
   <main>
     <!-- TERDEKAT -->
     <div class="view on" id="view-near">
@@ -445,7 +585,7 @@ select:focus{border-color:#db2777}
   </main>
   <nav class="bottom">
     <button data-view="near" class="on" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Terdekat</button>
-    <button data-view="chats" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg>Chat</button>
+    <button data-view="chats" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg>Chat<span class="tabbadge hidden" id="chatTabBadge"></span></button>
     <button data-view="profile" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</button>
   </nav>
 </section>
@@ -2580,16 +2720,20 @@ function renderChats(){
   var list=Object.keys(chats).map(function(k){return chats[k]}).filter(function(c){return !blocked[c.pub]});
   list.sort(function(a,b){return (b.ts||0)-(a.ts||0)});
   if(!list.length){
+    var tb0=$("chatTabBadge");if(tb0)tb0.classList.add("hidden");
     box.innerHTML='<div class="empty"><div class="big">💬</div><b>Belum ada chat</b><br>Cari teman di tab Terdekat, lalu mulai ngobrol.</div>';
     return;
   }
+  var totalUnread=0;
   box.innerHTML=list.map(function(c){
     var p=people[c.pub],name=(p&&p.name)||c.name||"Teman";
     var when=c.ts?new Date(c.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"";
+    var un=unreadOf(c.pub);totalUnread+=un;
     return '<button class="chatrow" data-open="'+esc(c.pub)+'"><div class="ava" style="'+avaBg(people[c.pub]||{name:name})+'">'+avaTxt(people[c.pub]||{name:name})+
       '<span class="dot'+(isOnline(p)?" on":"")+'"></span></div><div class="inf"><div class="nm">'+esc(name)+'</div>'+
-      '<div class="last">'+esc(c.last||"Mulai ngobrol…")+'</div></div><div class="when">'+when+'</div></button>';
+      '<div class="last'+(un?' unread':'')+'">'+esc(c.last||"Mulai ngobrol…")+'</div></div><div class="side"><div class="when'+(un?' unread':'')+'">'+when+'</div>'+(un?'<span class="unreadbadge">'+(un>99?"99+":un)+'</span>':"")+'</div></button>';
   }).join("");
+  var tb=$("chatTabBadge");if(tb){tb.textContent=totalUnread>99?"99+":totalUnread;tb.classList.toggle("hidden",!totalUnread)}
   Array.prototype.forEach.call(box.querySelectorAll("[data-open]"),function(b){
     b.onclick=function(){openChat(b.getAttribute("data-open"))};
   });
@@ -2614,6 +2758,7 @@ function listenDm(pub){
         var msg={id:id,from:m.from,text:typeof text==="string"?text:"🔒 pesan terenkripsi",ts:m.ts||0};
         storeMsg(pub,msg);
         if(curChat===pub)appendMsg(msg,true);
+        else if(m.from!==me.pub){var uk=ck("unread_"+pub.slice(0,24));localStorage.setItem(uk,String((parseInt(localStorage.getItem(uk)||"0",10)||0)+1));renderChats()}
         noteChat(pub,(m.from===me.pub?"Kamu: ":"")+msg.text.slice(0,60));
       });
     }).catch(function(){});
@@ -2629,8 +2774,10 @@ function storeMsg(pub,msg){
 function loadMsgs(pub){
   try{return JSON.parse(localStorage.getItem(ck("msgs_"+pub.slice(0,24)))||"[]")}catch(e){return[]}
 }
+function unreadOf(pub){try{return parseInt(localStorage.getItem(ck("unread_"+pub.slice(0,24)))||"0",10)||0}catch(e){return 0}}
 function openChat(pub){
   curChat=pub;
+  try{localStorage.removeItem(ck("unread_"+pub.slice(0,24)))}catch(e){}
   if(!people[pub]){
     gun.user(pub).get("td62").get("profile").once(function(p){
       if(p&&p.name){people[pub]=cleanProfile(p);people[pub].pub=pub;renderChatHead()}
@@ -2656,7 +2803,7 @@ function renderChatHead(){
 function appendMsg(m,scroll){
   var box=$("msgs"),d=document.createElement("div");
   d.className="bub "+(m.from===me.pub?"me":"them");
-  d.innerHTML=esc(m.text)+'<span class="tm">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+(m.from===me.pub?' ✓✓':"")+'</span>';
+  d.innerHTML=esc(m.text)+'<span class="tm">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+(m.from===me.pub?' <span class="ticks">✓✓</span>':"")+'</span>';
   box.appendChild(d);
   if(scroll)box.scrollTop=box.scrollHeight;
 }
@@ -2782,6 +2929,31 @@ Array.prototype.forEach.call(document.querySelectorAll("nav.bottom button"),func
   };
 });
 setInterval(function(){if(me){renderNear();if(curChat)renderChatHead()}},60000);
+
+/* ---------- header search + menu (WhatsApp style) ---------- */
+$("searchBtn").onclick=function(){
+  var bar=$("searchBar");bar.classList.toggle("hidden");
+  if(!bar.classList.contains("hidden"))$("searchInput").focus();
+  else{$("searchInput").value="";applySearch("")}
+};
+function applySearch(q){
+  q=(q||"").toLowerCase();
+  Array.prototype.forEach.call(document.querySelectorAll("#nearList .card, #chatList .chatrow"),function(el){
+    el.style.display=(!q||el.textContent.toLowerCase().indexOf(q)>-1)?"":"none";
+  });
+}
+$("searchInput").addEventListener("input",function(){applySearch(this.value)});
+$("menuBtn").onclick=function(){
+  openSheet('<h3>Menu</h3>'+
+    '<button class="btn" id="mBuy">🪙 Beli coin</button>'+
+    '<button class="btn ghost" id="mProfile">👤 Profil saya</button>'+
+    '<a class="btn ghost apkdl" style="text-align:center;text-decoration:none" href="temandekat62.apk" download>⬇ Download aplikasi Android</a>'+
+    '<button class="btn ghost" id="mClose">Tutup</button>');
+  if(navigator.userAgent.indexOf("TemanDekat62App")>-1){var a=document.querySelector("#sheet .apkdl");if(a)a.style.display="none"}
+  $("mBuy").onclick=function(){openShop()};
+  $("mProfile").onclick=function(){closeSheet();document.querySelector('nav.bottom button[data-view="profile"]').click()};
+  $("mClose").onclick=closeSheet;
+};
 
 /* restore session */
 try{
