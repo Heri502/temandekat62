@@ -372,7 +372,7 @@ nav.bottom button svg{width:22px;height:22px}
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Coin dipakai membuka profil lengkap &amp; memulai chat dengan orang baru.</p>
         <button class="btn" id="buyBtn" type="button">Beli coin</button>
         <label>Kode aktivasi dari admin</label>
-        <input id="redeemInput" placeholder="TD62-30-XXXXXX" style="text-transform:uppercase">
+        <input id="redeemInput" placeholder="TD62-300-XXXXXX" style="text-transform:uppercase">
         <button class="btn ghost" id="redeemBtn" type="button">Tukar kode jadi coin</button>
       </div>
       <div class="panel">
@@ -2100,7 +2100,7 @@ var gun=Gun({peers:PEERS,localStorage:true});
 var user=gun.user();
 var ROOT="temandekat62/v1";
 var OWNER="heri62", COST=5, BONUS=100;
-var PACKAGES=[{coins:10,price:5000},{coins:30,price:12000},{coins:100,price:30000}];
+var PACKAGES=[{coins:100,price:5000},{coins:300,price:12000},{coins:1000,price:30000}];
 var GOPAY="085695447938", WA="6285695447938";
 
 var me=null;            // {alias,pub,epub}
@@ -2680,8 +2680,8 @@ function expectedCode(alias,coins){
 }
 $("redeemBtn").onclick=function(){
   var code=$("redeemInput").value.trim().toUpperCase();
-  var m=code.match(/^TD62-(10|30|100)-([A-Z2-9]{10})$/);
-  if(!m)return toast("Format kode salah. Contoh: TD62-30-XXXXXXXXXX");
+  var m=code.match(/^TD62-(100|300|1000)-([A-Z2-9]{10})$/);
+  if(!m)return toast("Format kode salah. Contoh: TD62-300-XXXXXXXXXX");
   var coins=parseInt(m[1],10);
   var used=[];try{used=JSON.parse(localStorage.getItem(ck("usedcodes"))||"[]")}catch(e){}
   if(used.indexOf(code)>=0)return toast("Kode ini sudah pernah dipakai.");
