@@ -190,6 +190,79 @@ nav.bottom button.on{box-shadow:inset 0 0 0 1px #f5d0fe}
  .filterrow output{background:#3b1740;color:#f0abfc}
  .onbadge{background:#052e16;color:#86efac}
 }
+/* ===== proportion pass (Heri: tampilan kurang proporsional) ===== */
+#auth{padding:22px 16px 30px}
+.logo{width:64px;height:64px;border-radius:20px;margin-top:2px}
+.logo svg{width:38px;height:38px}
+#auth h1{font-size:30px;margin-top:12px}
+.tagline{font-size:14.5px}
+.promo{margin-top:13px;padding:8px 14px;font-size:13px}
+.authcard{max-width:440px;border-radius:24px;padding:18px;margin-top:16px}
+.tabs button{padding:9px;font-size:14.5px}
+label{margin:11px 0 5px;font-size:12.5px}
+input,textarea{padding:11px 13px;border-radius:13px;font-size:15px}
+.row2{display:grid;grid-template-columns:1fr 1.6fr;gap:12px}
+.btn{padding:13px;margin-top:15px;font-size:15.5px;border-radius:15px}
+.photoprev{width:60px;height:60px;font-size:24px}
+.photobtn{padding:11px;font-size:14px}
+.agecheck{margin-top:13px;font-size:13px}
+.authfoot{margin-top:14px;font-size:12px}
+#app{padding-bottom:78px}
+header.top{padding:11px 16px;gap:10px}
+header.top .ttl{font-size:19px}
+header.top .ttl small{font-size:11.5px}
+.coinpill{padding:6px 11px;font-size:14.5px}
+main{max-width:520px;padding:14px 14px 6px}
+.banner{padding:11px 13px;font-size:13px;border-radius:15px;margin-bottom:12px}
+.switchrow{padding:13px;border-radius:18px;margin-bottom:12px}
+.switchrow .tx b{font-size:14.5px}
+.switchrow .tx p{font-size:12.5px}
+.sw{width:50px;height:29px}.sw::after{width:23px;height:23px}.sw.on::after{left:24px}
+.filterrow{font-size:13.5px;margin:2px 2px 10px;gap:10px}
+.chips{margin:-2px 2px 13px;gap:7px}
+.chip{padding:7px 13px;font-size:12.5px}
+.card{padding:14px;gap:12px;border-radius:20px;margin-bottom:11px;align-items:flex-start}
+.card .ava{width:64px;height:64px;border-radius:20px;font-size:24px}
+.card .nm{font-size:16px;gap:6px}
+.meta{font-size:12.5px}
+.bio{font-size:13.5px;margin-top:5px}
+.dist{font-size:12px;padding:4px 9px;margin-top:7px;white-space:nowrap}
+.card .act{gap:4px;align-items:center;padding-top:2px}
+.chatbtn{padding:10px 15px;font-size:14px;border-radius:13px}
+.menubtn{padding:4px 8px;font-size:15px}
+.chatrow{padding:12px 14px;border-radius:18px;margin-bottom:10px}
+.chatrow .ava{width:50px;height:50px;border-radius:16px;font-size:19px}
+.profhead{padding:6px 0 2px}
+.profhead .ava{width:84px;height:84px;border-radius:28px;font-size:33px}
+.profhead h2{margin-top:10px;font-size:21px}
+.panel{padding:15px;border-radius:19px;margin-top:12px}
+nav.bottom{padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+nav.bottom button{font-size:11.5px;padding:6px 0;gap:2px}
+nav.bottom button svg{width:22px;height:22px}
+.chathead{padding:10px 12px;gap:10px}
+.chathead .ava{width:42px;height:42px;border-radius:14px}
+.chathead .nm{font-size:15.5px}
+#msgs{padding:14px 12px}
+.bub{padding:9px 13px;font-size:14.5px;border-radius:17px}
+.composer{padding:9px 11px calc(9px + env(safe-area-inset-bottom));gap:8px}
+.composer input{padding:11px 16px}
+.sendbtn{width:46px;height:46px;font-size:18px}
+.sheet{padding:19px 18px calc(19px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0}
+.sheet h3{font-size:18.5px}
+.pkg{padding:13px;gap:12px;border-radius:18px;margin-top:10px}
+.pkg .pc{width:44px;height:44px;font-size:19px}
+.pkg .pi b{font-size:15.5px}
+.pkg .pr{font-size:15px}
+.paybox{padding:13px;margin-top:12px;font-size:14.5px}
+.paybox .big{font-size:19px}
+.wabtn{padding:13px;margin-top:12px;font-size:15px}
+.toast{bottom:92px}
+@media(max-width:380px){
+ .card .ava{width:56px;height:56px;border-radius:18px;font-size:21px}
+ .chatbtn{padding:9px 12px;font-size:13.5px}
+ .card{gap:10px;padding:12px}
+ header.top .ttl{font-size:17.5px}
+}
 </style>
 </head>
 <body>
@@ -222,10 +295,12 @@ nav.bottom button.on{box-shadow:inset 0 0 0 1px #f5d0fe}
       <p class="note">Nomor HP jadi identitas kontakmu dan <b>tidak ditampilkan</b> ke pengguna lain. Belum terverifikasi SMS.</p>
       <label>Nama tampilan</label>
       <input id="rgName" placeholder="nama yang dilihat teman">
-      <label>Umur</label>
-      <input id="rgAge" type="number" inputmode="numeric" placeholder="umur kamu (18+)">
-      <label>Kota</label>
-      <input id="rgCity" placeholder="mis. Jakarta">
+      <div class="row2">
+        <div><label>Umur</label>
+        <input id="rgAge" type="number" inputmode="numeric" placeholder="18+"></div>
+        <div><label>Kota</label>
+        <input id="rgCity" placeholder="mis. Jakarta"></div>
+      </div>
       <label>Bio singkat</label>
       <textarea id="rgBio" rows="2" maxlength="140" placeholder="Halo! Suka ngopi dan jalan sore…"></textarea>
       <label>Foto profil (boleh kosong)</label>
