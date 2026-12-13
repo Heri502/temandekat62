@@ -131,6 +131,65 @@ nav.bottom button.on{color:#c026d3;background:#fdf2f8}
 .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:#241430;color:#fff;padding:12px 19px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:90;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media(min-width:640px){.modal{align-items:center}.sheet{border-radius:26px}}
+
+/* ===== premium polish ===== */
+:root{--shadow:0 18px 40px rgba(124,58,237,.14);--radius:24px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.1px}
+#auth{background:radial-gradient(900px 500px at 85% -10%,rgba(249,115,22,.55),transparent 60%),radial-gradient(800px 520px at -10% 110%,rgba(219,39,119,.5),transparent 60%),linear-gradient(165deg,#2e1065,#7c3aed 48%,#db2777 82%,#f97316)}
+.logo{border:1px solid rgba(255,255,255,.45);box-shadow:0 22px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.5)}
+.authcard{border-radius:30px;padding:26px;box-shadow:0 34px 70px rgba(0,0,0,.42)}
+input,textarea{border-radius:16px;transition:border-color .18s,box-shadow .18s}
+input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(219,39,119,.16)}
+.btn{border-radius:18px;transition:transform .15s,box-shadow .15s,filter .15s}
+.btn:hover{filter:brightness(1.06)}
+.photopick{display:flex;align-items:center;gap:14px;margin-top:8px}
+.photoprev{width:76px;height:76px;border-radius:50%;flex:none;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;background-size:cover;background-position:center;box-shadow:0 12px 26px rgba(219,39,119,.3);border:3px solid #fff}
+.photobtn{flex:1;text-align:center;padding:14px;border-radius:16px;border:2px dashed #f0abfc;background:#fdf2f8;color:#a21caf;font-weight:900;cursor:pointer}
+@media (prefers-color-scheme:dark){.photobtn{background:#3b1740}}
+.ava.photo{color:transparent}
+.note{font-size:12px;color:var(--mut);line-height:1.5;margin-top:6px}
+header.top{background:linear-gradient(120deg,rgba(124,58,237,.92),rgba(219,39,119,.92) 65%,rgba(249,115,22,.92));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.25)}
+.coinpill{backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 18px rgba(0,0,0,.18)}
+.card{border-radius:26px;padding:18px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-2px);box-shadow:0 24px 48px rgba(124,58,237,.18)}
+.card .ava{width:84px;height:84px;border-radius:26px;font-size:31px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 12px 24px rgba(0,0,0,.16)}
+.onbadge{font-size:11px;font-weight:900;color:#15803d;background:#dcfce7;padding:3px 9px;border-radius:999px}
+.dist{box-shadow:inset 0 0 0 1px #f5d0fe}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 2px 16px}
+.chip{padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:13px;color:var(--mut);transition:.18s}
+.chip.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(219,39,119,.3)}
+.panel,.switchrow,.chatrow{border-radius:24px;box-shadow:0 10px 26px rgba(124,58,237,.07)}
+.profhead .ava{box-shadow:0 20px 40px rgba(219,39,119,.3),inset 0 2px 0 rgba(255,255,255,.4)}
+.phonebanner{background:linear-gradient(135deg,#fff7ed,#fdf2f8);border:1.5px solid #fdba74;border-radius:22px;padding:16px;margin-top:14px}
+.phonebanner h3{font-size:16px}
+.pkg{position:relative;border-radius:22px;transition:.18s}
+.pkg.best{border-color:#f59e0b;background:linear-gradient(135deg,#fffbeb,#fdf2f8);box-shadow:0 16px 34px rgba(245,158,11,.22)}
+.pkg .besttag{position:absolute;top:-11px;right:16px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;font-size:11px;font-weight:900;padding:4px 11px;border-radius:999px;box-shadow:0 6px 14px rgba(249,115,22,.4)}
+.sheet{border-radius:30px 30px 0 0}
+.bub{box-shadow:0 6px 16px rgba(124,58,237,.08)}
+.bub.me .tm{color:#ffe4f1}
+nav.bottom{box-shadow:0 -12px 32px rgba(124,58,237,.12)}
+nav.bottom button{transition:.18s}
+nav.bottom button.on{box-shadow:inset 0 0 0 1px #f5d0fe}
+.chathead{backdrop-filter:blur(12px)}
+@media (prefers-color-scheme:dark){
+ :root{--ink:#f8f0fc;--mut:#bda9cf;--bg:#150d20;--card:#241631;--line:#3d2754}
+ body{background:radial-gradient(800px 420px at 90% -10%,rgba(124,58,237,.35),transparent 60%),var(--bg)}
+ input,textarea{background:#1d1229;color:var(--ink)}
+ .authcard,.sheet{background:#241631;color:var(--ink)}
+ .tabs{background:#1d1229}.btn.ghost{background:#33204a;color:#f0abfc}
+ .banner,.phonebanner{background:linear-gradient(135deg,#33200f,#33162b);border-color:#7c4a12;color:#fed7aa}
+ .banner b{color:#ffedd5}
+ .dist{background:#3b1740;color:#f0abfc;box-shadow:inset 0 0 0 1px #6b21a8}
+ nav.bottom{background:rgba(30,18,44,.94)}
+ nav.bottom button.on{background:#3b1740;color:#f0abfc}
+ #chatscreen{background:#180f26}.bub.them{background:#2a1a3d}.composer{background:#20132f}
+ .sysmsg{background:#33200f;border-color:#7c4a12;color:#fed7aa}
+ .pkg{background:#241631}.pkg.sel{background:#3b1740}.pkg.best{background:linear-gradient(135deg,#3a2a0c,#3b1740)}
+ .paybox{background:#2e1533}
+ .filterrow output{background:#3b1740;color:#f0abfc}
+ .onbadge{background:#052e16;color:#86efac}
+}
 </style>
 </head>
 <body>
@@ -158,6 +217,9 @@ nav.bottom button.on{color:#c026d3;background:#fdf2f8}
       <input id="rgUser" autocomplete="username" placeholder="mis. sari_jakarta">
       <label>Kata sandi (min. 6 huruf)</label>
       <input id="rgPass" type="password" autocomplete="new-password" placeholder="buat kata sandi">
+      <label>Nomor HP (WhatsApp)</label>
+      <input id="rgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="mis. 081234567890">
+      <p class="note">Nomor HP jadi identitas kontakmu dan <b>tidak ditampilkan</b> ke pengguna lain. Belum terverifikasi SMS.</p>
       <label>Nama tampilan</label>
       <input id="rgName" placeholder="nama yang dilihat teman">
       <label>Umur</label>
@@ -166,12 +228,19 @@ nav.bottom button.on{color:#c026d3;background:#fdf2f8}
       <input id="rgCity" placeholder="mis. Jakarta">
       <label>Bio singkat</label>
       <textarea id="rgBio" rows="2" maxlength="140" placeholder="Halo! Suka ngopi dan jalan sore…"></textarea>
+      <label>Foto profil (boleh kosong)</label>
+      <div class="photopick">
+        <div class="photoprev" id="rgPhotoPrev">📷</div>
+        <label class="photobtn" for="rgPhoto">Pilih foto dari galeri / kamera</label>
+        <input id="rgPhoto" type="file" accept="image/*" class="hidden">
+      </div>
+      <p class="note" id="rgPhotoNote">Foto otomatis dikecilkan supaya ringan. Tanpa foto, avatar inisial namamu yang tampil.</p>
       <div class="agecheck"><input type="checkbox" id="rgAdult"><span>Saya berusia <b>18 tahun ke atas</b> dan setuju bersikap sopan. TemanDekat62 khusus dewasa.</span></div>
       <button class="btn" type="submit">Daftar &amp; dapat 100 coin</button>
     </form>
     <div class="err" id="authErr"></div>
   </div>
-  <p class="authfoot">Akun tersimpan aman dengan kunci di perangkatmu, tanpa nomor HP.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.</p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.</p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -193,6 +262,12 @@ nav.bottom button.on{color:#c026d3;background:#fdf2f8}
         <input type="range" id="distRange" min="1" max="51" value="51">
         <output id="distOut">Semua</output>
       </div>
+      <div class="chips" id="distChips">
+        <button class="chip on" data-km="51" type="button">Semua</button>
+        <button class="chip" data-km="5" type="button">≤ 5 km</button>
+        <button class="chip" data-km="10" type="button">≤ 10 km</button>
+        <button class="chip" data-km="25" type="button">≤ 25 km</button>
+      </div>
       <div id="nearList"></div>
     </div>
 
@@ -209,6 +284,13 @@ nav.bottom button.on{color:#c026d3;background:#fdf2f8}
         <p class="meta" id="myMeta">—</p>
         <p style="margin-top:8px"><span class="badge hidden" id="ownerBadge">👑 Pemilik</span></p>
       </div>
+      <div class="phonebanner hidden" id="phoneBanner">
+        <h3>📱 Lengkapi nomor HP</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:4px">Akunmu belum punya nomor HP. Tambahkan sekarang, tidak perlu daftar ulang. Nomor ini tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.</p>
+        <label>Nomor HP (WhatsApp)</label>
+        <input id="bannerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="mis. 081234567890">
+        <button class="btn" id="bannerPhoneBtn" type="button">Simpan nomor HP</button>
+      </div>
       <div class="banner" style="margin-top:14px">🎁 <b>Promo pengguna awal:</b> kamu dapat <b>100 coin gratis</b>. Membuka profil &amp; chat orang baru = 5 coin, chat lanjutan gratis.</div>
       <div class="panel">
         <h3>Coin saya: <span id="profCoin">0</span> ¢</h3>
@@ -221,8 +303,17 @@ nav.bottom button.on{color:#c026d3;background:#fdf2f8}
       <div class="panel">
         <h3>Edit profil</h3>
         <label>Nama tampilan</label><input id="edName">
+        <label>Nomor HP (tidak ditampilkan ke orang lain)</label><input id="edPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="mis. 081234567890">
+        <p class="note">Nomor HP belum terverifikasi SMS, hanya identitas kontak.</p>
         <label>Kota</label><input id="edCity">
         <label>Bio</label><textarea id="edBio" rows="2" maxlength="140"></textarea>
+        <label>Foto profil</label>
+        <div class="photopick">
+          <div class="photoprev" id="edPhotoPrev">📷</div>
+          <label class="photobtn" for="edPhoto">Ganti foto dari galeri / kamera</label>
+          <input id="edPhoto" type="file" accept="image/*" class="hidden">
+        </div>
+        <p class="note" id="edPhotoNote">Foto tampil di kartu terdekat, daftar chat, dan header chat.</p>
         <button class="btn" id="saveProf" type="button">Simpan profil</button>
       </div>
       <div class="panel">
@@ -1949,6 +2040,7 @@ var curChat=null;       // pub
 var sharedCache={};
 var msgSeen={};
 var heartbeat=null;
+var myPhone="";
 
 /* ---------- coin (local) ---------- */
 function ck(k){return "td62_"+k+"_"+(me?me.alias:"")}
@@ -2010,6 +2102,91 @@ function renderBlocked(){
   });
 }
 
+/* ---------- nomor HP (pribadi, terenkripsi) ---------- */
+function normPhone(v){
+  var d=String(v||"").replace(/[^0-9+]/g,"");
+  if(d.indexOf("+62")===0)d="0"+d.slice(3);
+  else if(d.indexOf("62")===0&&d.length>10)d="0"+d.slice(2);
+  return /^08\d{8,12}$/.test(d)?d:null;
+}
+function phoneSecret(){return SEA.secret(me.epub,user._.sea)}
+function savePhone(phone){
+  myPhone=phone;
+  try{localStorage.setItem(ck("phone"),phone)}catch(e){}
+  phoneSecret().then(function(sec){return SEA.encrypt(phone,sec)}).then(function(enc){
+    user.get("td62").get("private").get("phone").put(enc);
+  }).catch(function(){});
+  renderMyProfile();
+}
+function loadPhone(){
+  try{myPhone=localStorage.getItem(ck("phone"))||""}catch(e){}
+  renderMyProfile();
+  user.get("td62").get("private").get("phone").once(function(enc){
+    if(!enc){setTimeout(function(){if(!myPhone)renderMyProfile()},600);return}
+    phoneSecret().then(function(sec){return SEA.decrypt(enc,sec)}).then(function(ph){
+      if(ph&&normPhone(ph)){myPhone=normPhone(ph);try{localStorage.setItem(ck("phone"),myPhone)}catch(e){}}
+      renderMyProfile();
+    }).catch(function(){renderMyProfile()});
+  });
+  setTimeout(function(){renderMyProfile()},3000);
+}
+
+/* ---------- foto profil ---------- */
+var pendingRegPhoto="",pendingEditPhoto=null;
+function processPhoto(file,cb){
+  if(!file)return cb(null);
+  if(!/^image\//.test(file.type||""))return cb("File itu bukan gambar. Pilih foto JPG/PNG dari galeri.");
+  if(file.size>15*1024*1024)return cb("Foto terlalu besar (maks 15 MB). Pilih foto lain.");
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){
+    try{
+      var dim=512,q=0.82,out="";
+      for(var i=0;i<6;i++){
+        var scale=Math.min(1,dim/Math.max(img.width,img.height));
+        var c=document.createElement("canvas");
+        c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        out=c.toDataURL("image/jpeg",q);
+        if(out.length<200*1024)break;
+        if(q>0.5)q-=0.12;else dim=Math.round(dim*0.75);
+      }
+      URL.revokeObjectURL(url);
+      if(out.length>280*1024)return cb("Foto masih terlalu besar setelah dikecilkan. Coba foto lain.");
+      cb(null,out);
+    }catch(e){URL.revokeObjectURL(url);cb("Foto gagal diproses. Coba foto lain.")}
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);cb("Format foto tidak didukung. Pakai JPG atau PNG.")};
+  img.src=url;
+}
+function setPhotoPrev(id,data){
+  var el=$(id);
+  if(data){el.style.backgroundImage="url("+data+")";el.textContent=""}
+  else{el.style.backgroundImage="";el.textContent="📷"}
+}
+$("rgPhoto").addEventListener("change",function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  $("rgPhotoNote").textContent="Memproses foto…";
+  processPhoto(f,function(err,data){
+    if(err){$("rgPhotoNote").textContent=err;authErr(err);return}
+    pendingRegPhoto=data;setPhotoPrev("rgPhotoPrev",data);
+    $("rgPhotoNote").textContent="Foto siap ✓ ("+Math.round(data.length/1024)+" KB, otomatis dikecilkan)";
+  });
+});
+$("edPhoto").addEventListener("change",function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  $("edPhotoNote").textContent="Memproses foto…";
+  processPhoto(f,function(err,data){
+    if(err){$("edPhotoNote").textContent=err;toast(err);return}
+    pendingEditPhoto=data;setPhotoPrev("edPhotoPrev",data);
+    $("edPhotoNote").textContent="Foto baru siap, tap Simpan profil ✓";
+  });
+});
+function avaBg(p){
+  if(p&&p.photo&&/^data:image\//.test(p.photo))return "background-image:url("+p.photo+");background-size:cover;background-position:center";
+  return avaStyle(p?p.name:"?");
+}
+function avaTxt(p){return p&&p.photo?"":esc(initials(p?p.name:"?"))}
+
 /* ---------- auth ---------- */
 var mode="login";
 function setMode(m){
@@ -2021,16 +2198,20 @@ function setMode(m){
   $("authErr").style.display="none";
 }
 $("tabLogin").onclick=function(){setMode("login")};
+$("rgPhone").addEventListener("input",function(){$("authErr").style.display="none"});
 $("tabReg").onclick=function(){setMode("reg")};
 function authErr(m){var e=$("authErr");e.textContent=m;e.style.display="block"}
 function busy(form,on){var b=form.querySelector("button[type=submit]");b.disabled=on;b.textContent=on?"Sebentar…":(form.id==="formReg"?"Daftar & dapat 100 coin":"Masuk")}
 
 $("formReg").addEventListener("submit",function(ev){
   ev.preventDefault();
+  $("authErr").style.display="none";
   var alias=$("rgUser").value.trim().toLowerCase(),pass=$("rgPass").value;
   var name=$("rgName").value.trim(),age=parseInt($("rgAge").value,10),city=$("rgCity").value.trim(),bio=$("rgBio").value.trim();
+  var phone=normPhone($("rgPhone").value);
   if(!/^[a-z0-9_]{3,20}$/.test(alias))return authErr("Username 3–20 huruf kecil/angka/garis bawah, tanpa spasi.");
   if(pass.length<6)return authErr("Kata sandi minimal 6 huruf.");
+  if(!phone)return authErr("Nomor HP tidak valid. Pakai format Indonesia 08..., 10–14 digit.");
   if(!name)return authErr("Isi nama tampilan dulu.");
   if(!age||age<18)return authErr("Maaf, TemanDekat62 khusus 18 tahun ke atas.");
   if(age>99)return authErr("Umur tidak masuk akal.");
@@ -2041,7 +2222,7 @@ $("formReg").addEventListener("submit",function(ev){
     user.auth(alias,pass,function(ack2){
       busy(form,false);
       if(ack2&&ack2.err)return authErr("Akun dibuat tapi gagal masuk. Coba tab Masuk.");
-      onLoggedIn(alias,{name:name,age:age,city:city,bio:bio});
+      onLoggedIn(alias,{name:name,age:age,city:city,bio:bio,phone:phone,photo:pendingRegPhoto});
     });
   });
 });
@@ -2067,13 +2248,14 @@ function onLoggedIn(alias,freshProfile){
   // profile: write fresh or load existing
   var profRef=user.get("td62").get("profile");
   if(freshProfile){
-    myProfile={username:alias,name:freshProfile.name,age:freshProfile.age,city:freshProfile.city,bio:freshProfile.bio,epub:me.epub,visible:0,lat:0,lng:0,lastSeen:Date.now()};
+    myProfile={username:alias,name:freshProfile.name,age:freshProfile.age,city:freshProfile.city,bio:freshProfile.bio,photo:freshProfile.photo||"",epub:me.epub,visible:0,lat:0,lng:0,lastSeen:Date.now()};
     profRef.put(myProfile);
+    if(freshProfile.phone)savePhone(freshProfile.phone);
     afterProfile();
   }else{
     profRef.once(function(data){
       if(data&&data.name){myProfile=cleanProfile(data);}
-      else{myProfile={username:alias,name:alias,age:18,city:"",bio:"",epub:me.epub,visible:0,lat:0,lng:0,lastSeen:Date.now()};profRef.put(myProfile);}
+      else{myProfile={username:alias,name:alias,age:18,city:"",bio:"",photo:"",epub:me.epub,visible:0,lat:0,lng:0,lastSeen:Date.now()};profRef.put(myProfile);}
       myProfile.epub=me.epub;
       afterProfile();
     });
@@ -2082,6 +2264,7 @@ function onLoggedIn(alias,freshProfile){
   }
   // announce membership
   gun.get(ROOT+"/members").get(me.pub).put({pub:me.pub,u:alias,ts:Date.now()});
+  loadPhone();
   watchMembers();watchChats();watchUnlocked();
   getLocalLocation(false);
   clearInterval(heartbeat);
@@ -2090,7 +2273,7 @@ function onLoggedIn(alias,freshProfile){
   window.addEventListener("beforeunload",function(){touchPresence()});
 }
 function cleanProfile(d){
-  return {username:d.username||"",name:d.name||"",age:d.age||"",city:d.city||"",bio:d.bio||"",epub:d.epub||"",
+  return {username:d.username||"",name:d.name||"",age:d.age||"",city:d.city||"",bio:d.bio||"",photo:(typeof d.photo==="string"&&/^data:image\//.test(d.photo))?d.photo:"",epub:d.epub||"",
     visible:d.visible?1:0,lat:typeof d.lat==="number"?d.lat:0,lng:typeof d.lng==="number"?d.lng:0,lastSeen:d.lastSeen||0};
 }
 function afterProfile(){
@@ -2101,17 +2284,20 @@ function afterProfile(){
 }
 function renderMyProfile(){
   if(!myProfile)return;
-  $("myAva").textContent=initials(myProfile.name);
-  $("myAva").setAttribute("style",avaStyle(myProfile.name));
+  $("myAva").textContent=myProfile.photo?"":initials(myProfile.name);
+  $("myAva").setAttribute("style",avaBg(myProfile));
+  if(pendingEditPhoto===null)setPhotoPrev("edPhotoPrev",myProfile.photo||"");
   $("myName").textContent=myProfile.name+(isOwner()?" 👑":"");
-  $("myMeta").textContent="@"+me.alias+(myProfile.age?" • "+myProfile.age+" th":"")+(myProfile.city?" • "+myProfile.city:"");
+  $("myMeta").textContent="@"+me.alias+(myProfile.age?" • "+myProfile.age+" th":"")+(myProfile.city?" • "+myProfile.city:"")+(myPhone?" • 📱 "+myPhone:"");
   $("edName").value=myProfile.name||"";$("edCity").value=myProfile.city||"";$("edBio").value=myProfile.bio||"";
+  if(document.activeElement!==$("edPhone"))$("edPhone").value=myPhone||"";
+  $("phoneBanner").classList.toggle("hidden",!!myPhone);
   renderCoins();
 }
 function touchPresence(){
   if(!me||!myProfile)return;
   myProfile.lastSeen=Date.now();
-  var p={username:me.alias,name:myProfile.name,age:myProfile.age,city:myProfile.city,bio:myProfile.bio,epub:me.epub,
+  var p={username:me.alias,name:myProfile.name,age:myProfile.age,city:myProfile.city,bio:myProfile.bio,photo:myProfile.photo||"",epub:me.epub,
     visible:visible?1:0,lastSeen:myProfile.lastSeen,
     lat:visible&&myLoc?round2(myLoc.lat):0,lng:visible&&myLoc?round2(myLoc.lng):0};
   user.get("td62").get("profile").put(p);
@@ -2135,10 +2321,18 @@ $("visSw").onclick=function(){
   touchPresence();
 };
 $("saveProf").onclick=function(){
+  var ph=normPhone($("edPhone").value);
+  if(!ph)return toast("Nomor HP tidak valid. Pakai format 08..., 10–14 digit.");
   myProfile.name=$("edName").value.trim()||myProfile.name;
   myProfile.city=$("edCity").value.trim();
   myProfile.bio=$("edBio").value.trim();
-  touchPresence();renderMyProfile();toast("Profil tersimpan");
+  if(pendingEditPhoto!==null){myProfile.photo=pendingEditPhoto;pendingEditPhoto=null}
+  touchPresence();savePhone(ph);renderMyProfile();toast("Profil tersimpan");
+};
+$("bannerPhoneBtn").onclick=function(){
+  var ph=normPhone($("bannerPhone").value);
+  if(!ph)return toast("Nomor HP tidak valid. Pakai format 08..., 10–14 digit.");
+  savePhone(ph);toast("Nomor HP tersimpan 📱");
 };
 $("logoutBtn").onclick=function(){
   visible=false;touchPresence();
@@ -2163,15 +2357,23 @@ function watchMembers(){
     });
   });
 }
-$("distRange").addEventListener("input",function(){
-  $("distOut").textContent=this.value>=51?"Semua":"≤ "+this.value+" km";
+function setDist(v){
+  $("distRange").value=v;
+  $("distOut").textContent=v>=51?"Semua":"≤ "+v+" km";
+  Array.prototype.forEach.call(document.querySelectorAll("#distChips .chip"),function(c){
+    c.classList.toggle("on",parseInt(c.getAttribute("data-km"),10)===v);
+  });
   renderNear();
+}
+$("distRange").addEventListener("input",function(){setDist(parseInt(this.value,10))});
+Array.prototype.forEach.call(document.querySelectorAll("#distChips .chip"),function(c){
+  c.onclick=function(){setDist(parseInt(c.getAttribute("data-km"),10))};
 });
 function renderNear(){
   var box=$("nearList");if(!me)return;
   var maxKm=parseInt($("distRange").value,10);
   var list=Object.keys(people).map(function(k){return people[k]})
-    .filter(function(p){return p.pub!==me.pub&&p.visible&&p.lat&&!blocked[p.pub]});
+    .filter(function(p){return p.pub!==me.pub&&p.visible&&p.lat&&!blocked[p.pub]&&(Date.now()-(p.lastSeen||0)<10*60*1000)});
   list.forEach(function(p){var d=distLabel(p);p._km=d?d.km:99999;p._dl=d?d.label:null});
   if(maxKm<51)list=list.filter(function(p){return p._km<=maxKm});
   list.sort(function(a,b){return a._km-b._km});
@@ -2181,9 +2383,9 @@ function renderNear(){
   }
   box.innerHTML=list.map(function(p){
     var un=unlocked[p.pub]||isOwner();
-    return '<div class="card"><div class="ava" style="'+avaStyle(p.name)+'">'+esc(initials(p.name))+'<span class="dot'+(isOnline(p)?" on":"")+'"></span></div>'+
+    return '<div class="card"><div class="ava" style="'+avaBg(p)+'">'+avaTxt(p)+'<span class="dot'+(isOnline(p)?" on":"")+'"></span></div>'+
       '<div class="inf"><div class="nm">'+esc(p.name)+(p.username===OWNER?' <span class="badge">👑 Pemilik</span>':"")+'</div>'+
-      '<div class="meta">'+(p.age?esc(p.age)+" tahun":"")+(p.city?" • "+esc(p.city):"")+' • '+esc(ago(p.lastSeen))+'</div>'+
+      '<div class="meta">'+(p.age?esc(p.age)+" tahun":"")+(p.city?" • "+esc(p.city):"")+' • '+esc(ago(p.lastSeen))+(isOnline(p)?' <span class="onbadge">● online</span>':"")+'</div>'+
       (p.bio?'<div class="bio">'+esc(p.bio)+'</div>':"")+
       (p._dl?'<span class="dist">📍 '+esc(p._dl)+' dari kamu</span>':'<span class="dist">📍 di sekitar</span>')+
       '</div><div class="act"><button class="chatbtn" data-chat="'+esc(p.pub)+'">'+(un?"Chat":"Chat • 5¢")+'</button>'+
@@ -2267,7 +2469,7 @@ function renderChats(){
   box.innerHTML=list.map(function(c){
     var p=people[c.pub],name=(p&&p.name)||c.name||"Teman";
     var when=c.ts?new Date(c.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"";
-    return '<button class="chatrow" data-open="'+esc(c.pub)+'"><div class="ava" style="'+avaStyle(name)+'">'+esc(initials(name))+
+    return '<button class="chatrow" data-open="'+esc(c.pub)+'"><div class="ava" style="'+avaBg(people[c.pub]||{name:name})+'">'+avaTxt(people[c.pub]||{name:name})+
       '<span class="dot'+(isOnline(p)?" on":"")+'"></span></div><div class="inf"><div class="nm">'+esc(name)+'</div>'+
       '<div class="last">'+esc(c.last||"Mulai ngobrol…")+'</div></div><div class="when">'+when+'</div></button>';
   }).join("");
@@ -2329,15 +2531,15 @@ function openChat(pub){
 }
 function renderChatHead(){
   var p=people[curChat],name=(p&&p.name)||(chats[curChat]&&chats[curChat].name)||"Teman";
-  $("chatAva").textContent=initials(name);
-  $("chatAva").setAttribute("style",avaStyle(name));
+  $("chatAva").textContent=(p&&p.photo)?"":initials(name);
+  $("chatAva").setAttribute("style",avaBg(p||{name:name}));
   $("chatName").textContent=name+(p&&p.username===OWNER?" 👑":"");
   $("chatStatus").textContent=p?(isOnline(p)?"online":ago(p.lastSeen))+(p.city?" • "+p.city:""):"";
 }
 function appendMsg(m,scroll){
   var box=$("msgs"),d=document.createElement("div");
   d.className="bub "+(m.from===me.pub?"me":"them");
-  d.innerHTML=esc(m.text)+'<span class="tm">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+'</span>';
+  d.innerHTML=esc(m.text)+'<span class="tm">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+(m.from===me.pub?' ✓✓':"")+'</span>';
   box.appendChild(d);
   if(scroll)box.scrollTop=box.scrollHeight;
 }
@@ -2370,7 +2572,7 @@ function openShop(){
   var uniq=uniqueCode(me.alias);
   openSheet('<h3>Beli coin 🪙</h3><p>Saldo kamu: <b>'+(isOwner()?"∞ (pemilik)":getCoins()+" coin")+'</b>. Coin masuk setelah pembayaran dikonfirmasi admin.</p>'+
     PACKAGES.map(function(p,i){
-      return '<button class="pkg'+(i===selPkg?" sel":"")+'" data-pkg="'+i+'"><span class="pc">🪙</span><span class="pi"><b>'+p.coins+' coin</b><p>bisa buka '+Math.floor(p.coins/COST)+' chat baru</p></span><span class="pr">'+rupiah(p.price)+'</span></button>';
+      return '<button class="pkg'+(i===selPkg?" sel":"")+(i===1?" best":"")+'" data-pkg="'+i+'">'+(i===1?'<span class="besttag">⭐ TERLARIS</span>':"")+'<span class="pc">🪙</span><span class="pi"><b>'+p.coins+' coin</b><p>bisa buka '+Math.floor(p.coins/COST)+' chat baru</p></span><span class="pr">'+rupiah(p.price)+'</span></button>';
     }).join("")+
     '<div id="payArea"></div>'+
     '<button class="btn ghost" id="shopClose">Tutup</button>');
