@@ -504,6 +504,37 @@ nav.bottom button svg{width:17px;height:17px}
  .swatch.on{box-shadow:0 0 0 2px #0E2A42,0 0 0 4px #1B9AAA}
 }
 
+
+/* ===== Statistik Pemilik ===== */
+.statspanel{border:1.5px solid #7CC7DE;background:linear-gradient(160deg,#EFF8FC,#FFFFFF)}
+.statspanel h3{font-size:17px;color:#0A2E4F}
+.statshead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.statshead p{color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:3px}
+.statsrefresh{flex:none;background:#0B3C5D;color:#fff;font-weight:800;border-radius:999px;padding:9px 14px;font-size:13px}
+.statsgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.statbox{background:#fff;border:1px solid #D6EAF8;border-radius:16px;padding:13px 12px;text-align:center;box-shadow:0 4px 14px rgba(10,46,79,.06)}
+.statbox.total{grid-column:1/-1;background:linear-gradient(135deg,#0A2E4F,#1B9AAA);border:0;color:#fff;padding:16px 12px}
+.statnum{font-size:31px;line-height:1;font-weight:900;color:#0B5A7A}
+.statbox.total .statnum{font-size:42px;color:#fff}
+.statlabel{font-size:12.5px;font-weight:800;color:var(--mut);margin-top:6px;line-height:1.35}
+.statbox.total .statlabel{color:#D6EAF8;font-size:13.5px}
+.statsnote{font-size:12px;color:var(--mut);line-height:1.55;margin-top:12px;background:rgba(255,255,255,.72);border:1px dashed #A9CCE3;border-radius:12px;padding:9px 11px}
+.statstitle{font-size:14px;font-weight:900;color:#0A2E4F;margin:16px 0 4px}
+.statuser{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--line)}
+.statuser:last-child{border-bottom:0}
+.statuser .ava{width:46px;height:46px;border-radius:50%;font-size:17px}
+.statuser .inf{flex:1;min-width:0}
+.statuser .nm{font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statuser .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statuser .joined{font-size:11.5px;color:var(--mut);text-align:right;flex:none;line-height:1.45}
+.statempty{color:var(--mut);font-size:13.5px;line-height:1.55;padding:10px 0 2px}
+@media (prefers-color-scheme:dark){
+ .statspanel{background:linear-gradient(160deg,#0E2A42,#0A2438);border-color:#1D5A78}
+ .statspanel h3,.statstitle{color:#E9EDEF}
+ .statbox{background:#12344D;border-color:#1D4059}
+ .statnum{color:#7CC7DE}
+ .statsnote{background:rgba(18,52,77,.72);border-color:#1D5A78}
+}
 </style>
 </head>
 <body>
@@ -637,6 +668,25 @@ nav.bottom button svg{width:17px;height:17px}
           <button class="btn ghost" id="accCopy" type="button">📋 Salin Kode</button>
           <p class="note" id="accNote" style="text-align:center"></p>
         </div>
+      </div>
+      <div class="panel statspanel hidden" id="statsPanel">
+        <div class="statshead">
+          <div>
+            <h3>📊 Statistik Pemilik</h3>
+            <p>Jumlah pengguna TemanDekat62. Khusus pemilik.</p>
+          </div>
+          <button class="statsrefresh" id="statsRefresh" type="button">↻ Perbarui</button>
+        </div>
+        <div class="statsgrid">
+          <div class="statbox total"><div class="statnum" id="statTotal">0</div><div class="statlabel">Total pengguna terdaftar</div></div>
+          <div class="statbox"><div class="statnum" id="statOnline">0</div><div class="statlabel">🟢 Online sekarang</div></div>
+          <div class="statbox"><div class="statnum" id="statNewToday">0</div><div class="statlabel">🆕 Pengguna baru hari ini</div></div>
+          <div class="statbox"><div class="statnum" id="statVisible">0</div><div class="statlabel">📍 Sedang tampil di Terdekat</div></div>
+          <div class="statbox"><div class="statnum" id="statStatus">0</div><div class="statlabel">⭕ Status aktif 24 jam</div></div>
+        </div>
+        <p class="statsnote">Catatan: pengguna lama baru terhitung setelah mereka login lagi sekali sesudah fitur ini aktif. <span id="statsUpdated"></span></p>
+        <div class="statstitle">Pengguna terbaru</div>
+        <div id="statUserList"><p class="statempty">Memuat daftar pengguna…</p></div>
       </div>
       <div class="phonebanner hidden" id="phoneBanner">
         <h3>📱 Lengkapi nomor HP</h3>
@@ -2432,6 +2482,9 @@ var statusWatched={};
 var legacyStatus={};   // pub -> status format lama (tunggal)
 var statusViews={};    // statusId -> {viewerPub:{name,ts}}
 var statusViewsWatched={};
+var directory={};       // pub -> entri indeks publik td62/directory
+var directoryWatched=false;
+var myJoined=0;         // waktu daftar pertama (dipertahankan antar login)
 
 /* ---------- coin (local) ---------- */
 function ck(k){return "td62_"+k+"_"+myAlias()}
@@ -2494,6 +2547,86 @@ function renderBlocked(){
     b.onclick=function(){delete blocked[b.getAttribute("data-unblock")];saveBlocked();renderNear();renderChats();toast("Blokir dibuka")};
   });
 }
+
+
+/* ---------- indeks pengguna & statistik pemilik ---------- */
+function cleanDirectory(d,pub){
+  if(!d||!validAlias(d.username))return null;
+  var now=Date.now(),joined=Number(d.joined)||0,lastSeen=Number(d.lastSeen)||0;
+  if(joined<1577836800000||joined>now+5*60*1000)return null;
+  if(lastSeen>now)lastSeen=now;
+  return {pub:pub,username:String(d.username).toLowerCase(),
+    name:String(d.name||d.username).slice(0,60),city:String(d.city||"").slice(0,60),
+    joined:joined,lastSeen:lastSeen,visible:d.visible?1:0};
+}
+function writeDirectory(){
+  if(!me||!myProfile||!myJoined||!myAlias())return;
+  try{gun.get("td62/directory").get(me.pub).put({
+    pub:me.pub,username:myAlias(),name:myProfile.name||myAlias(),city:myProfile.city||"",
+    joined:myJoined,lastSeen:Date.now(),visible:visible?1:0
+  })}catch(e){}
+}
+function initDirectory(fresh){
+  if(fresh){myJoined=Date.now();writeDirectory();return}
+  var ref=gun.get("td62/directory").get(me.pub),tries=0;
+  (function read(){
+    ref.once(function(d){
+      var e=cleanDirectory(d,me.pub);
+      if(e){myJoined=e.joined;writeDirectory();return}
+      // beri kesempatan data lama tersinkron dulu sebelum menganggap ini pendaftaran pertama di indeks
+      if(++tries<2){setTimeout(read,1200);return}
+      myJoined=Date.now();writeDirectory();
+    });
+  })();
+}
+function watchDirectory(){
+  if(!isOwner()||directoryWatched)return;
+  directoryWatched=true;
+  gun.get("td62/directory").map().on(function(d,pub){
+    var e=cleanDirectory(d,pub);
+    if(e){directory[pub]=e;watchStatus(pub);watchPerson(pub,e.username)}
+    else delete directory[pub];
+    renderStats();
+  });
+}
+function statDate(ts){
+  var d=new Date(ts);
+  return d.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})+"<br>"+
+    d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+}
+function renderStats(){
+  var panel=$("statsPanel");if(!panel)return;
+  panel.classList.toggle("hidden",!isOwner());
+  if(!isOwner())return;
+  watchDirectory();
+  var now=Date.now(),midnight=new Date();midnight.setHours(0,0,0,0);
+  var list=Object.keys(directory).map(function(k){return directory[k]});
+  var online=0,newToday=0,visibleCount=0,statusCount=0;
+  list.forEach(function(e){
+    if(now-e.lastSeen<5*60*1000)online++;
+    if(e.joined>=midnight.getTime())newToday++;
+    var p=(me&&e.pub===me.pub)?myProfile:people[e.pub];
+    var hasLoc=(me&&e.pub===me.pub)?!!myLoc:!!(p&&p.lat);
+    if(e.visible&&hasLoc&&now-e.lastSeen<10*60*1000)visibleCount++;
+    statusCount+=liveStatuses(e.pub).length;
+  });
+  $("statTotal").textContent=list.length;
+  $("statOnline").textContent=online;
+  $("statNewToday").textContent=newToday;
+  $("statVisible").textContent=visibleCount;
+  $("statStatus").textContent=statusCount;
+  $("statsUpdated").textContent="Terakhir diperbarui "+new Date(now).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+".";
+  list.sort(function(a,b){return (b.joined-a.joined)||(b.lastSeen-a.lastSeen)});
+  $("statUserList").innerHTML=list.length?list.slice(0,20).map(function(e){
+    var p=(me&&e.pub===me.pub)?myProfile:(people[e.pub]||{name:e.name});
+    var prof={name:e.name||p.name,photo:p.photo||""};
+    return '<div class="statuser"><div class="ava" style="'+avaBg(prof)+'">'+avaTxt(prof)+'</div>'+
+      '<div class="inf"><div class="nm">'+esc(e.name)+(e.username===OWNER?' 👑':'')+'</div>'+
+      '<div class="meta">@'+esc(e.username)+(e.city?' • '+esc(e.city):'')+(now-e.lastSeen<5*60*1000?' • 🟢 online':'')+'</div></div>'+
+      '<div class="joined">Daftar<br>'+statDate(e.joined)+'</div></div>';
+  }).join(""):'<p class="statempty">Belum ada pengguna di indeks. Pengguna lama akan muncul setelah login lagi sekali.</p>';
+}
+$("statsRefresh").onclick=function(){writeDirectory();renderStats();toast("Statistik diperbarui 📊")};
 
 /* ---------- nomor HP (pribadi, terenkripsi) ---------- */
 function normPhone(v){
@@ -2645,6 +2778,9 @@ function onLoggedIn(alias,freshProfile){
   initCoins();loadBlocked();loadStatusSeen();
   if(isOwner())$("ownerBadge").classList.remove("hidden");
   $("ownerPanel").classList.toggle("hidden",!isOwner());
+  $("statsPanel").classList.toggle("hidden",!isOwner());
+  initDirectory(!!freshProfile);
+  watchDirectory();renderStats();
   // profile: write fresh or load existing
   var profRef=user.get("td62").get("profile");
   if(freshProfile){
@@ -2696,6 +2832,8 @@ function renderMyProfile(){
   $("phoneBanner").classList.toggle("hidden",!!myPhone);
   $("ownerBadge").classList.toggle("hidden",!isOwner());
   $("ownerPanel").classList.toggle("hidden",!isOwner());
+  $("statsPanel").classList.toggle("hidden",!isOwner());
+  watchDirectory();renderStats();
   renderCoins();
 }
 function touchPresence(){
@@ -2705,6 +2843,7 @@ function touchPresence(){
     visible:visible?1:0,lastSeen:myProfile.lastSeen,
     lat:visible&&myLoc?round2(myLoc.lat):0,lng:visible&&myLoc?round2(myLoc.lng):0};
   user.get("td62").get("profile").put(p);
+  writeDirectory();
 }
 function round2(n){return Math.round(n*100)/100} // ±1 km blur
 function getLocalLocation(share){
@@ -2745,21 +2884,25 @@ $("logoutBtn").onclick=function(){
 
 /* ---------- members / nearby ---------- */
 var watchedPubs={};
+function watchPerson(pub,usernameHint){
+  if(!pub||watchedPubs[pub])return;
+  watchedPubs[pub]=1;
+  watchStatus(pub);
+  gun.user(pub).get("td62").get("profile").on(function(p){
+    if(!p||!p.name)return;
+    people[pub]=cleanProfile(p);
+    people[pub].pub=pub;
+    if(!people[pub].username&&usernameHint)people[pub].username=usernameHint;
+    renderNear();
+    if(curChat===pub)renderChatHead();
+    renderChats();renderStatus();renderStats();
+    if(me&&pub!==me.pub&&people[pub].epub)listenDm(pub);
+  });
+}
 function watchMembers(){
   gun.get(ROOT+"/members").map().on(function(data,key){
-    if(!data||!data.pub||watchedPubs[data.pub])return;
-    watchedPubs[data.pub]=1;
-    watchStatus(data.pub);
-    gun.user(data.pub).get("td62").get("profile").on(function(p){
-      if(!p||!p.name)return;
-      people[data.pub]=cleanProfile(p);
-      people[data.pub].pub=data.pub;
-      if(!people[data.pub].username&&data.u)people[data.pub].username=data.u;
-      renderNear();
-      if(curChat===data.pub)renderChatHead();
-      renderChats();renderStatus();
-      if(me&&data.pub!==me.pub&&people[data.pub].epub)listenDm(data.pub);
-    });
+    if(!data||!data.pub)return;
+    watchPerson(data.pub,data.u);
   });
 }
 function setDist(v){
@@ -3113,15 +3256,15 @@ function watchStatus(pub){
     if(st)arr.push(st);
     arr.sort(function(a,b){return a.ts-b.ts});
     statuses[pub]=arr.slice(-30);
-    renderStatus();
+    renderStatus();renderStats();
   });
   // format lama: satu status langsung di node td62/status
   gun.user(pub).get("td62").get("status").on(function(d){
     if(d&&(d.type||d.text||d.photo)&&d.ts&&!d.deleted){
       var st=cleanStatus(d,"legacy");
-      if(st){legacyStatus[pub]=st;renderStatus();return}
+      if(st){legacyStatus[pub]=st;renderStatus();renderStats();return}
     }
-    if(legacyStatus[pub]){delete legacyStatus[pub];renderStatus()}
+    if(legacyStatus[pub]){delete legacyStatus[pub];renderStatus();renderStats()}
   });
   watchStatusViews(pub);
 }
@@ -3441,7 +3584,7 @@ try{
     }
   });
 }catch(e){}
-window.__td62={gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews}};
+window.__td62={gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats};
 })();
 </script>
 <script>if(navigator.userAgent.indexOf("TemanDekat62App")>-1){document.querySelectorAll(".apkdl").forEach(function(el){el.style.display="none"})}</script>
