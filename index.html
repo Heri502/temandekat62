@@ -12,10 +12,10 @@
 /* Pemeriksa versi v1.6: cegah cache browser/WebView menahan versi lama.
    Ambil version.txt tanpa cache; bila server lebih baru, muat ulang SEKALI
    dengan parameter versi. sessionStorage mencegah loop muat ulang. */
-window.TD_VERSION="v1.8";
+window.TD_VERSION="v1.8.1";
 (function(){try{
   if(location.protocol==="file:")return;
-  var cur="1.6";
+  var cur="1.8.1";
   function cmp(a,b){var x=a.split("."),y=b.split(".");for(var i=0;i<Math.max(x.length,y.length);i++){var d=(+x[i]||0)-(+y[i]||0);if(d)return d}return 0}
   fetch("version.txt?ts="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){
     var m=String(t).match(/v?(\d+\.\d+(?:\.\d+)?)/);if(!m)return;
@@ -702,6 +702,9 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
  .switchrow,.locpanel{box-shadow:none}
 }
 
+/* ===== v1.8.1: label kunci kecil satu baris di atas chat ===== */
+.sysmsg{align-self:center;background:rgba(120,130,140,.16);border:0;color:#7d8a94;font-size:11px;font-weight:600;padding:3px 12px;border-radius:999px;text-align:center;line-height:1.4;max-width:92%;box-shadow:none;white-space:nowrap}
+.safetybox{background:#FEF3C7;color:#5B4A12;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;margin-top:12px;text-align:left}
 /* ===== v1.8: VN + panggilan suara/video ===== */
 .headbtn{width:40px;height:40px;border-radius:50%;color:#fff;font-size:19px;flex:none;display:flex;align-items:center;justify-content:center}
 .headbtn:active{background:rgba(255,255,255,.18)}
@@ -818,7 +821,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.1</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -1017,7 +1020,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
         <div id="blockList"><p style="color:var(--mut);font-size:13.5px">Tidak ada.</p></div>
       </div>
       <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8</span></p>
+      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.1</span></p>
       <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:16px">Keluar</button>
     </div>
   </main>
@@ -4932,6 +4935,7 @@ function openPersonCard(pub){
     '<button class="btn" id="pcChat">'+((unlocked[pub]||isOwner()||chats[pub])?"💬 Chat":"Chat • 5¢")+'</button>'+
     '<div style="display:flex;gap:10px"><button class="btn ghost" id="pcBlock" style="flex:1">🚫 Blokir</button>'+
     '<button class="btn ghost" id="pcReport" style="flex:1">⚠️ Laporkan</button></div>'+
+    '<div class="safetybox">🔒 <b>Pesan terenkripsi antar perangkat.</b> Jangan bagikan alamat rumah, nomor HP, atau kirim uang ke orang yang baru dikenal.</div>'+
     '<button class="btn ghost" id="pcClose">Tutup</button>');
   $("pcClose").onclick=closeSheet;
   $("pcChat").onclick=function(){closeSheet();tryOpenChat(pub)};
@@ -4950,6 +4954,7 @@ function openPersonCard(pub){
 function personMenu(pub){
   var p=people[pub]||{name:"Pengguna"};
   openSheet('<h3>'+esc(p.name)+'</h3><p>@'+esc(p.username||"")+'</p>'+
+    '<div class="safetybox">🔒 <b>Pesan terenkripsi antar perangkat.</b> Jangan bagikan alamat rumah, nomor HP, atau kirim uang ke orang yang baru dikenal.</div>'+
     '<button class="btn ghost" id="mBlock">🚫 Blokir</button>'+
     '<button class="btn ghost" id="mReport">⚠️ Laporkan &amp; sembunyikan</button>'+
     '<button class="btn" id="mClose">Tutup</button>');
@@ -5101,7 +5106,7 @@ function openChat(pub){
   listenDm(pub);
   renderChatHead();
   var box=$("msgs");
-  box.innerHTML='<div class="sysmsg">🔒 Pesan terenkripsi antar perangkat. Jangan bagikan alamat rumah, nomor HP, atau kirim uang ke orang yang baru dikenal.</div>';
+  box.innerHTML='<div class="sysmsg">🔒 Pesan terenkripsi</div>';
   loadMsgs(pub).forEach(function(m){appendMsg(m,false)});
   box.scrollTop=box.scrollHeight;
   $("chatscreen").classList.add("on");
