@@ -12,7 +12,7 @@
 /* Pemeriksa versi v1.6: cegah cache browser/WebView menahan versi lama.
    Ambil version.txt tanpa cache; bila server lebih baru, muat ulang SEKALI
    dengan parameter versi. sessionStorage mencegah loop muat ulang. */
-window.TD_VERSION="v1.6";
+window.TD_VERSION="v1.7";
 (function(){try{
   if(location.protocol==="file:")return;
   var cur="1.6";
@@ -393,7 +393,8 @@ main{max-width:560px}
 .bub.me::after{content:"";position:absolute;top:0;right:-8px;border-style:solid;border-width:0 0 10px 9px;border-color:transparent transparent transparent #D6EAF8}
 .bub.them::after{content:"";position:absolute;top:0;left:-8px;border-style:solid;border-width:0 9px 10px 0;border-color:transparent #fff transparent transparent}
 .bub .tm{display:inline-block;float:right;margin:10px 0 0 10px;font-size:11px;color:#667781;opacity:1}
-.bub .ticks{color:#2196C9;font-weight:800;letter-spacing:-2px}
+.bub .ticks{color:#8aa5b5;font-weight:800;letter-spacing:-2px}
+.bub .ticks.read{color:#00A6FF}
 .bub.me .tm{color:#667781}
 .sysmsg{background:#FEF3C7;border:0;color:#5B4A12;border-radius:8px;box-shadow:0 1px 1px rgba(11,20,26,.13)}
 .composer{background:transparent;border-top:0;padding:6px 8px calc(8px + env(safe-area-inset-bottom));gap:7px;align-items:flex-end}
@@ -625,6 +626,13 @@ nav.bottom button svg{width:24px;height:24px}
 nav.bottom button.on{color:#0091FF;background:#E0F3FF;box-shadow:none;border-bottom:0}
 nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
 .tabbadge{position:absolute;top:2px;right:calc(50% - 24px);background:#FF4FA3;color:#fff;min-width:19px;height:19px;font-size:11px;box-shadow:0 3px 8px rgba(255,79,163,.45)}
+#notifBanner{position:fixed;top:10px;left:10px;right:10px;z-index:999;background:#fff;color:#0A2438;border-radius:18px;box-shadow:0 12px 34px rgba(3,40,70,.35);padding:12px 14px;display:flex;gap:12px;align-items:center;transform:translateY(-140%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);cursor:pointer;border:2px solid #00A6FF}
+#notifBanner.on{transform:translateY(0)}
+#notifBanner .nava{width:48px;height:48px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;background-size:cover;background-position:center}
+#notifBanner .ninf{flex:1;min-width:0}
+#notifBanner .nnm{font-weight:900;font-size:15px}
+#notifBanner .ntx{font-size:13.5px;color:#33566E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#notifBanner .nbell{font-size:20px}
 /* banner goyang ceria */
 .shakebanner{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;width:100%;text-align:left;color:#fff;background:linear-gradient(118deg,#FF7A18 0,#FF4FA3 52%,#8B5CF6 100%);border-radius:20px;padding:15px 16px;margin-bottom:12px;box-shadow:0 12px 26px rgba(255,79,163,.35);cursor:pointer}
 .shakebanner::before,.shakebanner::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.18)}
@@ -762,11 +770,12 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.6</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.7</span></p>
 </section>
 
 <!-- ================= APP ================= -->
 <section id="app">
+  <div id="notifBanner" role="button" aria-label="Pesan baru"><div class="nava" id="notifAva">?</div><div class="ninf"><div class="nnm" id="notifName">Pesan baru</div><div class="ntx" id="notifText"></div></div><div class="nbell">🔔</div></div>
   <header class="top">
     <div class="ttl"><span class="pinbadge"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 1 1 19 9.8C19 15.6 12 21.5 12 21.5Z" fill="#fff"/><path d="M12 13.4c1.1-1.2 2.5-1.9 2.5-3.2 0-.9-.6-1.5-1.4-1.5-.5 0-.9.3-1.1.7-.2-.4-.6-.7-1.1-.7-.8 0-1.4.6-1.4 1.5 0 1.3 1.4 2 2.5 3.2Z" fill="#FF4FA3"/></svg></span><span>TemanDekat62<small>Teman baru di sekitarmu</small></span></div>
     <button class="hicon" id="searchBtn" type="button" aria-label="Cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
@@ -844,6 +853,12 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
         <h2 id="myName">—</h2>
         <p class="meta" id="myMeta">—</p>
         <p style="margin-top:8px"><span id="myGenderBadge"></span> <span class="badge hidden" id="ownerBadge">👑 Pemilik</span></p>
+      </div>
+      <div class="panel" id="notifPanel">
+        <h3>🔔 Notifikasi pesan</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aktifkan supaya setiap chat masuk memunculkan pemberitahuan, bunyi, dan getar, walau aplikasi sedang di latar.</p>
+        <button class="btn" id="notifBtn" type="button">Aktifkan notifikasi pesan</button>
+        <p class="note" id="notifStat"></p>
       </div>
       <div class="panel" id="transferPanel">
         <h3>📲 Pindah akun ke aplikasi</h3>
@@ -954,7 +969,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
         <div id="blockList"><p style="color:var(--mut);font-size:13.5px">Tidak ada.</p></div>
       </div>
       <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.6</span></p>
+      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.7</span></p>
       <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:16px">Keluar</button>
     </div>
   </main>
@@ -3241,6 +3256,185 @@ function nostrFetchProfiles(){
   }).catch(function(){});
 }
 window.TDNostr={sign:schnorrSign,event:nostrEvent,relays:NOSTR_RELAYS,query:nostrQuery,publishSync:publishSync,fetchProfiles:nostrFetchProfiles,login:nostrLogin};
+/* ---------- chat + notifikasi lewat relay Nostr (v1.7) ----------
+   Chat lama lewat Gun tidak pernah sampai karena relay Gun publik mati.
+   Pesan kini diterbitkan terenkripsi SEA (rahasia bersama) sebagai event
+   Nostr bertanda hash penerima+pengirim; langganan tetap terbuka sehingga
+   pesan masuk langsung memicu banner, bunyi, getar, badge, dan notifikasi
+   sistem Android lewat jembatan APK. */
+var _dmStart=Date.now(),_dmRelayOn=false,_dmEose={};
+function dmTag(pub){
+  return _sha(new TextEncoder().encode("td62-dm:"+pub)).then(function(h){return "td62to-"+_hex(h).slice(0,32)});
+}
+function publishDmNostr(pub,id,m){
+  return Promise.all([nostrKey(),dmTag(pub),dmTag(me.pub)]).then(function(r){
+    var key=r[0];if(!key)return 0;
+    var body=JSON.stringify({v:1,kind:"dm",id:id,from:me.pub,to:pub,enc:m.enc,ts:m.ts});
+    var tags=[["d","td62-dm-"+id],["t",r[1]],["t",r[2]]];
+    return publishBoth(key,tags,body);
+  }).catch(function(){return 0});
+}
+function startDmRelay(){
+  if(_dmRelayOn||!me)return;_dmRelayOn=true;
+  dmTag(me.pub).then(function(tag){
+    NOSTR_RELAYS.forEach(function(url){dmSubscribe(url,tag,0)});
+  });
+}
+function dmSubscribe(url,tag,retry){
+  nostrConnect(url).then(function(ws){
+    if(!ws){setTimeout(function(){dmSubscribe(url,tag,retry+1)},Math.min(30000,3000*(retry+1)));return}
+    var sub="td62dm"+Math.random().toString(36).slice(2,9);
+    _dmEose[url]=false;
+    ws.onmessage=function(ev){
+      try{var d=JSON.parse(ev.data);
+        if(d[0]==="EVENT"&&d[1]===sub&&d[2])handleDmEvent(d[2],_dmEose[url]);
+        else if(d[0]==="EOSE"&&d[1]===sub)_dmEose[url]=true;
+      }catch(e){}
+    };
+    ws.onclose=function(){setTimeout(function(){dmSubscribe(url,tag,retry+1)},Math.min(30000,3000*(retry+1)))};
+    ws.onerror=function(){try{ws.close()}catch(e){}};
+    ws.send(JSON.stringify(["REQ",sub,{kinds:[30078,1],"#t":[tag],limit:200}]));
+  });
+}
+function handleDmEvent(ev,live,tries){
+  if(!me)return;
+  var m;try{m=JSON.parse(ev.content)}catch(e){return}
+  if(m&&m.kind==="dm-ack"&&m.to===me.pub&&m.id){updateMsgState(m.from,m.id,m.state);return}
+  if(!m||m.kind!=="dm"||!m.id||!m.enc||msgSeen[m.id])return;
+  if(m.from!==me.pub&&m.to!==me.pub)return;
+  var other=(m.from===me.pub)?m.to:m.from;
+  if(!other||blocked[other])return;
+  if(loadMsgs(other).some(function(x){return x.id===m.id})){msgSeen[m.id]=1;return}
+  if(!people[other]||!people[other].epub){
+    if((tries||0)<12){_profFetchLast=0;nostrFetchProfiles();
+      setTimeout(function(){handleDmEvent(ev,live,(tries||0)+1)},3000);}
+    return;
+  }
+  msgSeen[m.id]=1;
+  sharedSecret(other).then(function(sec){
+    return sec?SEA.decrypt(m.enc,sec):null;
+  }).then(function(text){
+    var msg={id:m.id,from:m.from,text:typeof text==="string"?text:"🔒 pesan terenkripsi",ts:m.ts||Date.now()};
+    storeMsg(other,msg);
+    noteChat(other,(m.from===me.pub?"Kamu: ":"")+msg.text.split("\n").pop().slice(0,60));
+    if(m.from!==me.pub)sendAck(other,m.id,curChat===other?"read":"delivered");
+    if(curChat===other){appendMsg(msg,true);return}
+    if(m.from!==me.pub){
+      var uk=ck("unread_"+other.slice(0,24));
+      localStorage.setItem(uk,String((parseInt(localStorage.getItem(uk)||"0",10)||0)+1));
+      renderChats();updateAppBadge();
+      if(live||msg.ts>_dmStart-120000)notifyMsg(other,msg.text);
+    }
+  }).catch(function(){});
+}
+function updateAppBadge(){
+  var total=0;
+  Object.keys(chats).forEach(function(k){total+=unreadOf(k)});
+  try{if(navigator.setAppBadge){if(total)navigator.setAppBadge(total);else if(navigator.clearAppBadge)navigator.clearAppBadge()}}catch(e){}
+  try{if(window.TDAndroid&&TDAndroid.setBadge)TDAndroid.setBadge(total)}catch(e){}
+}
+var _notifTimer=null,_audioCtx=null;
+function notifySound(){
+  try{
+    _audioCtx=_audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(_audioCtx.state==="suspended")_audioCtx.resume();
+    [880,1318].forEach(function(f,i){
+      var o=_audioCtx.createOscillator(),g=_audioCtx.createGain();
+      o.type="sine";o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,_audioCtx.currentTime+i*0.16);
+      g.gain.exponentialRampToValueAtTime(0.22,_audioCtx.currentTime+i*0.16+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,_audioCtx.currentTime+i*0.16+0.32);
+      o.connect(g);g.connect(_audioCtx.destination);
+      o.start(_audioCtx.currentTime+i*0.16);o.stop(_audioCtx.currentTime+i*0.16+0.36);
+    });
+  }catch(e){}
+}
+function notifyMsg(pub,text){
+  var p=people[pub],name=(p&&p.name)||(chats[pub]&&chats[pub].name)||"Teman";
+  var b=$("notifBanner");
+  if(b){
+    $("notifName").textContent=name;
+    $("notifText").textContent=text;
+    var av=$("notifAva");
+    av.textContent=(p&&p.photo)?"":initials(name);
+    av.setAttribute("style",avaBg(p||{name:name}));
+    b.classList.add("on");
+    b.onclick=function(){b.classList.remove("on");openChat(pub)};
+    clearTimeout(_notifTimer);
+    _notifTimer=setTimeout(function(){b.classList.remove("on")},6000);
+  }
+  notifySound();
+  try{if(navigator.vibrate)navigator.vibrate([120,60,120])}catch(e){}
+  try{
+    if(window.TDAndroid&&TDAndroid.notify){TDAndroid.notify(name,text,pub);return}
+  }catch(e){}
+  try{
+    if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){
+      var n=new Notification(name,{body:text,tag:"td62-"+pub});
+      n.onclick=function(){window.focus();openChat(pub);n.close()};
+    }
+  }catch(e){}
+}
+function renderNotifBtn(){
+  var btn=$("notifBtn"),st=$("notifStat");if(!btn)return;
+  var inApp=!!window.TDAndroid;
+  var granted=inApp||("Notification" in window&&Notification.permission==="granted");
+  btn.textContent=granted?"✅ Notifikasi pesan aktif":"Aktifkan notifikasi pesan";
+  if(st)st.textContent=granted
+    ?"Chat masuk akan memunculkan pemberitahuan, bunyi, dan getar."
+    :"Ketuk tombol ini lalu izinkan notifikasi supaya chat masuk tidak terlewat.";
+}
+function enableNotif(){
+  try{if(window.TDAndroid&&TDAndroid.requestNotif){TDAndroid.requestNotif();renderNotifBtn();toast("Izinkan notifikasi TemanDekat62 ya");return}}catch(e){}
+  if("Notification" in window){
+    Notification.requestPermission().then(function(r){
+      renderNotifBtn();
+      toast(r==="granted"?"Notifikasi pesan aktif 🔔":"Notifikasi belum diizinkan");
+    });
+  }else toast("Browser ini tidak mendukung notifikasi; banner+bunyi tetap aktif di aplikasi.");
+}
+
+function tickHtml(m){
+  if(m.from!==me.pub)return "";
+  var st=m.state||"relay";
+  if(st==="read")return ' <span class="ticks read" data-tick="'+esc(m.id)+'">✓✓</span>';
+  if(st==="delivered")return ' <span class="ticks" data-tick="'+esc(m.id)+'">✓✓</span>';
+  if(st==="relay")return ' <span class="ticks" data-tick="'+esc(m.id)+'">✓</span>';
+  return ' <span class="ticks" data-tick="'+esc(m.id)+'">🕐</span>';
+}
+function updateMsgState(pub,id,state){
+  var order={sending:0,relay:1,delivered:2,read:3};
+  var k=ck("msgs_"+pub.slice(0,24)),arr=[];
+  try{arr=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){}
+  var changed=false;
+  arr.forEach(function(x){
+    if(x.id===id&&(order[state]||0)>(order[x.state||"relay"]||0)){x.state=state;changed=true}
+  });
+  if(changed)localStorage.setItem(k,JSON.stringify(arr));
+  var el=document.querySelector('[data-tick="'+id+'"]');
+  if(el&&changed){
+    el.textContent=state==="relay"?"✓":"✓✓";
+    el.classList.toggle("read",state==="read");
+  }
+  return changed;
+}
+function sendAck(toPub,msgId,state){
+  return Promise.all([nostrKey(),dmTag(toPub)]).then(function(r){
+    if(!r[0])return 0;
+    var body=JSON.stringify({v:1,kind:"dm-ack",id:msgId,from:me.pub,to:toPub,state:state,ts:Date.now()});
+    return publishBoth(r[0],[["d","td62-ack-"+msgId+"-"+state],["t",r[1]]],body);
+  }).catch(function(){return 0});
+}
+function sendReadAcks(pub){
+  loadMsgs(pub).forEach(function(m){
+    if(m.from===pub&&m.state!=="read")sendAck(pub,m.id,"read");
+  });
+}
+window.TDOpenChat=function(pub){
+  if(me&&pub){openChat(pub)}
+  else{try{sessionStorage.setItem("td62_open_chat",pub||"")}catch(e){}}
+};
+
 paintGenderIcons(document);
 
 /* ---------- auth ---------- */
@@ -3594,7 +3788,8 @@ function cleanProfile(d){
 }
 function afterProfile(){
   visible=!!myProfile.visible;
-  setTimeout(function(){publishSync(true);nostrFetchProfiles()},800);
+  setTimeout(function(){publishSync(true);nostrFetchProfiles();startDmRelay();renderNotifBtn()},800);
+  try{var _oc=sessionStorage.getItem("td62_open_chat");if(_oc){sessionStorage.removeItem("td62_open_chat");setTimeout(function(){openChat(_oc)},1200)}}catch(e){}
   if(!window._nostrIv)window._nostrIv=setInterval(function(){nostrFetchProfiles()},30000);
   setTimeout(function(){publishSync(true)},6000);
   $("visSw").classList.toggle("on",visible);
@@ -3735,6 +3930,7 @@ $("bannerPhoneBtn").onclick=function(){
   if(!ph)return toast("Nomor HP tidak valid. Pakai format 08..., 10–14 digit.");
   savePhone(ph);toast("Nomor HP tersimpan 📱");
 };
+if($("notifBtn"))$("notifBtn").onclick=enableNotif;
 $("logoutBtn").onclick=function(){
   visible=false;touchPresence();
   setTimeout(function(){try{user.leave()}catch(e){}location.reload()},350);
@@ -4054,6 +4250,7 @@ function loadMsgs(pub){
 function unreadOf(pub){try{return parseInt(localStorage.getItem(ck("unread_"+pub.slice(0,24)))||"0",10)||0}catch(e){return 0}}
 function openChat(pub){
   curChat=pub;
+  try{sendReadAcks(pub)}catch(e){}
   try{localStorage.removeItem(ck("unread_"+pub.slice(0,24)))}catch(e){}
   if(!people[pub]){
     gun.user(pub).get("td62").get("profile").once(function(p){
@@ -4080,7 +4277,8 @@ function renderChatHead(){
 function appendMsg(m,scroll){
   var box=$("msgs"),d=document.createElement("div");
   d.className="bub "+(m.from===me.pub?"me":"them");
-  d.innerHTML=esc(m.text)+'<span class="tm">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+(m.from===me.pub?' <span class="ticks">✓✓</span>':"")+'</span>';
+  d.setAttribute("data-mid",m.id);
+  d.innerHTML=esc(m.text)+'<span class="tm">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+tickHtml(m)+'</span>';
   box.appendChild(d);
   if(scroll)box.scrollTop=box.scrollHeight;
 }
@@ -4095,7 +4293,11 @@ function sendDm(pub,text,after){
       var m={from:me.pub,enc:enc,ts:Date.now()};
       dmRef(pub).get(id).put(m);
       msgSeen[id]=1;
-      var msg={id:id,from:me.pub,text:text,ts:m.ts};
+      var msg={id:id,from:me.pub,text:text,ts:m.ts,state:"sending"};
+      publishDmNostr(pub,id,m).then(function(oks){
+        updateMsgState(pub,id,oks>0?"relay":"sending");
+        if(!oks)toast("Pesan belum diterima server, periksa internetmu.");
+      });
       storeMsg(pub,msg);
       if(curChat===pub)appendMsg(msg,true);
       noteChat(pub,"Kamu: "+text.split("\n").pop().slice(0,60));
