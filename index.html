@@ -551,16 +551,16 @@ nav.bottom button svg{width:17px;height:17px}
     </div>
     <form id="formLogin">
       <label>Username</label>
-      <input id="liUser" autocomplete="username" placeholder="username kamu">
+      <input id="liUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="username kamu">
       <label>Kata sandi</label>
-      <input id="liPass" type="password" autocomplete="current-password" placeholder="kata sandi">
+      <input id="liPass" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="kata sandi">
       <button class="btn" type="submit">Masuk</button>
     </form>
     <form id="formReg" class="hidden">
       <label>Username (tanpa spasi)</label>
-      <input id="rgUser" autocomplete="username" placeholder="mis. sari_jakarta">
+      <input id="rgUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="mis. sari_jakarta">
       <label>Kata sandi (min. 6 huruf)</label>
-      <input id="rgPass" type="password" autocomplete="new-password" placeholder="buat kata sandi">
+      <input id="rgPass" name="password" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="buat kata sandi">
       <label>Nomor HP (WhatsApp)</label>
       <input id="rgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="mis. 081234567890">
       <p class="note">Nomor HP jadi identitas kontakmu dan <b>tidak ditampilkan</b> ke pengguna lain. Belum terverifikasi SMS.</p>
@@ -587,7 +587,7 @@ nav.bottom button svg{width:17px;height:17px}
     <div class="err" id="authErr"></div>
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.</p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.1</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -2728,12 +2728,20 @@ $("tabLogin").onclick=function(){setMode("login")};
 $("rgPhone").addEventListener("input",function(){$("authErr").style.display="none"});
 $("tabReg").onclick=function(){setMode("reg")};
 function authErr(m){var e=$("authErr");e.textContent=m;e.style.display="block"}
+function normAlias(v){return String(v||"").trim().toLowerCase()}
+function authRetry(alias,pass,cb,tries){
+  tries=tries||0;
+  user.auth(alias,pass,function(ack){
+    if(ack&&ack.err&&tries<2){setTimeout(function(){authRetry(alias,pass,cb,tries+1)},2500);return}
+    cb(ack);
+  });
+}
 function busy(form,on){var b=form.querySelector("button[type=submit]");b.disabled=on;b.textContent=on?"Sebentar…":(form.id==="formReg"?"Daftar & dapat 200 coin":"Masuk")}
 
 $("formReg").addEventListener("submit",function(ev){
   ev.preventDefault();
   $("authErr").style.display="none";
-  var alias=$("rgUser").value.trim().toLowerCase(),pass=$("rgPass").value;
+  var alias=normAlias($("rgUser").value),pass=$("rgPass").value;
   var name=$("rgName").value.trim(),age=parseInt($("rgAge").value,10),city=$("rgCity").value.trim(),bio=$("rgBio").value.trim();
   var phone=normPhone($("rgPhone").value);
   if(!/^[a-z0-9_]{3,20}$/.test(alias))return authErr("Username 3–20 huruf kecil/angka/garis bawah, tanpa spasi.");
@@ -2746,7 +2754,7 @@ $("formReg").addEventListener("submit",function(ev){
   busy(this,true);var form=this;
   user.create(alias,pass,function(ack){
     if(ack&&ack.err){busy(form,false);return authErr("Username sudah dipakai atau jaringan sibuk. Coba username lain.");}
-    user.auth(alias,pass,function(ack2){
+    authRetry(alias,pass,function(ack2){
       busy(form,false);
       if(ack2&&ack2.err)return authErr("Akun dibuat tapi gagal masuk. Coba tab Masuk.");
       onLoggedIn(alias,{name:name,age:age,city:city,bio:bio,phone:phone,photo:pendingRegPhoto});
@@ -2755,12 +2763,12 @@ $("formReg").addEventListener("submit",function(ev){
 });
 $("formLogin").addEventListener("submit",function(ev){
   ev.preventDefault();
-  var alias=$("liUser").value.trim().toLowerCase(),pass=$("liPass").value;
+  var alias=normAlias($("liUser").value),pass=$("liPass").value;
   if(!alias||!pass)return authErr("Isi username dan kata sandi.");
   busy(this,true);var form=this;
-  user.auth(alias,pass,function(ack){
+  authRetry(alias,pass,function(ack){
     busy(form,false);
-    if(ack&&ack.err)return authErr("Username atau kata sandi salah, atau akun belum terdaftar di jaringan.");
+    if(ack&&ack.err)return authErr("Username atau kata sandi salah. Cek huruf besar/kecil kata sandimu, lalu coba lagi.");
     onLoggedIn(alias,null);
   });
 });
