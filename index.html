@@ -35,6 +35,7 @@ label{font-size:13px;font-weight:700;color:var(--mut);display:block;margin:14px 
 .err{background:#fef2f2;color:var(--bad);border:1px solid #fecaca;padding:10px 12px;border-radius:12px;font-size:14px;margin-top:14px;display:none}
 .agecheck{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.45}
 .agecheck input{width:20px;height:20px;margin-top:1px;accent-color:#db2777}
+.transfercode{width:100%;min-height:92px;font-family:monospace;font-size:11px;line-height:1.45;word-break:break-all}.transferbox{margin-top:14px;border-top:1px solid #e5edf2;padding-top:14px}@media(prefers-color-scheme:dark){.transferbox{border-color:#1d3a52}}
 .authfoot{opacity:.85;font-size:13px;margin-top:18px;text-align:center;line-height:1.6;max-width:430px}
 /* ---------- APP SHELL ---------- */
 #app{display:none;min-height:100dvh;padding-bottom:86px}
@@ -574,6 +575,17 @@ nav.bottom button svg{width:17px;height:17px}
       <input id="liPass" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="kata sandi">
       <button class="btn" type="submit">Masuk</button>
     </form>
+    <div class="transferbox" id="transferLoginBox">
+      <button class="btn ghost" id="transferToggle" type="button">📲 Masuk pakai kode pindah</button>
+      <div class="hidden" id="transferLoginForm">
+        <p class="note">Punya kode pindah dari web? Tempel kodenya di sini, lalu masukkan PIN 6 angka yang kamu buat saat membuat kode.</p>
+        <label>Kode pindah</label>
+        <textarea id="transferCodeIn" class="transfercode" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Tempel kode pindah TD62PINDAH1.… di sini"></textarea>
+        <label>PIN 6 angka</label>
+        <input id="transferPinIn" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="PIN 6 angka">
+        <button class="btn" id="transferLoginBtn" type="button">Masuk pakai kode pindah</button>
+      </div>
+    </div>
     <form id="formReg" class="hidden">
       <label>Username (tanpa spasi)</label>
       <input id="rgUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="mis. sari_jakarta">
@@ -682,6 +694,22 @@ nav.bottom button svg{width:17px;height:17px}
         <h2 id="myName">—</h2>
         <p class="meta" id="myMeta">—</p>
         <p style="margin-top:8px"><span class="badge hidden" id="ownerBadge">👑 Pemilik</span></p>
+      </div>
+      <div class="panel" id="transferPanel">
+        <h3>📲 Pindah akun ke aplikasi</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Kalau login di aplikasi gagal, buat kode pindah di sini, lalu tempel kode itu di layar Masuk aplikasi. Akun, profil, dan coin kamu ikut pindah.</p>
+        <div class="warn">⚠️ Kode pindah + PIN sama seperti kunci akunmu. Jangan bagikan ke siapa pun. Kode hanya berlaku 30 menit dan sekali pakai di perangkat tujuan.</div>
+        <label>Buat PIN 6 angka</label>
+        <input id="transferPinNew" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="mis. 123456">
+        <label>Ulangi PIN</label>
+        <input id="transferPinNew2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="ketik PIN yang sama">
+        <button class="btn" id="transferMakeBtn" type="button">Buat kode pindah</button>
+        <div class="hidden" id="transferResult">
+          <label>Kode pindah kamu</label>
+          <textarea id="transferCodeOut" class="transfercode" readonly></textarea>
+          <button class="btn ghost" id="transferCopyBtn" type="button">📋 Salin kode pindah</button>
+          <p class="note" id="transferNote" style="text-align:center"></p>
+        </div>
       </div>
       <div class="panel ownerpanel hidden" id="ownerPanel">
         <h3>👑 ACC Pembeli Coin</h3>
@@ -2614,6 +2642,8 @@ function writeDirectory(){
   })}catch(e){}
 }
 function initDirectory(fresh){
+  try{var savedJoined=parseInt(localStorage.getItem("td62_joined_"+myAlias())||"0",10);
+    if(savedJoined>1577836800000&&savedJoined<=Date.now()){myJoined=savedJoined;writeDirectory();return}}catch(e){}
   if(fresh){myJoined=Date.now();writeDirectory();return}
   var ref=gun.get("td62/directory").get(me.pub),tries=0;
   (function read(){
@@ -2826,6 +2856,171 @@ function authVariants(raw,pass,cb){
   attempt(0);
 }
 function busy(form,on){var b=form.querySelector("button[type=submit]");b.disabled=on;b.textContent=on?"Menghubungkan…":(form.id==="formReg"?"Daftar & dapat 200 coin":"Masuk")}
+
+/* ---------- pindah akun web -> aplikasi (kode manual + PIN) ----------
+   Untuk kasus data akun hanya ada di browser web dan belum tersinkron ke
+   relay publik: kode berisi pasangan kunci akun + catatan auth kata sandi +
+   profil/data lokal, terenkripsi AES-GCM dengan kunci dari PIN 6 angka
+   (PBKDF2). Kode tidak dikirim ke server mana pun; pengguna menyalinnya
+   manual dari web ke aplikasi. Berlaku 30 menit, sekali pakai per perangkat. */
+function tdB64u(bytes){var bin="";bytes.forEach(function(b){bin+=String.fromCharCode(b)});
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function tdUnB64u(str){str=String(str||"").replace(/-/g,"+").replace(/_/g,"/");
+  while(str.length%4)str+="=";var bin=atob(str),out=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out}
+function tdPinKey(pin,salt){
+  return crypto.subtle.importKey("raw",new TextEncoder().encode(pin),"PBKDF2",false,["deriveKey"])
+  .then(function(k){return crypto.subtle.deriveKey(
+    {name:"PBKDF2",salt:salt,iterations:210000,hash:"SHA-256"},k,
+    {name:"AES-GCM",length:256},false,["encrypt","decrypt"])});
+}
+function tdGzip(bytes){
+  if(typeof CompressionStream==="undefined")return Promise.resolve(null);
+  var cs=new CompressionStream("gzip"),w=cs.writable.getWriter();
+  w.write(bytes);w.close();
+  return new Response(cs.readable).arrayBuffer().then(function(b){return new Uint8Array(b)}).catch(function(){return null});
+}
+function tdGunzip(bytes){
+  var ds=new DecompressionStream("gzip"),w=ds.writable.getWriter();
+  w.write(bytes);w.close();
+  return new Response(ds.readable).arrayBuffer().then(function(b){return new Uint8Array(b)});
+}
+function tdCollectLocal(alias){
+  var out={},total=0,trimmed=false;
+  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+    if(!k||k.indexOf("td62_")!==0)continue;
+    if(k==="td62_alias_exact"||k==="td62_last_alias")continue;
+    if(k.indexOf("_"+alias)<0&&k!=="td62_profile_"+alias&&k!=="td62_mystatus_"+alias)continue;
+    var v=localStorage.getItem(k)||"";total+=k.length+v.length;out[k]=v;
+  }}catch(e){}
+  if(total>1200000){Object.keys(out).forEach(function(k){
+    if(/_(msgs|unread)_/.test(k)){delete out[k];trimmed=true}});}
+  return {data:out,trimmed:trimmed};
+}
+function tdAccountRecord(){
+  return new Promise(function(resolve){
+    var done=false;function fin(d){if(done)return;done=true;resolve(d||null)}
+    try{gun.user(me.pub).once(function(d){fin(d)})}catch(e){fin(null)}
+    setTimeout(function(){fin(null)},1800);
+  });
+}
+$("transferMakeBtn").onclick=function(){
+  var btn=this,pin=$("transferPinNew").value.trim(),pin2=$("transferPinNew2").value.trim();
+  if(!me||!user._||!user._.sea||!user._.sea.priv)return toast("Kamu belum masuk. Masuk dulu di web, lalu buat kode pindah.");
+  if(!/^\d{6}$/.test(pin))return toast("PIN harus tepat 6 angka.");
+  if(pin!==pin2)return toast("PIN ulangan tidak sama. Cek lagi.");
+  btn.disabled=true;btn.textContent="Membuat kode…";
+  var exact="";try{exact=localStorage.getItem("td62_alias_exact")||""}catch(e){}
+  if(!exact||exact.toLowerCase()!==myAlias())exact=(user.is&&user.is.alias)||myAlias();
+  tdAccountRecord().then(function(rec){
+    var local=tdCollectLocal(myAlias());
+    var payload={v:1,exp:Date.now()+30*60*1000,aliasExact:exact,
+      pair:{pub:user._.sea.pub,epub:user._.sea.epub,priv:user._.sea.priv,epriv:user._.sea.epriv},
+      account:(rec&&rec.auth)?{pub:me.pub,alias:rec.alias||exact,epub:rec.epub||me.epub,auth:rec.auth}:null,
+      profile:myProfile||null,phone:myPhone||"",joined:myJoined||0,local:local.data};
+    var plain=new TextEncoder().encode(JSON.stringify(payload));
+    return tdGzip(plain).then(function(gz){
+      var salt=crypto.getRandomValues(new Uint8Array(16));
+      var iv=crypto.getRandomValues(new Uint8Array(12));
+      return tdPinKey(pin,salt).then(function(key){
+        return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,gz||plain).then(function(ct){
+          var code="TD62PINDAH1."+(gz?"gz":"raw")+"."+tdB64u(salt)+"."+tdB64u(iv)+"."+tdB64u(new Uint8Array(ct));
+          $("transferCodeOut").value=code;
+          $("transferResult").classList.remove("hidden");
+          $("transferNote").textContent="Kode berlaku 30 menit. Salin kode ini, buka aplikasi, pilih “Masuk pakai kode pindah”, tempel kode + PIN "+pin.replace(/./g,"•")+"."+(local.trimmed?" Riwayat chat lama tidak ikut karena terlalu besar.":"");
+          btn.disabled=false;btn.textContent="Buat kode pindah";
+          toast("Kode pindah dibuat 📲 Segera salin dan pakai di aplikasi.");
+        });
+      });
+    });
+  }).catch(function(){btn.disabled=false;btn.textContent="Buat kode pindah";
+    toast("Gagal membuat kode pindah. Coba lagi.");});
+};
+$("transferCopyBtn").onclick=function(){
+  var ta=$("transferCodeOut");ta.focus();ta.select();
+  function done(){toast("Kode pindah tersalin 📋 Tempel di aplikasi.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(ta.value).then(done).catch(function(){try{document.execCommand("copy")}catch(e){}done()});
+  else{try{document.execCommand("copy")}catch(e){}done()}
+};
+$("transferToggle").onclick=function(){
+  var f=$("transferLoginForm");f.classList.toggle("hidden");
+  if(!f.classList.contains("hidden"))$("transferCodeIn").focus();
+};
+function tdCodeHash(code){
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(code)).then(function(h){
+    return tdB64u(new Uint8Array(h))});
+}
+$("transferLoginBtn").onclick=function(){
+  var btn=this,code=$("transferCodeIn").value.replace(/\s+/g,""),pin=$("transferPinIn").value.trim();
+  $("authErr").style.display="none";
+  if(!code)return authErr("Tempel kode pindah dulu.");
+  if(!/^\d{6}$/.test(pin))return authErr("PIN harus tepat 6 angka.");
+  var parts=code.split(".");
+  if(parts.length!==5||parts[0]!=="TD62PINDAH1"||(parts[1]!=="gz"&&parts[1]!=="raw"))
+    return authErr("Kode pindah tidak dikenali. Pastikan kode tersalin utuh dari web.");
+  btn.disabled=true;btn.textContent="Memindahkan akun…";
+  function fail(m){btn.disabled=false;btn.textContent="Masuk pakai kode pindah";authErr(m)}
+  tdCodeHash(code).then(function(hash){
+    var used=[];try{used=JSON.parse(localStorage.getItem("td62_transfer_used")||"[]")}catch(e){}
+    if(used.indexOf(hash)>-1)return fail("Kode pindah ini sudah pernah dipakai di perangkat ini. Buat kode baru di web.");
+    var salt,iv,ct;
+    try{salt=tdUnB64u(parts[2]);iv=tdUnB64u(parts[3]);ct=tdUnB64u(parts[4])}
+    catch(e){return fail("Kode pindah rusak atau tidak utuh. Salin ulang dari web.")}
+    return tdPinKey(pin,salt).then(function(key){
+      return crypto.subtle.decrypt({name:"AES-GCM",iv:iv},key,ct);
+    }).then(function(buf){
+      var bytes=new Uint8Array(buf);
+      return parts[1]==="gz"?tdGunzip(bytes):bytes;
+    }).then(function(bytes){
+      var payload=JSON.parse(new TextDecoder().decode(bytes));
+      if(!payload||payload.v!==1||!payload.pair||!payload.pair.pub||!payload.pair.priv||!payload.pair.epriv)
+        return fail("Isi kode pindah tidak valid. Buat kode baru di web.");
+      if(payload.exp&&Date.now()>payload.exp)
+        return fail("Kode pindah sudah kedaluwarsa (30 menit). Buat kode baru di web.");
+      var exact=payload.aliasExact||payload.pair.pub;
+      /* pulihkan data lokal (coin, riwayat, profil cache, status, chat) */
+      try{
+        var loc=payload.local||{};
+        Object.keys(loc).forEach(function(k){
+          if(k.indexOf("td62_")===0&&typeof loc[k]==="string"&&loc[k].length<2000000)
+            localStorage.setItem(k,loc[k]);});
+        localStorage.setItem("td62_alias_exact",exact);
+        localStorage.setItem("td62_last_alias",String(exact).toLowerCase());
+        if(payload.joined)localStorage.setItem("td62_joined_"+String(exact).toLowerCase(),String(payload.joined));
+        if(payload.profile)localStorage.setItem("td62_profile_"+String(exact).toLowerCase(),JSON.stringify(payload.profile));
+        if(payload.phone)localStorage.setItem("td62_phone_"+String(exact).toLowerCase(),payload.phone);
+        used.push(hash);localStorage.setItem("td62_transfer_used",JSON.stringify(used.slice(-20)));
+      }catch(e){}
+      user.auth(payload.pair,function(ack){
+        if(ack&&ack.err)return fail("Akun dari kode pindah gagal dimuat. Buat kode baru di web lalu coba lagi.");
+        try{
+          /* tulis catatan akun + tautan alias + profil ke perangkat ini,
+             supaya login username+kata sandi biasa bekerja setelahnya */
+          if(payload.account&&payload.account.auth){
+            gun.get("~"+payload.pair.pub).put({pub:payload.pair.pub,
+              alias:payload.account.alias||exact,epub:payload.account.epub||payload.pair.epub,
+              auth:payload.account.auth});
+            var link={};link["~"+payload.pair.pub]={"#":"~"+payload.pair.pub};
+            gun.get("~@"+(payload.account.alias||exact)).put(link);
+          }
+          if(payload.profile){
+            var prof=cleanProfile(payload.profile);
+            prof.username=String(exact).toLowerCase();prof.epub=payload.pair.epub;
+            prof.updatedAt=prof.updatedAt||Date.now();
+            user.get("td62").get("profile").put(prof);
+          }
+        }catch(e){}
+        setTimeout(function(){
+          btn.disabled=false;btn.textContent="Masuk pakai kode pindah";
+          onLoggedIn(exact,null);
+          if(payload.phone){myPhone=payload.phone;try{savePhone(payload.phone)}catch(e){}}
+          toast("Akun berhasil dipindah 📲 Selamat datang kembali!");
+        },800);
+      });
+    }).catch(function(){fail("PIN salah atau kode pindah rusak. Cek PIN 6 angka yang kamu buat di web.")});
+  }).catch(function(){fail("Kode pindah gagal dibaca. Salin ulang dari web.")});
+};
 
 $("formReg").addEventListener("submit",function(ev){
   ev.preventDefault();
