@@ -584,6 +584,93 @@ nav.bottom button svg{width:17px;height:17px}
 .nearact{display:flex;gap:8px;margin-top:auto;padding-top:9px;align-items:center}
 .nearact .chatbtn{flex:1;padding:10px;border-radius:999px;color:#fff;font-weight:800}
 @media(prefers-color-scheme:dark){.nearcard{background:#0E2A42}.nearinf .nm{color:#E9EDEF}.nearinf .bio{color:#BFE3F2}.genderpick label{background:#0E2A42}.genderpick label:has(input:checked){background:#12344D}.genderpick label.fem:has(input:checked){background:#3A1730}}
+
+/* ===== v1.6 hidup: Terdekat ala Look Around, biru cerah khas TemanDekat62 ===== */
+body{background:linear-gradient(180deg,#DFF3FF 0,#EFF9FF 220px,#F4FAFF 100%)}
+#app{padding-bottom:0}
+header.top{background:linear-gradient(115deg,#0077E6 0,#00A6FF 55%,#00C9E8 100%);border-bottom:0;border-radius:0 0 22px 22px;box-shadow:0 10px 24px rgba(0,145,255,.35);padding:13px 10px 13px 16px;min-height:62px}
+header.top .ttl{font-size:21px;font-weight:900;letter-spacing:.1px;display:flex;align-items:center;gap:9px}
+header.top .ttl small{font-size:11.5px;font-weight:600;opacity:.92}
+.pinbadge{width:36px;height:36px;flex:none;border-radius:50%;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.55);display:inline-flex;align-items:center;justify-content:center;font-size:19px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.coinpill{background:#fff;color:#0077E6;border:0;font-weight:900;box-shadow:0 4px 12px rgba(0,80,160,.3)}
+main{padding:14px 12px 104px}
+.searchbar{top:66px;border-radius:0 0 18px 18px}
+/* navigasi bawah ikon+label */
+nav.bottom{top:auto;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid #D9EEFB;box-shadow:0 -10px 28px rgba(0,120,220,.16);padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+nav.bottom button{position:relative;flex-direction:column;justify-content:center;gap:2px;color:#7A93A8;font-size:11.5px;font-weight:800;text-transform:none;letter-spacing:0;padding:6px 0 5px;border-radius:16px;border-bottom:0;transition:.18s}
+nav.bottom button svg{width:24px;height:24px}
+nav.bottom button.on{color:#0091FF;background:#E0F3FF;box-shadow:none;border-bottom:0}
+nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
+.tabbadge{position:absolute;top:2px;right:calc(50% - 24px);background:#FF4FA3;color:#fff;min-width:19px;height:19px;font-size:11px;box-shadow:0 3px 8px rgba(255,79,163,.45)}
+/* banner goyang ceria */
+.shakebanner{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;width:100%;text-align:left;color:#fff;background:linear-gradient(118deg,#FF7A18 0,#FF4FA3 52%,#8B5CF6 100%);border-radius:20px;padding:15px 16px;margin-bottom:12px;box-shadow:0 12px 26px rgba(255,79,163,.35);cursor:pointer}
+.shakebanner::before,.shakebanner::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.18)}
+.shakebanner::before{width:110px;height:110px;right:-34px;top:-52px}
+.shakebanner::after{width:64px;height:64px;right:52px;bottom:-38px}
+.shakephone{font-size:40px;line-height:1;flex:none;animation:wiggle 1.15s ease-in-out infinite;filter:drop-shadow(0 5px 7px rgba(0,0,0,.25))}
+@keyframes wiggle{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(11deg) translateY(-2px)}}
+.shakebanner b{font-size:18.5px;font-weight:900;display:block;line-height:1.2;text-shadow:0 2px 6px rgba(0,0,0,.18)}
+.shakebanner span{font-size:13px;font-weight:600;opacity:.96;line-height:1.4;display:block;margin-top:2px}
+.shakehearts{margin-left:auto;font-size:17px;flex:none;animation:bob 2s ease-in-out infinite;z-index:1}
+.gbadge{white-space:nowrap}
+.locbtn{align-self:center;border-radius:999px;padding:12px 16px}
+.nearinf .nm{font-size:16px}
+.biobubble{max-width:154px}
+.locrow{flex-direction:column;align-items:stretch;gap:9px}
+.locbtn{flex:none;width:100%}
+/* panel atas lebih hidup */
+#view-near .banner{background:#FFF7E8;border:1px solid #FFE1A8;color:#7A5510;border-radius:16px;padding:10px 13px;font-size:12.5px;margin-bottom:11px}
+.switchrow{border-radius:20px;box-shadow:0 8px 20px rgba(0,120,220,.1);padding:13px 15px;margin-bottom:11px}
+.locpanel{border-radius:20px;box-shadow:0 8px 20px rgba(0,120,220,.1);padding:13px 15px;margin-bottom:13px}
+.locbtn{background:linear-gradient(120deg,#0091FF,#00C9E8);box-shadow:0 8px 18px rgba(0,145,255,.35)}
+/* filter pil cerah */
+.nearctl{gap:7px;margin:0 0 10px}
+.nearctl .lab{font-size:12px;font-weight:900;color:#4A708C;text-transform:uppercase;letter-spacing:.5px}
+.chip{background:#fff;color:#0B6FA8;border:1.5px solid #CDEBFF;border-radius:999px;padding:8px 14px;font-weight:800;box-shadow:0 3px 9px rgba(0,120,220,.1);transition:.16s}
+.chip:active{transform:scale(.96)}
+.nearctl .chip.on{background:linear-gradient(120deg,#0091FF,#00C2FF);color:#fff;border-color:transparent;box-shadow:0 7px 16px rgba(0,145,255,.4)}
+#genderChips .chip[data-gender="f"].on{background:linear-gradient(120deg,#FF4FA3,#FF7AC0);box-shadow:0 7px 16px rgba(255,79,163,.42)}
+.seg{background:#fff;border:1.5px solid #CDEBFF;box-shadow:0 3px 9px rgba(0,120,220,.1)}
+.seg button{color:#0B6FA8}.seg button.on{background:linear-gradient(120deg,#0091FF,#00C2FF);color:#fff}
+/* daftar baris hidup */
+#nearList{background:#fff;border-radius:22px;box-shadow:0 12px 30px rgba(0,110,200,.13);overflow:hidden}
+#nearList .banner{margin:12px}
+#nearList .empty{padding:34px 24px}
+.nearcard{display:flex;gap:12px;background:#fff;border-radius:0;box-shadow:none;padding:12px 13px;margin:0;align-items:flex-start;border-bottom:1px solid #EDF4F9;animation:rowin .45s cubic-bezier(.2,.9,.3,1.2) both}
+.nearcard:last-child{border-bottom:0}
+.nearcard:active{background:#F2FAFF}
+@keyframes rowin{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.nearphoto{width:66px;height:66px;min-height:66px;border-radius:16px;font-size:24px;box-shadow:0 6px 14px rgba(0,90,160,.22)}
+.nearphoto .dot{right:-3px;bottom:-3px;width:16px;height:16px}
+.nearphoto .gcorner{left:-4px;top:-4px;width:19px;height:19px}
+.nearinf{flex:1;min-width:0}
+.nearinf .nm{font-size:16.5px;font-weight:800;color:#10293D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nearinf .meta{font-size:12.5px;color:#7A93A8;margin-top:2px}
+.gbadge{font-size:11.5px;padding:2px 8px 2px 4px;margin-top:4px}
+.gbadge .gicon svg{width:13px;height:13px}
+.nearright{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:44%}
+.neardist{font-size:12px;color:#8AA3B5;font-weight:700;white-space:nowrap}
+.neardist b{color:#0091FF}
+.biobubble{position:relative;background:#EAF6FF;color:#14506E;font-size:12.5px;line-height:1.4;padding:7px 10px;border-radius:13px;border-top-left-radius:3px;max-width:168px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;box-shadow:0 3px 8px rgba(0,120,220,.1)}
+.biobubble.f{background:#FFF0F7;color:#8A2A5C}
+.nearact{display:flex;gap:6px;align-items:center;margin-top:2px;padding:0}
+.nearact .chatbtn{flex:none;padding:7px 16px;border-radius:999px;color:#fff;font-weight:900;font-size:13.5px;background:linear-gradient(120deg,#0091FF,#00C2FF);box-shadow:0 6px 14px rgba(0,145,255,.38)}
+.nearact .chatbtn:active{transform:scale(.95)}
+.nearact .menubtn{color:#9AB4C6;font-size:16px;padding:4px 2px}
+#nearMap{border-radius:22px;box-shadow:0 12px 30px rgba(0,110,200,.14)}
+@media(max-width:380px){.nearphoto{width:58px;height:58px;min-height:58px}.biobubble{max-width:128px}.shakebanner b{font-size:17px}}
+@media(prefers-color-scheme:dark){
+ body{background:linear-gradient(180deg,#07263F,#071A2B 240px)}
+ nav.bottom{background:rgba(10,36,56,.97);border-top-color:#16324A}
+ nav.bottom button{color:#7E97AB}nav.bottom button.on{color:#38BDF8;background:#12344D}
+ .chip{background:#0E2A42;color:#9AD1E8;border-color:#1D4059}
+ .seg{background:#0E2A42;border-color:#1D4059}.seg button{color:#9AD1E8}
+ #nearList{background:#0A2438}.nearcard{background:#0A2438;border-bottom-color:#16324A}
+ .nearcard:active{background:#0E2A42}.nearinf .nm{color:#E9EDEF}
+ .biobubble{background:#12344D;color:#BFE3F2}.biobubble.f{background:#3A1730;color:#FFC7E1}
+ .switchrow,.locpanel{box-shadow:none}
+}
 </style>
 </head>
 <body>
@@ -659,7 +746,7 @@ nav.bottom button svg{width:17px;height:17px}
 <!-- ================= APP ================= -->
 <section id="app">
   <header class="top">
-    <div class="ttl">TemanDekat62<small>Teman baru di sekitarmu</small></div>
+    <div class="ttl"><span class="pinbadge"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M12 21.5S5 15.6 5 9.8A7 7 0 1 1 19 9.8C19 15.6 12 21.5 12 21.5Z" fill="#fff"/><path d="M12 13.4c1.1-1.2 2.5-1.9 2.5-3.2 0-.9-.6-1.5-1.4-1.5-.5 0-.9.3-1.1.7-.2-.4-.6-.7-1.1-.7-.8 0-1.4.6-1.4 1.5 0 1.3 1.4 2 2.5 3.2Z" fill="#FF4FA3"/></svg></span><span>TemanDekat62<small>Teman baru di sekitarmu</small></span></div>
     <button class="hicon" id="searchBtn" type="button" aria-label="Cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
     <button class="hicon" id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
     <button class="coinpill" id="coinPill" type="button"><span class="c">¢</span><span id="coinBal">0</span></button>
@@ -668,6 +755,7 @@ nav.bottom button svg{width:17px;height:17px}
   <main>
     <!-- TERDEKAT -->
     <div class="view on" id="view-near">
+      <button class="shakebanner" id="shakeBanner" type="button"><span class="shakephone"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2.6" fill="#fff"/><rect x="8.6" y="5" width="6.8" height="12.4" rx="1" fill="#FF4FA3"/><path d="M12 19.6c.9-1 2.1-1.5 2.1-2.6 0-.7-.5-1.2-1.1-1.2-.4 0-.8.2-1 .6-.2-.4-.6-.6-1-.6-.6 0-1.1.5-1.1 1.2 0 1.1 1.2 1.6 2.1 2.6Z" fill="#fff"/><path d="M3.5 8c-.8 1.4-.8 3 0 4.4M20.5 8c.8 1.4.8 3 0 4.4" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></span><span><b>Goyang HP, dapat teman baru!</b><span>Nyalakan “Tampil di sekitar” dan lihat siapa yang dekat denganmu sekarang.</span></span><span class="shakehearts">💙🩷</span></button>
       <div class="banner">🛡️ <b>Jaga keamananmu:</b> jangan bagikan alamat rumah, nomor HP, atau kirim uang ke orang yang baru dikenal. Lokasi yang tampil diburamkan ±1 km, bukan titik persis.</div>
       <div class="switchrow">
         <div class="tx"><b>Tampil di sekitar</b><p id="visDesc">Matikan = kamu hilang dari daftar orang lain. Nyalakan supaya teman terdekat bisa menemukanmu.</p></div>
@@ -3568,6 +3656,7 @@ function getLocalLocation(share,manual){
   },{enableHighAccuracy:!!manual,timeout:15000,maximumAge:manual?0:60000});
 }
 $("locRefresh").onclick=function(){getLocalLocation(false,true)};
+$("shakeBanner").onclick=function(){if(!visible)$("visSw").click();else $("locRefresh").click()};
 $("visSw").onclick=function(){
   visible=!visible;
   $("visSw").classList.toggle("on",visible);
@@ -3776,18 +3865,21 @@ function renderNear(){
       'nyalakan "Tampil di sekitar" dan ajak temanmu membuka TemanDekat62. Semakin banyak yang tampil, semakin ramai di sini.</div>';
     return;
   }
-  box.innerHTML=warn+list.map(function(p){
+  box.innerHTML=warn+list.map(function(p,i){
     var un=unlocked[p.pub]||isOwner();
-    return '<div class="nearcard"><div class="nearphoto" data-card-pub="'+esc(p.pub)+'" style="'+avaBg(p)+'">'+avaTxt(p)+
-      (p.gender?'<span class="gcorner">'+genderIcon(p.gender,15)+'</span>':"")+
+    var mins=Math.max(0,Math.floor((Date.now()-(p.lastSeen||0))/60000));
+    var agoShort=isOnline(p)?"online":(mins<60?mins+" mnt":Math.floor(mins/60)+" jam");
+    return '<div class="nearcard" style="animation-delay:'+Math.min(i*55,440)+'ms"><div class="nearphoto" data-card-pub="'+esc(p.pub)+'" style="'+avaBg(p)+'">'+avaTxt(p)+
+      (p.gender?'<span class="gcorner">'+genderIcon(p.gender,13)+'</span>':"")+
       '<span class="dot'+(isOnline(p)?" on":"")+'"></span></div>'+
       '<div class="nearinf"><div class="nm" data-card-pub="'+esc(p.pub)+'">'+esc(p.name)+((p.username||"").toLowerCase()===OWNER?' <span class="badge">👑 Pemilik</span>':"")+'</div>'+
-      '<div style="margin-top:4px">'+genderBadge(p)+'</div>'+
-      '<div class="meta">'+(p.city?esc(p.city)+" • ":"")+esc(ago(p.lastSeen))+(isOnline(p)?' <span class="onbadge">● online</span>':"")+'</div>'+
-      (p.bio?'<div class="bio">'+esc(p.bio)+'</div>':"")+
-      '<div class="nearact"><span class="dist">📍 '+(p._dl?esc(p._dl)+" dari kamu":"di sekitar")+'</span>'+
-      '<button class="chatbtn" data-chat="'+esc(p.pub)+'">'+(un?"Chat":"Chat • 5¢")+'</button>'+
-      '<button class="menubtn" data-menu="'+esc(p.pub)+'">•••</button></div></div></div>';
+      (p.gender?'<span class="gbadge '+p.gender+'"><span class="gicon">'+genderIcon(p.gender,13)+'</span>'+(p.age?esc(p.age)+" th":genderLabel(p.gender))+'</span>':"")+
+      (p.city?'<div class="meta">📍 '+esc(p.city)+'</div>':"")+
+      '</div>'+
+      '<div class="nearright"><div class="neardist">'+(p._dl?'<b>'+esc(p._dl)+'</b> | ':"")+esc(agoShort)+'</div>'+
+      (p.bio?'<div class="biobubble'+(p.gender==="f"?" f":"")+'">'+esc(p.bio)+'</div>':"")+
+      '<div class="nearact"><button class="chatbtn" data-chat="'+esc(p.pub)+'">'+(un?"Chat":"Chat • 5¢")+'</button>'+
+      '<button class="menubtn" data-menu="'+esc(p.pub)+'" aria-label="Menu">•••</button></div></div></div>';
   }).join("");
   Array.prototype.forEach.call(box.querySelectorAll("[data-chat]"),function(b){
     b.onclick=function(){tryOpenChat(b.getAttribute("data-chat"))};
