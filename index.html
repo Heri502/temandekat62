@@ -287,7 +287,7 @@ nav.bottom button svg{width:22px;height:22px}
 select:focus{border-color:#db2777}
 
 /* ===== gaya WhatsApp (Heri: seperti whaty) ===== */
-:root{--wa-teal:#0A2E4F;--wa-teal2:#0B3C5D;--wa-green:#2196C9;--wa-accent:#1B9AAA;--ink:#0A2438;--mut:#667781;--bg:#F0F2F5;--card:#FFFFFF;--line:#E9EDEF;--grad:linear-gradient(135deg,#0B3C5D,#1B9AAA)}
+:root{--wa-teal:#0A2E4F;--wa-teal2:#0B3C5D;--wa-green:#00A6FF;--wa-accent:#0091FF;--ink:#0A2438;--mut:#667781;--bg:#F0F2F5;--card:#FFFFFF;--line:#E9EDEF;--grad:linear-gradient(135deg,#0077E6,#00C2FF)}
 body{background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 input,textarea,select{background:#fff;border:1.5px solid #D1D7DB;border-radius:12px}
 input:focus,textarea:focus,select:focus{border-color:var(--wa-accent);box-shadow:0 0 0 3px rgba(0,168,132,.18)}
@@ -554,6 +554,34 @@ nav.bottom button svg{width:17px;height:17px}
 #nearMap svg{display:block;width:100%;height:auto}
 .mapnote{font-size:12px;color:var(--mut);text-align:center;padding:0 12px 10px;line-height:1.5}
 @media(prefers-color-scheme:dark){.locpanel{background:#10283D}.nearctl .chip.on{background:#1B9AAA;border-color:#1B9AAA}.seg{background:#0E2A42}.seg button{color:#BFE3F2}.seg button.on{background:#1B9AAA;color:#fff}#nearMap{background:linear-gradient(180deg,#0B2236,#0E2A42)}}
+
+/* ===== v1.5 gender, ikon khas, kartu foto Terdekat, biru cerah ===== */
+:root{--bright-blue:#00A6FF;--bright-pink:#FF4FA3}
+.btn{box-shadow:0 8px 18px rgba(0,145,255,.35)}
+.chip.on{background:var(--bright-blue)}
+.chatbtn{background:var(--bright-blue)}
+.genderpick{display:flex;gap:10px;margin-top:6px}
+.genderpick label{flex:1;margin:0;display:flex;align-items:center;gap:9px;padding:12px 13px;border:2px solid var(--line);border-radius:16px;font-size:15px;color:var(--ink);cursor:pointer;background:#fff}
+.genderpick input{width:20px;height:20px;flex:none}
+.genderpick label:has(input:checked){border-color:var(--bright-blue);background:#E8F6FF}
+.genderpick label.fem:has(input:checked){border-color:var(--bright-pink);background:#FFF0F7}
+.gicon{display:inline-flex;vertical-align:-4px;flex:none}
+.gicon svg{display:block}
+.gbadge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 4px;border-radius:999px;font-size:12px;font-weight:800;vertical-align:middle}
+.gbadge.m{background:#E0F3FF;color:#0067B8}
+.gbadge.f{background:#FFE3F1;color:#C2187A}
+.nearcard{display:flex;gap:14px;background:#fff;border-radius:18px;box-shadow:0 2px 8px rgba(11,20,26,.1);padding:12px;margin-bottom:12px;align-items:stretch}
+.nearphoto{width:96px;min-height:118px;border-radius:14px;flex:none;position:relative;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;font-weight:900;cursor:pointer}
+.nearphoto .dot{position:absolute;right:7px;bottom:7px;width:15px;height:15px;border-radius:50%;border:3px solid #fff;background:#B0BEC5}
+.nearphoto .dot.on{background:#22C55E}
+.nearphoto .gcorner{position:absolute;left:6px;top:6px;background:rgba(255,255,255,.94);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.nearinf{flex:1;min-width:0;display:flex;flex-direction:column}
+.nearinf .nm{font-size:17.5px;font-weight:800;color:#0A2438;cursor:pointer}
+.nearinf .meta{font-size:13px;color:#667781;margin-top:3px;line-height:1.5}
+.nearinf .bio{font-size:13.5px;color:#33475B;margin-top:5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nearact{display:flex;gap:8px;margin-top:auto;padding-top:9px;align-items:center}
+.nearact .chatbtn{flex:1;padding:10px;border-radius:999px;color:#fff;font-weight:800}
+@media(prefers-color-scheme:dark){.nearcard{background:#0E2A42}.nearinf .nm{color:#E9EDEF}.nearinf .bio{color:#BFE3F2}.genderpick label{background:#0E2A42}.genderpick label:has(input:checked){background:#12344D}.genderpick label.fem:has(input:checked){background:#3A1730}}
 </style>
 </head>
 <body>
@@ -602,6 +630,11 @@ nav.bottom button svg{width:17px;height:17px}
         <div><label>Kota</label>
         <input id="rgCity" placeholder="mis. Jakarta"></div>
       </div>
+      <label>Jenis kelamin</label>
+      <div class="genderpick" id="rgGender">
+        <label><input type="radio" name="rgGender" value="m"><span class="gicon" data-gicon="m"></span>Laki-laki</label>
+        <label class="fem"><input type="radio" name="rgGender" value="f"><span class="gicon" data-gicon="f"></span>Perempuan</label>
+      </div>
       <label>Bio singkat</label>
       <textarea id="rgBio" rows="2" maxlength="140" placeholder="Halo! Suka ngopi dan jalan sore…"></textarea>
       <label>Foto profil (boleh kosong)</label>
@@ -618,7 +651,7 @@ nav.bottom button svg{width:17px;height:17px}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.4</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.5</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -652,6 +685,11 @@ nav.bottom button svg{width:17px;height:17px}
         <button class="chip" data-km="25" type="button">25 km</button>
         <button class="chip" data-km="50" type="button">50 km</button>
         <button class="chip on" data-km="999" type="button">Semua</button>
+      </div>
+      <div class="nearctl" id="genderChips"><span class="lab">Tampil</span>
+        <button class="chip on" data-gender="" type="button">Semua</button>
+        <button class="chip" data-gender="m" type="button"><span class="gicon" data-gicon="m"></span> Laki-laki</button>
+        <button class="chip" data-gender="f" type="button"><span class="gicon" data-gicon="f"></span> Perempuan</button>
       </div>
       <div class="nearctl" id="sortChips"><span class="lab">Urut</span>
         <button class="chip on" data-sort="near" type="button">Terdekat</button>
@@ -693,7 +731,7 @@ nav.bottom button svg{width:17px;height:17px}
         <div class="ava" id="myAva">?</div>
         <h2 id="myName">—</h2>
         <p class="meta" id="myMeta">—</p>
-        <p style="margin-top:8px"><span class="badge hidden" id="ownerBadge">👑 Pemilik</span></p>
+        <p style="margin-top:8px"><span id="myGenderBadge"></span> <span class="badge hidden" id="ownerBadge">👑 Pemilik</span></p>
       </div>
       <div class="panel" id="transferPanel">
         <h3>📲 Pindah akun ke aplikasi</h3>
@@ -756,6 +794,15 @@ nav.bottom button svg{width:17px;height:17px}
         <input id="bannerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="mis. 081234567890">
         <button class="btn" id="bannerPhoneBtn" type="button">Simpan nomor HP</button>
       </div>
+      <div class="phonebanner hidden" id="genderBanner">
+        <h3>🪪 Lengkapi jenis kelamin</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:4px">Pilih jenis kelaminmu supaya logo profilmu tampil benar di pencarian terdekat.</p>
+        <div class="genderpick" id="bannerGender">
+          <label><input type="radio" name="bannerGender" value="m"><span class="gicon" data-gicon="m"></span>Laki-laki</label>
+          <label class="fem"><input type="radio" name="bannerGender" value="f"><span class="gicon" data-gicon="f"></span>Perempuan</label>
+        </div>
+        <button class="btn" id="bannerGenderBtn" type="button">Simpan jenis kelamin</button>
+      </div>
       <div class="banner" style="margin-top:14px">🎁 <b>Promo pengguna baru:</b> kamu dapat <b>200 coin gratis</b> (cukup untuk 40 chat baru). Membuka profil &amp; chat orang baru = 5 coin, chat lanjutan gratis.</div>
       <div class="panel">
         <h3>Coin saya: <span id="profCoin">0</span> ¢</h3>
@@ -770,6 +817,11 @@ nav.bottom button svg{width:17px;height:17px}
         <label>Nama tampilan</label><input id="edName">
         <label>Nomor HP (tidak ditampilkan ke orang lain)</label><input id="edPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="mis. 081234567890">
         <p class="note">Nomor HP belum terverifikasi SMS, hanya identitas kontak.</p>
+        <label>Jenis kelamin</label>
+        <div class="genderpick" id="edGender">
+          <label><input type="radio" name="edGender" value="m"><span class="gicon" data-gicon="m"></span>Laki-laki</label>
+          <label class="fem"><input type="radio" name="edGender" value="f"><span class="gicon" data-gicon="f"></span>Perempuan</label>
+        </div>
         <label>Kota</label><input id="edCity">
         <label>Bio</label><textarea id="edBio" rows="2" maxlength="140"></textarea>
         <label>Foto profil</label>
@@ -2515,7 +2567,7 @@ var toastT=null;
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},3400)}
 
 /* ---------- Gun ---------- */
-var PEERS=["https://relay.peer.ooo/gun","https://gun.o8.is/gun","https://shogun-relay.scobrudot.dev/gun","https://peer.wallie.io/gun","https://gun-manhattan.herokuapp.com/gun"];
+var PEERS=[]; /* v1.5: relay Gun publik lama terbukti mati; sinkron akun/profil lewat relay Nostr publik (lihat modul Nostr di bawah) */
 try{var q=new URLSearchParams(location.search);if(q.get("peer"))PEERS.unshift(q.get("peer"));}catch(e){}
 var gun=Gun({peers:PEERS,localStorage:true});
 var user=gun.user();
@@ -2528,7 +2580,7 @@ var me=null;            // {alias,pub,epub}
 var myProfile=null;     // profile object
 var myLoc=null;         // {lat,lng} local exact-ish, never shared raw
 var myLocAcc=0,myLocAt=0,locBusy=false;
-var nearRadius=999,nearSort="near",nearMode="list";
+var nearRadius=999,nearSort="near",nearMode="list",nearGender="";
 try{nearRadius=parseInt(localStorage.getItem("td62_radius")||"999",10)||999;
 nearSort=localStorage.getItem("td62_sort")||"near";nearMode=localStorage.getItem("td62_nearmode")||"list";}catch(e){}
 var visible=false;
@@ -2593,6 +2645,35 @@ function renderTx(){
 }
 
 /* ---------- helpers ---------- */
+
+/* ---------- ikon jenis kelamin khas TemanDekat62 (SVG buatan sendiri) ----------
+   Laki-laki: perisai biru cerah + siluet pria + titik lokasi hati kecil.
+   Perempuan: kelopak bunga pink + siluet wanita + titik lokasi hati kecil. */
+function genderIcon(g,size){
+  size=size||22;
+  if(g==="m")return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 48 48" aria-label="Laki-laki" role="img">'+
+    '<path d="M24 3 L41 9 V23 C41 34 34 41 24 45 C14 41 7 34 7 23 V9 Z" fill="#00A6FF" stroke="#0077E6" stroke-width="2.5"/>'+
+    '<circle cx="24" cy="17" r="6" fill="#fff"/>'+
+    '<path d="M12.5 36 C14 28.5 18.5 25.5 24 25.5 C29.5 25.5 34 28.5 35.5 36 Z" fill="#fff"/>'+
+    '<path d="M38.5 33.5 c-2.6-2.4-5.5-.6-5.5 1.8 0 2.7 3.2 4.4 5.5 6.2 2.3-1.8 5.5-3.5 5.5-6.2 0-2.4-2.9-4.2-5.5-1.8z" fill="#FF8A00" stroke="#fff" stroke-width="1.4"/></svg>';
+  if(g==="f")return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 48 48" aria-label="Perempuan" role="img">'+
+    '<g fill="#FF4FA3"><ellipse cx="24" cy="8.5" rx="6.5" ry="8"/><ellipse cx="38.5" cy="19" rx="8" ry="6.5"/><ellipse cx="33.5" cy="35.5" rx="7.5" ry="6"/><ellipse cx="14.5" cy="35.5" rx="7.5" ry="6"/><ellipse cx="9.5" cy="19" rx="8" ry="6.5"/></g>'+
+    '<circle cx="24" cy="24" r="14.5" fill="#FF8FC7"/>'+
+    '<circle cx="24" cy="19.5" r="5.2" fill="#fff"/>'+
+    '<path d="M15.5 34.5 C17 28 20.2 26 24 26 C27.8 26 31 28 32.5 34.5 Z" fill="#fff"/>'+
+    '<path d="M38.5 33.5 c-2.6-2.4-5.5-.6-5.5 1.8 0 2.7 3.2 4.4 5.5 6.2 2.3-1.8 5.5-3.5 5.5-6.2 0-2.4-2.9-4.2-5.5-1.8z" fill="#FF8A00" stroke="#fff" stroke-width="1.4"/></svg>';
+  return "";
+}
+function genderLabel(g){return g==="m"?"Laki-laki":g==="f"?"Perempuan":""}
+function genderBadge(p){
+  if(!p||(p.gender!=="m"&&p.gender!=="f"))return "";
+  return '<span class="gbadge '+p.gender+'"><span class="gicon">'+genderIcon(p.gender,18)+'</span>'+genderLabel(p.gender)+(p.age?" • "+esc(p.age)+" th":"")+'</span>';
+}
+function paintGenderIcons(root){
+  Array.prototype.forEach.call((root||document).querySelectorAll("[data-gicon]"),function(el){
+    if(!el.innerHTML)el.innerHTML=genderIcon(el.getAttribute("data-gicon"),24);});
+}
+
 function hueOf(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
 function avaStyle(name){var h=hueOf(name||"?");return "background:linear-gradient(135deg,hsl("+h+",75%,52%),hsl("+((h+50)%360)+",80%,45%))"}
 function initials(name){var p=String(name||"?").trim().split(/\s+/);return ((p[0]||"?")[0]+(p[1]?p[1][0]:"")).toUpperCase()}
@@ -2631,13 +2712,13 @@ function cleanDirectory(d,pub){
   if(joined<1577836800000||joined>now+5*60*1000)return null;
   if(lastSeen>now)lastSeen=now;
   return {pub:pub,username:String(d.username).toLowerCase(),
-    name:String(d.name||d.username).slice(0,60),city:String(d.city||"").slice(0,60),
+    name:String(d.name||d.username).slice(0,60),city:String(d.city||"").slice(0,60),gender:(d.gender==="m"||d.gender==="f")?d.gender:"",
     joined:joined,lastSeen:lastSeen,visible:d.visible?1:0};
 }
 function writeDirectory(){
   if(!me||!myProfile||!myJoined||!myAlias())return;
   try{gun.get("td62/directory").get(me.pub).put({
-    pub:me.pub,username:myAlias(),name:myProfile.name||myAlias(),city:myProfile.city||"",
+    pub:me.pub,username:myAlias(),name:myProfile.name||myAlias(),city:myProfile.city||"",gender:myProfile.gender||"",
     joined:myJoined,lastSeen:Date.now(),visible:visible?1:0
   })}catch(e){}
 }
@@ -2786,10 +2867,268 @@ $("edPhoto").addEventListener("change",function(){
   });
 });
 function avaBg(p){
+  if(p&&!p.photo&&p.gender==="m")return "background:linear-gradient(135deg,#00C2FF,#0077E6)";
+  if(p&&!p.photo&&p.gender==="f")return "background:linear-gradient(135deg,#FF8FC7,#FF2E93)";
   if(p&&p.photo&&/^data:image\//.test(p.photo))return "background-image:url("+p.photo+");background-size:cover;background-position:center";
   return avaStyle(p?p.name:"?");
 }
 function avaTxt(p){return p&&p.photo?"":esc(initials(p?p.name:"?"))}
+
+
+/* ---------- sinkron akun & profil lewat relay Nostr publik (v1.5) ----------
+   Relay Gun publik lama terbukti mati (403/530/404/sertifikat palsu), jadi
+   catatan akun (auth terenkripsi kata sandi, sama seperti di Gun) dan profil
+   publik diterbitkan sebagai event Nostr kind 30078 yang disimpan relay.
+   Login biasa di perangkat baru: ambil catatan akun dari relay, tulis ke Gun
+   lokal, lalu auth username+kata sandi seperti biasa. Kata sandi tidak
+   pernah dikirim; yang diterbitkan hanya catatan auth terenkripsi SEA. */
+var NOSTR_RELAYS=["wss://relay.damus.io","wss://nos.lol","wss://relay.primal.net","wss://relay.nostr.band"];
+try{var nq=new URLSearchParams(location.search);if(nq.get("nostr"))NOSTR_RELAYS=[nq.get("nostr")];}catch(e){}
+var _P=0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2fn;
+var _N=0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141n;
+var _G=[0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798n,
+        0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8n];
+function _mod(a,m){a%=m;return a>=0n?a:a+m}
+function _pow(a,e,m){var r=1n;a=_mod(a,m);while(e>0n){if(e&1n)r=r*a%m;a=a*a%m;e>>=1n}return r}
+function _inv(a,m){return _pow(a,m-2n,m)}
+function _pAdd(P,Q){
+  if(!P)return Q;if(!Q)return P;
+  var lam;
+  if(P[0]===Q[0]){if(_mod(P[1]+Q[1],_P)===0n)return null;
+    lam=_mod(3n*P[0]*P[0]*_inv(2n*P[1],_P),_P);}
+  else lam=_mod((Q[1]-P[1])*_inv(Q[0]-P[0],_P),_P);
+  var x=_mod(lam*lam-P[0]-Q[0],_P);
+  return [x,_mod(lam*(P[0]-x)-P[1],_P)];
+}
+function _pMul(k,P){var R=null;while(k>0n){if(k&1n)R=_pAdd(R,P);P=_pAdd(P,P);k>>=1n}return R}
+function _bytesToBig(b){var n=0n;for(var i=0;i<b.length;i++)n=(n<<8n)|BigInt(b[i]);return n}
+function _bigToBytes(n,len){var b=new Uint8Array(len||32);for(var i=(len||32)-1;i>=0;i--){b[i]=Number(n&255n);n>>=8n}return b}
+function _hex(b){return Array.prototype.map.call(b,function(x){return ("0"+x.toString(16)).slice(-2)}).join("")}
+function _sha(bytes){return crypto.subtle.digest("SHA-256",bytes).then(function(h){return new Uint8Array(h)})}
+function _tagged(tag,msg){
+  return _sha(new TextEncoder().encode(tag)).then(function(th){
+    var buf=new Uint8Array(th.length*2+msg.length);
+    buf.set(th,0);buf.set(th,th.length);buf.set(msg,th.length*2);
+    return _sha(buf);});
+}
+function _concat(){var len=0,i;for(i=0;i<arguments.length;i++)len+=arguments[i].length;
+  var out=new Uint8Array(len),o=0;
+  for(i=0;i<arguments.length;i++){out.set(arguments[i],o);o+=arguments[i].length}return out}
+/* kunci Nostr diturunkan dari kunci privat SEA akun: stabil antar perangkat */
+function nostrKey(){
+  if(!user._||!user._.sea||!user._.sea.priv)return Promise.resolve(null);
+  return _sha(new TextEncoder().encode("temandekat62-nostr:"+user._.sea.priv)).then(function(seed){
+    var d0=_mod(_bytesToBig(seed),_N);if(d0===0n)d0=1n;
+    var P=_pMul(d0,_G);
+    var d=(P[1]&1n)?_N-d0:d0;
+    return {d:d,pub:_hex(_bigToBytes(P[0]))};
+  });
+}
+function schnorrSign(key,msgHash){
+  var pubBytes=new Uint8Array(key.pub.match(/../g).map(function(h){return parseInt(h,16)}));
+  var mBytes=new Uint8Array(msgHash.match(/../g).map(function(h){return parseInt(h,16)}));
+  var aux=crypto.getRandomValues(new Uint8Array(32));
+  return _tagged("BIP0340/aux",aux).then(function(auxHash){
+    var t=_bigToBytes(key.d^_bytesToBig(auxHash));
+    return _tagged("BIP0340/nonce",_concat(t,pubBytes,mBytes));
+  }).then(function(rand){
+    var k0=_mod(_bytesToBig(rand),_N);
+    if(k0===0n)throw new Error("nonce nol");
+    var R=_pMul(k0,_G);
+    var k=(R[1]&1n)?_N-k0:k0;
+    var rx=_bigToBytes(R[0]);
+    return _tagged("BIP0340/challenge",_concat(rx,pubBytes,mBytes)).then(function(eHash){
+      var e=_mod(_bytesToBig(eHash),_N);
+      var sig=_concat(rx,_bigToBytes(_mod(k+e*key.d,_N)));
+      return _hex(sig);
+    });
+  });
+}
+function nostrEvent(key,kind,tags,content){
+  var ev={pubkey:key.pub,created_at:Math.floor(Date.now()/1000),kind:kind,tags:tags,content:content};
+  var ser=JSON.stringify([0,ev.pubkey,ev.created_at,ev.kind,ev.tags,ev.content]);
+  return _sha(new TextEncoder().encode(ser)).then(function(h){
+    ev.id=_hex(h);
+    return schnorrSign(key,ev.id).then(function(sig){ev.sig=sig;return ev});
+  });
+}
+function nostrConnect(url){
+  return new Promise(function(resolve){
+    var ws,done=false;
+    try{ws=new WebSocket(url)}catch(e){return resolve(null)}
+    var to=setTimeout(function(){if(!done){done=true;try{ws.close()}catch(e){}resolve(null)}},7000);
+    ws.onopen=function(){if(!done){done=true;clearTimeout(to);resolve(ws)}};
+    ws.onerror=function(){if(!done){done=true;clearTimeout(to);resolve(null)}};
+  });
+}
+function nostrPublish(ev){
+  var oks=0;
+  return Promise.all(NOSTR_RELAYS.map(function(url){
+    return nostrConnect(url).then(function(ws){
+      if(!ws)return;
+      return new Promise(function(res){
+        var done=false;
+        var to=setTimeout(function(){if(!done){done=true;try{ws.close()}catch(e){}res()}},6000);
+        ws.onmessage=function(m){
+          try{var d=JSON.parse(m.data);
+            if(d[0]==="OK"&&d[1]===ev.id){if(d[2])oks++;
+              if(!done){done=true;clearTimeout(to);try{ws.close()}catch(e){}res()}}
+          }catch(e){}
+        };
+        ws.onerror=function(){if(!done){done=true;clearTimeout(to);res()}};
+        ws.send(JSON.stringify(["EVENT",ev]));
+      });
+    });
+  })).then(function(){
+    if(oks>0){connUp=true;var cs=$("connStat");if(cs)cs.textContent="🟢 Terhubung ke server";}
+    return oks;
+  });
+}
+function nostrQuery(filter,timeoutMs){
+  var found={},events=[];
+  return Promise.all(NOSTR_RELAYS.map(function(url){
+    return nostrConnect(url).then(function(ws){
+      if(!ws)return;
+      return new Promise(function(res){
+        var sub="td62"+Math.random().toString(36).slice(2,9),done=false;
+        var to=setTimeout(function(){if(!done){done=true;try{ws.close()}catch(e){}res()}},timeoutMs||7000);
+        ws.onmessage=function(m){
+          try{var d=JSON.parse(m.data);
+            if(d[0]==="EVENT"&&d[1]===sub&&d[2]&&!found[d[2].id]){
+              found[d[2].id]=1;events.push(d[2]);}
+            else if(d[0]==="EOSE"&&d[1]===sub&&!done){
+              done=true;clearTimeout(to);try{ws.close()}catch(e){}res();}
+          }catch(e){}
+        };
+        ws.onerror=function(){if(!done){done=true;clearTimeout(to);res()}};
+        ws.send(JSON.stringify(["REQ",sub,filter]));
+      });
+    });
+  })).then(function(){
+    if(events.length){connUp=true;var cs=$("connStat");if(cs)cs.textContent="🟢 Terhubung ke server";}
+    events.sort(function(a,b){return b.created_at-a.created_at});
+    return events;
+  });
+}
+var _syncLast=0,_syncBusy=false;
+function publishBoth(key,tags,json){
+  /* kind 30078 (addressable) + kind 1 (pasti diterima semua relay) */
+  return Promise.all([30078,1].map(function(k){
+    return nostrEvent(key,k,tags,json).then(nostrPublish);
+  })).then(function(r){return Math.max(r[0],r[1])});
+}
+function publishSync(force){
+  if(!me||!myProfile||_syncBusy)return Promise.resolve(0);
+  if(!force&&Date.now()-_syncLast<20000)return Promise.resolve(0);
+  _syncBusy=true;_syncLast=Date.now();
+  return nostrKey().then(function(key){
+    if(!key)return 0;
+    return tdAccountRecord().then(function(rec){
+      var exact="";try{exact=localStorage.getItem("td62_alias_exact")||""}catch(e){}
+      if(!exact||exact.toLowerCase()!==myAlias())exact=(user.is&&user.is.alias)||myAlias();
+      var jobs=[];
+      if(rec&&rec.auth){
+        var raw=null;
+        try{var graph=JSON.parse(localStorage.getItem("gun/")||"{}");
+          raw=graph["~"+me.pub]||null;}catch(e){}
+        var acct={v:1,kind:"acct",aliasExact:exact,pub:me.pub,epub:rec.epub||me.epub,
+          auth:rec.auth,profile:myProfile,joined:myJoined||0,ts:Date.now(),
+          raw:raw?{alias:raw.alias,auth:raw.auth,epub:raw.epub}:null};
+        jobs.push(publishBoth(key,
+          [["d","td62-acct-"+myAlias()],["t","temandekat62"]],
+          JSON.stringify(acct)));
+      }
+      var prof={v:1,kind:"profile",pub:me.pub,profile:myProfile,ts:Date.now()};
+      var profJson=JSON.stringify(prof);
+      jobs.push(publishBoth(key,
+        [["d","td62-profile-"+me.pub],["t","td62profile"]],
+        profJson).then(function(oks){
+            if(oks>0||profJson.length<45000)return oks;
+            /* foto terlalu besar untuk relay: kirim ulang tanpa foto */
+            var slim=JSON.parse(profJson);slim.profile=Object.assign({},slim.profile,{photo:""});
+            return publishBoth(key,
+              [["d","td62-profile-"+me.pub],["t","td62profile"]],
+              JSON.stringify(slim));
+        }));
+      return Promise.all(jobs).then(function(r){return r.reduce(function(a,b){return a+b},0)});
+    });
+  }).catch(function(){return 0}).then(function(n){_syncBusy=false;return n});
+}
+function nostrLogin(raw,pass){
+  var lower=normAlias(raw);
+  if(!lower)return Promise.resolve({err:"wrong"});
+  return nostrQuery({kinds:[30078,1],"#d":["td62-acct-"+lower],limit:20},8000)
+  .then(function(events){
+    var records=[];
+    events.forEach(function(ev){
+      try{var r=JSON.parse(ev.content);
+        if(r&&r.kind==="acct"&&r.pub&&r.auth&&
+           String(r.aliasExact||"").toLowerCase()===lower)records.push(r);
+      }catch(e){}
+    });
+    records.sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+    if(!records.length)return {err:"server"};
+    var i=0;
+    function tryNext(){
+      if(i>=records.length)return Promise.resolve({err:"wrong"});
+      var r=records[i++];
+      try{
+        if(r.raw&&r.raw.auth)gun.get("~"+r.pub).put({pub:r.pub,alias:r.raw.alias,epub:r.raw.epub,auth:r.raw.auth});
+        else gun.get("~"+r.pub).put({pub:r.pub,alias:r.aliasExact,epub:r.epub,auth:r.auth});
+        var link={};link["~"+r.pub]={"#":"~"+r.pub};
+        gun.get("~@"+r.aliasExact).put(link);
+        if(r.profile)localStorage.setItem("td62_profile_"+lower,JSON.stringify(r.profile));
+        if(r.joined)localStorage.setItem("td62_joined_"+lower,String(r.joined));
+      }catch(e){}
+      /* dekripsi catatan auth SEA dengan kata sandi (persis cara SEA auth),
+         lalu masuk dengan pasangan kunci hasil dekripsi */
+      return new Promise(function(res){
+        var authObj=null;
+        try{authObj=typeof r.auth==="string"?JSON.parse(r.auth):r.auth}catch(e){}
+        if(!authObj||!authObj.ek||!authObj.s)return res(tryNext());
+        SEA.work(pass,authObj.s).then(function(proof){
+          return SEA.decrypt(authObj.ek,proof);
+        }).then(function(half){
+          if(!half||!half.priv||!half.epriv)return res(tryNext());
+          var pair={pub:r.pub,epub:r.epub,priv:half.priv,epriv:half.epriv};
+          try{localStorage.setItem("td62_alias_exact",r.aliasExact)}catch(e){}
+          user.auth(pair,function(ack){
+            if(ack&&ack.err)return res(tryNext());
+            res({alias:r.aliasExact});
+          });
+        }).catch(function(){res(tryNext())});
+      });
+    }
+    return tryNext();
+  }).catch(function(){return {err:"server"}});
+}
+var _profFetchLast=0;
+function nostrFetchProfiles(){
+  if(!me||Date.now()-_profFetchLast<25000)return;
+  _profFetchLast=Date.now();
+  nostrQuery({kinds:[30078,1],"#t":["td62profile"],limit:200},8000).then(function(events){
+    var changed=false,seenPub={};
+    events.forEach(function(ev){
+      try{
+        var r=JSON.parse(ev.content);
+        if(!r||r.kind!=="profile"||!r.pub||!r.profile||seenPub[r.pub])return;
+        seenPub[r.pub]=1;
+        if(r.pub===me.pub)return;
+        var p=cleanProfile(r.profile);p.pub=r.pub;
+        if(!p.name)return;
+        var old=people[r.pub];
+        if(!old||(p.lastSeen||0)>=(old.lastSeen||0)){
+          people[r.pub]=p;changed=true;
+          watchPerson(r.pub,p.username);
+          if(p.epub)listenDm(r.pub);
+        }
+      }catch(e){}
+    });
+    if(changed){renderNear(true);renderChats();renderStatus();}
+  }).catch(function(){});
+}
+window.TDNostr={sign:schnorrSign,event:nostrEvent,relays:NOSTR_RELAYS,query:nostrQuery,publishSync:publishSync,fetchProfiles:nostrFetchProfiles,login:nostrLogin};
+paintGenderIcons(document);
 
 /* ---------- auth ---------- */
 var mode="login";
@@ -2838,6 +3177,7 @@ function authVariants(raw,pass,cb){
       /* terhubung + semua varian ditolak 2 putaran = kata sandi memang salah.
          Belum terhubung: data akun mungkin belum tersinkron di storage baru,
          jadi sabar mengulang sampai ~15-20 detik sebelum menyerah. */
+      if(!PEERS.length)return finish({err:"server"});
       if(connUp&&round>=2)return finish({err:"wrong"});
       if(Date.now()-start>15000)return finish({err:connUp?"wrong":"server"});
       setTimeout(function(){attempt(0)},2500);return;
@@ -3027,11 +3367,13 @@ $("formReg").addEventListener("submit",function(ev){
   $("authErr").style.display="none";
   var alias=normAlias($("rgUser").value),pass=$("rgPass").value;
   var name=$("rgName").value.trim(),age=parseInt($("rgAge").value,10),city=$("rgCity").value.trim(),bio=$("rgBio").value.trim();
+  var genderEl=document.querySelector("input[name=rgGender]:checked"),gender=genderEl?genderEl.value:"";
   var phone=normPhone($("rgPhone").value);
   if(!/^[a-z0-9_]{3,20}$/.test(alias))return authErr("Username 3–20 huruf kecil/angka/garis bawah, tanpa spasi.");
   if(pass.length<6)return authErr("Kata sandi minimal 6 huruf.");
   if(!phone)return authErr("Nomor HP tidak valid. Pakai format Indonesia 08..., 10–14 digit.");
   if(!name)return authErr("Isi nama tampilan dulu.");
+  if(gender!=="m"&&gender!=="f")return authErr("Pilih jenis kelamin dulu: Laki-laki atau Perempuan.");
   if(!age||age<18)return authErr("Maaf, TemanDekat62 khusus 18 tahun ke atas.");
   if(age>99)return authErr("Umur tidak masuk akal.");
   if(!$("rgAdult").checked)return authErr("Centang pernyataan umur 18+ dulu.");
@@ -3041,7 +3383,7 @@ $("formReg").addEventListener("submit",function(ev){
     authRetry(alias,pass,function(ack2){
       busy(form,false);
       if(ack2&&ack2.err)return authErr("Akun dibuat tapi gagal masuk. Coba tab Masuk.");
-      onLoggedIn(alias,{name:name,age:age,city:city,bio:bio,phone:phone,photo:pendingRegPhoto});
+      onLoggedIn(alias,{name:name,age:age,gender:gender,city:city,bio:bio,phone:phone,photo:pendingRegPhoto});
     });
   });
 });
@@ -3053,10 +3395,15 @@ $("formLogin").addEventListener("submit",function(ev){
   busy(this,true);var form=this;
   var cs=$("connStat");if(cs)cs.textContent="⏳ Menghubungkan ke server, mohon tunggu…";
   authVariants(raw,pass,function(res){
-    busy(form,false);
-    if(res.err==="server")return authErr("Server belum menjawab, jadi login belum bisa dicek. Periksa internetmu lalu coba lagi sebentar lagi.");
-    if(res.err)return authErr("Username atau kata sandi salah. Cek huruf besar/kecil kata sandimu, lalu coba lagi.");
-    onLoggedIn(res.alias,null);
+    if(!res.err){busy(form,false);return onLoggedIn(res.alias,null);}
+    var cs2=$("connStat");if(cs2)cs2.textContent="⏳ Mengambil data akun dari server…";
+    nostrLogin(raw,pass).then(function(res2){
+      busy(form,false);
+      if(res2&&!res2.err)return onLoggedIn(res2.alias,null);
+      if(res.err==="server"&&(!res2||res2.err==="server"))
+        return authErr("Server belum menjawab, jadi login belum bisa dicek. Periksa internetmu lalu coba lagi sebentar lagi.");
+      authErr("Username atau kata sandi salah. Cek huruf besar/kecil kata sandimu, lalu coba lagi.");
+    });
   });
 });
 
@@ -3083,7 +3430,7 @@ function onLoggedIn(alias,freshProfile){
   // profile: write fresh or load existing
   var profRef=user.get("td62").get("profile");
   if(freshProfile){
-    myProfile={username:alias,name:freshProfile.name,age:freshProfile.age,city:freshProfile.city,bio:freshProfile.bio,photo:freshProfile.photo||"",epub:me.epub,visible:0,lat:0,lng:0,lastSeen:Date.now()};
+    myProfile={username:alias,name:freshProfile.name,age:freshProfile.age,gender:freshProfile.gender||"",city:freshProfile.city,bio:freshProfile.bio,photo:freshProfile.photo||"",epub:me.epub,visible:0,lat:0,lng:0,lastSeen:Date.now()};
     profRef.put(myProfile);
     if(freshProfile.phone)savePhone(freshProfile.phone);
     afterProfile();
@@ -3092,6 +3439,7 @@ function onLoggedIn(alias,freshProfile){
       var cache=cachedProfile();
       if(data&&data.name){myProfile=cleanProfile(data);
         if(cache&&(cache.updatedAt||0)>(myProfile.updatedAt||0)){myProfile=cache;touchPresence(true);}}
+      else if(cache){myProfile=cache;myProfile.epub=me.epub;profRef.put(myProfile);}
       else{myProfile={username:alias,name:alias,age:18,city:"",bio:"",photo:"",epub:me.epub,visible:0,lat:0,lng:0,lastSeen:Date.now()};profRef.put(myProfile);}
       myProfile.epub=me.epub;
       if(!me.alias&&myProfile.username){me.alias=myProfile.username;localStorage.setItem("td62_last_alias",me.alias);initCoins();loadBlocked();loadStatusSeen()}
@@ -3128,11 +3476,14 @@ function cleanProfile(d){
   var lat=typeof d.lat==="number"&&Math.abs(d.lat)<=90?d.lat:0;
   var lng=typeof d.lng==="number"&&Math.abs(d.lng)<=180?d.lng:0;
   if(!lat||!lng){lat=0;lng=0}
-  return {username:validAlias(d.username)?d.username.toLowerCase():"",name:d.name||"",age:d.age||"",city:d.city||"",bio:d.bio||"",photo:(typeof d.photo==="string"&&/^data:image\//.test(d.photo))?d.photo:"",epub:d.epub||"",
+  return {username:validAlias(d.username)?d.username.toLowerCase():"",name:d.name||"",age:d.age||"",gender:(d.gender==="m"||d.gender==="f")?d.gender:"",city:d.city||"",bio:d.bio||"",photo:(typeof d.photo==="string"&&/^data:image\//.test(d.photo))?d.photo:"",epub:d.epub||"",
     visible:d.visible?1:0,lat:lat,lng:lng,lastSeen:ts(d.lastSeen),locAt:ts(d.locAt),updatedAt:d.updatedAt||0};
 }
 function afterProfile(){
   visible=!!myProfile.visible;
+  setTimeout(function(){publishSync(true);nostrFetchProfiles()},800);
+  if(!window._nostrIv)window._nostrIv=setInterval(function(){nostrFetchProfiles()},30000);
+  setTimeout(function(){publishSync(true)},6000);
   $("visSw").classList.toggle("on",visible);
   renderMyProfile();renderStatus();touchPresence(true);
   if(visible)getLocalLocation(true);
@@ -3147,6 +3498,9 @@ function renderMyProfile(){
   if(!window._profDirty){$("edName").value=myProfile.name||"";$("edCity").value=myProfile.city||"";$("edBio").value=myProfile.bio||"";}
   if(document.activeElement!==$("edPhone"))$("edPhone").value=myPhone||"";
   $("phoneBanner").classList.toggle("hidden",!!myPhone);
+  $("myGenderBadge").innerHTML=genderBadge(myProfile);
+  $("genderBanner").classList.toggle("hidden",!!myProfile.gender);
+  Array.prototype.forEach.call(document.querySelectorAll("input[name=edGender]"),function(r){r.checked=(r.value===myProfile.gender)});
   $("ownerBadge").classList.toggle("hidden",!isOwner());
   $("ownerPanel").classList.toggle("hidden",!isOwner());
   $("statsPanel").classList.toggle("hidden",!isOwner());
@@ -3155,16 +3509,17 @@ function renderMyProfile(){
 }
 function touchPresence(full){
   if(!me||!myProfile)return;
-  myProfile.lastSeen=Date.now();
+  myProfile.lastSeen=Date.now();myProfile.visible=visible?1:0;
   var slat=0,slng=0,slocAt=0;
   if(visible&&myLoc){slat=round2(myLoc.lat);slng=round2(myLoc.lng);slocAt=myLocAt||Date.now()}
   else if(visible&&myProfile.lat){slat=myProfile.lat;slng=myProfile.lng;slocAt=myProfile.locAt||0}
   myProfile.lat=slat;myProfile.lng=slng;myProfile.locAt=slocAt;
-  var p=full?{username:myAlias(),name:myProfile.name,age:myProfile.age,city:myProfile.city,bio:myProfile.bio,photo:myProfile.photo||"",epub:me.epub,
+  var p=full?{username:myAlias(),name:myProfile.name,age:myProfile.age,gender:myProfile.gender||"",city:myProfile.city,bio:myProfile.bio,photo:myProfile.photo||"",epub:me.epub,
     visible:visible?1:0,lastSeen:myProfile.lastSeen,lat:slat,lng:slng,locAt:slocAt}
    :{visible:visible?1:0,lastSeen:myProfile.lastSeen,lat:slat,lng:slng,locAt:slocAt};
   user.get("td62").get("profile").put(p);
   writeDirectory();
+  publishSync(false);
 }
 function round2(n){return Math.round(n*100)/100} // ±1 km blur
 function locAgeLabel(){
@@ -3227,6 +3582,7 @@ $("saveProf").onclick=function(){
   if(rawPhone&&!ph)return toast("Nomor HP tidak valid. Pakai format 08..., 10–14 digit.");
   btn.disabled=true;btn.textContent="Menyimpan…";
   myProfile.name=$("edName").value.trim()||myProfile.name;
+  var edG=document.querySelector("input[name=edGender]:checked");if(edG)myProfile.gender=edG.value;
   myProfile.city=$("edCity").value.trim();
   myProfile.bio=$("edBio").value.trim();
   if(pendingEditPhoto!==null){myProfile.photo=pendingEditPhoto;pendingEditPhoto=null}
@@ -3243,15 +3599,22 @@ $("saveProf").onclick=function(){
     toast("Profil tersimpan ✓");
   }
   try{
-    var p={username:myAlias(),name:myProfile.name,age:myProfile.age,city:myProfile.city,bio:myProfile.bio,
+    var p={username:myAlias(),name:myProfile.name,age:myProfile.age,gender:myProfile.gender||"",city:myProfile.city,bio:myProfile.bio,
       photo:myProfile.photo||"",epub:me.epub,visible:visible?1:0,lastSeen:Date.now(),updatedAt:myProfile.updatedAt,
       lat:visible&&myLoc?round2(myLoc.lat):(visible?(myProfile.lat||0):0),
       lng:visible&&myLoc?round2(myLoc.lng):(visible?(myProfile.lng||0):0),
       locAt:visible?(myLocAt||myProfile.locAt||0):0};
     user.get("td62").get("profile").put(p,function(){finish()});
-    writeDirectory();
+    writeDirectory();publishSync(true);
   }catch(e){}
   setTimeout(finish,4000);              // relay lambat: tetap selesai, sinkron menyusul
+};
+$("bannerGenderBtn").onclick=function(){
+  var el=document.querySelector("input[name=bannerGender]:checked");
+  if(!el)return toast("Pilih Laki-laki atau Perempuan dulu.");
+  myProfile.gender=el.value;myProfile.updatedAt=Date.now();cacheProfile();
+  renderMyProfile();touchPresence(true);publishSync();
+  toast("Jenis kelamin tersimpan "+(el.value==="m"?"💙":"💗"));
 };
 $("bannerPhoneBtn").onclick=function(){
   var ph=normPhone($("bannerPhone").value);
@@ -3297,6 +3660,14 @@ function setDist(v){
 Array.prototype.forEach.call(document.querySelectorAll("#distChips .chip"),function(c){
   c.onclick=function(){setDist(parseInt(c.getAttribute("data-km"),10))};
 });
+Array.prototype.forEach.call(document.querySelectorAll("#genderChips .chip"),function(c){
+  c.onclick=function(){
+    nearGender=c.getAttribute("data-gender")||"";
+    Array.prototype.forEach.call(document.querySelectorAll("#genderChips .chip"),function(x){
+      x.classList.toggle("on",x===c)});
+    renderNear(true);
+  };
+});
 Array.prototype.forEach.call(document.querySelectorAll("#sortChips .chip"),function(c){
   c.onclick=function(){
     nearSort=c.getAttribute("data-sort");
@@ -3320,6 +3691,8 @@ function syncNearControls(){
     c.classList.toggle("on",parseInt(c.getAttribute("data-km"),10)===nearRadius)});
   Array.prototype.forEach.call(document.querySelectorAll("#sortChips .chip"),function(c){
     c.classList.toggle("on",c.getAttribute("data-sort")===nearSort)});
+  Array.prototype.forEach.call(document.querySelectorAll("#genderChips .chip"),function(c){
+    c.classList.toggle("on",(c.getAttribute("data-gender")||"")===nearGender)});
   Array.prototype.forEach.call(document.querySelectorAll("#modeSeg button"),function(b){
     b.classList.toggle("on",b.getAttribute("data-mode")===nearMode)});
 }
@@ -3335,6 +3708,7 @@ function nearPeople(){
     });
   list.forEach(function(p){var d=distLabel(p);p._km=d?d.km:99999;p._dl=d?d.label:null});
   if(myLoc&&nearRadius<999)list=list.filter(function(p){return p._km<=nearRadius});
+  if(nearGender)list=list.filter(function(p){return p.gender===nearGender});
   if(nearSort==="online")list.sort(function(a,b){
     return ((isOnline(b)?1:0)-(isOnline(a)?1:0))||(a._km-b._km)||((b.lastSeen||0)-(a.lastSeen||0))});
   else if(nearSort==="recent")list.sort(function(a,b){
@@ -3365,8 +3739,14 @@ function renderNearMap(list){
     var frac=Math.min(1,p._km/maxKm);
     var x=C+Math.sin(ang)*R*frac,y=C-Math.cos(ang)*R*frac;
     var h=hueOf(p.name||"?");
+    var fill=p.gender==="m"?"#00A6FF":p.gender==="f"?"#FF4FA3":("hsl("+h+",72%,48%)");
     svg+='<g data-map-pub="'+esc(p.pub)+'" style="cursor:pointer">'+
-      '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="17" fill="hsl('+h+',72%,48%)" stroke="#fff" stroke-width="3"/>'+
+      '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="17" fill="'+fill+'" stroke="#fff" stroke-width="3"/>'+
+      (p.gender?'<g transform="translate('+(x+6).toFixed(1)+' '+(y-24).toFixed(1)+') scale(0.55)"><circle cx="24" cy="24" r="23" fill="#fff"/>'+
+        (p.gender==="m"
+          ? '<path d="M24 6 L39 11 V23 C39 32 33 38 24 42 C15 38 9 32 9 23 V11 Z" fill="#00A6FF"/><circle cx="24" cy="19" r="5" fill="#fff"/><path d="M14 35 C15.5 29 19 26.5 24 26.5 C29 26.5 32.5 29 34 35 Z" fill="#fff"/>'
+          : '<g fill="#FF4FA3"><ellipse cx="24" cy="10" rx="6" ry="7.5"/><ellipse cx="37" cy="20" rx="7.5" ry="6"/><ellipse cx="32.5" cy="34" rx="7" ry="5.5"/><ellipse cx="15.5" cy="34" rx="7" ry="5.5"/><ellipse cx="11" cy="20" rx="7.5" ry="6"/></g><circle cx="24" cy="24" r="13" fill="#FF8FC7"/><circle cx="24" cy="20" r="4.8" fill="#fff"/><path d="M16 34 C17.5 28.5 20.2 26.5 24 26.5 C27.8 26.5 30.5 28.5 32 34 Z" fill="#fff"/>')+
+        '</g>':"")+
       '<text x="'+x.toFixed(1)+'" y="'+(y+5).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">'+esc(initials(p.name))+'</text>'+
       '<text x="'+x.toFixed(1)+'" y="'+(y+31).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#0A3552">'+esc(String(p.name||"").split(" ")[0])+' '+(p._dl||"")+'</text></g>';
   });
@@ -3381,6 +3761,7 @@ function renderNearMap(list){
 }
 function renderNear(){
   var box=$("nearList");if(!me)return;
+  nostrFetchProfiles();
   syncNearControls();renderLocInfo();
   var list=nearPeople();
   renderNearMap(list);
@@ -3395,13 +3776,16 @@ function renderNear(){
   }
   box.innerHTML=warn+list.map(function(p){
     var un=unlocked[p.pub]||isOwner();
-    return '<div class="card"><div class="ava" data-card-pub="'+esc(p.pub)+'" style="cursor:pointer;'+avaBg(p)+'">'+avaTxt(p)+'<span class="dot'+(isOnline(p)?" on":"")+'"></span></div>'+
-      '<div class="inf"><div class="nm" data-card-pub="'+esc(p.pub)+'" style="cursor:pointer">'+esc(p.name)+((p.username||"").toLowerCase()===OWNER?' <span class="badge">👑 Pemilik</span>':"")+'</div>'+
-      '<div class="meta">'+(p.age?esc(p.age)+" tahun":"")+(p.city?" • "+esc(p.city):"")+' • '+esc(ago(p.lastSeen))+(isOnline(p)?' <span class="onbadge">● online</span>':"")+'</div>'+
+    return '<div class="nearcard"><div class="nearphoto" data-card-pub="'+esc(p.pub)+'" style="'+avaBg(p)+'">'+avaTxt(p)+
+      (p.gender?'<span class="gcorner">'+genderIcon(p.gender,24)+'</span>':"")+
+      '<span class="dot'+(isOnline(p)?" on":"")+'"></span></div>'+
+      '<div class="nearinf"><div class="nm" data-card-pub="'+esc(p.pub)+'">'+esc(p.name)+((p.username||"").toLowerCase()===OWNER?' <span class="badge">👑 Pemilik</span>':"")+'</div>'+
+      '<div style="margin-top:4px">'+genderBadge(p)+'</div>'+
+      '<div class="meta">'+(p.city?esc(p.city)+" • ":"")+esc(ago(p.lastSeen))+(isOnline(p)?' <span class="onbadge">● online</span>':"")+'</div>'+
       (p.bio?'<div class="bio">'+esc(p.bio)+'</div>':"")+
-      (p._dl?'<span class="dist">📍 '+esc(p._dl)+' dari kamu</span>':'<span class="dist">📍 di sekitar</span>')+
-      '</div><div class="act"><button class="chatbtn" data-chat="'+esc(p.pub)+'">'+(un?"Chat":"Chat • 5¢")+'</button>'+
-      '<button class="menubtn" data-menu="'+esc(p.pub)+'">•••</button></div></div>';
+      '<div class="nearact"><span class="dist">📍 '+(p._dl?esc(p._dl)+" dari kamu":"di sekitar")+'</span>'+
+      '<button class="chatbtn" data-chat="'+esc(p.pub)+'">'+(un?"Chat":"Chat • 5¢")+'</button>'+
+      '<button class="menubtn" data-menu="'+esc(p.pub)+'">•••</button></div></div></div>';
   }).join("");
   Array.prototype.forEach.call(box.querySelectorAll("[data-chat]"),function(b){
     b.onclick=function(){tryOpenChat(b.getAttribute("data-chat"))};
@@ -3418,7 +3802,8 @@ function openPersonCard(pub){
   var d=distLabel(p);
   openSheet('<div style="text-align:center"><div class="ava" style="width:84px;height:84px;border-radius:50%;margin:0 auto;font-size:30px;'+avaBg(p)+'">'+avaTxt(p)+'</div>'+
     '<h3 style="margin-top:12px">'+esc(p.name)+((p.username||"").toLowerCase()===OWNER?' 👑':"")+'</h3>'+
-    '<p>@'+esc(p.username||"")+(p.age?' • '+esc(p.age)+' tahun':"")+(p.city?' • '+esc(p.city):"")+'</p>'+
+    '<p style="margin-top:6px">'+genderBadge(p)+'</p>'+
+    '<p>@'+esc(p.username||"")+(p.city?' • '+esc(p.city):"")+'</p>'+
     '<p>'+esc(ago(p.lastSeen))+(isOnline(p)?' • <b style="color:#15803d">online</b>':"")+'</p>'+
     (d?'<p style="margin-top:8px"><span class="dist">📍 '+esc(d.label)+' dari kamu (perkiraan, area buram ±1 km)</span></p>':"")+
     (p.bio?'<p style="margin-top:12px">'+esc(p.bio)+'</p>':"")+'</div>'+
@@ -3505,7 +3890,7 @@ function renderChats(){
     var when=c.ts?new Date(c.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"";
     var un=unreadOf(c.pub);totalUnread+=un;
     return '<button class="chatrow" data-open="'+esc(c.pub)+'"><div class="ava" style="'+avaBg(people[c.pub]||{name:name})+'">'+avaTxt(people[c.pub]||{name:name})+
-      '<span class="dot'+(isOnline(p)?" on":"")+'"></span></div><div class="inf"><div class="nm">'+esc(name)+'</div>'+
+      '<span class="dot'+(isOnline(p)?" on":"")+'"></span></div><div class="inf"><div class="nm">'+esc(name)+(p&&p.gender?' <span class="gicon">'+genderIcon(p.gender,19)+'</span>':"")+'</div>'+
       '<div class="last'+(un?' unread':'')+'">'+esc(c.last||"Mulai ngobrol…")+'</div></div><div class="side"><div class="when'+(un?' unread':'')+'">'+when+'</div>'+(un?'<span class="unreadbadge">'+(un>99?"99+":un)+'</span>':"")+'</div></button>';
   }).join("");
   var tb=$("chatTabBadge");if(tb){tb.textContent=totalUnread>99?"99+":totalUnread;tb.classList.toggle("hidden",!totalUnread)}
@@ -3572,7 +3957,7 @@ function renderChatHead(){
   var p=people[curChat],name=(p&&p.name)||(chats[curChat]&&chats[curChat].name)||"Teman";
   $("chatAva").textContent=(p&&p.photo)?"":initials(name);
   $("chatAva").setAttribute("style",avaBg(p||{name:name}));
-  $("chatName").textContent=name+(p&&(p.username||"").toLowerCase()===OWNER?" 👑":"");
+  $("chatName").innerHTML=esc(name)+(p&&p.gender?' <span class="gicon">'+genderIcon(p.gender,19)+"</span>":"")+(p&&(p.username||"").toLowerCase()===OWNER?" 👑":"");
   $("chatStatus").textContent=p?(isOnline(p)?"online":ago(p.lastSeen))+(p.city?" • "+p.city:""):"";
 }
 function appendMsg(m,scroll){
@@ -3820,7 +4205,7 @@ function statusRowHtml(pub,items,isMine){
     :statusAgo(latest.ts)+(items.length>1?" • "+items.length+" status":"");
   return '<button class="statusrow" data-status="'+esc(pub)+'" type="button">'+
     '<span class="statusava'+(unseen?" unseen":"")+'" data-segments="'+items.length+'" style="'+ringBg(items.length,unseen||isMine)+'"><span class="ava" style="'+avaBg(p)+'">'+avaTxt(p)+'</span>'+(isMine?'<span class="statusplus">+</span>':"")+'</span>'+
-    '<span class="inf"><span class="nm">'+esc(isMine?"Status saya":p.name)+'</span><div class="when">'+esc(sub)+'</div></span></button>';
+    '<span class="inf"><span class="nm">'+esc(isMine?"Status saya":p.name)+(p.gender?' <span class="gicon">'+genderIcon(p.gender,19)+'</span>':"")+'</span><div class="when">'+esc(sub)+'</div></span></button>';
 }
 function renderStatus(){
   var mineBox=$("myStatusRow"),box=$("statusList");
