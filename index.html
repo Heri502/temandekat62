@@ -535,6 +535,24 @@ nav.bottom button svg{width:17px;height:17px}
  .statnum{color:#7CC7DE}
  .statsnote{background:rgba(18,52,77,.72);border-color:#1D5A78}
 }
+
+/* lokasi v1.3 */
+.locpanel{background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(11,20,26,.1);padding:13px 14px;margin-bottom:12px}
+.locrow{display:flex;gap:10px;align-items:center}
+.locbtn{flex:0 1 47%;line-height:1.25;background:linear-gradient(135deg,#0B3C5D,#1B9AAA);color:#fff;font-weight:800;border-radius:999px;padding:11px 15px;font-size:14px}
+.locbtn:disabled{opacity:.6}
+.locinfo{font-size:13px;color:var(--mut);line-height:1.5}
+.locinfo b{color:#0B5A7A}
+.nearctl{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:4px 0 12px}
+.nearctl .lab{font-size:12.5px;font-weight:800;color:var(--mut);margin-right:2px}
+.nearctl .chip.on{background:#0B3C5D;color:#fff;border-color:#0B3C5D}
+.seg{display:flex;background:#E3F2FA;border-radius:999px;padding:3px;margin-left:auto}
+.seg button{padding:7px 13px;border-radius:999px;font-weight:800;font-size:13px;color:#0B5A7A}
+.seg button.on{background:#0B3C5D;color:#fff}
+#nearMap{background:linear-gradient(180deg,#EAF6FB,#F7FBFD);border-radius:18px;box-shadow:0 1px 2px rgba(11,20,26,.12);margin-bottom:13px;overflow:hidden}
+#nearMap svg{display:block;width:100%;height:auto}
+.mapnote{font-size:12px;color:var(--mut);text-align:center;padding:0 12px 10px;line-height:1.5}
+@media(prefers-color-scheme:dark){.locpanel{background:#10283D}.nearctl .chip.on{background:#1B9AAA;border-color:#1B9AAA}.seg{background:#0E2A42}.seg button{color:#BFE3F2}.seg button.on{background:#1B9AAA;color:#fff}#nearMap{background:linear-gradient(180deg,#0B2236,#0E2A42)}}
 </style>
 </head>
 <body>
@@ -588,7 +606,7 @@ nav.bottom button svg{width:17px;height:17px}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.2</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.3</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -608,17 +626,31 @@ nav.bottom button svg{width:17px;height:17px}
         <div class="tx"><b>Tampil di sekitar</b><p id="visDesc">Matikan = kamu hilang dari daftar orang lain. Nyalakan supaya teman terdekat bisa menemukanmu.</p></div>
         <button class="sw" id="visSw" type="button" aria-label="Tampil di sekitar"></button>
       </div>
-      <div class="filterrow">
-        <span>Jarak maks</span>
-        <input type="range" id="distRange" min="1" max="51" value="51">
-        <output id="distOut">Semua</output>
+      <div class="locpanel">
+        <div class="locrow">
+          <button class="locbtn" id="locRefresh" type="button">📍 Perbarui lokasi saya</button>
+          <div class="locinfo" id="locInfo">Lokasi saya belum dibaca. Ketuk tombol untuk mengaktifkan GPS.</div>
+        </div>
+        <div class="locinfo" style="margin-top:8px">🔒 Privasi: titik persismu <b>tidak dibagikan</b>. Yang dibagikan hanya area buram ±1 km, dan hanya saat “Tampil di sekitar” menyala.</div>
       </div>
-      <div class="chips" id="distChips">
-        <button class="chip on" data-km="51" type="button">Semua</button>
-        <button class="chip" data-km="5" type="button">≤ 5 km</button>
-        <button class="chip" data-km="10" type="button">≤ 10 km</button>
-        <button class="chip" data-km="25" type="button">≤ 25 km</button>
+      <div class="nearctl" id="distChips"><span class="lab">Radius</span>
+        <button class="chip" data-km="1" type="button">1 km</button>
+        <button class="chip" data-km="5" type="button">5 km</button>
+        <button class="chip" data-km="10" type="button">10 km</button>
+        <button class="chip" data-km="25" type="button">25 km</button>
+        <button class="chip" data-km="50" type="button">50 km</button>
+        <button class="chip on" data-km="999" type="button">Semua</button>
       </div>
+      <div class="nearctl" id="sortChips"><span class="lab">Urut</span>
+        <button class="chip on" data-sort="near" type="button">Terdekat</button>
+        <button class="chip" data-sort="online" type="button">Online</button>
+        <button class="chip" data-sort="recent" type="button">Terbaru aktif</button>
+        <span class="seg" id="modeSeg">
+          <button class="on" data-mode="list" type="button">Daftar</button>
+          <button data-mode="map" type="button">Peta</button>
+        </span>
+      </div>
+      <div id="nearMap" class="hidden"></div>
       <div id="nearList"></div>
     </div>
 
@@ -2467,6 +2499,10 @@ var GOPAY="085695447938", WA="6285695447938";
 var me=null;            // {alias,pub,epub}
 var myProfile=null;     // profile object
 var myLoc=null;         // {lat,lng} local exact-ish, never shared raw
+var myLocAcc=0,myLocAt=0,locBusy=false;
+var nearRadius=999,nearSort="near",nearMode="list";
+try{nearRadius=parseInt(localStorage.getItem("td62_radius")||"999",10)||999;
+nearSort=localStorage.getItem("td62_sort")||"near";nearMode=localStorage.getItem("td62_nearmode")||"list";}catch(e){}
 var visible=false;
 var people={};          // pub -> profile
 var chats={};           // pub -> {pub,name,ts,last}
@@ -2829,7 +2865,9 @@ function onLoggedIn(alias,freshProfile){
   watchMembers();watchChats();watchUnlocked();loadMyStatuses();watchStatus(me.pub);renderStatus(true);
   getLocalLocation(false);
   clearInterval(heartbeat);
-  heartbeat=setInterval(function(){if(!document.hidden)touchPresence()},60000);
+  heartbeat=setInterval(function(){if(document.hidden)return;
+    if(visible&&(!myLoc||Date.now()-myLocAt>5*60*1000))getLocalLocation(false,false);
+    touchPresence();renderLocInfo();},60000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden)touchPresence()});
   window.addEventListener("beforeunload",function(){touchPresence()});
 }
@@ -2841,8 +2879,13 @@ function cachedProfile(){
     return c&&c.name?cleanProfile(c):null}catch(e){return null}
 }
 function cleanProfile(d){
+  var now=Date.now();
+  function ts(v){v=Number(v)||0;return v>now?now:v}
+  var lat=typeof d.lat==="number"&&Math.abs(d.lat)<=90?d.lat:0;
+  var lng=typeof d.lng==="number"&&Math.abs(d.lng)<=180?d.lng:0;
+  if(!lat||!lng){lat=0;lng=0}
   return {username:validAlias(d.username)?d.username.toLowerCase():"",name:d.name||"",age:d.age||"",city:d.city||"",bio:d.bio||"",photo:(typeof d.photo==="string"&&/^data:image\//.test(d.photo))?d.photo:"",epub:d.epub||"",
-    visible:d.visible?1:0,lat:typeof d.lat==="number"?d.lat:0,lng:typeof d.lng==="number"?d.lng:0,lastSeen:d.lastSeen||0,updatedAt:d.updatedAt||0};
+    visible:d.visible?1:0,lat:lat,lng:lng,lastSeen:ts(d.lastSeen),locAt:ts(d.locAt),updatedAt:d.updatedAt||0};
 }
 function afterProfile(){
   visible=!!myProfile.visible;
@@ -2869,30 +2912,66 @@ function renderMyProfile(){
 function touchPresence(full){
   if(!me||!myProfile)return;
   myProfile.lastSeen=Date.now();
+  var slat=0,slng=0,slocAt=0;
+  if(visible&&myLoc){slat=round2(myLoc.lat);slng=round2(myLoc.lng);slocAt=myLocAt||Date.now()}
+  else if(visible&&myProfile.lat){slat=myProfile.lat;slng=myProfile.lng;slocAt=myProfile.locAt||0}
+  myProfile.lat=slat;myProfile.lng=slng;myProfile.locAt=slocAt;
   var p=full?{username:myAlias(),name:myProfile.name,age:myProfile.age,city:myProfile.city,bio:myProfile.bio,photo:myProfile.photo||"",epub:me.epub,
-    visible:visible?1:0,lastSeen:myProfile.lastSeen,
-    lat:visible&&myLoc?round2(myLoc.lat):0,lng:visible&&myLoc?round2(myLoc.lng):0}
-   :{visible:visible?1:0,lastSeen:myProfile.lastSeen,
-    lat:visible&&myLoc?round2(myLoc.lat):0,lng:visible&&myLoc?round2(myLoc.lng):0};
+    visible:visible?1:0,lastSeen:myProfile.lastSeen,lat:slat,lng:slng,locAt:slocAt}
+   :{visible:visible?1:0,lastSeen:myProfile.lastSeen,lat:slat,lng:slng,locAt:slocAt};
   user.get("td62").get("profile").put(p);
   writeDirectory();
 }
 function round2(n){return Math.round(n*100)/100} // ±1 km blur
-function getLocalLocation(share){
-  if(!navigator.geolocation){if(share)toast("HP/browser ini tidak mendukung lokasi.");return}
-  navigator.geolocation.getCurrentPosition(function(pos){
-    myLoc={lat:pos.coords.latitude,lng:pos.coords.longitude};
-    if(share&&visible)touchPresence();
-    renderNear();
-  },function(){
-    if(share){toast("Izin lokasi ditolak. Kamu tidak tampil di daftar terdekat.");visible=false;$("visSw").classList.remove("on");touchPresence();}
-  },{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+function locAgeLabel(){
+  if(!myLocAt)return "";
+  var s=Math.floor((Date.now()-myLocAt)/1000);
+  if(s<90)return "baru saja";
+  if(s<3600)return Math.floor(s/60)+" mnt lalu";
+  return Math.floor(s/3600)+" jam lalu";
 }
+function renderLocInfo(msg){
+  var e=$("locInfo");if(!e)return;
+  if(msg){e.innerHTML=msg;return}
+  if(myLoc){
+    var acc=myLocAcc?("akurasi GPS ±"+Math.max(1,Math.round(myLocAcc))+" m"):"akurasi GPS tidak diketahui";
+    e.innerHTML="<b>Lokasi saya aktif</b> • "+acc+" • diperbarui "+locAgeLabel()+
+      (visible?"<br>Kamu tampil sebagai area buram ±1 km.":"<br>Kamu tidak tampil ke orang lain sampai “Tampil di sekitar” dinyalakan.");
+  }else e.textContent="Lokasi saya belum dibaca. Ketuk tombol untuk mengaktifkan GPS.";
+}
+function getLocalLocation(share,manual){
+  if(locBusy)return;
+  if(!navigator.geolocation){renderLocInfo("HP/browser ini tidak mendukung lokasi GPS.");if(share)toast("HP/browser ini tidak mendukung lokasi.");return}
+  locBusy=true;
+  var btn=$("locRefresh");if(btn){btn.disabled=true;btn.textContent="📍 Mencari GPS…"}
+  renderLocInfo("⏳ Membaca GPS… izinkan akses lokasi bila diminta HP.");
+  navigator.geolocation.getCurrentPosition(function(pos){
+    locBusy=false;
+    myLoc={lat:pos.coords.latitude,lng:pos.coords.longitude};
+    myLocAcc=pos.coords.accuracy||0;
+    myLocAt=pos.timestamp||Date.now();
+    if(btn){btn.disabled=false;btn.textContent="📍 Perbarui lokasi saya"}
+    renderLocInfo();
+    if(visible)touchPresence();
+    renderNear(true);
+    if(manual)toast("Lokasi diperbarui 📍");
+  },function(err){
+    locBusy=false;
+    if(btn){btn.disabled=false;btn.textContent="📍 Perbarui lokasi saya"}
+    var m="Lokasi tidak terbaca. Coba lagi di tempat terbuka.";
+    if(err&&err.code===1)m="Izin lokasi ditolak. Aktifkan izin lokasi untuk TemanDekat62 di pengaturan HP/browser.";
+    else if(err&&err.code===3)m="GPS terlalu lama menjawab. Coba lagi di tempat terbuka.";
+    renderLocInfo("⚠️ "+m);
+    if(share){toast(m);visible=false;$("visSw").classList.remove("on");touchPresence();}
+    renderNear(true);
+  },{enableHighAccuracy:!!manual,timeout:15000,maximumAge:manual?0:60000});
+}
+$("locRefresh").onclick=function(){getLocalLocation(false,true)};
 $("visSw").onclick=function(){
   visible=!visible;
   $("visSw").classList.toggle("on",visible);
-  if(visible){getLocalLocation(true);toast("Kamu tampil di sekitar (lokasi diburamkan ±1 km)");}
-  else{touchPresence();toast("Kamu hilang dari daftar orang lain");}
+  if(visible){getLocalLocation(true,true);toast("Menyalakan tampil di sekitar… lokasi diburamkan ±1 km");}
+  else{touchPresence();renderLocInfo();toast("Kamu hilang dari daftar orang lain");}
   touchPresence();
 };
 ["edName","edCity","edBio","edPhone"].forEach(function(id){
@@ -2922,7 +3001,9 @@ $("saveProf").onclick=function(){
   try{
     var p={username:myAlias(),name:myProfile.name,age:myProfile.age,city:myProfile.city,bio:myProfile.bio,
       photo:myProfile.photo||"",epub:me.epub,visible:visible?1:0,lastSeen:Date.now(),updatedAt:myProfile.updatedAt,
-      lat:visible&&myLoc?round2(myLoc.lat):0,lng:visible&&myLoc?round2(myLoc.lng):0};
+      lat:visible&&myLoc?round2(myLoc.lat):(visible?(myProfile.lat||0):0),
+      lng:visible&&myLoc?round2(myLoc.lng):(visible?(myProfile.lng||0):0),
+      locAt:visible?(myLocAt||myProfile.locAt||0):0};
     user.get("td62").get("profile").put(p,function(){finish()});
     writeDirectory();
   }catch(e){}
@@ -2962,33 +3043,116 @@ function watchMembers(){
   });
 }
 function setDist(v){
-  $("distRange").value=v;
-  $("distOut").textContent=v>=51?"Semua":"≤ "+v+" km";
+  nearRadius=v;
+  try{localStorage.setItem("td62_radius",String(v))}catch(e){}
   Array.prototype.forEach.call(document.querySelectorAll("#distChips .chip"),function(c){
     c.classList.toggle("on",parseInt(c.getAttribute("data-km"),10)===v);
   });
-  renderNear();
+  renderNear(true);
 }
-$("distRange").addEventListener("input",function(){setDist(parseInt(this.value,10))});
 Array.prototype.forEach.call(document.querySelectorAll("#distChips .chip"),function(c){
   c.onclick=function(){setDist(parseInt(c.getAttribute("data-km"),10))};
 });
-function renderNear(){
-  var box=$("nearList");if(!me)return;
-  var maxKm=parseInt($("distRange").value,10);
+Array.prototype.forEach.call(document.querySelectorAll("#sortChips .chip"),function(c){
+  c.onclick=function(){
+    nearSort=c.getAttribute("data-sort");
+    try{localStorage.setItem("td62_sort",nearSort)}catch(e){}
+    Array.prototype.forEach.call(document.querySelectorAll("#sortChips .chip"),function(x){
+      x.classList.toggle("on",x===c)});
+    renderNear(true);
+  };
+});
+Array.prototype.forEach.call(document.querySelectorAll("#modeSeg button"),function(b){
+  b.onclick=function(){
+    nearMode=b.getAttribute("data-mode");
+    try{localStorage.setItem("td62_nearmode",nearMode)}catch(e){}
+    Array.prototype.forEach.call(document.querySelectorAll("#modeSeg button"),function(x){
+      x.classList.toggle("on",x===b)});
+    renderNear(true);
+  };
+});
+function syncNearControls(){
+  Array.prototype.forEach.call(document.querySelectorAll("#distChips .chip"),function(c){
+    c.classList.toggle("on",parseInt(c.getAttribute("data-km"),10)===nearRadius)});
+  Array.prototype.forEach.call(document.querySelectorAll("#sortChips .chip"),function(c){
+    c.classList.toggle("on",c.getAttribute("data-sort")===nearSort)});
+  Array.prototype.forEach.call(document.querySelectorAll("#modeSeg button"),function(b){
+    b.classList.toggle("on",b.getAttribute("data-mode")===nearMode)});
+}
+function nearPeople(){
+  var now=Date.now();
   var list=Object.keys(people).map(function(k){return people[k]})
-    .filter(function(p){return p.pub!==me.pub&&p.visible&&p.lat&&!blocked[p.pub]&&(Date.now()-(p.lastSeen||0)<10*60*1000)});
+    .filter(function(p){
+      if(p.pub===me.pub||!p.visible||!p.lat||!p.lng||blocked[p.pub])return false;
+      if(now-(p.lastSeen||0)>=10*60*1000)return false;          // tidak aktif >10 mnt
+      var locTs=p.locAt||p.lastSeen||0;
+      if(now-locTs>=15*60*1000)return false;                    // lokasi kedaluwarsa
+      return true;
+    });
   list.forEach(function(p){var d=distLabel(p);p._km=d?d.km:99999;p._dl=d?d.label:null});
-  if(maxKm<51)list=list.filter(function(p){return p._km<=maxKm});
-  list.sort(function(a,b){return a._km-b._km});
-  if(!list.length){
-    box.innerHTML='<div class="empty"><div class="big">📍</div><b>Belum ada teman terdekat yang tampil</b><br>Nyalakan "Tampil di sekitar" dan ajak temanmu membuka TemanDekat62. Semakin banyak yang tampil, semakin ramai di sini.</div>';
+  if(myLoc&&nearRadius<999)list=list.filter(function(p){return p._km<=nearRadius});
+  if(nearSort==="online")list.sort(function(a,b){
+    return ((isOnline(b)?1:0)-(isOnline(a)?1:0))||(a._km-b._km)||((b.lastSeen||0)-(a.lastSeen||0))});
+  else if(nearSort==="recent")list.sort(function(a,b){
+    return ((b.lastSeen||0)-(a.lastSeen||0))||(a._km-b._km)});
+  else list.sort(function(a,b){return (a._km-b._km)||((b.lastSeen||0)-(a.lastSeen||0))});
+  return list;
+}
+function renderNearMap(list){
+  var box=$("nearMap");
+  if(nearMode!=="map"){box.classList.add("hidden");box.innerHTML="";return}
+  box.classList.remove("hidden");
+  if(!myLoc){
+    box.innerHTML='<div class="empty"><div class="big">🗺️</div><b>Peta butuh lokasi saya</b><br>Ketuk “Perbarui lokasi saya” dulu, lalu titik teman akan tampil di sekelilingmu.</div>';
     return;
   }
-  box.innerHTML=list.map(function(p){
+  var maxKm=nearRadius<999?nearRadius:Math.max(5,Math.min(50,list.reduce(function(m,p){return Math.max(m,p._km)},0)||5));
+  var C=180,R=158,svg='';
+  svg+='<svg viewBox="0 0 360 360" role="img" aria-label="Peta teman terdekat">';
+  [1,0.66,0.33].forEach(function(f){
+    svg+='<circle cx="'+C+'" cy="'+C+'" r="'+(R*f)+'" fill="none" stroke="#B9D9EA" stroke-width="1.5" stroke-dasharray="5 5"/>';
+    svg+='<text x="'+(C-R*f+6)+'" y="'+(C-6)+'" font-size="11" fill="#5B7C93" font-weight="700">±'+(Math.round(maxKm*f*10)/10).toString().replace(".",",")+' km</text>';
+  });
+  svg+='<line x1="'+C+'" y1="14" x2="'+C+'" y2="346" stroke="#D6EAF8"/><line x1="14" y1="'+C+'" x2="346" y2="'+C+'" stroke="#D6EAF8"/>';
+  svg+='<text x="'+C+'" y="26" text-anchor="middle" font-size="13" font-weight="900" fill="#0B5A7A">U</text>';
+  list.forEach(function(p){
+    var dx=(p.lng-myLoc.lng)*Math.cos(myLoc.lat*Math.PI/180),dy=(p.lat-myLoc.lat);
+    var ang=Math.atan2(dx,dy);                       // 0 = utara
+    var frac=Math.min(1,p._km/maxKm);
+    var x=C+Math.sin(ang)*R*frac,y=C-Math.cos(ang)*R*frac;
+    var h=hueOf(p.name||"?");
+    svg+='<g data-map-pub="'+esc(p.pub)+'" style="cursor:pointer">'+
+      '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="17" fill="hsl('+h+',72%,48%)" stroke="#fff" stroke-width="3"/>'+
+      '<text x="'+x.toFixed(1)+'" y="'+(y+5).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">'+esc(initials(p.name))+'</text>'+
+      '<text x="'+x.toFixed(1)+'" y="'+(y+31).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#0A3552">'+esc(String(p.name||"").split(" ")[0])+' '+(p._dl||"")+'</text></g>';
+  });
+  svg+='<circle cx="'+C+'" cy="'+C+'" r="13" fill="#0B3C5D" stroke="#fff" stroke-width="3"/>'+
+       '<text x="'+C+'" y="'+(C+5)+'" text-anchor="middle" font-size="12" fill="#fff">📍</text>'+
+       '<text x="'+C+'" y="'+(C+30)+'" text-anchor="middle" font-size="12" font-weight="900" fill="#0B3C5D">Saya</text>';
+  svg+='</svg><div class="mapnote">Peta arah &amp; jarak perkiraan dari area buram ±1 km — bukan titik persis. Ketuk titik teman untuk membuka profilnya.</div>';
+  box.innerHTML=svg;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-map-pub]"),function(g){
+    g.onclick=function(){openPersonCard(g.getAttribute("data-map-pub"))};
+  });
+}
+function renderNear(){
+  var box=$("nearList");if(!me)return;
+  syncNearControls();renderLocInfo();
+  var list=nearPeople();
+  renderNearMap(list);
+  var warn="";
+  if(!myLoc)warn='<div class="banner">📍 <b>Lokasi saya belum aktif</b> — jarak &amp; radius belum bisa dihitung. Ketuk “Perbarui lokasi saya” di atas.</div>';
+  if(!list.length){
+    box.innerHTML=warn+'<div class="empty"><div class="big">📍</div><b>Belum ada teman terdekat yang tampil'+
+      (nearRadius<999&&myLoc?' dalam radius '+nearRadius+' km':'')+'</b><br>'+
+      (nearRadius<999&&myLoc?'Coba radius yang lebih besar, atau ':'')+
+      'nyalakan "Tampil di sekitar" dan ajak temanmu membuka TemanDekat62. Semakin banyak yang tampil, semakin ramai di sini.</div>';
+    return;
+  }
+  box.innerHTML=warn+list.map(function(p){
     var un=unlocked[p.pub]||isOwner();
-    return '<div class="card"><div class="ava" style="'+avaBg(p)+'">'+avaTxt(p)+'<span class="dot'+(isOnline(p)?" on":"")+'"></span></div>'+
-      '<div class="inf"><div class="nm">'+esc(p.name)+((p.username||"").toLowerCase()===OWNER?' <span class="badge">👑 Pemilik</span>':"")+'</div>'+
+    return '<div class="card"><div class="ava" data-card-pub="'+esc(p.pub)+'" style="cursor:pointer;'+avaBg(p)+'">'+avaTxt(p)+'<span class="dot'+(isOnline(p)?" on":"")+'"></span></div>'+
+      '<div class="inf"><div class="nm" data-card-pub="'+esc(p.pub)+'" style="cursor:pointer">'+esc(p.name)+((p.username||"").toLowerCase()===OWNER?' <span class="badge">👑 Pemilik</span>':"")+'</div>'+
       '<div class="meta">'+(p.age?esc(p.age)+" tahun":"")+(p.city?" • "+esc(p.city):"")+' • '+esc(ago(p.lastSeen))+(isOnline(p)?' <span class="onbadge">● online</span>':"")+'</div>'+
       (p.bio?'<div class="bio">'+esc(p.bio)+'</div>':"")+
       (p._dl?'<span class="dist">📍 '+esc(p._dl)+' dari kamu</span>':'<span class="dist">📍 di sekitar</span>')+
@@ -3001,6 +3165,25 @@ function renderNear(){
   Array.prototype.forEach.call(box.querySelectorAll("[data-menu]"),function(b){
     b.onclick=function(){personMenu(b.getAttribute("data-menu"))};
   });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-card-pub]"),function(el){
+    el.onclick=function(){openPersonCard(el.getAttribute("data-card-pub"))};
+  });
+}
+function openPersonCard(pub){
+  var p=people[pub];if(!p)return;
+  var d=distLabel(p);
+  openSheet('<div style="text-align:center"><div class="ava" style="width:84px;height:84px;border-radius:50%;margin:0 auto;font-size:30px;'+avaBg(p)+'">'+avaTxt(p)+'</div>'+
+    '<h3 style="margin-top:12px">'+esc(p.name)+((p.username||"").toLowerCase()===OWNER?' 👑':"")+'</h3>'+
+    '<p>@'+esc(p.username||"")+(p.age?' • '+esc(p.age)+' tahun':"")+(p.city?' • '+esc(p.city):"")+'</p>'+
+    '<p>'+esc(ago(p.lastSeen))+(isOnline(p)?' • <b style="color:#15803d">online</b>':"")+'</p>'+
+    (d?'<p style="margin-top:8px"><span class="dist">📍 '+esc(d.label)+' dari kamu (perkiraan, area buram ±1 km)</span></p>':"")+
+    (p.bio?'<p style="margin-top:12px">'+esc(p.bio)+'</p>':"")+'</div>'+
+    '<button class="btn" id="pcChat">'+((unlocked[pub]||isOwner()||chats[pub])?"Chat":"Chat • 5¢")+'</button>'+
+    '<button class="btn ghost" id="pcMenu">••• Blokir / laporkan</button>'+
+    '<button class="btn ghost" id="pcClose">Tutup</button>');
+  $("pcClose").onclick=closeSheet;
+  $("pcChat").onclick=function(){closeSheet();tryOpenChat(pub)};
+  $("pcMenu").onclick=function(){personMenu(pub)};
 }
 function personMenu(pub){
   var p=people[pub]||{name:"Pengguna"};
