@@ -606,7 +606,7 @@ nav.bottom button svg{width:17px;height:17px}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.3</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.4</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -2783,6 +2783,48 @@ function authRetry(alias,pass,cb,tries){
     cb(ack);
   });
 }
+/* v1.4: akun lama bisa terdaftar dengan alias kapital (mis. "Heri62") sebelum
+   normalisasi huruf kecil. Login mencoba varian alias berurutan supaya akun
+   lama tetap bisa masuk dari perangkat/storage baru (APK). */
+function aliasVariants(raw){
+  var typed=String(raw||"").trim(),lower=typed.toLowerCase();
+  var cap=lower?lower.charAt(0).toUpperCase()+lower.slice(1):lower;
+  var list=[];
+  try{var saved=localStorage.getItem("td62_alias_exact")||"";
+    if(saved&&saved.toLowerCase()===lower)list.push(saved);}catch(e){}
+  [typed,lower,cap,typed.toUpperCase()].forEach(function(v){
+    if(v&&list.indexOf(v)<0)list.push(v);});
+  return list;
+}
+function authVariants(raw,pass,cb){
+  var variants=aliasVariants(raw),start=Date.now(),done=false,round=0,sawAck=false;
+  function finish(res){if(done)return;done=true;clearTimeout(watchdog);cb(res)}
+  var watchdog=setTimeout(function(){finish({err:"server"})},20000);
+  function attempt(i){
+    if(done)return;
+    if(Date.now()-start>20000)return finish({err:(sawAck&&connUp)?"wrong":"server"});
+    if(i>=variants.length){
+      round++;
+      /* terhubung + semua varian ditolak 2 putaran = kata sandi memang salah.
+         Belum terhubung: data akun mungkin belum tersinkron di storage baru,
+         jadi sabar mengulang sampai ~15-20 detik sebelum menyerah. */
+      if(connUp&&round>=2)return finish({err:"wrong"});
+      if(Date.now()-start>15000)return finish({err:connUp?"wrong":"server"});
+      setTimeout(function(){attempt(0)},2500);return;
+    }
+    var alias=variants[i];
+    user.auth(alias,pass,function(ack){
+      if(done)return;
+      if(!ack||!ack.err){
+        try{localStorage.setItem("td62_alias_exact",alias)}catch(e){}
+        return finish({alias:alias});
+      }
+      if(ack.wait){setTimeout(function(){attempt(i)},1000);return}
+      sawAck=true;attempt(i+1);
+    });
+  }
+  attempt(0);
+}
 function busy(form,on){var b=form.querySelector("button[type=submit]");b.disabled=on;b.textContent=on?"Menghubungkan…":(form.id==="formReg"?"Daftar & dapat 200 coin":"Masuk")}
 
 $("formReg").addEventListener("submit",function(ev){
@@ -2810,13 +2852,16 @@ $("formReg").addEventListener("submit",function(ev){
 });
 $("formLogin").addEventListener("submit",function(ev){
   ev.preventDefault();
-  var alias=normAlias($("liUser").value),pass=$("liPass").value;
-  if(!alias||!pass)return authErr("Isi username dan kata sandi.");
+  $("authErr").style.display="none";
+  var raw=$("liUser").value,pass=$("liPass").value;
+  if(!raw.trim()||!pass)return authErr("Isi username dan kata sandi.");
   busy(this,true);var form=this;
-  authRetry(alias,pass,function(ack){
+  var cs=$("connStat");if(cs)cs.textContent="⏳ Menghubungkan ke server, mohon tunggu…";
+  authVariants(raw,pass,function(res){
     busy(form,false);
-    if(ack&&ack.err)return authErr("Username atau kata sandi salah. Cek huruf besar/kecil kata sandimu, lalu coba lagi.");
-    onLoggedIn(alias,null);
+    if(res.err==="server")return authErr("Server belum menjawab, jadi login belum bisa dicek. Periksa internetmu lalu coba lagi sebentar lagi.");
+    if(res.err)return authErr("Username atau kata sandi salah. Cek huruf besar/kecil kata sandimu, lalu coba lagi.");
+    onLoggedIn(res.alias,null);
   });
 });
 
@@ -2826,6 +2871,10 @@ function onLoggedIn(alias,freshProfile){
     var last="";try{last=localStorage.getItem("td62_last_alias")||""}catch(e){}
     alias=validAlias(last)?last:"";
   }
+  /* simpan alias asli (termasuk kapital akun lama) agar login berikutnya langsung */
+  try{var savedExact=localStorage.getItem("td62_alias_exact")||"";
+    if(validAlias(alias)&&(!savedExact||savedExact.toLowerCase()!==alias.toLowerCase()||alias!==alias.toLowerCase()))
+      localStorage.setItem("td62_alias_exact",alias);}catch(e){}
   alias=alias.toLowerCase();
   me={alias:alias,pub:user.is.pub,epub:user._.sea.epub};
   if(alias)localStorage.setItem("td62_last_alias",alias);
