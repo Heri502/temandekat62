@@ -12,7 +12,7 @@
 /* Pemeriksa versi v1.6: cegah cache browser/WebView menahan versi lama.
    Ambil version.txt tanpa cache; bila server lebih baru, muat ulang SEKALI
    dengan parameter versi. sessionStorage mencegah loop muat ulang. */
-window.TD_VERSION="v1.8.8";
+window.TD_VERSION="v1.8.9";
 (function(){try{
   if(location.protocol==="file:")return;
   var cur="1.8.5";
@@ -1090,6 +1090,72 @@ input:focus,textarea:focus,select:focus{border-color:#00a6ff;
  html{scroll-behavior:auto}
  .scrolllike .loveico{animation:none}
 }
+
+/* ===== v1.8.9 panggilan + chat rapi ===== */
+html,body{overflow-x:hidden;max-width:100vw}
+#msgs,#gmsgs{overflow-x:hidden}
+.bub{max-width:78%!important;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;word-break:break-word}
+.bub img,.bub video{max-width:100%;height:auto}
+.bub.img .chatimg{width:min(240px,64vw);max-width:100%;max-height:320px;object-fit:cover}
+.composer{max-width:100%;box-sizing:border-box}
+.composer input{min-width:0}
+#callRemote{display:none}
+#callRemote.on{display:block}
+#callLocal.on{display:block}
+#callscreen video::-webkit-media-controls{display:none!important}
+#callscreen video::-webkit-media-controls-enclosure{display:none!important}
+#callscreen video::-webkit-media-controls-overlay-play-button{display:none!important}
+#callTap{position:relative;z-index:4;margin:14px auto 0;display:none;background:rgba(255,255,255,.92);color:#073a68;border:0;border-radius:999px;padding:11px 20px;font-weight:800;font-size:14px;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+#callTap.on{display:block}
+
+/* v1.8.9 layar Panggilan + daftar jelas */
+nav.bottom button{font-size:10.5px;padding-left:2px;padding-right:2px}
+.callhist{display:flex;flex-direction:column;gap:2px}
+.callrow{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:transparent;border:0;padding:11px 8px;border-radius:16px}
+.callrow:active{background:rgba(0,140,220,.08)}
+.callrow .ava{width:52px;height:52px;border-radius:50%;flex:none;font-size:20px}
+.callrow .inf{flex:1;min-width:0}
+.callrow .nm{font-weight:800;font-size:16px;color:var(--ink,#0A2438);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.callrow .sub{font-size:13px;color:var(--mut,#5b7183);margin-top:2px;display:flex;gap:5px;align-items:center}
+.callrow .arr{font-weight:900}.callrow .arr.in{color:#0284c7}.callrow .arr.out{color:#059669}.callrow .arr.miss{color:#dc2626}
+.callrow .nm.miss{color:#dc2626}
+.callrow .act{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#0284c7;background:rgba(2,132,199,.1)}
+.callsec{font-weight:900;font-size:15px;margin:8px 4px 6px;color:var(--ink,#0A2438)}
+
+/* v1.8.9 batas ruang chat jelas */
+#chatscreen,#groupscreen{overflow:hidden}
+#chatscreen .chathead,#groupscreen .chathead{flex:none;position:relative;z-index:3}
+#msgs,#gmsgs{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden}
+#composer,#gcomposer{flex:none;position:relative;z-index:3}
+.datesep{align-self:center;background:rgba(255,255,255,.9);color:#33566E;font-size:12px;font-weight:700;
+ padding:5px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(4,60,110,.14);margin:8px 0 2px}
+.emojibtn,.cambtn{flex:none;width:42px;height:42px;border-radius:50%;font-size:20px;background:rgba(255,255,255,.85);
+ box-shadow:0 6px 16px rgba(4,60,110,.16);display:flex;align-items:center;justify-content:center}
+#emojiRow{display:none;flex:none;gap:2px;padding:8px 10px;overflow-x:auto;background:rgba(255,255,255,.8)}
+#emojiRow.on{display:flex}
+#emojiRow button{font-size:24px;padding:4px 6px;flex:none}
+@media(max-width:380px){.emojibtn,.cambtn{width:38px;height:38px;font-size:18px}}
+
+/* v1.8.9 ikon kecil tidak mengganggu */
+.attachbtn,.micbtn{width:40px;height:40px;font-size:19px}
+.emojibtn,.cambtn{width:38px;height:38px;font-size:18px}
+.sendbtn{width:44px;height:44px;font-size:18px}
+.headbtn{width:38px;height:38px;font-size:18px}
+.headbtn.vc{font-size:16px;padding:0 8px}
+.menubtn{font-size:18px!important}
+nav.bottom button svg{width:22px;height:22px}
+.composer{gap:6px}
+.composer input{padding:11px 14px}
+
+/* v1.8.9 layar panggilan panel bawah */
+#callAva{width:140px;height:140px;font-size:54px}
+#callEnc{font-size:12.5px;opacity:.85;margin-top:4px}
+#callBtns{background:rgba(4,24,46,.72);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.18);
+ border-radius:28px 28px 0 0;padding:18px 10px calc(22px + env(safe-area-inset-bottom));gap:8px;justify-content:space-evenly}
+.calllbl{gap:6px;font-size:11.5px;min-width:58px}
+.callbtn{width:56px;height:56px;font-size:22px}
+.callbtn.end,.callbtn.accept{width:62px;height:62px;font-size:25px}
+#callLocal{width:96px;height:132px;border-radius:18px;z-index:4}
 </style>
 </head>
 <body>
@@ -1160,7 +1226,7 @@ input:focus,textarea:focus,select:focus{border-color:#00a6ff;
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.8</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.9</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -1256,6 +1322,12 @@ input:focus,textarea:focus,select:focus{border-color:#00a6ff;
         <div class="statussec">Pembaruan terkini</div>
         <div id="statusList"></div>
       </div>
+    </div>
+
+    <!-- PANGGILAN -->
+    <div class="view" id="view-calls">
+      <div class="callsec">Terbaru</div>
+      <div id="callList" class="callhist"></div>
     </div>
 
     <!-- PROFIL -->
@@ -1390,7 +1462,7 @@ input:focus,textarea:focus,select:focus{border-color:#00a6ff;
         <div id="blockList"><p style="color:var(--mut);font-size:13.5px">Tidak ada.</p></div>
       </div>
       <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.8</span></p>
+      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.9</span></p>
       <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:16px">Keluar</button>
     </div>
   </main>
@@ -1399,6 +1471,7 @@ input:focus,textarea:focus,select:focus{border-color:#00a6ff;
     <button data-view="scroll" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg>Scroll</button>
     <button data-view="chats" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg>Chat<span class="tabbadge hidden" id="chatTabBadge"></span></button>
     <button data-view="status" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5" stroke-dasharray="4.5 3.2"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>Status</button>
+    <button data-view="calls" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>Panggilan</button>
     <button data-view="profile" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</button>
   </nav>
 </section>
@@ -1414,12 +1487,15 @@ input:focus,textarea:focus,select:focus{border-color:#00a6ff;
   <div id="friendBar"><span id="friendBarTx"></span><button id="friendAcceptBtn" type="button">Terima &amp; berteman</button></div>
   <div id="msgs"></div>
   <div id="replyBar"><span>↩️</span><span class="rt" id="replyText"></span><button id="replyCancel" type="button" aria-label="Batal balas">✕</button></div>
+  <div id="emojiRow"></div>
   <form class="composer" id="composer">
+    <button class="emojibtn" id="emojiBtn" type="button" aria-label="Emoji">😊</button>
     <input id="msgInput" placeholder="Ketik pesan…" autocomplete="off" maxlength="1000">
     <div id="recBar"><span id="recDot"></span><span id="recTime">0:00</span><div id="recWave"></div>
       <button class="recact" id="recCancel" type="button" aria-label="Batal rekam">🗑</button>
       <button class="recact" id="recSend" type="button" aria-label="Kirim pesan suara">➤</button></div>
     <button class="attachbtn" id="attachBtn" type="button" aria-label="Lampirkan gambar" title="Kirim gambar">📎</button>
+    <button class="cambtn" id="camBtn" type="button" aria-label="Kamera" title="Foto dari kamera">📷</button>
     <input type="file" id="imgInput" accept="image/*" style="display:none">
     <input type="file" id="imgCamInput" accept="image/*" capture="environment" style="display:none">
     <button class="micbtn" id="micBtn" type="button" aria-label="Rekam pesan suara">🎤</button>
@@ -1446,14 +1522,15 @@ input:focus,textarea:focus,select:focus{border-color:#00a6ff;
 
 <!-- ================= LAYAR PANGGILAN (v1.8) ================= -->
 <section id="callscreen" aria-label="Panggilan">
-  <video id="callRemote" autoplay playsinline></video>
+  <video id="callRemote" autoplay playsinline disablepictureinpicture></video>
   <video id="callLocal" autoplay playsinline muted></video>
   <div id="callInfo">
     <div id="callAva">?</div>
     <div id="callName">—</div>
-    <div id="callStat">Menghubungkan…</div>
+    <div id="callStat">Menghubungkan…</div><div id="callEnc">🔒 Terenkripsi end-to-end</div>
     <div id="callDiag"></div>
   </div>
+  <button id="callTap" type="button">🔊 Ketuk untuk menampilkan suara &amp; gambar</button>
   <div id="callBtns"></div>
 </section>
 
@@ -4302,7 +4379,7 @@ function rtcConfig(policy){
     {urls:"stun:stun.cloudflare.com:3478"},
     {urls:"stun:global.stun.twilio.com:3478"}];
   function finish(servers){
-    var cfg={iceServers:servers,iceCandidatePoolSize:4};
+    var cfg={iceServers:servers,iceCandidatePoolSize:8};
     if(policy==="relay")cfg.iceTransportPolicy="relay";
     _rtcCfgCache[policy]=cfg;return cfg;
   }
@@ -4320,7 +4397,9 @@ function rtcConfig(policy){
       {urls:"turns:staticauth.openrelay.metered.ca:443?transport=tcp",username:exp,credential:cred},
       {urls:"turn:freeturn.net:3478",username:"free",credential:"free"},
       {urls:"turn:freeturn.net:3478?transport=tcp",username:"free",credential:"free"},
-      {urls:"turns:freeturn.net:5349?transport=tcp",username:"free",credential:"free"}
+      {urls:"turns:freeturn.net:5349?transport=tcp",username:"free",credential:"free"},
+      {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
+      {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
     ]));
   }).catch(function(){return finish(base)});
 }
@@ -4331,6 +4410,8 @@ function showCallScreen(pub,stat){
   $("callAva").setAttribute("style",avaBg(p));
   $("callName").textContent=p.name;
   $("callStat").textContent=stat;
+  $("callRemote").classList.remove("on");$("callLocal").classList.remove("on");
+  $("callAva").style.display="";$("callTap").classList.remove("on");
   $("callscreen").classList.add("on");
   callDiag();
 }
@@ -4356,14 +4437,19 @@ function callBtnsHtml(state){
     return '<span class="calllbl"><button class="callbtn end" id="callReject" type="button">📞</button>Tolak</span>'+
            '<span class="calllbl"><button class="callbtn accept" id="callAccept" type="button">📞</button>Terima</span>';
   }
+  if(state==="perm"){
+    return '<span class="calllbl"><button class="callbtn accept" id="callRetryPerm" type="button">↻</button>Coba lagi</span>'+
+           '<span class="calllbl"><button class="callbtn end" id="callClosePerm" type="button">✕</button>Tutup</span>';
+  }
   if(state==="failed"){
     return '<span class="calllbl"><button class="callbtn end" id="callCloseDiag" type="button">✕</button>Tutup</span>';
   }
   var c=_call||{};
-  return '<span class="calllbl"><button class="callbtn'+(c.muted?" off":"")+'" id="callMute" type="button">'+(c.muted?"🔇":"🎤")+'</button>'+(c.muted?"Bisu":"Mikrofon")+'</span>'+
-    (c.video?'<span class="calllbl"><button class="callbtn'+(c.camOff?" off":"")+'" id="callCam" type="button">'+(c.camOff?"🚫":"📹")+'</button>Kamera</span>'+
-    '<span class="calllbl"><button class="callbtn" id="callFlip" type="button">🔄</button>Ganti kamera</span>':"")+
-    '<span class="calllbl"><button class="callbtn'+(c.speaker?"":" off")+'" id="callSpeaker" type="button">🔊</button>Speaker</span>'+
+  return '<span class="calllbl"><button class="callbtn'+(c.speaker?"":" off")+'" id="callSpeaker" type="button">🔊</button>Speaker</span>'+
+    '<span class="calllbl"><button class="callbtn'+(c.video&&c.camOff?" off":"")+'" id="callCam" type="button">📹</button>Video</span>'+
+    '<span class="calllbl"><button class="callbtn'+(c.muted?" off":"")+'" id="callMute" type="button">'+(c.muted?"🔇":"🎤")+'</button>Senyapkan</span>'+
+    (c.video?'<span class="calllbl"><button class="callbtn" id="callFlip" type="button">🔄</button>Ganti kamera</span>'
+      :'<span class="calllbl"><button class="callbtn" id="callMore" type="button">⋯</button>Lainnya</span>')+
     '<span class="calllbl"><button class="callbtn end" id="callEnd" type="button">📞</button>Akhiri</span>';
 }
 function bindCallBtns(){
@@ -4372,17 +4458,28 @@ function bindCallBtns(){
   on("callAccept",function(){acceptCall()});
   on("callEnd",function(){endCall(true)});
   on("callCloseDiag",function(){cleanupCall()});
+  on("callRetryPerm",function(){retryPermCall()});
+  on("callClosePerm",function(){
+    if(_call&&_call.dir==="in"&&!_call.stream)
+      sendPayloadDm(_call.pub,{t:"call",callId:_call.id,act:"reject",why:"izin",
+        ver:window.TD_VERSION,ts:Date.now()}).catch(function(){});
+    cleanupCall();
+  });
   on("callMute",function(){
     if(!_call||!_call.stream)return;
     _call.muted=!_call.muted;
     _call.stream.getAudioTracks().forEach(function(t){t.enabled=!_call.muted});
     $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
   });
+  on("callMore",function(){
+    var d=$("callDiag");d.style.display=d.style.display==="none"?"":"none";callDiag();
+  });
   on("callCam",function(){
     if(!_call||!_call.stream)return;
+    if(!_call.video){upgradeToVideo();return}
     _call.camOff=!_call.camOff;
     _call.stream.getVideoTracks().forEach(function(t){t.enabled=!_call.camOff});
-    $("callLocal").style.display=_call.camOff?"none":"";
+    $("callLocal").classList.toggle("on",!_call.camOff&&_call.stream.getVideoTracks().length>0);
     $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
   });
   on("callFlip",function(){
@@ -4408,6 +4505,27 @@ function bindCallBtns(){
     $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
   });
 }
+function upgradeToVideo(){
+  if(!_call||_call.video)return;
+  if(_call.dir==="out"&&!vcGateOk(true))return;
+  var id=_call.id;
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false})
+  .then(function(ns){
+    if(!_call||_call.id!==id){ns.getTracks().forEach(function(t){t.stop()});return}
+    var track=ns.getVideoTracks()[0];if(!track)return;
+    _call.video=true;_call.camOff=false;_call.stream.addTrack(track);
+    showLocalPreview(_call.stream,true);
+    $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
+    if(_call.dir==="out"){
+      toast("Video menyala 📹");
+      callerAttempt((_call.attempt||1)+1);
+      if(_call.connectedAt)startVcBilling();
+    }else{
+      sendPayloadDm(_call.pub,{t:"call",callId:id,act:"upgrade",ver:window.TD_VERSION,ts:Date.now()}).catch(function(){});
+      toast("Meminta video ke lawan…");
+    }
+  }).catch(function(){toast("Kamera tidak diizinkan — panggilan lanjut suara saja.")});
+}
 function ringStart(){
   ringStop();
   var beep=function(){
@@ -4431,9 +4549,56 @@ function ringStart(){
 function ringStop(){if(_ringTimer){clearInterval(_ringTimer);_ringTimer=null}
   try{if(navigator.vibrate)navigator.vibrate(0)}catch(e){}}
 function getCallMedia(video){
+  var audio={echoCancellation:true,noiseSuppression:true,autoGainControl:true};
+  if(!video)return navigator.mediaDevices.getUserMedia({audio:audio,video:false});
   return navigator.mediaDevices.getUserMedia({
-    audio:{echoCancellation:true,noiseSuppression:true},
-    video:video?{facingMode:"user",width:{ideal:640},height:{ideal:480}}:false});
+    audio:audio,
+    video:{facingMode:"user",width:{ideal:640},height:{ideal:480}}
+  }).catch(function(err){
+    /* kamera ditolak/tidak ada: JANGAN gagal total, suara tetap jalan */
+    return navigator.mediaDevices.getUserMedia({audio:audio,video:false}).then(function(stream){
+      if(_call){_call.camOff=true;_call.camDenied=true}
+      toast("Kamera tidak diizinkan — panggilan lanjut suara saja. Izinkan kamera untuk video.");
+      return stream;
+    });
+  });
+}
+function permFailed(video,err){
+  var why=(err&&err.name)||"tidak diketahui";
+  ringStop();
+  $("callStat").textContent="Mikrofon tidak bisa dibuka ("+why+").";
+  callDiag("Izin mikrofon"+(video?" & kamera":"")+" belum diberikan. Langkahnya:\n"+
+    "1) Buka Pengaturan HP > Aplikasi > TemanDekat62 > Izin\n"+
+    "2) Mikrofon: Izinkan"+(video?" • Kamera: Izinkan":"")+"\n"+
+    "3) Kembali ke sini lalu ketuk Coba lagi.\n"+
+    "Coin tidak terpotong untuk panggilan yang gagal izin.");
+  $("callBtns").innerHTML=callBtnsHtml("perm");bindCallBtns();
+}
+function retryPermCall(){
+  if(!_call)return;
+  var pub=_call.pub,video=_call.video,id=_call.id,dir=_call.dir,offer=_call.offer;
+  $("callStat").textContent="Meminta izin mikrofon"+(video?" & kamera":"")+"…";
+  $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
+  getCallMedia(video).then(function(stream){
+    if(!_call||_call.id!==id){stream.getTracks().forEach(function(t){t.stop()});return}
+    _call.stream=stream;_call.accepted=true;
+    showLocalPreview(stream,video);
+    try{if(window.TDAndroid&&TDAndroid.setSpeaker)TDAndroid.setSpeaker(true)}catch(e){}
+    armCallFailTimer(90000);
+    if(dir==="in")return receiverAnswer(offer);
+    return callerAttempt(1);
+  }).catch(function(err){if(_call&&_call.id===id)permFailed(video,err)});
+}
+function showLocalPreview(stream,video){
+  var lv=$("callLocal");lv.srcObject=stream;
+  lv.muted=true;lv.setAttribute("playsinline","");
+  lv.classList.toggle("on",!!video&&stream.getVideoTracks().length>0);
+  if(lv.play)lv.play().catch(function(){});
+}
+function playRemote(){
+  var rv=$("callRemote");rv.muted=false;rv.volume=1;
+  var pr=rv.play&&rv.play();
+  if(pr&&pr.catch)pr.catch(function(){$("callTap").classList.add("on")});
 }
 function setupPeer(pub,policy){
   return rtcConfig(policy).then(function(cfg){return setupPeerWith(pub,cfg)});
@@ -4458,9 +4623,15 @@ function setupPeerWith(pub,cfg){
   };
   pc.ontrack=function(ev){
     var rv=$("callRemote");
-    if(ev.streams&&ev.streams[0])rv.srcObject=ev.streams[0];
-    rv.play&&rv.play().catch(function(){});
-    if(_call&&_call.video)$("callAva").style.display="none";
+    if(!_call.remoteStream)_call.remoteStream=new MediaStream();
+    if(ev.track&&!_call.remoteStream.getTracks().some(function(t){return t.id===ev.track.id}))
+      _call.remoteStream.addTrack(ev.track);
+    if(rv.srcObject!==_call.remoteStream)rv.srcObject=_call.remoteStream;
+    rv.muted=false;rv.volume=1;
+    if(ev.track&&ev.track.kind==="video"){
+      rv.classList.add("on");$("callAva").style.display="none";
+    }
+    playRemote();
   };
   pc.onconnectionstatechange=function(){
     if(!_call||_call.pc!==pc)return;
@@ -4476,7 +4647,7 @@ function setupPeerWith(pub,cfg){
             t+=isOwner()?" • ∞ pemilik":" • sisa "+getCoins()+"¢";
           $("callStat").textContent=t;
         },500);
-        startVcBilling();
+        startVcBilling();playRemote();
         $("callStat").textContent="Terhubung • 0:00";
       }else $("callStat").textContent="Terhubung • "+fmtDur((Date.now()-_call.connectedAt)/1000);
       callDiag();
@@ -4498,10 +4669,16 @@ function setupPeerWith(pub,cfg){
 function waitGather(pc){
   return new Promise(function(resolve){
     if(pc.iceGatheringState==="complete")return resolve();
-    var done=false;
-    var to=setTimeout(function(){if(!done){done=true;resolve()}},6000);
+    var done=false,t0=Date.now();
+    function fin(){if(!done){done=true;clearInterval(iv);clearTimeout(to);resolve()}}
+    var to=setTimeout(fin,7000);
+    var iv=setInterval(function(){
+      if(pc.iceGatheringState==="complete")return fin();
+      /* relay sudah dapat + kandidat lain cukup terkumpul: jangan tunggu penuh */
+      if(_call&&_call.cand&&_call.cand.relay&&Date.now()-t0>2500)fin();
+    },250);
     pc.addEventListener("icegatheringstatechange",function(){
-      if(pc.iceGatheringState==="complete"&&!done){done=true;clearTimeout(to);resolve()}
+      if(pc.iceGatheringState==="complete")fin();
     });
   });
 }
@@ -4558,6 +4735,8 @@ function callFailed(msg,diag){
     if(_call.pc)try{_call.pc.close()}catch(e){}
     _call.pc=null;_call.stream=null;
   }
+  $("callRemote").classList.remove("on");$("callLocal").classList.remove("on");
+  $("callTap").classList.remove("on");$("callAva").style.display="";
   /* layar tetap tampil dengan alasan jujur, tidak mati diam-diam */
   $("callStat").textContent=msg;
   callDiag(diag||"Screenshot layar ini dan kirim ke admin bila terus gagal.");
@@ -4567,7 +4746,7 @@ function callFailed(msg,diag){
   if(dead){/* pertahankan diagnosis di layar; _call dikosongkan agar bisa menelepon lagi */}
 }
 function cleanupCall(){
-  ringStop();
+  ringStop();hideCallBanner();
   if(_call){
     clearTimeout(_call.failTimer);clearTimeout(_call.discTimer);
     clearTimeout(_call.attemptTimer);clearInterval(_call.durTimer);clearVcTimers(_call);
@@ -4576,7 +4755,8 @@ function cleanupCall(){
   }
   _call=null;
   $("callRemote").srcObject=null;$("callLocal").srcObject=null;
-  $("callLocal").style.display="";$("callAva").style.display="";
+  $("callRemote").classList.remove("on");$("callLocal").classList.remove("on");
+  $("callTap").classList.remove("on");$("callAva").style.display="";
   $("callscreen").classList.remove("on");
 }
 function checkVersionThen(cb){
@@ -4671,18 +4851,17 @@ function startCallNow(pub,video){
   _call={id:id,pub:pub,video:!!video,dir:"out",muted:false,camOff:false,speaker:true,
     facing:"user",pendingIce:[],attempt:0,cand:{},iceState:"-",peerVer:""};
   showCallScreen(pub,video?"Video call • 20¢/menit • memanggil…":"Panggilan suara • gratis • memanggil…");
+  callLog(pub,"keluar",video);
   $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
   getCallMedia(video).then(function(stream){
     if(!_call||_call.id!==id){stream.getTracks().forEach(function(t){t.stop()});return}
     _call.stream=stream;
-    $("callLocal").srcObject=stream;
-    $("callLocal").style.display=video?"":"none";
+    showLocalPreview(stream,video);
+    try{if(window.TDAndroid&&TDAndroid.setSpeaker)TDAndroid.setSpeaker(true)}catch(e){}
     armCallFailTimer(90000);
     return callerAttempt(1);
   }).catch(function(err){
-    var why=(err&&err.name)||"tidak diketahui";
-    callFailed("Mikrofon/kamera tidak bisa dibuka ("+why+").",
-      "Aktifkan izin "+(video?"kamera & mikrofon":"mikrofon")+" untuk TemanDekat62 di pengaturan HP, lalu coba lagi.");
+    if(_call&&_call.id===id)permFailed(video,err);
   });
 }
 function callerAttempt(n){
@@ -4715,6 +4894,16 @@ function callerAttempt(n){
 }
 function receiverAnswer(payload){
   if(!_call||_call.dir!=="in"||!_call.stream)return Promise.resolve();
+  if(payload.video&&!_call.stream.getVideoTracks().length&&!_call.camTried){
+    _call.video=true;_call.camTried=true;
+    return navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false})
+      .then(function(ns){var t=ns.getVideoTracks()[0];if(t)_call.stream.addTrack(t);
+        showLocalPreview(_call.stream,true);
+        $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
+        return receiverAnswer(payload);})
+      .catch(function(){return receiverAnswer(payload)});
+  }
+  if(payload.video)_call.video=true;
   var id=_call.id,pub=_call.pub;
   if(_call.pc)try{_call.pc.close()}catch(e){}
   _call.attempt=payload.attempt||1;
@@ -4747,6 +4936,65 @@ function receiverAnswer(payload){
       "Screenshot layar ini dan kirim ke admin.");
   });
 }
+function callLog(pub,kind,video){
+  var jam=new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+  var label={masuk:"Panggilan masuk",keluar:"Panggilan keluar",terjawab:"Panggilan terjawab",
+    ditolak:"Panggilan ditolak",tidak:"Panggilan tidak terjawab",berakhir:"Panggilan berakhir"}[kind]||kind;
+  var text=(video?"📹 ":"📞 ")+label+" • "+jam;
+  var msg={id:"call-"+(_call?_call.id:Date.now())+"-"+kind+"-"+Date.now(),from:me.pub,
+    type:"call",text:text,ts:Date.now()};
+  storeMsg(pub,msg);
+  if(curChat===pub)appendMsg(msg,true);
+  noteChat(pub,text);
+  try{
+    var hk=ck("callhist"),hist=[];
+    try{hist=JSON.parse(localStorage.getItem(hk)||"[]")}catch(e){}
+    if(kind==="masuk"||kind==="keluar"){
+      hist.unshift({pub:pub,dir:kind==="masuk"?"in":"out",video:!!video,ts:Date.now(),outcome:"berlangsung"});
+    }else{
+      for(var i=0;i<hist.length;i++){if(hist[i].pub===pub&&hist[i].outcome==="berlangsung"){
+        hist[i].outcome=kind;break}}
+    }
+    localStorage.setItem(hk,JSON.stringify(hist.slice(0,100)));
+  }catch(e){}
+}
+function renderCalls(){
+  var box=$("callList");if(!box||!me)return;
+  var hist=[];try{hist=JSON.parse(localStorage.getItem(ck("callhist"))||"[]")}catch(e){}
+  if(!hist.length){box.innerHTML='<div class="empty"><div class="big">📞</div><b>Belum ada panggilan</b><br>Riwayat telepon suara dan video call akan tampil di sini.</div>';return}
+  var groups=[];
+  hist.forEach(function(h){
+    var g=groups[groups.length-1];
+    if(g&&g.pub===h.pub&&g.dir===h.dir&&g.video===h.video&&g.outcome===h.outcome)g.n++;
+    else groups.push({pub:h.pub,dir:h.dir,video:h.video,ts:h.ts,outcome:h.outcome,n:1});
+  });
+  box.innerHTML=groups.map(function(g){
+    var p=people[g.pub],name=(p&&p.name)||(chats[g.pub]&&chats[g.pub].name)||"Teman";
+    var miss=g.outcome==="tidak"||g.outcome==="ditolak";
+    var d=new Date(g.ts),today=new Date();
+    var when=(d.toDateString()===today.toDateString()?"Hari ini":
+      d.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}))+
+      ", "+d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+    var arr=g.dir==="in"?"↙":"↗",cls=miss?"miss":g.dir;
+    var outLabel={terjawab:"terjawab",berakhir:"",ditolak:"ditolak",tidak:"tidak terjawab",berlangsung:""}[g.outcome]||"";
+    return '<div class="callrow"><div class="ava" style="'+avaBg(p||{name:name})+'">'+avaTxt(p||{name:name})+'</div>'+
+      '<div class="inf"><div class="nm'+(miss?" miss":"")+'">'+esc(name)+(g.n>1?" ("+g.n+")":"")+'</div>'+
+      '<div class="sub"><span class="arr '+cls+'">'+arr+'</span><span>'+when+(outLabel?" • "+outLabel:"")+'</span></div></div>'+
+      '<button class="act" type="button" data-call="'+esc(g.pub)+'" data-video="'+(g.video?"1":"")+'" aria-label="Telepon balik '+(g.video?"video":"suara")+'">'+(g.video?"📹":"📞")+'</button></div>';
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("[data-call]"),function(b){
+    b.onclick=function(){startCall(b.getAttribute("data-call"),b.getAttribute("data-video")==="1")};
+  });
+}
+function showCallBanner(pub,video){
+  var b=$("notifBanner");if(!b)return;
+  $("notifName").textContent=callNameOf(pub);
+  $("notifText").textContent=video?"📹 Video call masuk — ketuk untuk menjawab":"📞 Panggilan suara masuk — ketuk untuk menjawab";
+  var av=$("notifAva");av.textContent=initials(callNameOf(pub));
+  b.classList.add("on");clearTimeout(_notifTimer); /* tidak hilang sebelum dijawab/ditolak */
+  b.onclick=function(){b.classList.remove("on");$("callscreen").classList.add("on")};
+}
+function hideCallBanner(){var b=$("notifBanner");if(b)b.classList.remove("on")}
 function handleCallSignal(other,payload){
   if(!payload.callId)return;
   if(payload.act==="offer"){
@@ -4773,12 +5021,21 @@ function handleCallSignal(other,payload){
       attempt:payload.attempt||1,cand:{},iceState:"-",peerVer:payload.ver||"lama"};
     showCallScreen(other,(payload.video?"📹 Video call masuk • gratis untukmu":"📞 Panggilan suara masuk • gratis"));
     $("callBtns").innerHTML=callBtnsHtml("incoming");bindCallBtns();
+    callLog(other,"masuk",!!payload.video);
     ringStart();
     try{
       if(window.TDAndroid&&TDAndroid.notifyCall)TDAndroid.notifyCall(callNameOf(other),
         payload.video?"Video call masuk":"Panggilan suara masuk",other);
-      else notifyMsg(other,payload.video?"📹 Video call masuk":"📞 Panggilan suara masuk");
+      else{
+        notifyMsg(other,payload.video?"📹 Video call masuk":"📞 Panggilan suara masuk");
+        try{if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){
+          var cn=new Notification(callNameOf(other),{body:payload.video?"📹 Video call masuk":"📞 Panggilan suara masuk",
+            tag:"td62-call-"+other,requireInteraction:true});
+          cn.onclick=function(){window.focus();cn.close()};
+        }}catch(e){}
+      }
     }catch(e){}
+    showCallBanner(other,!!payload.video);
     armCallFailTimer(90000);
     return;
   }
@@ -4800,19 +5057,25 @@ function handleCallSignal(other,payload){
       callDiag("Jawaban lawan gagal dipasang: "+((err&&err.name)||err));
       onCallPathFailed(pc);
     });
+  }else if(payload.act==="upgrade"){
+    if(_call.dir==="out"&&!_call.video)upgradeToVideo();
+    else if(_call.dir==="out"&&_call.video)callerAttempt((_call.attempt||1)+1);
   }else if(payload.act==="ice"&&payload.candidate){
     if(_call.pc&&_call.pc.remoteDescription&&(payload.attempt||1)===(_call.attempt||1))
       _call.pc.addIceCandidate(new RTCIceCandidate(payload.candidate)).catch(function(){});
     else _call.pendingIce.push({attempt:payload.attempt||1,candidate:payload.candidate});
   }else if(payload.act==="reject"||payload.act==="busy"){
-    var pub=_call.pub;
+    var pub=_call.pub;hideCallBanner();
+    callLog(pub,payload.why==="izin"?"tidak":"ditolak",_call.video);
     callFailed(payload.act==="busy"?"Temanmu sedang dalam panggilan lain.":
       "Panggilan ditolak"+(payload.why?" ("+payload.why+")":"")+".",
       payload.why==="izin"?"HP lawan menolak izin mikrofon/kamera. Minta ia mengaktifkan izin TemanDekat62.":
       "Lawan menekan Tolak atau izinnya bermasalah.");
     noteChat(pub,"📞 Panggilan "+(payload.act==="busy"?"sibuk":"ditolak"));
   }else if(payload.act==="bye"){
-    var pub2=_call.pub,was=_call.connectedAt;
+    var pub2=_call.pub,was=_call.connectedAt,vid2=_call.video,dir2=_call.dir;
+    hideCallBanner();
+    callLog(pub2,was?"berakhir":(dir2==="in"?"tidak":"berakhir"),vid2);
     cleanupCall();
     toast(payload.why==="coin"?"Video call berakhir: coin penelepon habis":
       (was?"Panggilan berakhir":"Panggilan dibatalkan"));
@@ -4822,28 +5085,27 @@ function handleCallSignal(other,payload){
 function acceptCall(){
   if(!_call||_call.dir!=="in")return;
   var pub=_call.pub,video=_call.video,id=_call.id,offer=_call.offer;
-  ringStop();
+  ringStop();hideCallBanner();
   _call.accepted=true;
+  callLog(pub,"terjawab",video);
   $("callStat").textContent="Menghubungkan…";
   $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
   getCallMedia(video).then(function(stream){
     if(!_call||_call.id!==id){stream.getTracks().forEach(function(t){t.stop()});return}
     _call.stream=stream;
-    $("callLocal").srcObject=stream;
-    $("callLocal").style.display=video?"":"none";
+    showLocalPreview(stream,video);
+    try{if(window.TDAndroid&&TDAndroid.setSpeaker)TDAndroid.setSpeaker(true)}catch(e){}
     armCallFailTimer(90000);
     return receiverAnswer(offer);
   }).catch(function(err){
-    var why=(err&&err.name)||"tidak diketahui";
-    sendPayloadDm(pub,{t:"call",callId:id,act:"reject",why:"izin",
-      ver:window.TD_VERSION,ts:Date.now()}).catch(function(){});
-    callFailed("Mikrofon/kamera tidak bisa dibuka ("+why+").",
-      "Aktifkan izin "+(video?"kamera & mikrofon":"mikrofon")+" untuk TemanDekat62 di pengaturan HP, lalu minta ditelepon lagi.");
+    /* belum menolak: beri kesempatan izinkan lalu Coba lagi, penelepon tetap menunggu */
+    if(_call&&_call.id===id){_call.accepted=false;permFailed(video,err)}
   });
 }
 function rejectCall(){
   if(!_call)return;
   var pub=_call.pub,id=_call.id;
+  hideCallBanner();callLog(pub,"ditolak",_call.video);
   sendPayloadDm(pub,{t:"call",callId:id,act:"reject",ver:window.TD_VERSION,ts:Date.now()}).catch(function(){});
   cleanupCall();
   noteChat(pub,"📞 Panggilan ditolak");
@@ -4851,10 +5113,19 @@ function rejectCall(){
 function endCall(notifyPeer){
   if(!_call)return;
   var pub=_call.pub,id=_call.id,was=_call.connectedAt;
+  hideCallBanner();callLog(pub,was?"berakhir":"tidak",_call.video);
   if(notifyPeer)sendPayloadDm(pub,{t:"call",callId:id,act:"bye",ver:window.TD_VERSION,ts:Date.now()}).catch(function(){});
   cleanupCall();
   noteChat(pub,was?"📞 Panggilan berakhir":"📞 Panggilan dibatalkan");
 }
+$("callTap").onclick=function(){playRemote();$("callTap").classList.remove("on")};
+$("callRemote").addEventListener("playing",function(){$("callTap").classList.remove("on")});
+$("emojiRow").innerHTML=["😀","😂","🥰","😍","😘","😎","🤗","😴","😢","😡","👍","🙏","❤️","🔥","🎉","🌹"].map(function(e){
+  return '<button type="button">'+e+'</button>'}).join("");
+Array.prototype.forEach.call($("emojiRow").querySelectorAll("button"),function(b){
+  b.onclick=function(){$("msgInput").value+=b.textContent;$("msgInput").focus()}});
+$("emojiBtn").onclick=function(){$("emojiRow").classList.toggle("on")};
+$("camBtn").onclick=function(){$("imgCamInput").click()};
 $("chatCallVideo").onclick=function(){if(curChat)startCall(curChat,true)};
 $("chatCallVoice").onclick=function(){if(curChat)startCall(curChat,false)};
 
@@ -6106,7 +6377,7 @@ function openChat(pub){
   listenDm(pub);
   renderChatHead();
   var box=$("msgs");
-  box.innerHTML='<div class="sysmsg">🔒 Pesan terenkripsi</div>';
+  box.innerHTML='<div class="sysmsg">🔒 Pesan terenkripsi</div>';box.removeAttribute("data-lastday");
   loadMsgs(pub).forEach(function(m){appendMsg(m,false)});
   box.scrollTop=box.scrollHeight;
   $("chatscreen").classList.add("on");
@@ -6122,12 +6393,25 @@ function renderChatHead(){
 }
 function appendMsg(m,scroll){
   var box=$("msgs");
+  if(m.ts){
+    var dk=new Date(m.ts).toDateString();
+    if(box.getAttribute("data-lastday")!==dk){
+      box.setAttribute("data-lastday",dk);
+      var today=new Date(),yest=new Date(Date.now()-864e5);
+      var lbl=dk===today.toDateString()?"Hari ini":dk===yest.toDateString()?"Kemarin":
+        new Date(m.ts).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+      var sep=document.createElement("div");sep.className="datesep";sep.textContent=lbl;
+      box.appendChild(sep);
+    }
+  }
   if(m.text==="🔒 pesan terenkripsi")return; /* v1.8.6 */
   if(m.id&&box.querySelector('[data-mid="'+m.id+'"]'))return;
   var d=document.createElement("div");
   d.className="bub "+(m.from===me.pub?"me":"them")+(m.type==="vn"?" vn":"");
   d.setAttribute("data-mid",m.id);
-  if(m.deleted){
+  if(m.type==="call"){
+    d.className="sysmsg";d.textContent=m.text;
+  }else if(m.deleted){
     d.className+=" deleted";
     d.innerHTML='🚫 Pesan ini telah dihapus<span class="tm">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+tickHtml(m)+'</span>';
   }else if(m.type==="vn"){
@@ -6840,6 +7124,7 @@ Array.prototype.forEach.call(document.querySelectorAll("nav.bottom button"),func
     if(b.getAttribute("data-view")==="scroll")enterScroll();
     if(b.getAttribute("data-view")==="chats")renderChats();
     if(b.getAttribute("data-view")==="status"){enableStatusWatch();fetchStatusesNostr(true);renderStatus(true)}
+    if(b.getAttribute("data-view")==="calls")renderCalls();
     if(b.getAttribute("data-view")==="profile"){renderCoins();renderTx();renderBlocked();enableStats()}
   };
 });
