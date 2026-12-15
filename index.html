@@ -12,7 +12,7 @@
 /* Pemeriksa versi v1.6: cegah cache browser/WebView menahan versi lama.
    Ambil version.txt tanpa cache; bila server lebih baru, muat ulang SEKALI
    dengan parameter versi. sessionStorage mencegah loop muat ulang. */
-window.TD_VERSION="v1.9.4";
+window.TD_VERSION="v1.9.5";
 (function(){try{
   if(location.protocol==="file:")return;
   var cur="1.8.5";
@@ -757,6 +757,8 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
 #callName{font-size:26px;font-weight:900}
 #callStat{font-size:15px;opacity:.92;margin-top:5px}
 #callDiag{font-size:12.5px;line-height:1.55;opacity:.95;margin:12px auto 0;max-width:340px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 12px;white-space:pre-line;text-align:center}
+.callbigbtn{display:block;width:min(92vw,360px);margin:0 auto 10px;padding:16px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#00c853,#00e676);color:#fff;font-size:17px;font-weight:800;box-shadow:0 10px 28px rgba(0,200,83,.45);cursor:pointer}
+.callbigbtn.settings{background:linear-gradient(135deg,#ff9100,#ff6d00);box-shadow:0 10px 28px rgba(255,145,0,.45)}
 #callBtns{position:relative;z-index:2;margin-top:auto;display:flex;justify-content:center;gap:16px;padding:20px 14px calc(30px + env(safe-area-inset-bottom));flex-wrap:wrap}
 .callbtn{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
 .callbtn.off{background:#fff;color:#B91C1C}
@@ -1540,7 +1542,7 @@ header.top .ttl small{display:block;width:0;min-width:100%;white-space:nowrap;ov
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.9.4</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.9.5</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -1657,6 +1659,13 @@ header.top .ttl small{display:block;width:0;min-width:100%;white-space:nowrap;ov
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aktifkan supaya setiap chat masuk memunculkan pemberitahuan, bunyi, dan getar, walau aplikasi sedang di latar.</p>
         <button class="btn" id="notifBtn" type="button">Aktifkan notifikasi pesan</button>
         <p class="note" id="notifStat"></p>
+      </div>
+      <div class="panel" id="permPanel">
+        <h3>🎤📹 Izin mikrofon, kamera &amp; notifikasi</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Izin ini diminta <b>otomatis</b> oleh aplikasi. Kamu cukup ketuk <b>Izinkan</b> pada jendela Android yang muncul — tidak perlu masuk Pengaturan HP.</p>
+        <p class="note" id="permStat">Memeriksa izin…</p>
+        <button class="btn" id="permBtn" type="button">🎤📹 Izinkan mikrofon &amp; kamera</button>
+        <p class="note" id="appVerStat"></p>
       </div>
       <div class="panel" id="transferPanel">
         <h3>📲 Pindah akun ke aplikasi</h3>
@@ -4914,10 +4923,127 @@ function rtcConfig(policy){
       {urls:"turn:freeturn.net:3478?transport=tcp",username:"free",credential:"free"},
       {urls:"turns:freeturn.net:5349?transport=tcp",username:"free",credential:"free"},
       {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
-      {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
+      {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"},
+      {urls:"turn:numb.viagenie.ca:3478",username:"webrtc@live.com",credential:"muazkh"},
+      {urls:"turn:numb.viagenie.ca:3478?transport=tcp",username:"webrtc@live.com",credential:"muazkh"},
+      {urls:"turn:turn.anyfirewall.com:443?transport=tcp",username:"webrtc",credential:"webrtc"}
     ]));
   }).catch(function(){return finish(base)});
 }
+
+/* ===== v1.9.5: izin OTOMATIS (perintah Heri: pengguna tidak disuruh
+   masuk Pengaturan manual). APK meminta izin runtime sendiri saat
+   aplikasi dibuka dan saat panggilan diterima; pengguna cukup ketuk
+   "Izinkan" pada jendela Android, lalu panggilan lanjut sendiri.
+   Pengaturan manual hanya cadangan bila izin ditolak permanen
+   (Android memang tidak lagi menampilkan jendela izin). ===== */
+function apkVersion(){
+  try{if(window.TDAndroid&&TDAndroid.version)return String(TDAndroid.version())}catch(e){}
+  return "";
+}
+function permState(){
+  /* {mic,cam,notif,loc,micPermanent,camPermanent,apk} atau null di browser */
+  try{
+    if(window.TDAndroid&&TDAndroid.permissionState){
+      var o={},raw=String(TDAndroid.permissionState());
+      raw.split(",").forEach(function(kv){var p=kv.split("=");o[p[0]]=p[1]});
+      return {mic:o.mic==="1",cam:o.cam==="1",notif:o.notif==="1",loc:o.loc==="1",
+        micPermanent:o.micPermanent==="1",camPermanent:o.camPermanent==="1",
+        apk:apkVersion()};
+    }
+  }catch(e){}
+  return null;
+}
+var _permWaiters=[];
+window.TDOnMediaPermission=function(granted,state){
+  var ws=_permWaiters;_permWaiters=[];
+  ws.forEach(function(w){try{w(!!granted)}catch(e){}});
+  renderPermPanel();
+};
+/* Minta izin mikrofon+kamera SEKARANG (jendela Android muncul otomatis).
+   cb(true) bila mikrofon diizinkan. Di browser: langsung cb(true),
+   getUserMedia sendiri yang memunculkan jendela izin browser. */
+function requestMediaPermAuto(cb){
+  var st=permState();
+  if(!st){cb(true);return}
+  if(st.mic){cb(true);return}
+  if(st.micPermanent){cb(false);return}
+  _permWaiters.push(cb);
+  try{TDAndroid.requestMediaPermissions()}catch(e){
+    try{TDAndroid.requestMedia()}catch(e2){}
+  }
+  setTimeout(function(){
+    var i=_permWaiters.indexOf(cb);
+    if(i>=0){_permWaiters.splice(i,1);var s2=permState();cb(!!(s2&&s2.mic))}
+  },30000);
+}
+function renderPermPanel(){
+  var el=$("permStat"),btn=$("permBtn"),av=$("appVerStat");
+  if(!el)return;
+  var st=permState();
+  if(av)av.textContent=st?("Aplikasi Android versi "+(st.apk||"lama (sebelum 1.9.5)")+" • web "+window.TD_VERSION)
+    :("Dibuka lewat browser • web "+window.TD_VERSION);
+  if(!st){
+    el.textContent="Di browser, izin mikrofon/kamera diminta otomatis saat kamu menelepon atau mengangkat panggilan.";
+    if(btn)btn.textContent="🎤📹 Tes izin mikrofon & kamera";
+    return;
+  }
+  var yn=function(b){return b?"✅ aktif":"❌ belum"};
+  el.textContent="Mikrofon: "+yn(st.mic)+" • Kamera: "+yn(st.cam)+
+    " • Notifikasi: "+yn(st.notif)+" • Lokasi: "+yn(st.loc)+
+    (st.micPermanent?"\n⚠️ Mikrofon ditolak permanen di HP ini — Android tidak menampilkan jendela izin lagi, jadi tombol di bawah membuka Pengaturan aplikasi (satu-satunya jalan).":"");
+  el.style.whiteSpace="pre-line";
+  if(btn)btn.textContent=(st.mic&&st.cam&&st.notif)?"✅ Semua izin aktif":
+    (st.micPermanent?"⚙️ Buka Pengaturan aplikasi":"🎤📹 Izinkan mikrofon & kamera");
+}
+function permBtnClick(){
+  var st=permState();
+  if(st&&st.micPermanent){
+    try{TDAndroid.openAppSettings()}catch(e){}
+    toast("Aktifkan Mikrofon & Kamera, lalu kembali — aplikasi melanjutkan sendiri.");
+    return;
+  }
+  if(st){
+    requestMediaPermAuto(function(ok){
+      renderPermPanel();
+      toast(ok?"Izin mikrofon aktif ✅":"Izin belum diberikan — ketuk Izinkan pada jendela Android ya");
+    });
+    try{if(TDAndroid.requestNotif)TDAndroid.requestNotif()}catch(e){}
+    setTimeout(renderPermPanel,2000);
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true,video:true}).then(function(s){
+    s.getTracks().forEach(function(t){t.stop()});
+    toast("Izin mikrofon & kamera aktif ✅");renderPermPanel();
+  }).catch(function(){toast("Izin ditolak di browser ini.")});
+}
+/* Saat aplikasi dibuka (pengguna lama juga): minta izin otomatis sekali
+   per sesi bila belum ada dan Android masih boleh menampilkan jendela. */
+var _permAutoAsked=false;
+function autoRequestPermsOnOpen(){
+  if(_permAutoAsked)return;_permAutoAsked=true;
+  var st=permState();renderPermPanel();
+  if(!st)return;
+  if(st.mic&&st.cam&&st.notif)return;
+  if(st.micPermanent&&st.camPermanent)return; /* tidak bisa otomatis lagi */
+  setTimeout(function(){
+    try{TDAndroid.requestMediaPermissions()}catch(e){}
+    try{if(!st.notif&&TDAndroid.requestNotif)TDAndroid.requestNotif()}catch(e){}
+    setTimeout(renderPermPanel,2500);
+  },1200);
+}
+/* Kembali dari Pengaturan / aplikasi dibuka lagi: bila panggilan sedang
+   menunggu izin, lanjutkan sendiri tanpa ketuk apa pun. */
+window.TDOnResume=function(){
+  renderPermPanel();
+  if(_call&&_call.waitingPerm){
+    var st=permState();
+    if(!st||st.mic){_call.waitingPerm=false;retryPermCall()}
+  }
+};
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden)window.TDOnResume();
+});
 function callNameOf(pub){var p=people[pub];return (p&&p.name)||(chats[pub]&&chats[pub].name)||"Teman"}
 function showCallScreen(pub,stat){
   var p=people[pub]||{name:callNameOf(pub)};
@@ -4935,8 +5061,13 @@ function callDiag(extra){
   var c=_call||{};
   var jalur=c.policy==="relay"?"relay saja":"langsung+relay";
   var relay=c.cand&&c.cand.relay?"ada":"belum ada";
-  var lines=[window.TD_VERSION+" • percobaan "+(c.attempt||1)+"/3 • jalur "+jalur,
-    "kandidat relay: "+relay+" • ICE: "+(c.iceState||"-")+" • lawan: "+(c.peerVer||"belum tahu")];
+  var cand=c.cand||{};
+  var lines=[window.TD_VERSION+(apkVersion()?" • APK "+apkVersion():" • browser")+
+      " • percobaan "+(c.attempt||1)+"/3 • jalur "+jalur,
+    "kandidat relay: "+relay+" (host "+(cand.host||0)+", srflx "+(cand.srflx||0)+
+      ", relay "+(cand.relay||0)+") • ICE: "+(c.iceState||"-")+
+      " • lawan: "+(c.peerVer||"belum tahu")];
+  if(c.iceErr)lines.push("Tahap gagal: "+c.iceErr);
   if(c.video){
     if(c.dir==="in")lines.push("Video call masuk • gratis untuk penerima");
     else if(isOwner())lines.push("Video call • pemilik ∞, tidak terpotong coin");
@@ -4953,8 +5084,13 @@ function callBtnsHtml(state){
            '<span class="calllbl"><button class="callbtn accept" id="callAccept" type="button">📞</button>Terima</span>';
   }
   if(state==="perm"){
-    return '<span class="calllbl"><button class="callbtn accept" id="callRetryPerm" type="button">↻</button>Coba lagi</span>'+
-           '<span class="calllbl"><button class="callbtn end" id="callClosePerm" type="button">✕</button>Tutup</span>';
+    var st=permState(),permanent=!!(st&&st.micPermanent);
+    return '<div style="width:100%">'+
+      (permanent
+        ?'<button class="callbigbtn settings" id="callOpenSettings" type="button">⚙️ Buka Pengaturan aplikasi</button>'
+        :'<button class="callbigbtn" id="callRetryPerm" type="button">🎤📹 Izinkan mikrofon &amp; kamera</button>')+
+      '</div>'+
+      '<span class="calllbl"><button class="callbtn end" id="callClosePerm" type="button">✕</button>Tutup panggilan</span>';
   }
   if(state==="failed"){
     return '<span class="calllbl"><button class="callbtn end" id="callCloseDiag" type="button">✕</button>Tutup</span>';
@@ -4974,6 +5110,10 @@ function bindCallBtns(){
   on("callEnd",function(){endCall(true)});
   on("callCloseDiag",function(){cleanupCall()});
   on("callRetryPerm",function(){retryPermCall()});
+  on("callOpenSettings",function(){
+    try{TDAndroid.openAppSettings()}catch(e){}
+    toast("Aktifkan Mikrofon & Kamera, lalu kembali — panggilan lanjut sendiri.");
+  });
   on("callClosePerm",function(){
     if(_call&&_call.dir==="in"&&!_call.stream)
       sendPayloadDm(_call.pub,{t:"call",callId:_call.id,act:"reject",why:"izin",
@@ -5081,20 +5221,35 @@ function getCallMedia(video){
 function permFailed(video,err){
   var why=(err&&err.name)||"tidak diketahui";
   ringStop();
-  $("callStat").textContent="Mikrofon tidak bisa dibuka ("+why+").";
-  callDiag("Izin mikrofon"+(video?" & kamera":"")+" belum diberikan. Langkahnya:\n"+
-    "1) Buka Pengaturan HP > Aplikasi > TemanDekat62 > Izin\n"+
-    "2) Mikrofon: Izinkan"+(video?" • Kamera: Izinkan":"")+"\n"+
-    "3) Kembali ke sini lalu ketuk Coba lagi.\n"+
-    "Coin tidak terpotong untuk panggilan yang gagal izin.");
+  if(_call)_call.waitingPerm=true;
+  var st=permState();
+  $("callStat").textContent="Mikrofon belum diizinkan ("+why+").";
+  if(st&&st.micPermanent){
+    callDiag("Izin mikrofon ditolak permanen di HP ini, jadi Android tidak menampilkan jendela izin lagi.\n"+
+      "Ketuk tombol oranye di bawah, aktifkan Mikrofon"+(video?" & Kamera":"")+
+      ", lalu kembali — panggilan lanjut sendiri.\n"+
+      "Coin tidak terpotong untuk panggilan yang gagal izin.");
+  }else{
+    callDiag("Ketuk tombol hijau di bawah — jendela izin Android muncul otomatis, pilih Izinkan, panggilan langsung lanjut sendiri.\n"+
+      "Tidak perlu masuk Pengaturan HP. Coin tidak terpotong untuk panggilan yang gagal izin.");
+  }
   $("callBtns").innerHTML=callBtnsHtml("perm");bindCallBtns();
+  /* beri tahu penelepon supaya ia tahu lawan sedang mengizinkan */
+  if(_call&&_call.dir==="in")
+    sendPayloadDm(_call.pub,{t:"call",callId:_call.id,act:"permwait",
+      ver:window.TD_VERSION,ts:Date.now()}).catch(function(){});
 }
 function retryPermCall(){
   if(!_call)return;
   var pub=_call.pub,video=_call.video,id=_call.id,dir=_call.dir,offer=_call.offer;
-  $("callStat").textContent="Meminta izin mikrofon"+(video?" & kamera":"")+"…";
-  $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
-  getCallMedia(video).then(function(stream){
+  $("callStat").textContent="Meminta izin mikrofon"+(video?" & kamera":"")+" — ketuk Izinkan pada jendela yang muncul…";
+  requestMediaPermAuto(function(granted){
+    if(!_call||_call.id!==id)return;
+    if(!granted){permFailed(video,{name:"NotAllowedError"});return}
+    _call.waitingPerm=false;
+    $("callStat").textContent="Izin aktif ✅ Menghubungkan…";
+    $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
+    getCallMedia(video).then(function(stream){
     if(!_call||_call.id!==id){stream.getTracks().forEach(function(t){t.stop()});return}
     _call.stream=stream;_call.accepted=true;
     showLocalPreview(stream,video);
@@ -5102,7 +5257,8 @@ function retryPermCall(){
     armCallFailTimer(90000);
     if(dir==="in")return receiverAnswer(offer);
     return callerAttempt(1);
-  }).catch(function(err){if(_call&&_call.id===id)permFailed(video,err)});
+    }).catch(function(err){if(_call&&_call.id===id)permFailed(video,err)});
+  });
 }
 function showLocalPreview(stream,video){
   var lv=$("callLocal");lv.srcObject=stream;
@@ -5130,6 +5286,12 @@ function setupPeerWith(pub,cfg){
         sendPayloadDm(pub,{t:"call",callId:_call.id,act:"ice",attempt:_call.attempt,
           candidate:ev.candidate.toJSON?ev.candidate.toJSON():ev.candidate,ts:Date.now()}).catch(function(){});
     }
+  };
+  pc.onicecandidateerror=function(ev){
+    if(!_call||_call.pc!==pc)return;
+    if(ev&&ev.errorCode&&ev.errorCode!==701)return;
+    _call.iceErr="server relay/STUN tidak menjawab ("+((ev&&ev.url)||"")+")";
+    callDiag();
   };
   pc.oniceconnectionstatechange=function(){
     if(!_call||_call.pc!==pc)return;
@@ -5370,15 +5532,19 @@ function startCallNow(pub,video){
   showCallScreen(pub,video?"Video call • 20¢/menit • memanggil…":"Panggilan suara • gratis • memanggil…");
   callLog(pub,"keluar",video);
   $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
-  getCallMedia(video).then(function(stream){
+  requestMediaPermAuto(function(granted){
+    if(!_call||_call.id!==id)return;
+    if(!granted){permFailed(video,{name:"NotAllowedError"});return}
+    getCallMedia(video).then(function(stream){
     if(!_call||_call.id!==id){stream.getTracks().forEach(function(t){t.stop()});return}
     _call.stream=stream;
     showLocalPreview(stream,video);
     try{if(window.TDAndroid&&TDAndroid.setSpeaker)TDAndroid.setSpeaker(true)}catch(e){}
     armCallFailTimer(90000);
     return callerAttempt(1);
-  }).catch(function(err){
-    if(_call&&_call.id===id)permFailed(video,err);
+    }).catch(function(err){
+      if(_call&&_call.id===id)permFailed(video,err);
+    });
   });
 }
 function callerAttempt(n){
@@ -5596,6 +5762,10 @@ function handleCallSignal(other,payload){
     if(_call.pc&&_call.pc.remoteDescription&&(payload.attempt||1)===(_call.attempt||1))
       _call.pc.addIceCandidate(new RTCIceCandidate(payload.candidate)).catch(function(){});
     else _call.pendingIce.push({attempt:payload.attempt||1,candidate:payload.candidate});
+  }else if(payload.act==="permwait"){
+    $("callStat").textContent="Lawan sedang mengizinkan mikrofon…";
+    callDiag("HP lawan belum memberi izin mikrofon/kamera. Ia sedang mengizinkannya — panggilan lanjut sendiri begitu izin aktif.");
+    armCallFailTimer(120000);
   }else if(payload.act==="reject"||payload.act==="busy"){
     var pub=_call.pub;hideCallBanner();
     callLog(pub,payload.why==="izin"?"tidak":"ditolak",_call.video);
@@ -5622,16 +5792,24 @@ function acceptCall(){
   callLog(pub,"terjawab",video);
   $("callStat").textContent="Menghubungkan…";
   $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
-  getCallMedia(video).then(function(stream){
+  var _st0=permState();
+  if(_st0&&!_st0.mic) /* penelepon tahu lawan sedang mengizinkan */
+    sendPayloadDm(pub,{t:"call",callId:id,act:"permwait",
+      ver:window.TD_VERSION,ts:Date.now()}).catch(function(){});
+  requestMediaPermAuto(function(granted){
+    if(!_call||_call.id!==id)return;
+    if(!granted){_call.accepted=false;permFailed(video,{name:"NotAllowedError"});return}
+    getCallMedia(video).then(function(stream){
     if(!_call||_call.id!==id){stream.getTracks().forEach(function(t){t.stop()});return}
     _call.stream=stream;
     showLocalPreview(stream,video);
     try{if(window.TDAndroid&&TDAndroid.setSpeaker)TDAndroid.setSpeaker(true)}catch(e){}
     armCallFailTimer(90000);
     return receiverAnswer(offer);
-  }).catch(function(err){
-    /* belum menolak: beri kesempatan izinkan lalu Coba lagi, penelepon tetap menunggu */
-    if(_call&&_call.id===id){_call.accepted=false;permFailed(video,err)}
+    }).catch(function(err){
+      /* belum menolak: tombol Izinkan besar, penelepon tetap menunggu */
+      if(_call&&_call.id===id){_call.accepted=false;permFailed(video,err)}
+    });
   });
 }
 function rejectCall(){
@@ -6577,7 +6755,7 @@ function onLoggedIn(alias,freshProfile){
   try{localStorage.setItem("td62_session",JSON.stringify({alias:alias,pair:user._.sea}))}catch(e){}
   if(alias)localStorage.setItem("td62_last_alias",alias);
   $("auth").style.display="none";$("app").style.display="block";
-  setTimeout(promptNotifOnOpen,1500);
+  setTimeout(promptNotifOnOpen,1500);setTimeout(autoRequestPermsOnOpen,2600);
   initCoins();loadBlocked();loadStatusSeen();renderReferral();renderTx();groupsInit();
   setTimeout(processPendingGroup,1800);
   if(isOwner())$("ownerBadge").classList.remove("hidden");
@@ -6786,6 +6964,8 @@ $("bannerPhoneBtn").onclick=function(){
   savePhone(ph);toast("Nomor HP tersimpan 📱");
 };
 if($("notifBtn"))$("notifBtn").onclick=enableNotif;
+if($("permBtn"))$("permBtn").onclick=permBtnClick;
+renderPermPanel();
 if($("notifBarBtn"))$("notifBarBtn").onclick=enableNotif;
 $("logoutBtn").onclick=function(){
   visible=false;touchPresence();
