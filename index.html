@@ -54,7 +54,7 @@ label{font-size:13px;font-weight:700;color:var(--mut);display:block;margin:14px 
 .btn:active{transform:scale(.985)}
 .btn.ghost{background:#f6eaf3;color:#a21caf;box-shadow:none}
 .btn:disabled{opacity:.55}
-.err{background:#fef2f2;color:var(--bad);border:1px solid #fecaca;padding:10px 12px;border-radius:12px;font-size:14px;margin-top:14px;display:none}
+.fielderr{display:none;background:#fef2f2;color:var(--bad);border:1px solid #fecaca;padding:9px 11px;border-radius:12px;font-size:13.5px;margin-top:8px;line-height:1.45}.suggest{display:none;flex-wrap:wrap;gap:8px;margin-top:8px}.suggest button{border:1.5px solid #93c5fd;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer}.err{background:#fef2f2;color:var(--bad);border:1px solid #fecaca;padding:10px 12px;border-radius:12px;font-size:14px;margin-top:14px;display:none}
 .agecheck{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.45}
 .agecheck input{width:20px;height:20px;margin-top:1px;accent-color:#db2777}
 .transfercode{width:100%;min-height:92px;font-family:monospace;font-size:11px;line-height:1.45;word-break:break-all}.transferbox{margin-top:14px;border-top:1px solid #e5edf2;padding-top:14px}@media(prefers-color-scheme:dark){.transferbox{border-color:#1d3a52}}
@@ -1233,8 +1233,10 @@ select{width:100%;padding:12px;border:2px solid var(--line,#dbe7f3);border-radiu
       </div>
     </div>
     <form id="formReg" class="hidden">
-      <label>Username (tanpa spasi)</label>
-      <input id="rgUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="mis. sari_jakarta">
+      <label>Username (huruf, angka, titik, garis bawah)</label>
+      <input id="rgUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="mis. sari.jakarta">
+      <div class="fielderr" id="rgUserErr" role="alert"></div>
+      <div class="suggest" id="rgUserSuggest"></div>
       <label>Kata sandi (min. 6 huruf)</label>
       <input id="rgPass" name="password" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="buat kata sandi">
       <label>Negara / Country</label>
@@ -1271,7 +1273,7 @@ select{width:100%;padding:12px;border:2px solid var(--line,#dbe7f3);border-radiu
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.9.1</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.9.2</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -3333,9 +3335,9 @@ var I18N=[
 ["Masuk pakai kode pindah","Log in with transfer code"],
 ["Punya kode pindah dari web? Tempel kodenya di sini, lalu masukkan PIN 6 angka yang kamu buat saat membuat kode.","Have a transfer code from the web? Paste it here, then enter the 6-digit PIN you created with the code."],
 ["Kode pindah","Transfer code"],["PIN 6 angka","6-digit PIN"],
-["Username (tanpa spasi)","Username (no spaces)"],["Kata sandi (min. 6 huruf)","Password (min. 6 characters)"],
+["Username (huruf, angka, titik, garis bawah)","Username (letters, numbers, dots, underscores)"],["Kata sandi (min. 6 huruf)","Password (min. 6 characters)"],
 ["Kata sandi","Password"],["kata sandi","password"],["buat kata sandi","create a password"],
-["username kamu","your username"],["mis. sari_jakarta","e.g. sari_jakarta"],
+["username kamu","your username"],["mis. sari.jakarta","e.g. sari.jakarta"],
 ["Nomor HP (WhatsApp)","Mobile number (WhatsApp)"],
 ["Nomor HP jadi identitas kontakmu dan","Your mobile number is your contact identity and"],
 ["tidak ditampilkan","is not shown"],["ke pengguna lain. Belum terverifikasi SMS.","to other users. Not SMS-verified yet."],
@@ -3514,7 +3516,7 @@ function enableStats(){if(!isOwner())return;statsOn=true;enableStatusWatch();wat
 
 /* ---------- coin (local) ---------- */
 function ck(k){return "td62_"+k+"_"+myAlias()}
-function validAlias(a){return /^[a-z0-9_]{3,20}$/i.test(a||"")}
+function validAlias(a){return /^[a-z0-9_.]{3,20}$/i.test(a||"")}
 function myAlias(){var a=(me&&me.alias)||(myProfile&&myProfile.username)||"";return validAlias(a)?a.toLowerCase():""}
 function isOwner(){return myAlias()===OWNER}
 function getCoins(){if(isOwner())return Infinity;var v=localStorage.getItem(ck("coins"));return v===null?0:parseInt(v,10)||0}
@@ -5751,9 +5753,66 @@ function setMode(m){
 }
 $("tabLogin").onclick=function(){setMode("login")};
 $("rgPhone").addEventListener("input",function(){$("authErr").style.display="none"});
+$("rgUser").addEventListener("input",function(){userErrClear()});
 $("tabReg").onclick=function(){setMode("reg")};
 function authErr(m){var e=$("authErr");e.textContent=m;e.style.display="block"}
 function normAlias(v){return String(v||"").trim().toLowerCase()}
+/* v1.9.2: username longgar (huruf besar diterima, disimpan huruf kecil;
+   titik boleh), pesan masalah persis di bawah kolom, saran alternatif,
+   dan "sudah dipakai" hanya bila terbukti — jaringan lambat tidak memblokir. */
+function usernameProblem(raw){
+  var typed=String(raw||"").trim(),alias=typed.toLowerCase();
+  if(!typed)return{alias:"",msg:t("Isi username dulu, mis. sari.jakarta","Enter a username first, e.g. sari.jakarta")};
+  if(/\s/.test(typed))return{alias:alias,msg:t("Username tidak boleh ada spasi di tengah. Ganti spasi dengan titik atau garis bawah, mis. ","Usernames cannot contain spaces. Replace the space with a dot or underscore, e.g. ")+alias.replace(/\s+/g,".")};
+  var bad=typed.match(/[^a-zA-Z0-9_.]/g);
+  if(bad)return{alias:alias,msg:t("Karakter ","The character ")+"\""+bad[0]+"\""+t(" tidak boleh dipakai di username. Hanya huruf, angka, titik, dan garis bawah."," is not allowed in a username. Only letters, numbers, dots and underscores.")};
+  if(alias.length<3)return{alias:alias,msg:t("Username terlalu pendek, minimal 3 karakter.","Username is too short, at least 3 characters.")};
+  if(alias.length>20)return{alias:alias,msg:t("Username terlalu panjang, maksimal 20 karakter (punyamu "+alias.length+").","Username is too long, at most 20 characters (yours is "+alias.length+").")};
+  return{alias:alias,msg:""};
+}
+function usernameSuggestions(alias){
+  var base=String(alias||"").toLowerCase().replace(/[^a-z0-9_.]/g,"_").replace(/_+/g,"_").replace(/^[_.]+|[_.]+$/g,"");
+  if(base.length<3)base=(base+"teman").slice(0,12);
+  base=base.slice(0,16);
+  var out=[],seed=0;for(var i=0;i<base.length;i++)seed=(seed*31+base.charCodeAt(i))%997;
+  [seed%90+10,(seed*7)%900+100,(seed*13)%90+10].forEach(function(n){
+    var c=(base+n).slice(0,20);if(out.indexOf(c)<0)out.push(c);});
+  var c2=(base+"_62").slice(0,20);if(out.indexOf(c2)<0)out.push(c2);
+  return out.slice(0,3);
+}
+function userErr(msg,alias){
+  var e=$("rgUserErr"),sg=$("rgUserSuggest");
+  e.textContent=msg;e.style.display="block";
+  sg.innerHTML="";
+  if(alias){
+    var lab=document.createElement("span");
+    lab.textContent=t("Coba yang ini:","Try one of these:");
+    lab.style.cssText="font-size:13.5px;color:var(--mut);align-self:center";
+    sg.appendChild(lab);
+    usernameSuggestions(alias).forEach(function(c){
+      var b=document.createElement("button");b.type="button";b.textContent=c;
+      b.onclick=function(){$("rgUser").value=c;userErrClear();$("rgUser").focus()};
+      sg.appendChild(b);});
+    sg.style.display="flex";
+  }else sg.style.display="none";
+  try{$("rgUser").scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}
+}
+function userErrClear(){
+  var e=$("rgUserErr"),sg=$("rgUserSuggest");
+  if(e)e.style.display="none";if(sg){sg.style.display="none";sg.innerHTML=""}
+}
+/* terbukti terpakai hanya bila catatan akun alias itu benar-benar ada di relay.
+   Relay mati/lambat/tidak menjawab = belum bisa dicek = daftar tetap lanjut. */
+function aliasProvenTaken(alias){
+  return nostrQuery({kinds:[30078,1],"#d":["td62-acct-"+alias],limit:20},4000)
+  .then(function(events){
+    return (events||[]).some(function(ev){
+      try{var r=JSON.parse(ev.content);
+        return r&&r.kind==="acct"&&r.pub&&r.auth&&String(r.aliasExact||"").toLowerCase()===alias;
+      }catch(e){return false}});
+  }).catch(function(){return false});
+}
+
 function authRetry(alias,pass,cb,tries){
   tries=tries||0;
   user.auth(alias,pass,function(ack){
@@ -5973,13 +6032,13 @@ $("transferLoginBtn").onclick=function(){
 
 $("formReg").addEventListener("submit",function(ev){
   ev.preventDefault();
-  $("authErr").style.display="none";
-  var alias=normAlias($("rgUser").value),pass=$("rgPass").value;
+  $("authErr").style.display="none";userErrClear();
+  var up=usernameProblem($("rgUser").value),alias=up.alias,pass=$("rgPass").value;
   var name=$("rgName").value.trim(),age=parseInt($("rgAge").value,10),city=$("rgCity").value.trim(),bio=$("rgBio").value.trim();
   var genderEl=document.querySelector("input[name=rgGender]:checked"),gender=genderEl?genderEl.value:"";
   var phone=normPhone($("rgPhone").value,dialOf($("rgCountry").value));
-  if(!/^[a-z0-9_]{3,20}$/.test(alias))return authErr("Username 3–20 huruf kecil/angka/garis bawah, tanpa spasi.");
-  if(pass.length<6)return authErr("Kata sandi minimal 6 huruf.");
+  if(up.msg)return userErr(up.msg,alias.length>=3?alias:"");
+  if(pass.length<6)return authErr(t("Kata sandi minimal 6 karakter. Username-mu sudah benar, tambahkan kata sandinya.","Password must be at least 6 characters. Your username is fine, just lengthen the password."));
   if(!phone)return authErr(t("Nomor HP tidak valid. Pakai format internasional, mis. +62 81234567890 atau +1 4155550132.","Invalid mobile number. Use international format, e.g. +62 81234567890 or +1 4155550132."));
   if(!name)return authErr("Isi nama tampilan dulu.");
   if(gender!=="m"&&gender!=="f")return authErr("Pilih jenis kelamin dulu: Laki-laki atau Perempuan.");
@@ -5987,14 +6046,61 @@ $("formReg").addEventListener("submit",function(ev){
   if(age>99)return authErr("Umur tidak masuk akal.");
   if(!$("rgAdult").checked)return authErr("Centang pernyataan umur 18+ dulu.");
   busy(this,true);var form=this;
-  user.create(alias,pass,function(ack){
-    if(ack&&ack.err){busy(form,false);return authErr("Username sudah dipakai atau jaringan sibuk. Coba username lain.");}
+  var fresh={name:name,age:age,gender:gender,city:city,country:$("rgCountry").value,bio:bio,phone:phone,photo:pendingRegPhoto};
+  function taken(){
+    busy(form,false);
+    userErr(t("Username ","The username ")+"\""+alias+"\""+t(" sudah dipakai orang lain. Pilih saran di bawah atau tambah angka."," is already taken by someone else. Pick a suggestion below or add numbers."),alias);
+  }
+  function enter(){
     authRetry(alias,pass,function(ack2){
       busy(form,false);
-      if(ack2&&ack2.err)return authErr("Akun dibuat tapi gagal masuk. Coba tab Masuk.");
-      onLoggedIn(alias,{name:name,age:age,gender:gender,city:city,country:$("rgCountry").value,bio:bio,phone:phone,photo:pendingRegPhoto});
+      if(ack2&&ack2.err)return authErr(t("Akunmu sudah dibuat, tapi masuk otomatis gagal. Buka tab Masuk dan masuk dengan username + kata sandi yang sama.","Your account was created, but automatic sign-in failed. Open the Log in tab and sign in with the same username and password."));
+      onLoggedIn(alias,fresh);
     });
-  });
+  }
+  /* akun dari percobaan daftar sebelumnya (gagal di tengah jalan) bukan
+     pengunci: bila kata sandi cocok, itu akun sendiri -> lanjut masuk. */
+  function resumeOwn(next){
+    /* satu percobaan auth lokal saja supaya pesan "sudah dipakai" tidak
+       menunggu lama; akun sendiri dari relay dicek nostrLogin sesudahnya */
+    user.auth(alias,pass,function(ack){
+      if(ack&&ack.wait){setTimeout(function(){resumeOwn(next)},1200);return}
+      if(!ack||!ack.err){busy(form,false);return onLoggedIn(alias,fresh)}
+      nostrLogin(alias,pass).then(function(r){
+        if(r&&!r.err){busy(form,false);return onLoggedIn(alias,fresh)}
+        next();
+      }).catch(next);
+    });
+  }
+  function createLocal(tries){
+    tries=tries||0;
+    var done=false;
+    var watchdog=setTimeout(function(){
+      if(done)return;done=true;busy(form,false);
+      authErr(t("Server belum menjawab, jadi username belum bisa dicek — bukan berarti sudah dipakai. Periksa internetmu lalu tekan Daftar lagi; percobaan ini tidak mengunci username-mu.","The server has not answered yet, so the username could not be checked — that does not mean it is taken. Check your connection and tap Sign up again; this attempt does not lock your username."));
+    },15000);
+    /* check:false — mesin akun Gun menolak kata sandi <8 huruf ("Password
+       too short!") padahal aplikasi menjanjikan min. 6; dulu penolakan itu
+       tampil sebagai "username sudah dipakai". Sekarang 6 huruf benar bisa. */
+    user.create(alias,pass,function(ack){
+      if(done)return;
+      if(ack&&ack.wait&&tries<6){clearTimeout(watchdog);
+        setTimeout(function(){createLocal(tries+1)},1200);return}
+      done=true;clearTimeout(watchdog);
+      if(ack&&ack.err){
+        var em=String(ack.err);
+        if(/already created/i.test(em))return resumeOwn(taken);
+        busy(form,false);
+        if(/password/i.test(em))return authErr(t("Kata sandi ditolak mesin akun. Buat kata sandi yang lebih panjang, username-mu tidak bermasalah.","The password was rejected. Choose a longer password; your username is fine."));
+        return authErr(t("Pendaftaran belum berhasil karena jaringan/perangkat — username-mu TIDAK dinyatakan sudah dipakai. Tekan Daftar lagi sebentar lagi.","Sign-up did not finish because of network/device — your username is NOT marked as taken. Tap Sign up again in a moment."));
+      }
+      enter();
+    },{check:false});
+  }
+  aliasProvenTaken(alias).then(function(proven){
+    if(proven)return resumeOwn(taken);
+    createLocal(0);
+  }).catch(function(){createLocal(0)});
 });
 $("formLogin").addEventListener("submit",function(ev){
   ev.preventDefault();
@@ -6845,7 +6951,7 @@ $("accBtn").onclick=function(){
   if(!isOwner())return;
   var alias=$("accUser").value.trim().toLowerCase().replace(/^@/,"");
   var coins=parseInt($("accPkg").value,10);
-  if(!/^[a-z0-9_]{3,20}$/.test(alias))return toast("Username pembeli tidak valid. Isi persis username akun pembeli, tanpa spasi.");
+  if(!validAlias(alias))return toast("Username pembeli tidak valid. Isi persis username akun pembeli, tanpa spasi.");
   if([100,300,700,1000,1600].indexOf(coins)<0)return toast("Pilih paket coin dulu.");
   expectedCode(alias,coins).then(function(code){
     $("accCode").textContent=code;
