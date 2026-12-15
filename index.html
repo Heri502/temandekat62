@@ -12,10 +12,10 @@
 /* Pemeriksa versi v1.6: cegah cache browser/WebView menahan versi lama.
    Ambil version.txt tanpa cache; bila server lebih baru, muat ulang SEKALI
    dengan parameter versi. sessionStorage mencegah loop muat ulang. */
-window.TD_VERSION="v1.8.4";
+window.TD_VERSION="v1.8.5";
 (function(){try{
   if(location.protocol==="file:")return;
-  var cur="1.8.4";
+  var cur="1.8.5";
   function cmp(a,b){var x=a.split("."),y=b.split(".");for(var i=0;i<Math.max(x.length,y.length);i++){var d=(+x[i]||0)-(+y[i]||0);if(d)return d}return 0}
   fetch("version.txt?ts="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){
     var m=String(t).match(/v?(\d+\.\d+(?:\.\d+)?)/);if(!m)return;
@@ -123,6 +123,12 @@ nav.bottom button.on{color:#c026d3;background:#fdf2f8}
 /* chat screen */
 #chatscreen{position:fixed;inset:0;z-index:40;background:#fbf3f8;display:none;flex-direction:column}
 #chatscreen.on{display:flex}
+#groupscreen{position:fixed;inset:0;z-index:41;background:#EAF2F8;display:none;flex-direction:column}
+#groupscreen.on{display:flex}
+#gmsgs{flex:1;overflow-y:auto;padding:16px 12px 10px;display:flex;flex-direction:column;gap:5px}
+.gsender{display:block;font-size:12px;font-weight:800;color:#0077b6;margin-bottom:2px}
+.groupbar{display:flex;gap:9px;padding:12px 12px 4px}
+.groupbar button{flex:1;padding:12px;border-radius:14px;background:var(--grad);color:#fff;font-weight:800;font-size:14.5px;box-shadow:0 8px 18px rgba(219,39,119,.28)}
 .chathead{background:var(--grad);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:11px}
 .chathead .ava{width:44px;height:44px;border-radius:15px;font-size:18px}
 .chathead .inf{flex:1;min-width:0}
@@ -774,6 +780,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
   <div class="promo">🎁 Pengguna baru dapat 200 coin gratis</div>
 
   <div class="authcard">
+    <div class="banner hidden" id="refNote" style="margin-bottom:12px"></div>
     <div class="tabs">
       <button id="tabLogin" class="on" type="button">Masuk</button>
       <button id="tabReg" type="button">Daftar</button>
@@ -833,7 +840,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.4</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.5</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -891,6 +898,8 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
 
     <!-- CHAT LIST -->
     <div class="view" id="view-chats">
+      <div class="groupbar"><button id="createGroupBtn" type="button">👥 Buat grup baru</button></div>
+      <div id="groupList"></div>
       <div id="chatList"></div>
     </div>
 
@@ -1003,6 +1012,15 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
         <input id="redeemInput" placeholder="TD62-300-XXXXXX" style="text-transform:uppercase">
         <button class="btn ghost" id="redeemBtn" type="button">Tukar kode jadi coin</button>
       </div>
+      <div class="panel" id="refPanel">
+        <h3>🎁 Ajak teman, dapat 50 coin</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Bagikan link ajakanmu. Setiap teman yang <b>mendaftar</b> lewat link ini, kamu otomatis dapat <b>50 coin</b> — tanpa menunggu ACC admin. Temanmu tetap dapat bonus 200 coin pengguna baru.</p>
+        <label>Link ajakanmu</label>
+        <input id="refLink" readonly value="">
+        <button class="btn" id="refCopy" type="button">📋 Salin link ajakan</button>
+        <a class="btn ghost" id="refWa" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px">💬 Bagikan ke WhatsApp</a>
+        <p class="note" id="refStats" style="text-align:center;margin-top:12px">Teman diajak: <b id="refCount">0</b> • Coin dari ajakan: <b id="refTotal">0 ¢</b></p>
+      </div>
       <div class="panel">
         <h3>Edit profil</h3>
         <label>Nama tampilan</label><input id="edName">
@@ -1033,7 +1051,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
         <div id="blockList"><p style="color:var(--mut);font-size:13.5px">Tidak ada.</p></div>
       </div>
       <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.4</span></p>
+      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.5</span></p>
       <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:16px">Keluar</button>
     </div>
   </main>
@@ -1069,6 +1087,21 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
 </section>
 
 
+
+<!-- ================= CHAT GRUP (v1.8.5) ================= -->
+<section id="groupscreen">
+  <div class="chathead">
+    <button class="backbtn" id="groupBack" type="button">‹</button>
+    <div class="ava" id="groupAva">👥</div>
+    <div class="inf"><div class="nm" id="groupName">—</div><div class="st" id="groupStatus">—</div></div>
+    <button class="menubtn" id="groupMenu" type="button" style="color:#fff;font-size:20px" aria-label="Menu grup">⋮</button>
+  </div>
+  <div id="gmsgs"></div>
+  <form class="composer" id="gcomposer">
+    <input id="gmsgInput" placeholder="Ketik pesan grup… (gratis)" autocomplete="off" maxlength="1000">
+    <button class="sendbtn" type="submit" aria-label="Kirim pesan grup">➤</button>
+  </form>
+</section>
 
 <!-- ================= LAYAR PANGGILAN (v1.8) ================= -->
 <section id="callscreen" aria-label="Panggilan">
@@ -2786,7 +2819,7 @@ try{var q=new URLSearchParams(location.search);if(q.get("peer"))PEERS.unshift(q.
 var gun=Gun({peers:PEERS,localStorage:true});
 var user=gun.user();
 var ROOT="temandekat62/v1";
-var OWNER="heri62", COST=5, BONUS=200, VC_COST=20; /* video call 20 coin/menit, penelepon yang bayar */
+var OWNER="heri62", COST=5, BONUS=200, VC_COST=20, REF_BONUS=50; /* ajak teman daftar: yang mengajak +50 coin otomatis */ /* video call 20 coin/menit, penelepon yang bayar */
 var PACKAGES=[{coins:100,price:5000},{coins:300,price:12000},{coins:1000,price:30000}];
 var GOPAY="085695447938", WA="6285695447938";
 
@@ -2857,6 +2890,89 @@ function renderTx(){
     var d=new Date(t.ts),ds=d.toLocaleDateString("id-ID",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
     return '<div class="txrow"><span>'+esc(t.label)+'<br><small>'+ds+'</small></span><b class="'+(t.delta>=0?"plus":"minus")+'">'+(t.delta>=0?"+":"")+t.delta+' ¢</b></div>';
   }).join(""):'<p style="color:var(--mut);font-size:13.5px">Belum ada transaksi.</p>';
+}
+/* ---------- referral: ajak teman daftar, yang mengajak +50 coin ----------
+   Link ajakan: https://heri502.github.io/temandekat62/?ref=<username>
+   Akun baru yang daftar lewat link itu mengirim pemberitahuan terenkripsi
+   (payload DM "referral") ke pengajak; pengajak mengkreditkan 50 coin
+   sekali per akun baru (ditandai dari pub pengirim), tercatat di riwayat.
+   Batas jujur: tanpa server/database sendiri, akun palsu buatan orang yang
+   sama belum bisa dicegah sempurna. */
+function refLinkOf(alias){return "https://heri502.github.io/temandekat62/?ref="+encodeURIComponent(alias)}
+function pendingRef(){
+  try{var r=sessionStorage.getItem("td62_ref_pending")||"";
+    return validAlias(r)?r.toLowerCase():""}catch(e){return ""}
+}
+function refStatsLoad(){
+  var st={count:0,total:0,claimed:{}};
+  try{var o=JSON.parse(localStorage.getItem(ck("refstats"))||"null");
+    if(o&&typeof o==="object"){st.count=o.count||0;st.total=o.total||0;st.claimed=o.claimed||{}}}catch(e){}
+  return st;
+}
+function refStatsSave(st){try{localStorage.setItem(ck("refstats"),JSON.stringify(st))}catch(e){}}
+function renderReferral(){
+  var alias=myAlias();if(!alias)return;
+  var link=refLinkOf(alias),inp=$("refLink");
+  if(inp)inp.value=link;
+  var wa=$("refWa");
+  if(wa)wa.href="https://wa.me/?text="+encodeURIComponent(
+    "Yuk gabung TemanDekat62, cari teman baru di sekitarmu! Daftar gratis lewat link ajakanku, langsung dapat 200 coin: "+link);
+  var st=refStatsLoad();
+  if($("refCount"))$("refCount").textContent=String(st.count);
+  if($("refTotal"))$("refTotal").textContent=st.total+" ¢";
+}
+function handleReferralPayload(other,payload){
+  /* dipanggil di sisi pengajak saat akun baru hasil ajakannya mendaftar */
+  if(!me||other===me.pub)return;
+  var st=refStatsLoad();
+  if(st.claimed[other])return; /* satu akun baru hanya memberi hadiah sekali */
+  st.claimed[other]=1;st.count++;st.total+=REF_BONUS;refStatsSave(st);
+  if(!isOwner())setCoins(getCoins()+REF_BONUS);
+  addTx("Bonus ajak teman",REF_BONUS);
+  renderReferral();renderCoins();
+  var who=String((payload&&payload.name)||"Teman barumu").slice(0,40);
+  toast("🎁 "+who+" mendaftar lewat link ajakanmu! +"+REF_BONUS+" coin masuk.");
+  notifyMsg(other,"🎁 Bonus ajak teman +"+REF_BONUS+" coin sudah masuk. Terima kasih sudah mengajak!");
+}
+function claimReferral(tries){
+  /* dipanggil sekali sesudah pendaftaran akun baru selesai */
+  tries=tries||0;
+  var ref=pendingRef();
+  if(!ref||!me)return;
+  var doneKey="td62_ref_done_"+myAlias();
+  try{if(localStorage.getItem(doneKey))return}catch(e){}
+  if(ref===myAlias()){ /* tidak bisa referral diri sendiri */
+    try{localStorage.setItem(doneKey,"self");sessionStorage.removeItem("td62_ref_pending")}catch(e){}
+    return;
+  }
+  nostrQuery({kinds:[30078,1],"#d":["td62-acct-"+ref],limit:20},8000).then(function(events){
+    var rec=null;
+    events.forEach(function(ev){
+      try{var r=JSON.parse(ev.content);
+        if(r&&r.kind==="acct"&&r.pub&&String(r.aliasExact||"").toLowerCase()===ref&&
+           (!rec||(r.ts||0)>(rec.ts||0)))rec=r;
+      }catch(e){}
+    });
+    if(!rec||!rec.pub||rec.pub===me.pub){
+      /* kode ref tidak dikenal: abaikan sesudah beberapa kali coba
+         (pengajak mungkin belum sempat menerbitkan catatan akunnya) */
+      if(tries<4){setTimeout(function(){claimReferral(tries+1)},6000);return}
+      try{localStorage.setItem(doneKey,"unknown");sessionStorage.removeItem("td62_ref_pending")}catch(e){}
+      return;
+    }
+    var epub=rec.epub||(rec.profile&&rec.profile.epub)||"";
+    if(epub&&(!people[rec.pub]||!people[rec.pub].epub)){
+      people[rec.pub]=Object.assign({},people[rec.pub]||{},
+        {username:ref,name:(rec.profile&&rec.profile.name)||ref,epub:epub});
+    }
+    return sendPayloadDm(rec.pub,{t:"referral",from:myAlias(),
+      name:(myProfile&&myProfile.name)||myAlias(),ts:Date.now()}).then(function(){
+      try{localStorage.setItem(doneKey,ref);sessionStorage.removeItem("td62_ref_pending")}catch(e){}
+      toast("🎁 Kamu daftar lewat ajakan @"+ref+". Bonus 50 coin terkirim ke dia, kamu tetap dapat 200 coin!");
+    });
+  }).catch(function(){
+    if(tries<4)setTimeout(function(){claimReferral(tries+1)},6000);
+  });
 }
 
 /* ---------- helpers ---------- */
@@ -3441,6 +3557,7 @@ function handleDmEvent(ev,live,tries){
     }
     if(payload&&payload.t==="del"){if(m.from!==me.pub)handleDeleteForAll(other,payload);return}
     if(payload&&payload.t==="call"){if(m.from!==me.pub)handleCallSignal(other,payload);return}
+    if(payload&&payload.t==="referral"){if(m.from!==me.pub)handleReferralPayload(other,payload);return}
     if(payload&&payload.t==="vnchunk"){if(m.from!==me.pub)handleVnChunk(other,payload,m.ts||Date.now(),live);return}
     if(payload&&payload.t==="imgchunk"){if(m.from!==me.pub)handleImgChunk(other,payload,m.ts||Date.now(),live);return}
     var msg={id:m.id,from:m.from,text:typeof text==="string"?text:"🔒 pesan terenkripsi",ts:m.ts||Date.now()};
@@ -3458,7 +3575,7 @@ function handleDmEvent(ev,live,tries){
   }).catch(function(){});
 }
 function updateAppBadge(){
-  var total=0;
+  var total=groupUnreadTotal();
   Object.keys(chats).forEach(function(k){total+=unreadOf(k)});
   try{if(navigator.setAppBadge){if(total)navigator.setAppBadge(total);else if(navigator.clearAppBadge)navigator.clearAppBadge()}}catch(e){}
   try{if(window.TDAndroid&&TDAndroid.setBadge)TDAndroid.setBadge(total)}catch(e){}
@@ -4722,6 +4839,26 @@ function fetchDirectoryNostr(force){
 }
 
 paintGenderIcons(document);
+/* referral: tangkap ?ref=<username> dari link ajakan, tampilkan penanda,
+   langsung buka tab Daftar. Link utama tanpa ?ref tetap seperti biasa. */
+try{
+  var _refQ=new URLSearchParams(location.search).get("ref")||"";
+  if(validAlias(_refQ)){
+    sessionStorage.setItem("td62_ref_pending",_refQ.toLowerCase());
+    var _rn=$("refNote");
+    if(_rn){_rn.innerHTML="🎁 Kamu diajak <b>@"+esc(_refQ.toLowerCase())+"</b>. Daftar sekarang, kamu dapat <b>200 coin gratis</b> dan pengajakmu dapat bonus 50 coin.";
+      _rn.classList.remove("hidden");}
+    setTimeout(function(){try{setMode("reg")}catch(e){}},0);
+  }
+}catch(e){}
+$("refCopy").onclick=function(){
+  var inp=$("refLink");if(!inp)return;
+  inp.focus();inp.select();
+  function done(){toast("Link ajakan tersalin 📋 Bagikan ke temanmu, dapat 50 coin tiap teman yang daftar!")}
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(inp.value).then(done).catch(function(){try{document.execCommand("copy")}catch(e){}done()});
+  else{try{document.execCommand("copy")}catch(e){}done()}
+};
 
 /* ---------- auth ---------- */
 var mode="login";
@@ -5016,7 +5153,8 @@ function onLoggedIn(alias,freshProfile){
   if(alias)localStorage.setItem("td62_last_alias",alias);
   $("auth").style.display="none";$("app").style.display="block";
   setTimeout(promptNotifOnOpen,1500);
-  initCoins();loadBlocked();loadStatusSeen();
+  initCoins();loadBlocked();loadStatusSeen();renderReferral();renderTx();groupsInit();
+  setTimeout(processPendingGroup,1800);
   if(isOwner())$("ownerBadge").classList.remove("hidden");
   $("ownerPanel").classList.toggle("hidden",!isOwner());
   $("statsPanel").classList.toggle("hidden",!isOwner());
@@ -5029,6 +5167,7 @@ function onLoggedIn(alias,freshProfile){
     profRef.put(myProfile);
     if(freshProfile.phone)savePhone(freshProfile.phone);
     afterProfile();
+    setTimeout(function(){claimReferral(0)},2500);
   }else{
     profRef.once(function(data){
       var cache=cachedProfile();
@@ -5102,7 +5241,7 @@ function renderMyProfile(){
   $("ownerPanel").classList.toggle("hidden",!isOwner());
   $("statsPanel").classList.toggle("hidden",!isOwner());
   watchDirectory();renderStats();
-  renderCoins();
+  renderCoins();renderReferral();
 }
 function touchPresence(full){
   if(!me||!myProfile)return;
@@ -5521,11 +5660,12 @@ function renderChats(){
   var list=Object.keys(chats).map(function(k){return chats[k]}).filter(function(c){return !blocked[c.pub]});
   list.sort(function(a,b){return (b.ts||0)-(a.ts||0)});
   if(!list.length){
-    var tb0=$("chatTabBadge");if(tb0)tb0.classList.add("hidden");
-    box.innerHTML='<div class="empty"><div class="big">💬</div><b>Belum ada chat</b><br>Cari teman di tab Terdekat, lalu mulai ngobrol.</div>';
+    var tb0=$("chatTabBadge");
+    if(tb0){var gu=groupUnreadTotal();tb0.textContent=gu>99?"99+":gu;tb0.classList.toggle("hidden",!gu)}
+    box.innerHTML=myGroups.length?"":'<div class="empty"><div class="big">💬</div><b>Belum ada chat</b><br>Cari teman di tab Terdekat, lalu mulai ngobrol. Atau buat grup sendiri di atas.</div>';
     return;
   }
-  var totalUnread=0;
+  var totalUnread=groupUnreadTotal();
   box.innerHTML=list.map(function(c){
     var p=people[c.pub],name=(p&&p.name)||c.name||"Teman";
     var when=c.ts?new Date(c.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"";
@@ -6188,7 +6328,352 @@ $("menuBtn").onclick=function(){
     });
   }catch(e){}
 })();
-window.__td62={call:function(){return _call},coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats};
+
+/* ---------- grup (v1.8.5): buat grup, link gabung, chat grup gratis ----------
+   Meta grup + pesan grup lewat relay Nostr. Pesan grup terenkripsi dengan
+   kunci grup yang hanya ada di link gabungan (?grup=<id>&k=<kunci>) dan di
+   perangkat anggota; relay hanya melihat teks terenkripsi. Nama/deskripsi
+   grup terbaca dari meta. Chat grup GRATIS (coin hanya pencarian teman +
+   video call). */
+var myGroups=[],curGroup=null,_groupSubs={},_groupSeen={};
+function groupsLoad(){
+  try{myGroups=JSON.parse(localStorage.getItem(ck("groups"))||"[]")}catch(e){myGroups=[]}
+  if(!Array.isArray(myGroups))myGroups=[];
+  return myGroups;
+}
+function groupsSave(){try{localStorage.setItem(ck("groups"),JSON.stringify(myGroups))}catch(e){}}
+function groupById(id){for(var i=0;i<myGroups.length;i++)if(myGroups[i].id===id)return myGroups[i];return null}
+function groupLink(g){return "https://heri502.github.io/temandekat62/?grup="+g.id+"&k="+encodeURIComponent(g.key)}
+function randCode(n){var c="abcdefghjkmnpqrstuvwxyz23456789",o="";
+  var b=crypto.getRandomValues(new Uint8Array(n));
+  for(var i=0;i<n;i++)o+=c[b[i]%c.length];return o}
+function groupMetaPublish(g,deleted){
+  return nostrKey().then(function(key){
+    if(!key)return 0;
+    var body=JSON.stringify({v:1,kind:"group",id:g.id,name:g.name,desc:g.desc||"",
+      admin:g.admin,adminName:g.adminName||"",created:g.created||Date.now(),
+      deleted:deleted?1:0,ts:Date.now()});
+    return publishBoth(key,[["d","td62-group-"+g.id],["t","td62group"]],body);
+  }).catch(function(){return 0});
+}
+function groupMetaFetch(id){
+  return nostrQuery({kinds:[30078,1],"#d":["td62-group-"+id],limit:20},8000).then(function(events){
+    var best=null;
+    events.forEach(function(ev){
+      try{var r=JSON.parse(ev.content);
+        if(r&&r.kind==="group"&&r.id===id&&r.name&&(!best||(r.ts||0)>(best.ts||0)))best=r;
+      }catch(e){}
+    });
+    return best;
+  }).catch(function(){return null});
+}
+function groupJoinAnnounce(g,left){
+  return nostrKey().then(function(key){
+    if(!key)return 0;
+    var body=JSON.stringify({v:1,kind:"groupjoin",gid:g.id,pub:me.pub,
+      name:(myProfile&&myProfile.name)||myAlias(),left:left?1:0,ts:Date.now()});
+    return publishBoth(key,[["d","td62-groupjoin-"+g.id+"-"+me.pub],["t","td62groupjoin-"+g.id]],body);
+  }).catch(function(){return 0});
+}
+function groupMembersFetch(id){
+  return nostrQuery({kinds:[30078,1],"#t":["td62groupjoin-"+id],limit:300},8000).then(function(events){
+    var byPub={};
+    events.forEach(function(ev){
+      try{var r=JSON.parse(ev.content);
+        if(r&&r.kind==="groupjoin"&&r.gid===id&&r.pub&&
+           (!byPub[r.pub]||(r.ts||0)>(byPub[r.pub].ts||0)))byPub[r.pub]=r;
+      }catch(e){}
+    });
+    return Object.keys(byPub).map(function(k){return byPub[k]}).filter(function(r){return !r.left});
+  }).catch(function(){return []});
+}
+function groupMsgsLoad(id){
+  try{return JSON.parse(localStorage.getItem(ck("gmsgs_"+id))||"[]")}catch(e){return[]}
+}
+function groupMsgStore(g,msg){
+  var arr=groupMsgsLoad(g.id);
+  if(arr.some(function(x){return x.id===msg.id}))return false;
+  arr.push(msg);arr.sort(function(a,b){return a.ts-b.ts});arr=arr.slice(-200);
+  try{localStorage.setItem(ck("gmsgs_"+g.id),JSON.stringify(arr))}catch(e){}
+  return true;
+}
+function renderGroupList(){
+  var box=$("groupList");if(!box||!me)return;
+  if(!myGroups.length){box.innerHTML="";return}
+  var sorted=myGroups.slice().sort(function(a,b){return (b.lastTs||0)-(a.lastTs||0)});
+  box.innerHTML=sorted.map(function(g){
+    var when=g.lastTs?new Date(g.lastTs).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"";
+    var un=g.unread||0;
+    return '<button class="chatrow" data-group="'+esc(g.id)+'"><div class="ava" style="'+avaStyle(g.name)+'">👥</div>'+
+      '<div class="inf"><div class="nm">'+esc(g.name)+' <span style="font-size:11px;color:var(--mut)">GRUP'+(g.admin===me.pub?" • kamu admin":"")+'</span></div>'+
+      '<div class="last'+(un?' unread':'')+'">'+esc(g.last||g.desc||"Mulai ngobrol di grup…")+'</div></div>'+
+      '<div class="side"><div class="when'+(un?' unread':'')+'">'+when+'</div>'+(un?'<span class="unreadbadge">'+(un>99?"99+":un)+'</span>':"")+'</div></button>';
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("[data-group]"),function(b){
+    b.onclick=function(){openGroup(b.getAttribute("data-group"))};
+  });
+}
+function groupUnreadTotal(){return myGroups.reduce(function(a,g){return a+(g.unread||0)},0)}
+function renderGroupMsgs(g){
+  var box=$("gmsgs");
+  box.innerHTML='<div class="sysmsg">👥 Grup '+esc(g.name)+' • chat grup gratis • pesan terenkripsi kunci grup</div>';
+  groupMsgsLoad(g.id).forEach(function(m){appendGroupMsg(g,m,false)});
+  box.scrollTop=box.scrollHeight;
+}
+function appendGroupMsg(g,m,scroll){
+  var box=$("gmsgs"),d=document.createElement("div");
+  d.className="bub "+(m.from===me.pub?"me":"them");
+  d.setAttribute("data-gmid",m.id);
+  d.innerHTML=(m.from===me.pub?"":'<span class="gsender">'+esc(m.fromName||"Anggota")+'</span>')+
+    esc(m.text)+'<span class="tm">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+'</span>';
+  box.appendChild(d);
+  if(scroll)box.scrollTop=box.scrollHeight;
+}
+function openGroup(id){
+  var g=groupById(id);if(!g)return;
+  curGroup=id;g.unread=0;groupsSave();renderGroupList();renderChats();updateAppBadge();
+  $("groupAva").textContent="👥";
+  $("groupAva").setAttribute("style",avaStyle(g.name));
+  $("groupName").textContent=g.name;
+  $("groupStatus").textContent=(g.admin===me.pub?"Kamu admin • ":"")+(g.desc||"Chat grup gratis");
+  renderGroupMsgs(g);
+  $("groupscreen").classList.add("on");
+  groupMetaFetch(id).then(function(meta){
+    if(meta&&meta.deleted&&meta.admin===g.admin){
+      toast("Grup ini sudah dihapus admin.");
+      leaveGroup(id,true);return;
+    }
+    if(meta&&(meta.name!==g.name||(meta.desc||"")!==(g.desc||""))){
+      g.name=meta.name;g.desc=meta.desc||"";groupsSave();
+      $("groupName").textContent=g.name;renderGroupList();
+    }
+  });
+  groupMembersFetch(id).then(function(members){
+    if(curGroup===id&&members.length)
+      $("groupStatus").textContent=members.length+" anggota • "+(g.admin===me.pub?"kamu admin • ":"")+"chat grup gratis";
+  });
+  setTimeout(function(){$("gmsgInput").focus()},250);
+}
+function closeGroup(){$("groupscreen").classList.remove("on");curGroup=null;renderGroupList()}
+function notifyGroup(g,fromName,text){
+  var b=$("notifBanner");
+  if(b){
+    $("notifName").textContent="👥 "+g.name;
+    $("notifText").textContent=fromName+": "+text;
+    var av=$("notifAva");av.textContent="👥";av.setAttribute("style",avaStyle(g.name));
+    b.classList.add("on");
+    b.onclick=function(){b.classList.remove("on");openGroup(g.id)};
+    clearTimeout(_notifTimer);
+    _notifTimer=setTimeout(function(){b.classList.remove("on")},6000);
+  }
+  notifySound();
+  try{if(navigator.vibrate)navigator.vibrate([120,60,120])}catch(e){}
+  try{if(window.TDAndroid&&TDAndroid.notify){TDAndroid.notify("👥 "+g.name,fromName+": "+text,"group:"+g.id);return}}catch(e){}
+  try{
+    if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){
+      var n=new Notification("👥 "+g.name,{body:fromName+": "+text,tag:"td62-grup-"+g.id});
+      n.onclick=function(){window.focus();openGroup(g.id);n.close()};
+    }
+  }catch(e){}
+}
+function handleGroupEvent(ev,live){
+  var m;try{m=JSON.parse(ev.content)}catch(e){return}
+  if(!m||m.kind!=="gmsg"||!m.id||!m.gid||_groupSeen[m.id])return;
+  var g=groupById(m.gid);if(!g)return; /* bukan anggota: tidak diterima */
+  _groupSeen[m.id]=1;
+  SEA.decrypt(m.enc,g.key).then(function(text){
+    if(typeof text!=="string")return;
+    var msg={id:m.id,from:m.from,fromName:m.fromName||"Anggota",text:text,ts:m.ts||Date.now()};
+    if(!groupMsgStore(g,msg))return;
+    g.last=(m.from===me.pub?"Kamu: ":(msg.fromName+": "))+text.slice(0,60);
+    g.lastTs=msg.ts;
+    if(curGroup===g.id){appendGroupMsg(g,msg,true)}
+    else if(m.from!==me.pub){g.unread=(g.unread||0)+1;
+      if(live||msg.ts>_dmStart-120000)notifyGroup(g,msg.fromName,text);}
+    groupsSave();renderGroupList();renderChats();updateAppBadge();
+  }).catch(function(){});
+}
+function groupSubscribe(g){
+  if(_groupSubs[g.id])return;_groupSubs[g.id]=[];
+  NOSTR_RELAYS.forEach(function(url){
+    nostrConnect(url).then(function(ws){
+      if(!ws){_groupSubs[g.id]=null;return}
+      var sub="td62grp"+Math.random().toString(36).slice(2,9),eose=false;
+      if(_groupSubs[g.id])_groupSubs[g.id].push(ws);
+      ws.onmessage=function(ev){
+        try{var d=JSON.parse(ev.data);
+          if(d[0]==="EVENT"&&d[1]===sub&&d[2])handleGroupEvent(d[2],eose);
+          else if(d[0]==="EOSE"&&d[1]===sub)eose=true;
+        }catch(e){}
+      };
+      ws.onclose=function(){if(groupById(g.id))setTimeout(function(){
+        _groupSubs[g.id]=null;groupSubscribe(g)},8000)};
+      ws.onerror=function(){try{ws.close()}catch(e){}};
+      ws.send(JSON.stringify(["REQ",sub,{kinds:[30078,1],"#t":["td62grp-"+g.id],limit:200}]));
+    });
+  });
+}
+function groupsInit(){
+  groupsLoad();renderGroupList();
+  myGroups.forEach(function(g){groupSubscribe(g)});
+}
+function joinGroup(meta,key){
+  var g=groupById(meta.id);
+  if(!g){
+    g={id:meta.id,name:meta.name,desc:meta.desc||"",admin:meta.admin,
+       adminName:meta.adminName||"",key:key,created:meta.created||Date.now(),
+       joinedAt:Date.now(),last:"",lastTs:0,unread:0};
+    myGroups.push(g);
+  }else if(key){g.key=key}
+  groupsSave();renderGroupList();groupSubscribe(g);
+  groupJoinAnnounce(g,false);
+  return g;
+}
+function leaveGroup(id,silent){
+  var g=groupById(id);if(!g)return;
+  if(!silent)groupJoinAnnounce(g,true);
+  myGroups=myGroups.filter(function(x){return x.id!==id});
+  groupsSave();
+  if(_groupSubs[id]){_groupSubs[id].forEach(function(ws){try{ws.close()}catch(e){}});_groupSubs[id]=null}
+  if(curGroup===id)closeGroup();
+  renderGroupList();updateAppBadge();
+}
+function shareGroupSheet(g){
+  var link=groupLink(g);
+  openSheet('<h3>👥 Grup "'+esc(g.name)+'"</h3>'+
+    '<p>Bagikan link ini. Siapa pun yang membukanya bisa gabung grup sesudah daftar/masuk. Chat grup <b>gratis</b>.</p>'+
+    '<label>Link grup</label><input id="grpLink" readonly value="'+esc(link)+'">'+
+    '<button class="btn" id="grpCopy">📋 Salin link grup</button>'+
+    '<a class="btn ghost" id="grpWa" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px" href="https://wa.me/?text='+
+      encodeURIComponent("Yuk gabung grup \""+g.name+"\" di TemanDekat62! Klik link ini: "+link)+'">💬 Bagikan ke WhatsApp</a>'+
+    '<button class="btn ghost" id="grpOpen" style="margin-top:10px">Buka grup</button>');
+  $("grpCopy").onclick=function(){
+    var inp=$("grpLink");inp.focus();inp.select();
+    function done(){toast("Link grup tersalin 📋")}
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(inp.value).then(done).catch(function(){try{document.execCommand("copy")}catch(e){}done()});
+    else{try{document.execCommand("copy")}catch(e){}done()}
+  };
+  $("grpOpen").onclick=function(){closeSheet();openGroup(g.id)};
+}
+function createGroupSheet(){
+  openSheet('<h3>👥 Buat grup baru</h3>'+
+    '<p>Kamu jadi admin grup. Sesudah dibuat, kamu dapat link grup untuk dibagikan. Chat grup <b>gratis</b>.</p>'+
+    '<label>Nama grup</label><input id="grpName" maxlength="60" placeholder="mis. Teman Bogor Ceria">'+
+    '<label>Deskripsi (boleh kosong)</label><input id="grpDesc" maxlength="140" placeholder="mis. Ngobrol santai tiap hari">'+
+    '<button class="btn" id="grpCreate">Buat grup</button>'+
+    '<button class="btn ghost" id="grpCancel">Batal</button>');
+  $("grpCancel").onclick=closeSheet;
+  $("grpCreate").onclick=function(){
+    var name=$("grpName").value.trim(),desc=$("grpDesc").value.trim();
+    if(!name)return toast("Isi nama grup dulu.");
+    var g={id:randCode(10),name:name,desc:desc,admin:me.pub,
+      adminName:(myProfile&&myProfile.name)||myAlias(),key:randCode(24),
+      created:Date.now(),joinedAt:Date.now(),last:"",lastTs:0,unread:0};
+    myGroups.push(g);groupsSave();renderGroupList();groupSubscribe(g);
+    groupMetaPublish(g,false);groupJoinAnnounce(g,false);
+    toast("Grup \""+name+"\" dibuat 👥 Kamu adminnya.");
+    shareGroupSheet(g);
+  };
+  setTimeout(function(){$("grpName").focus()},200);
+}
+function groupMenuSheet(){
+  var g=groupById(curGroup);if(!g)return;
+  var isAdmin=g.admin===me.pub;
+  openSheet('<h3>👥 '+esc(g.name)+'</h3>'+
+    '<p>'+esc(g.desc||"Chat grup gratis.")+'<br>Admin: '+esc(g.adminName||"—")+(isAdmin?" (kamu)":"")+'</p>'+
+    '<p id="grpMembers" style="margin-top:8px">Memuat anggota…</p>'+
+    '<button class="btn" id="grpShare">🔗 Bagikan link grup</button>'+
+    '<button class="btn ghost" id="grpLeave" style="margin-top:10px">Keluar grup</button>'+
+    (isAdmin?'<button class="btn ghost" id="grpDelete" style="margin-top:10px;color:#dc2626">🗑 Hapus grup (admin)</button>':"")+
+    '<button class="btn ghost" id="grpClose" style="margin-top:10px">Tutup</button>');
+  groupMembersFetch(g.id).then(function(members){
+    var el=$("grpMembers");if(!el)return;
+    el.innerHTML="<b>"+members.length+" anggota:</b> "+
+      members.map(function(m){return esc(m.name||"Anggota")+(m.pub===g.admin?" 👑":"")}).join(", ");
+  });
+  $("grpShare").onclick=function(){shareGroupSheet(g)};
+  $("grpClose").onclick=closeSheet;
+  $("grpLeave").onclick=function(){
+    closeSheet();leaveGroup(g.id,false);
+    toast("Kamu keluar dari grup \""+g.name+"\".");
+  };
+  if(isAdmin)$("grpDelete").onclick=function(){
+    closeSheet();
+    groupMetaPublish(g,true);
+    leaveGroup(g.id,true);
+    toast("Grup \""+g.name+"\" dihapus.");
+  };
+}
+function sendGroupMsg(g,text){
+  return SEA.encrypt(text,g.key).then(function(enc){
+    var id=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+    var msg={id:id,from:me.pub,fromName:(myProfile&&myProfile.name)||myAlias(),text:text,ts:Date.now()};
+    _groupSeen[id]=1;
+    groupMsgStore(g,msg);
+    g.last="Kamu: "+text.slice(0,60);g.lastTs=msg.ts;groupsSave();renderGroupList();
+    if(curGroup===g.id)appendGroupMsg(g,msg,true);
+    return nostrKey().then(function(key){
+      if(!key)return 0;
+      var body=JSON.stringify({v:1,kind:"gmsg",gid:g.id,id:id,from:me.pub,
+        fromName:msg.fromName,enc:enc,ts:msg.ts});
+      return publishBoth(key,[["d","td62-gmsg-"+id],["t","td62grp-"+g.id]],body);
+    });
+  });
+}
+function processPendingGroup(){
+  var raw=null;
+  try{raw=JSON.parse(sessionStorage.getItem("td62_grup_pending")||"null")}catch(e){}
+  if(!raw||!raw.id||!me)return;
+  var existing=groupById(raw.id);
+  if(existing){try{sessionStorage.removeItem("td62_grup_pending")}catch(e){}
+    toast("Kamu sudah anggota grup \""+existing.name+"\" 👥");openGroup(existing.id);return}
+  groupMetaFetch(raw.id).then(function(meta){
+    if(!meta||meta.deleted){
+      try{sessionStorage.removeItem("td62_grup_pending")}catch(e){}
+      toast("Link grup tidak ditemukan atau grup sudah dihapus admin.");
+      return;
+    }
+    openSheet('<h3>👥 Gabung grup "'+esc(meta.name)+'"?</h3>'+
+      '<p>'+esc(meta.desc||"")+'<br>Admin: '+esc(meta.adminName||"—")+'. Chat grup <b>gratis</b>.</p>'+
+      (raw.key?"":'<p style="margin-top:8px">⚠️ Link grup ini tidak lengkap (kunci grup hilang), jadi belum bisa gabung. Minta link utuh dari pengajakmu.</p>')+
+      (raw.key?'<button class="btn" id="grpJoin">Gabung grup</button>':"")+
+      '<button class="btn ghost" id="grpJoinNo" style="margin-top:10px">Nanti saja</button>');
+    $("grpJoinNo").onclick=function(){closeSheet()};
+    if(raw.key)$("grpJoin").onclick=function(){
+      try{sessionStorage.removeItem("td62_grup_pending")}catch(e){}
+      var g=joinGroup(meta,raw.key);
+      closeSheet();
+      toast("Selamat datang di grup \""+g.name+"\" 👥");
+      openGroup(g.id);
+    };
+  });
+}
+$("createGroupBtn").onclick=function(){if(me)createGroupSheet()};
+$("groupBack").onclick=closeGroup;
+$("groupMenu").onclick=groupMenuSheet;
+$("gcomposer").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var g=groupById(curGroup);if(!g)return;
+  var inp=$("gmsgInput"),text=inp.value.trim();
+  if(!text)return;
+  inp.value="";
+  sendGroupMsg(g,text).catch(function(){toast("Pesan grup gagal terkirim, coba lagi.")});
+});
+/* tangkap link grup ?grup=<id>&k=<kunci> */
+try{
+  var _gq=new URLSearchParams(location.search);
+  var _gid=_gq.get("grup")||_gq.get("group")||"";
+  if(/^[a-z0-9]{6,24}$/i.test(_gid)){
+    sessionStorage.setItem("td62_grup_pending",
+      JSON.stringify({id:_gid.toLowerCase(),key:_gq.get("k")||""}));
+    var _gn=$("refNote");
+    if(_gn){_gn.innerHTML="👥 Kamu diajak gabung sebuah <b>grup</b> di TemanDekat62. Daftar/masuk dulu, lalu ketuk <b>Gabung grup</b>. Chat grup gratis!";
+      _gn.classList.remove("hidden");}
+  }
+}catch(e){}
+
+window.__td62={call:function(){return _call},coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,groups:function(){return myGroups},curGroup:function(){return curGroup},referral:function(){return{link:refLinkOf(myAlias()),stats:refStatsLoad(),pending:pendingRef()}},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats};
 })();
 </script>
 <script>if(navigator.userAgent.indexOf("TemanDekat62App")>-1){document.querySelectorAll(".apkdl").forEach(function(el){el.style.display="none"})}</script>
