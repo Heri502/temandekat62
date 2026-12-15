@@ -12,7 +12,7 @@
 /* Pemeriksa versi v1.6: cegah cache browser/WebView menahan versi lama.
    Ambil version.txt tanpa cache; bila server lebih baru, muat ulang SEKALI
    dengan parameter versi. sessionStorage mencegah loop muat ulang. */
-window.TD_VERSION="v1.9.0";
+window.TD_VERSION="v1.9.1";
 (function(){try{
   if(location.protocol==="file:")return;
   var cur="1.8.5";
@@ -1179,6 +1179,22 @@ select{width:100%;padding:12px;border:2px solid var(--line,#dbe7f3);border-radiu
 .bub.paycard{max-width:86%;background:#fff;border:2px solid #bfe3f5;color:#123}
 .bub.paycard .st{font-weight:900}
 .bub.paycard .acts{display:flex;gap:8px;margin-top:10px}.bub.paycard .acts button{flex:1}
+
+/* ===== v1.9.1 chat bersih: gambar kecil, kepala satu baris ===== */
+.bub.img .chatimg{width:min(220px,62vw);max-width:100%;max-height:240px;object-fit:cover}
+.bub.img{max-width:78%!important}
+.imgbroken{display:flex;align-items:center;gap:8px;background:rgba(10,60,110,.08);color:#33566E;
+ border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700;max-width:240px}
+.chathead{gap:7px;padding:9px 10px}
+.chathead .inf{flex:1;min-width:0}
+.chathead .nm,.chathead .st{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chathead .st{font-size:12px}
+.chathead .ava{width:40px;height:40px;flex:none}
+.chathead .backbtn{flex:none;padding:4px 2px}
+.headbtn{width:36px;height:36px;font-size:17px;flex:none}
+.headbtn.vc{width:auto;padding:0 8px;gap:3px;font-size:16px}
+.headbtn .vctag{font-size:10px;white-space:nowrap}
+.chathead .menubtn{flex:none;width:30px;padding:4px 0}
 </style>
 </head>
 <body>
@@ -1255,7 +1271,7 @@ select{width:100%;padding:12px;border:2px solid var(--line,#dbe7f3);border-radiu
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.9.0</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.9.1</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -1500,7 +1516,7 @@ select{width:100%;padding:12px;border:2px solid var(--line,#dbe7f3);border-radiu
         <div id="blockList"><p style="color:var(--mut);font-size:13.5px">Tidak ada.</p></div>
       </div>
       <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.9.0</span></p>
+      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.9.1</span></p>
       <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:16px">Keluar</button>
     </div>
   </main>
@@ -4955,6 +4971,8 @@ function armCallFailTimer(ms){
 }
 function callFailed(msg,diag){
   var pub=_call?_call.pub:null;
+  if(_call&&pub&&!_call.loggedFinal)
+    callLog(pub,_call.connectedAt?"berakhir":(/ditolak|sibuk/i.test(msg)?"ditolak":"tidak"),_call.video);
   ringStop();
   if(_call){
     clearTimeout(_call.failTimer);clearTimeout(_call.discTimer);
@@ -4969,7 +4987,7 @@ function callFailed(msg,diag){
   $("callStat").textContent=msg;
   callDiag(diag||"Screenshot layar ini dan kirim ke admin bila terus gagal.");
   $("callBtns").innerHTML=callBtnsHtml("failed");bindCallBtns();
-  if(pub)noteChat(pub,"📞 "+msg);
+
   var dead=_call;_call=null;
   if(dead){/* pertahankan diagnosis di layar; _call dikosongkan agar bisa menelepon lagi */}
 }
@@ -5064,7 +5082,7 @@ function endVcCoinHabis(){
   callFailed("Video call berakhir: coin habis.",
     "Coin kamu tidak cukup untuk menit berikutnya (20 coin), jadi video call diakhiri dan tidak ada potongan sebagian. "+
     "Beli coin untuk video call lagi. Pesan, voice note, dan telepon suara tetap gratis.");
-  noteChat(pub,"📹 Video call berakhir (coin habis)");
+
 }
 function startCall(pub,video){
   if(_call){toast("Kamu sedang dalam panggilan.");return}
@@ -5165,15 +5183,30 @@ function receiverAnswer(payload){
   });
 }
 function callLog(pub,kind,video){
-  var jam=new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
-  var label={masuk:"Panggilan masuk",keluar:"Panggilan keluar",terjawab:"Panggilan terjawab",
-    ditolak:"Panggilan ditolak",tidak:"Panggilan tidak terjawab",berakhir:"Panggilan berakhir"}[kind]||kind;
-  var text=(video?"📹 ":"📞 ")+label+" • "+jam;
-  var msg={id:"call-"+(_call?_call.id:Date.now())+"-"+kind+"-"+Date.now(),from:me.pub,
-    type:"call",text:text,ts:Date.now()};
-  storeMsg(pub,msg);
-  if(curChat===pub)appendMsg(msg,true);
-  noteChat(pub,text);
+  /* v1.9.1: SATU catatan ringkas per panggilan di ruang chat.
+     masuk/keluar/terjawab hanya riwayat tab Panggilan, bukan gelembung chat. */
+  var final=(kind==="tidak"||kind==="ditolak"||kind==="berakhir");
+  if(final&&_call){
+    if(_call.loggedFinal)return;
+    _call.loggedFinal=kind;
+  }
+  if(final){
+    var jam=new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
+    var text;
+    if(kind==="berakhir"){
+      var dur=_call&&_call.connectedAt?fmtDur((Date.now()-_call.connectedAt)/1000):null;
+      text="📞 Panggilan berakhir • "+(dur||jam);
+    }else if(kind==="ditolak"){
+      text="📞 Panggilan ditolak • "+jam;
+    }else{
+      text="📞 Panggilan tidak dijawab • "+jam;
+    }
+    var msg={id:"call-"+(_call?_call.id:Date.now())+"-final",from:me.pub,
+      type:"call",text:text,ts:Date.now()};
+    storeMsg(pub,msg);
+    if(curChat===pub)appendMsg(msg,true);
+    noteChat(pub,text);
+  }
   try{
     var hk=ck("callhist"),hist=[];
     try{hist=JSON.parse(localStorage.getItem(hk)||"[]")}catch(e){}
@@ -5204,7 +5237,7 @@ function renderCalls(){
       d.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}))+
       ", "+d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});
     var arr=g.dir==="in"?"↙":"↗",cls=miss?"miss":g.dir;
-    var outLabel={terjawab:"terjawab",berakhir:"",ditolak:"ditolak",tidak:"tidak terjawab",berlangsung:""}[g.outcome]||"";
+    var outLabel={terjawab:"terjawab",berakhir:"",ditolak:"ditolak",tidak:"tidak dijawab",berlangsung:""}[g.outcome]||"";
     return '<div class="callrow"><div class="ava" style="'+avaBg(p||{name:name})+'">'+avaTxt(p||{name:name})+'</div>'+
       '<div class="inf"><div class="nm'+(miss?" miss":"")+'">'+esc(name)+(g.n>1?" ("+g.n+")":"")+'</div>'+
       '<div class="sub"><span class="arr '+cls+'">'+arr+'</span><span>'+when+(outLabel?" • "+outLabel:"")+'</span></div></div>'+
@@ -5299,15 +5332,15 @@ function handleCallSignal(other,payload){
       "Panggilan ditolak"+(payload.why?" ("+payload.why+")":"")+".",
       payload.why==="izin"?"HP lawan menolak izin mikrofon/kamera. Minta ia mengaktifkan izin TemanDekat62.":
       "Lawan menekan Tolak atau izinnya bermasalah.");
-    noteChat(pub,"📞 Panggilan "+(payload.act==="busy"?"sibuk":"ditolak"));
+
   }else if(payload.act==="bye"){
     var pub2=_call.pub,was=_call.connectedAt,vid2=_call.video,dir2=_call.dir;
     hideCallBanner();
-    callLog(pub2,was?"berakhir":(dir2==="in"?"tidak":"berakhir"),vid2);
+    callLog(pub2,was?"berakhir":"tidak",vid2);
     cleanupCall();
     toast(payload.why==="coin"?"Video call berakhir: coin penelepon habis":
-      (was?"Panggilan berakhir":"Panggilan dibatalkan"));
-    noteChat(pub2,"📞 Panggilan berakhir");
+      (was?"Panggilan berakhir":"Panggilan tidak dijawab"));
+
   }
 }
 function acceptCall(){
@@ -5336,7 +5369,6 @@ function rejectCall(){
   hideCallBanner();callLog(pub,"ditolak",_call.video);
   sendPayloadDm(pub,{t:"call",callId:id,act:"reject",ver:window.TD_VERSION,ts:Date.now()}).catch(function(){});
   cleanupCall();
-  noteChat(pub,"📞 Panggilan ditolak");
 }
 function endCall(notifyPeer){
   if(!_call)return;
@@ -5344,7 +5376,6 @@ function endCall(notifyPeer){
   hideCallBanner();callLog(pub,was?"berakhir":"tidak",_call.video);
   if(notifyPeer)sendPayloadDm(pub,{t:"call",callId:id,act:"bye",ver:window.TD_VERSION,ts:Date.now()}).catch(function(){});
   cleanupCall();
-  noteChat(pub,was?"📞 Panggilan berakhir":"📞 Panggilan dibatalkan");
 }
 $("callTap").onclick=function(){playRemote();$("callTap").classList.remove("on")};
 $("callRemote").addEventListener("playing",function(){$("callTap").classList.remove("on")});
@@ -6588,6 +6619,12 @@ function loadMsgs(pub){
   /* v1.8.6: buang placeholder lama + duplikat id dari penyimpanan */
   var seen={},clean=arr.filter(function(x){
     if(!x||x.text==="🔒 pesan terenkripsi")return false;
+    /* v1.9.1: catatan panggilan lama dobel (keluar/masuk/terjawab) dibuang,
+       label lama diganti; tinggal satu baris akhir per panggilan */
+    if(x.type==="call"&&typeof x.text==="string"){
+      if(/Panggilan (keluar|masuk|terjawab)\b/.test(x.text))return false;
+      x.text=x.text.replace("Panggilan tidak terjawab","Panggilan tidak dijawab");
+    }
     if(x.id){if(seen[x.id])return false;seen[x.id]=1}
     return true;
   });
@@ -6682,6 +6719,26 @@ function appendMsg(m,scroll){
       '<span class="tm">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+tickHtml(m)+'</span>';
     var im=d.querySelector(".chatimg");
     im.onclick=function(){showImgViewer(m.img)};
+    /* v1.9.1: gambar rusak/hitam total tidak tampil sebagai kotak hitam raksasa */
+    var imgBroken=function(){
+      if(!im.parentNode)return;
+      var card=document.createElement("div");card.className="imgbroken";
+      card.textContent="🖼️ "+t("Foto tidak dapat ditampilkan","Photo could not be displayed");
+      im.parentNode.replaceChild(card,im);
+    };
+    im.onerror=imgBroken;
+    im.onload=function(){
+      try{
+        if(!im.naturalWidth){imgBroken();return}
+        var c=document.createElement("canvas");c.width=24;c.height=24;
+        var x=c.getContext("2d");x.drawImage(im,0,0,24,24);
+        var px=x.getImageData(0,0,24,24).data,sum=0,mx=0,n=0;
+        for(var i=0;i<px.length;i+=4){var v=(px[i]+px[i+1]+px[i+2])/3;sum+=v;if(v>mx)mx=v;n++}
+        if(sum/n<6&&mx<18)imgBroken(); /* hitam total */
+      }catch(e){}
+    };
+    if(im.complete&&im.naturalWidth&&im.onload)im.onload();
+    if(im.complete&&!im.naturalWidth)imgBroken();
   }else{
     d.innerHTML=esc(m.text)+'<span class="tm">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+tickHtml(m)+'</span>';
   }
