@@ -12,7 +12,7 @@
 /* Pemeriksa versi v1.6: cegah cache browser/WebView menahan versi lama.
    Ambil version.txt tanpa cache; bila server lebih baru, muat ulang SEKALI
    dengan parameter versi. sessionStorage mencegah loop muat ulang. */
-window.TD_VERSION="v1.8.7";
+window.TD_VERSION="v1.8.8";
 (function(){try{
   if(location.protocol==="file:")return;
   var cur="1.8.5";
@@ -843,6 +843,253 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
 .scrolllike .loveico svg{width:27px;height:27px}
 .scrolllike.loved{background:linear-gradient(120deg,#FFD3E8,#FFE3D3);color:#C2187A;box-shadow:none}
 .scrolllike.loved .loveico{background:#FF2E93;color:#fff}
+
+/* ===== v1.8.8 3D elegan profesional (lapisan visual saja) ===== */
+:root{
+ --navy:#04182e;--navy2:#072a4a;--sea:#0077e6;--cyan:#00c9e8;--love:#ff2e93;
+ --glass:rgba(255,255,255,.72);--glassline:rgba(255,255,255,.85);
+ --sh1:0 1px 2px rgba(4,32,58,.10),0 4px 10px rgba(4,32,58,.10);
+ --sh2:0 2px 4px rgba(4,32,58,.10),0 10px 24px rgba(4,60,110,.16),0 24px 48px rgba(4,60,110,.14);
+ --sh3:0 4px 8px rgba(4,32,58,.14),0 18px 36px rgba(4,60,110,.22),0 40px 80px rgba(4,40,80,.20);
+ --hi:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(4,60,110,.06);
+ --r:22px;
+}
+html{scroll-behavior:smooth}
+body{background:
+ radial-gradient(560px 380px at 88% -6%,rgba(0,201,232,.34),transparent 62%),
+ radial-gradient(520px 420px at -12% 22%,rgba(0,119,230,.22),transparent 60%),
+ radial-gradient(420px 320px at 108% 78%,rgba(255,46,147,.13),transparent 60%),
+ linear-gradient(180deg,#cfeeff 0,#e8f6ff 240px,#f2faff 100%);
+ background-attachment:fixed}
+/* ---------- header timbul ---------- */
+header.top{background:linear-gradient(115deg,#04182e 0,#073a68 34%,#0077e6 72%,#00b7e6 100%);
+ border-radius:0 0 26px 26px;box-shadow:0 14px 34px rgba(4,50,96,.42),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.25);
+ padding:15px 12px 15px 16px;position:sticky}
+header.top::after{content:"";position:absolute;left:0;right:0;top:0;height:55%;border-radius:0 0 26px 26px;
+ background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0));pointer-events:none}
+header.top .ttl{text-shadow:0 2px 8px rgba(0,20,44,.55)}
+.pinbadge{background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.12));
+ border:1.5px solid rgba(255,255,255,.75);box-shadow:0 8px 18px rgba(0,30,64,.4),inset 0 1px 0 #fff,inset 0 -4px 8px rgba(0,60,110,.35)}
+.coinpill{background:linear-gradient(180deg,#fff,#e6f4ff);color:#00579e;
+ box-shadow:0 8px 18px rgba(0,30,64,.38),inset 0 1px 0 #fff,inset 0 -3px 6px rgba(0,119,230,.22);border:1px solid rgba(255,255,255,.9)}
+.coinpill .c{background:radial-gradient(circle at 32% 26%,#fff7c2,#ffd23e 45%,#f59e0b 78%,#b45309);
+ box-shadow:inset 0 1px 2px #fff,inset 0 -3px 5px rgba(146,64,14,.55),0 3px 7px rgba(0,30,64,.35)}
+.hicon{box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+/* ---------- tab bawah kaca melayang ---------- */
+nav.bottom{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));
+ background:rgba(255,255,255,.68);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);
+ border:1px solid var(--glassline);border-radius:26px;padding:7px 8px;
+ box-shadow:0 18px 42px rgba(4,50,96,.30),0 4px 12px rgba(4,50,96,.16),inset 0 1px 0 #fff}
+nav.bottom button{border-radius:19px;transition:transform .18s,background .18s,color .18s}
+nav.bottom button svg{filter:drop-shadow(0 2px 3px rgba(4,60,110,.25))}
+nav.bottom button.on{color:#fff;background:linear-gradient(145deg,#0091ff,#00c2ff);
+ box-shadow:0 10px 22px rgba(0,145,255,.45),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -4px 8px rgba(0,80,160,.35)}
+nav.bottom button.on svg{transform:translateY(-1px) scale(1.1);filter:drop-shadow(0 3px 5px rgba(0,40,84,.45))}
+nav.bottom button:active{transform:scale(.93)}
+main{padding-bottom:118px}
+.view.on{animation:viewin .38s cubic-bezier(.22,.9,.3,1) both}
+@keyframes viewin{from{opacity:0;transform:translateY(14px) scale(.992)}to{opacity:1;transform:none}}
+/* ---------- kartu berlapis umum ---------- */
+.card,.panel,.switchrow,.locpanel,.scrollhead,.statuswrap,.statspanel{
+ background:linear-gradient(168deg,#ffffff 0,#f4faff 78%);
+ border:1px solid rgba(190,228,250,.9);border-radius:var(--r);
+ box-shadow:var(--sh2),var(--hi)}
+.panel,.switchrow,.locpanel{border-radius:24px}
+.banner{border-radius:18px;box-shadow:var(--sh1),var(--hi)}
+.chip{background:linear-gradient(180deg,#fff,#eef8ff);border:1.5px solid #c4e7fb;
+ box-shadow:0 4px 10px rgba(0,110,200,.12),inset 0 1px 0 #fff;transition:transform .15s,box-shadow .15s}
+.chip:active{transform:translateY(1px) scale(.96);box-shadow:0 2px 5px rgba(0,110,200,.14)}
+.nearctl .chip.on{background:linear-gradient(145deg,#0091ff,#00c2ff);
+ box-shadow:0 9px 20px rgba(0,145,255,.42),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -4px 8px rgba(0,80,160,.32)}
+.seg{box-shadow:0 4px 10px rgba(0,110,200,.12),inset 0 1px 0 #fff}
+.seg button.on{box-shadow:0 6px 14px rgba(0,145,255,.4),inset 0 1px 0 rgba(255,255,255,.55)}
+/* ---------- menu utama 3D premium ---------- */
+.mainmenu{gap:13px;perspective:900px}
+.mmcard{position:relative;overflow:hidden;border-radius:26px;padding:18px 16px 16px;border:1px solid rgba(190,228,250,.95);
+ background:linear-gradient(165deg,#ffffff 0,#eef8ff 70%,#e2f2ff 100%);
+ box-shadow:var(--sh2),var(--hi);transition:transform .2s,box-shadow .2s;transform-style:preserve-3d}
+.mmcard::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;
+ background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
+.mmcard::after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-52px;top:-62px;
+ background:radial-gradient(circle,rgba(0,201,232,.30),transparent 68%);pointer-events:none}
+.mmcard.scroll::after{background:radial-gradient(circle,rgba(255,46,147,.26),transparent 68%)}
+.mmcard:active{transform:translateY(2px) scale(.982);box-shadow:var(--sh1),var(--hi)}
+.mmcard.on{border-color:#39b6ff;box-shadow:0 14px 34px rgba(0,145,255,.34),var(--hi)}
+.mmcard .mmico{width:54px;height:54px;border-radius:17px;position:relative;z-index:1;
+ box-shadow:0 12px 24px rgba(0,110,200,.38),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -6px 12px rgba(0,40,90,.35);
+ transform:translateZ(24px)}
+.mmcard.scroll .mmico{box-shadow:0 12px 24px rgba(255,46,147,.38),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -6px 12px rgba(120,10,70,.35)}
+.mmcard .mmico svg{width:29px;height:29px;filter:drop-shadow(0 3px 4px rgba(0,30,64,.4))}
+.mmcard b{position:relative;z-index:1;font-size:17.5px;letter-spacing:.1px}
+.mmcard small{position:relative;z-index:1}
+.mmcard .mmtag{position:relative;z-index:1;box-shadow:inset 0 1px 0 #fff,0 4px 9px rgba(0,110,200,.16)}
+/* ---------- tombol terangkat ---------- */
+.btn,.chatbtn,.locbtn,.groupbar button,.statusactions button.primary,.wabtn,.apkbtn{
+ box-shadow:0 12px 26px rgba(0,145,255,.38),inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -5px 10px rgba(0,60,120,.32);
+ transition:transform .14s,box-shadow .14s,filter .14s}
+.btn:active,.chatbtn:active,.locbtn:active,.groupbar button:active,.wabtn:active,.apkbtn:active{
+ transform:translateY(2px) scale(.985);box-shadow:0 5px 12px rgba(0,145,255,.32),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 5px rgba(0,60,120,.3)}
+.btn{background:linear-gradient(145deg,#0091ff,#00b7e6)}
+.chatbtn{background:linear-gradient(145deg,#0091ff,#00c2ff)}
+.nearact .chatbtn{box-shadow:0 9px 20px rgba(0,145,255,.4),inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -4px 8px rgba(0,60,120,.3)}
+input,textarea,select{border:1.5px solid #c9e6f8;background:linear-gradient(180deg,#fbfdff,#fff);
+ box-shadow:inset 0 2px 5px rgba(4,60,110,.07),0 1px 0 #fff;transition:border-color .18s,box-shadow .18s}
+input:focus,textarea:focus,select:focus{border-color:#00a6ff;
+ box-shadow:inset 0 2px 5px rgba(4,60,110,.05),0 0 0 4px rgba(0,166,255,.18),0 8px 20px rgba(0,145,255,.16)}
+/* ---------- avatar cincin gradien + timbul ---------- */
+.ava{box-shadow:0 10px 22px rgba(4,60,110,.26),inset 0 2px 0 rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,30,64,.28)}
+.chatrow .ava,.statusava .ava,.sv-vrow .ava{box-shadow:0 7px 16px rgba(4,60,110,.24),inset 0 1.5px 0 rgba(255,255,255,.45)}
+.profhead .ava{padding:0;border:4px solid #fff;outline:3px solid transparent;
+ background-clip:padding-box;box-shadow:0 22px 44px rgba(0,110,200,.34),0 0 0 4px #fff,0 0 0 7px rgba(0,182,255,.55),inset 0 2px 0 rgba(255,255,255,.5)}
+.photoprev{box-shadow:0 14px 30px rgba(0,110,200,.32),0 0 0 3px #fff,0 0 0 6px rgba(0,182,255,.5)}
+.ava .dot{box-shadow:0 2px 6px rgba(4,40,70,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+/* ---------- daftar terdekat & chat ---------- */
+#nearList{border-radius:26px;border:1px solid rgba(190,228,250,.9);
+ background:linear-gradient(180deg,#fff,#f6fbff);box-shadow:var(--sh2),var(--hi)}
+.nearphoto{border-radius:18px;border:2px solid #fff;
+ box-shadow:0 12px 24px rgba(4,60,110,.30),inset 0 1px 0 rgba(255,255,255,.5)}
+.biobubble{box-shadow:0 6px 14px rgba(0,110,200,.14),inset 0 1px 0 #fff}
+#chatList{border-radius:26px;border:1px solid rgba(190,228,250,.9);overflow:hidden;
+ background:linear-gradient(180deg,#fff,#f6fbff);box-shadow:var(--sh2),var(--hi);min-height:0}
+#view-chats{margin:0}
+.chatrow{transition:background .15s}
+.searchbar{top:78px;background:rgba(232,246,255,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ border-radius:0 0 22px 22px;box-shadow:0 14px 30px rgba(4,60,110,.16)}
+.searchbar input{box-shadow:0 8px 20px rgba(4,60,110,.16),inset 0 1px 0 #fff;border:1px solid rgba(255,255,255,.9)}
+/* ---------- layar chat ---------- */
+#chatscreen,#groupscreen{background:
+ radial-gradient(480px 340px at 92% -4%,rgba(0,201,232,.30),transparent 62%),
+ linear-gradient(180deg,#d8f1ff,#eaf6ff 260px,#f0f9ff)}
+.chathead{background:linear-gradient(115deg,#04182e,#073a68 40%,#0077e6 85%,#00b7e6);
+ border-radius:0 0 22px 22px;box-shadow:0 14px 32px rgba(4,50,96,.4),inset 0 1px 0 rgba(255,255,255,.3)}
+#msgs,#gmsgs{background:transparent}
+.bub{border-radius:19px;box-shadow:0 8px 18px rgba(4,60,110,.15),inset 0 1px 0 rgba(255,255,255,.85);animation:bubin .26s cubic-bezier(.22,.9,.3,1.15) both}
+@keyframes bubin{from{opacity:0;transform:translateY(9px) scale(.97)}to{opacity:1;transform:none}}
+.bub.me{background:linear-gradient(145deg,#0091ff,#00b7e6);color:#fff;border-bottom-right-radius:6px;border-top-right-radius:19px;
+ box-shadow:0 10px 22px rgba(0,145,255,.36),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -4px 9px rgba(0,70,140,.30)}
+.bub.me::after{display:none}
+.bub.them{background:linear-gradient(168deg,#fff,#f2f9ff);border:1px solid rgba(190,228,250,.95);
+ border-bottom-left-radius:6px;border-top-left-radius:19px}
+.bub.them::after{display:none}
+.bub.me .tm,.bub.me .ticks{color:rgba(255,255,255,.85)}
+.bub.me .ticks.read{color:#c8f4ff}
+.composer{background:rgba(255,255,255,.66);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+ border-top:1px solid rgba(255,255,255,.9);box-shadow:0 -12px 30px rgba(4,60,110,.16)}
+.composer input{box-shadow:0 8px 20px rgba(4,60,110,.15),inset 0 1px 0 #fff;border:1px solid rgba(210,238,252,.95)}
+.sendbtn{background:linear-gradient(145deg,#0091ff,#00c2ff);
+ box-shadow:0 11px 24px rgba(0,145,255,.45),inset 0 1.5px 0 rgba(255,255,255,.65),inset 0 -5px 10px rgba(0,70,140,.35);transition:transform .14s}
+.sendbtn:active{transform:translateY(2px) scale(.94)}
+.micbtn,.attachbtn{background:linear-gradient(180deg,#fff,#eef8ff);border:1px solid rgba(210,238,252,.95);
+ box-shadow:0 8px 18px rgba(4,60,110,.18),inset 0 1px 0 #fff}
+.sysmsg{background:rgba(255,255,255,.72);backdrop-filter:blur(8px);box-shadow:0 5px 14px rgba(4,60,110,.13),inset 0 1px 0 #fff}
+/* ---------- Scroll Pencarian: kartu 3D miring ---------- */
+.scrollhead .shico{box-shadow:0 11px 24px rgba(255,46,147,.4),inset 0 2px 0 rgba(255,255,255,.65),inset 0 -6px 12px rgba(120,10,70,.35)}
+.scrollhead .shcoin b{background:linear-gradient(180deg,#fff7c2,#ffd23e 55%,#f59e0b);color:#7c4a03;
+ border-radius:999px;padding:4px 12px;display:inline-block;
+ box-shadow:inset 0 1.5px 0 #fff,inset 0 -4px 7px rgba(146,64,14,.45),0 7px 16px rgba(245,158,11,.4)}
+#scrollWrap{perspective:1100px}
+.scrollcard{border-radius:30px;border:1px solid rgba(255,255,255,.95);
+ background:linear-gradient(168deg,#fff,#f2f9ff 80%);
+ box-shadow:var(--sh3),var(--hi);transform-style:preserve-3d;will-change:transform;
+ transition:transform .45s cubic-bezier(.22,.9,.3,1),box-shadow .45s}
+.scrollcard.tilting{transition:transform .08s linear,box-shadow .2s;
+ box-shadow:0 30px 60px rgba(4,50,96,.32),0 10px 22px rgba(4,50,96,.2),var(--hi)}
+.scrollphoto{height:340px;border-bottom:1px solid rgba(255,255,255,.8)}
+.scrollphoto::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+ background:linear-gradient(180deg,rgba(255,255,255,.20),transparent 34%,transparent 62%,rgba(4,32,58,.34))}
+.scrollimg{transform:scale(1.04)}
+.scrollphoto .dot{z-index:3;box-shadow:0 4px 12px rgba(0,30,64,.4),inset 0 1.5px 0 rgba(255,255,255,.8)}
+.scrollphoto .gcorner{z-index:3;box-shadow:0 8px 18px rgba(0,30,64,.32),inset 0 1.5px 0 #fff}
+.scrollphoto .scrollhint{z-index:3;background:rgba(4,32,58,.52);backdrop-filter:blur(8px);
+ border:1px solid rgba(255,255,255,.45);box-shadow:0 8px 18px rgba(0,30,64,.35)}
+.scrollinf .nm{text-shadow:0 1px 0 #fff}
+.onbadge,.friendbadge,.gbadge,.dist{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 10px rgba(4,60,110,.13)}
+.scrollmsg{box-shadow:inset 0 2px 6px rgba(4,60,110,.08),0 1px 0 #fff}
+.scrollskip{background:linear-gradient(180deg,#fff,#fff0f7);border:1.5px solid #ffc7e0;
+ box-shadow:0 10px 22px rgba(255,46,147,.20),inset 0 1.5px 0 #fff,inset 0 -4px 8px rgba(194,24,122,.14);transition:transform .14s}
+.scrollskip:active{transform:translateY(2px) scale(.95)}
+.scrolllike{background:linear-gradient(125deg,#ff2e93,#ff5e7a 55%,#ff7a18);border-radius:20px;
+ box-shadow:0 16px 34px rgba(255,46,147,.45),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -6px 12px rgba(150,10,80,.38);
+ transition:transform .14s,box-shadow .14s}
+.scrolllike:active{transform:translateY(2px) scale(.98);
+ box-shadow:0 7px 16px rgba(255,46,147,.4),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -3px 7px rgba(150,10,80,.35)}
+.scrolllike .loveico{width:48px;height:48px;
+ box-shadow:0 9px 20px rgba(120,10,70,.35),inset 0 2px 0 #fff,inset 0 -5px 10px rgba(255,46,147,.25);
+ animation:lovepulse 1.9s ease-in-out infinite}
+.scrolllike .loveico svg{width:30px;height:30px;filter:drop-shadow(0 3px 4px rgba(194,24,122,.4))}
+@keyframes lovepulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.scrolllike.loved .loveico{animation:none}
+.scrollnext{background:linear-gradient(180deg,#fff,#eef8ff);border:1.5px solid #bfe6ff;border-radius:19px;
+ box-shadow:0 11px 24px rgba(0,110,200,.18),inset 0 1.5px 0 #fff,inset 0 -4px 8px rgba(0,110,200,.12);transition:transform .14s}
+.scrollnext:active{transform:translateY(2px) scale(.985)}
+/* ---------- auth, sheet, toast, status, panggilan ---------- */
+#auth{background:radial-gradient(760px 460px at 88% -8%,rgba(0,201,232,.5),transparent 60%),
+ radial-gradient(700px 520px at -14% 108%,rgba(255,46,147,.42),transparent 60%),
+ linear-gradient(165deg,#04182e,#073a68 42%,#0077e6 78%,#00b7e6)}
+.authcard{background:linear-gradient(168deg,#fff,#f2f9ff);border:1px solid rgba(255,255,255,.9);
+ box-shadow:0 38px 80px rgba(0,16,38,.5),inset 0 1.5px 0 #fff}
+.tabs{background:linear-gradient(180deg,#e2f2fd,#eef8ff);box-shadow:inset 0 2px 6px rgba(4,60,110,.12)}
+.tabs button.on{background:linear-gradient(145deg,#0091ff,#00c2ff);
+ box-shadow:0 9px 20px rgba(0,145,255,.42),inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -4px 8px rgba(0,70,140,.32)}
+.modal{background:rgba(4,24,46,.52);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sheet{background:linear-gradient(172deg,#fff,#f2f9ff);border:1px solid rgba(255,255,255,.92);
+ box-shadow:0 -24px 60px rgba(0,20,44,.4),inset 0 1.5px 0 #fff}
+.pkg{background:linear-gradient(168deg,#fff,#f4faff);box-shadow:var(--sh1),var(--hi);transition:transform .15s,box-shadow .15s}
+.pkg:active{transform:scale(.985)}
+.pkg .pc{background:radial-gradient(circle at 32% 26%,#fff7c2,#ffd23e 45%,#f59e0b 78%,#b45309);
+ box-shadow:inset 0 2px 3px #fff,inset 0 -5px 9px rgba(146,64,14,.5),0 9px 18px rgba(245,158,11,.4)}
+.toast{background:rgba(4,32,58,.88);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);
+ box-shadow:0 18px 40px rgba(0,20,44,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+#notifBanner{background:rgba(255,255,255,.86);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.95);
+ box-shadow:0 22px 48px rgba(4,50,96,.38),inset 0 1.5px 0 #fff}
+.statusava{box-shadow:0 9px 20px rgba(4,60,110,.24)}
+.statusava.unseen{background:conic-gradient(from 210deg,#00a6ff,#00e0c2,#ff2e93,#00a6ff)}
+.statbox{box-shadow:var(--sh1),var(--hi)}
+.statbox.total{background:linear-gradient(135deg,#04182e,#0077e6 70%,#00b7e6);
+ box-shadow:0 16px 36px rgba(0,110,200,.4),inset 0 1.5px 0 rgba(255,255,255,.45)}
+#callscreen{background:radial-gradient(560px 420px at 85% -6%,rgba(0,201,232,.4),transparent 62%),linear-gradient(170deg,#04182e,#073a68 60%,#00579e)}
+.callbtn{background:rgba(255,255,255,.16);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.4);
+ box-shadow:0 14px 30px rgba(0,16,38,.45),inset 0 1.5px 0 rgba(255,255,255,.5)}
+.callbtn.end{background:linear-gradient(145deg,#ef4444,#b91c1c)}
+.callbtn.accept{background:linear-gradient(145deg,#22c55e,#15803d)}
+/* ---------- kodok menyatu gaya baru ---------- */
+#frogLoading{background:rgba(190,230,252,.6);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3)}
+.frogbox{background:linear-gradient(168deg,#fff,#eef8ff);border:1px solid rgba(255,255,255,.95);border-radius:30px;
+ box-shadow:0 34px 74px rgba(4,50,96,.4),inset 0 1.5px 0 #fff}
+.frogjump{filter:drop-shadow(0 10px 14px rgba(4,80,60,.30))}
+/* ---------- mode gelap elegan ---------- */
+@media(prefers-color-scheme:dark){
+ body{background:radial-gradient(560px 380px at 88% -6%,rgba(0,150,220,.30),transparent 62%),
+  radial-gradient(460px 360px at -12% 30%,rgba(0,90,180,.24),transparent 60%),
+  linear-gradient(180deg,#04182e,#06223f 260px,#051c33)}
+ .card,.panel,.switchrow,.locpanel,.scrollhead,.mmcard,.scrollcard,.authcard,.sheet,.pkg{
+  background:linear-gradient(168deg,#0d2c49,#0a243c 80%);border-color:rgba(70,150,210,.4);
+  box-shadow:0 18px 40px rgba(0,8,20,.55),inset 0 1px 0 rgba(160,215,255,.28)}
+ .mmcard::before{background:linear-gradient(180deg,rgba(160,215,255,.14),transparent)}
+ .mmcard b,.scrollhead b,.scrollinf .nm{color:#eaf6ff}
+ #nearList,#chatList{background:linear-gradient(180deg,#0b2947,#09223a);border-color:rgba(70,150,210,.4)}
+ .nearcard{background:transparent}.chatrow{background:transparent}
+ nav.bottom{background:rgba(8,34,58,.68);border-color:rgba(140,205,250,.4)}
+ .chip{background:linear-gradient(180deg,#0d2c49,#0a243c);border-color:rgba(70,150,210,.45);color:#a8dcff}
+ input,textarea,select{background:linear-gradient(180deg,#0a243c,#0d2c49);border-color:rgba(70,150,210,.45);color:#eaf6ff}
+ #chatscreen,#groupscreen{background:radial-gradient(480px 340px at 92% -4%,rgba(0,150,220,.26),transparent 62%),linear-gradient(180deg,#04182e,#06223f)}
+ .bub.them{background:linear-gradient(168deg,#123650,#0d2c49);border-color:rgba(70,150,210,.4);color:#eaf6ff}
+ .composer{background:rgba(8,34,58,.66);border-top-color:rgba(140,205,250,.35)}
+ .composer input{background:#0d2c49;color:#eaf6ff;border-color:rgba(70,150,210,.45)}
+ .micbtn,.attachbtn{background:linear-gradient(180deg,#123650,#0d2c49);border-color:rgba(70,150,210,.45);color:#7dd3fc}
+ .scrollnext{background:linear-gradient(180deg,#123650,#0d2c49);border-color:rgba(70,150,210,.5)}
+ .scrollskip{background:linear-gradient(180deg,#2c1530,#241228)}
+ .frogbox{background:linear-gradient(168deg,#0d2c49,#0a243c);border-color:rgba(70,150,210,.45)}
+ .frogbox b{color:#eaf6ff}
+ .searchbar{background:rgba(6,34,63,.78)}
+ .searchbar input{background:#0d2c49;color:#eaf6ff}
+ .sysmsg{background:rgba(13,44,73,.8);color:#a8c8de}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+ html{scroll-behavior:auto}
+ .scrolllike .loveico{animation:none}
+}
 </style>
 </head>
 <body>
@@ -913,7 +1160,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.7</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.8</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -1143,7 +1390,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
         <div id="blockList"><p style="color:var(--mut);font-size:13.5px">Tidak ada.</p></div>
       </div>
       <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.7</span></p>
+      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.8</span></p>
       <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:16px">Keluar</button>
     </div>
   </main>
@@ -7029,5 +7276,28 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
 })();
 </script>
 <script>if(navigator.userAgent.indexOf("TemanDekat62App")>-1){document.querySelectorAll(".apkdl").forEach(function(el){el.style.display="none"})}</script>
+
+<script>
+/* v1.8.8: kartu Scroll miring halus mengikuti sentuh/hover (visual saja) */
+(function(){
+ var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+ if(reduce)return;
+ var card=null;
+ function reset(c){if(!c)return;c.classList.remove('tilting');c.style.transform='';}
+ document.addEventListener('pointermove',function(e){
+   var c=e.target&&e.target.closest?e.target.closest('.scrollcard'):null;
+   if(card&&card!==c)reset(card);
+   card=c;if(!c)return;
+   var r=c.getBoundingClientRect();if(!r.width||!r.height)return;
+   var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+   x=Math.max(-.5,Math.min(.5,x));y=Math.max(-.5,Math.min(.5,y));
+   c.classList.add('tilting');
+   c.style.transform='rotateY('+(x*9).toFixed(2)+'deg) rotateX('+(-y*8).toFixed(2)+'deg) translateY(-2px)';
+ },{passive:true});
+ document.addEventListener('pointerup',function(){reset(card);card=null},{passive:true});
+ document.addEventListener('pointercancel',function(){reset(card);card=null},{passive:true});
+ document.addEventListener('pointerleave',function(){reset(card);card=null},true);
+})();
+</script>
 </body>
 </html>
