@@ -12,10 +12,10 @@
 /* Pemeriksa versi v1.6: cegah cache browser/WebView menahan versi lama.
    Ambil version.txt tanpa cache; bila server lebih baru, muat ulang SEKALI
    dengan parameter versi. sessionStorage mencegah loop muat ulang. */
-window.TD_VERSION="v1.8.1";
+window.TD_VERSION="v1.8.2";
 (function(){try{
   if(location.protocol==="file:")return;
-  var cur="1.8.1";
+  var cur="1.8.2";
   function cmp(a,b){var x=a.split("."),y=b.split(".");for(var i=0;i<Math.max(x.length,y.length);i++){var d=(+x[i]||0)-(+y[i]||0);if(d)return d}return 0}
   fetch("version.txt?ts="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){
     var m=String(t).match(/v?(\d+\.\d+(?:\.\d+)?)/);if(!m)return;
@@ -708,6 +708,12 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
 /* ===== v1.8: VN + panggilan suara/video ===== */
 .headbtn{width:40px;height:40px;border-radius:50%;color:#fff;font-size:19px;flex:none;display:flex;align-items:center;justify-content:center}
 .headbtn:active{background:rgba(255,255,255,.18)}
+.attachbtn{width:48px;height:48px;border-radius:50%;background:#fff;color:#0B5A7A;font-size:21px;flex:none;box-shadow:0 1px 3px rgba(11,20,26,.3);display:flex;align-items:center;justify-content:center;border:0;cursor:pointer}
+.bub.img{padding:5px 5px 7px}.bub.img .chatimg{max-width:min(240px,68vw);width:100%;border-radius:9px;display:block;cursor:pointer}
+.bub.img .imgcap{padding:5px 6px 0;white-space:pre-wrap;word-break:break-word}
+#imgViewer{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:9999;display:none;align-items:center;justify-content:center}
+#imgViewer.on{display:flex}#imgViewer img{max-width:100vw;max-height:100vh;object-fit:contain}
+#imgViewer .ivclose{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer}
 .micbtn{width:48px;height:48px;border-radius:50%;background:#fff;color:#0B5A7A;font-size:21px;flex:none;box-shadow:0 1px 3px rgba(11,20,26,.3);display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
 .micbtn.rec{background:#DC2626;color:#fff;animation:micpulse 1s infinite}
 @keyframes micpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
@@ -821,7 +827,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.1</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.2</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -1020,7 +1026,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
         <div id="blockList"><p style="color:var(--mut);font-size:13.5px">Tidak ada.</p></div>
       </div>
       <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.1</span></p>
+      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.2</span></p>
       <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:16px">Keluar</button>
     </div>
   </main>
@@ -1047,6 +1053,9 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
     <div id="recBar"><span id="recDot"></span><span id="recTime">0:00</span><div id="recWave"></div>
       <button class="recact" id="recCancel" type="button" aria-label="Batal rekam">🗑</button>
       <button class="recact" id="recSend" type="button" aria-label="Kirim pesan suara">➤</button></div>
+    <button class="attachbtn" id="attachBtn" type="button" aria-label="Lampirkan gambar" title="Kirim gambar">📎</button>
+    <input type="file" id="imgInput" accept="image/*" style="display:none">
+    <input type="file" id="imgCamInput" accept="image/*" capture="environment" style="display:none">
     <button class="micbtn" id="micBtn" type="button" aria-label="Rekam pesan suara">🎤</button>
     <button class="sendbtn" type="submit" aria-label="Kirim">➤</button>
   </form>
@@ -3424,6 +3433,7 @@ function handleDmEvent(ev,live,tries){
     if(payload&&payload.t==="del"){if(m.from!==me.pub)handleDeleteForAll(other,payload);return}
     if(payload&&payload.t==="call"){if(m.from!==me.pub)handleCallSignal(other,payload);return}
     if(payload&&payload.t==="vnchunk"){if(m.from!==me.pub)handleVnChunk(other,payload,m.ts||Date.now(),live);return}
+    if(payload&&payload.t==="imgchunk"){if(m.from!==me.pub)handleImgChunk(other,payload,m.ts||Date.now(),live);return}
     var msg={id:m.id,from:m.from,text:typeof text==="string"?text:"🔒 pesan terenkripsi",ts:m.ts||Date.now()};
     if(deletedIds()[m.id]){msg.deleted=1;msg.text="🚫 Pesan ini telah dihapus"}
     storeMsg(other,msg);
@@ -3591,7 +3601,7 @@ function startRecording(){
       mr.onstop=function(){finishRecording()};
       mr.start(250);
       $("composer").querySelector("#msgInput").style.display="none";
-      $("micBtn").style.display="none";
+      $("micBtn").style.display="none";var _ab=$("attachBtn");if(_ab)_ab.style.display="none";
       document.querySelector("#composer .sendbtn").style.display="none";
       $("recBar").classList.add("on");
       var wave=$("recWave");wave.innerHTML="";
@@ -3635,7 +3645,7 @@ function finishRecording(){
   try{rec.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
   $("recBar").classList.remove("on");
   $("composer").querySelector("#msgInput").style.display="";
-  $("micBtn").style.display="";
+  $("micBtn").style.display="";var _ab2=$("attachBtn");if(_ab2)_ab2.style.display="";
   document.querySelector("#composer .sendbtn").style.display="";
   if(rec.cancelled){toast("Rekaman dibatalkan");return}
   var dur=Math.max(1,Math.round((Date.now()-rec.start)/1000));
@@ -3753,10 +3763,46 @@ function bindVnPlayer(el,m){
 
 /* ----- panggilan suara/video (WebRTC, sinyal lewat relay) ----- */
 var _call=null,_ringTimer=null;
-var RTC_CFG={iceServers:[
-  {urls:"stun:stun.l.google.com:19302"},
-  {urls:"stun:stun1.l.google.com:19302"},
-  {urls:"stun:stun.cloudflare.com:3478"}]};
+/* v1.8.2: STUN saja tidak cukup di jaringan seluler ketat (CGNAT/simetris):
+   ICE gagal dan panggilan mati begitu diangkat. Tambahkan server TURN
+   (Open Relay) supaya media bisa lewat relay. Kredensial staticauth
+   dihitung di perangkat: username=batas waktu, credential=HMAC-SHA1. */
+var _rtcCfgCache=null;
+function _hmacSha1B64(secret,msg){
+  return crypto.subtle.importKey("raw",new TextEncoder().encode(secret),
+    {name:"HMAC",hash:"SHA-1"},false,["sign"]).then(function(k){
+    return crypto.subtle.sign("HMAC",k,new TextEncoder().encode(msg));
+  }).then(function(sig){
+    return btoa(String.fromCharCode.apply(null,new Uint8Array(sig)));
+  });
+}
+function rtcConfig(){
+  if(_rtcCfgCache)return Promise.resolve(_rtcCfgCache);
+  var base=[
+    {urls:"stun:stun.l.google.com:19302"},
+    {urls:"stun:stun1.l.google.com:19302"},
+    {urls:"stun:stun.cloudflare.com:3478"}];
+  try{
+    var q=new URLSearchParams(location.search),t=q.get("turn");
+    if(t){var pp=t.split(":");
+      _rtcCfgCache={iceServers:base.concat([{urls:"turn:"+pp[0]+":"+pp[1]+"?transport=tcp",
+        username:pp[2],credential:pp[3]}])};
+      return Promise.resolve(_rtcCfgCache);}
+  }catch(e){}
+  var exp=String(Math.floor(Date.now()/1000)+86400);
+  return _hmacSha1B64("openrelayprojectsecret",exp).then(function(cred){
+    _rtcCfgCache={iceServers:base.concat([
+      {urls:"turn:staticauth.openrelay.metered.ca:80",username:exp,credential:cred},
+      {urls:"turn:staticauth.openrelay.metered.ca:443",username:exp,credential:cred},
+      {urls:"turn:staticauth.openrelay.metered.ca:443?transport=tcp",username:exp,credential:cred},
+      {urls:"turns:staticauth.openrelay.metered.ca:443?transport=tcp",username:exp,credential:cred},
+      {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
+      {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
+      {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
+    ])};
+    return _rtcCfgCache;
+  }).catch(function(){_rtcCfgCache={iceServers:base};return _rtcCfgCache});
+}
 function callNameOf(pub){var p=people[pub];return (p&&p.name)||(chats[pub]&&chats[pub].name)||"Teman"}
 function showCallScreen(pub,stat){
   var p=people[pub]||{name:callNameOf(pub)};
@@ -3848,7 +3894,10 @@ function getCallMedia(video){
     video:video?{facingMode:"user",width:{ideal:640},height:{ideal:480}}:false});
 }
 function setupPeer(pub){
-  var pc=new RTCPeerConnection(RTC_CFG);
+  return rtcConfig().then(function(cfg){return setupPeerWith(pub,cfg)});
+}
+function setupPeerWith(pub,cfg){
+  var pc=new RTCPeerConnection(cfg);
   pc.onicecandidate=function(ev){
     if(ev.candidate&&_call){
       sendPayloadDm(pub,{t:"call",callId:_call.id,act:"ice",
@@ -3864,8 +3913,8 @@ function setupPeer(pub){
   pc.onconnectionstatechange=function(){
     if(!_call||_call.pc!==pc)return;
     var st=pc.connectionState;
-    if(st==="connected"){
-      clearTimeout(_call.failTimer);
+    if(st==="connected"||st==="completed"){
+      clearTimeout(_call.failTimer);clearTimeout(_call.discTimer);
       if(!_call.connectedAt){
         _call.connectedAt=Date.now();
         _call.durTimer=setInterval(function(){
@@ -3873,19 +3922,52 @@ function setupPeer(pub){
         },500);
         $("callStat").textContent="Terhubung • 0:00";
       }
-    }else if(st==="failed"||st==="disconnected"){
-      callFailed("Panggilan gagal tersambung. Jaringan salah satu pihak terlalu ketat (tanpa server TURN). Coba pakai Wi-Fi lalu panggil lagi.");
+    }else if(st==="disconnected"){
+      /* putus sesaat itu wajar di jaringan seluler: beri waktu pulih,
+         jangan langsung matikan panggilan yang baru diangkat */
+      if(_call.connectedAt)$("callStat").textContent="Koneksi terganggu, menyambung ulang…";
+      clearTimeout(_call.discTimer);
+      _call.discTimer=setTimeout(function(){
+        if(_call&&_call.pc===pc&&(pc.connectionState==="disconnected"||pc.connectionState==="failed"))
+          restartOrFail(pc);
+      },10000);
+    }else if(st==="failed"){
+      restartOrFail(pc);
     }
   };
   return pc;
+}
+function restartOrFail(pc){
+  if(!_call||_call.pc!==pc)return;
+  if(_call.dir==="out"&&!_call.restarted){
+    _call.restarted=true;
+    $("callStat").textContent="Menghubungkan ulang…";
+    pc.createOffer({iceRestart:true}).then(function(offer){
+      return pc.setLocalDescription(offer).then(function(){return offer});
+    }).then(function(offer){
+      return sendPayloadDm(_call.pub,{t:"call",callId:_call.id,act:"offer",restart:1,
+        video:!!_call.video,sdp:{type:offer.type,sdp:offer.sdp},ts:Date.now()});
+    }).then(function(){armCallFailTimer()}).catch(function(){
+      callFailed("Panggilan gagal tersambung. Coba lagi atau pakai Wi-Fi.");
+    });
+    return;
+  }
+  if(_call.dir==="in"&&!_call.restarted){
+    /* penerima menunggu tawaran restart dari penelepon */
+    _call.restarted=true;
+    $("callStat").textContent="Menghubungkan ulang…";
+    armCallFailTimer();
+    return;
+  }
+  callFailed("Panggilan gagal tersambung. Coba lagi atau pakai Wi-Fi.");
 }
 function armCallFailTimer(){
   if(!_call)return;
   clearTimeout(_call.failTimer);
   _call.failTimer=setTimeout(function(){
     if(_call&&!_call.connectedAt)
-      callFailed("Panggilan tidak tersambung dalam 30 detik. Mungkin temanmu offline atau jaringannya ketat. Coba lagi atau pakai Wi-Fi.");
-  },30000);
+      callFailed("Panggilan tidak tersambung. Mungkin temanmu offline atau jaringannya ketat. Coba lagi atau pakai Wi-Fi.");
+  },45000);
 }
 function callFailed(msg){
   var pub=_call?_call.pub:null;
@@ -3896,7 +3978,7 @@ function callFailed(msg){
 function cleanupCall(){
   ringStop();
   if(_call){
-    clearTimeout(_call.failTimer);clearInterval(_call.durTimer);
+    clearTimeout(_call.failTimer);clearTimeout(_call.discTimer);clearInterval(_call.durTimer);
     if(_call.stream)try{_call.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
     if(_call.pc)try{_call.pc.close()}catch(e){}
   }
@@ -3917,16 +3999,20 @@ function startCall(pub,video){
     _call.stream=stream;
     $("callLocal").srcObject=stream;
     $("callLocal").style.display=video?"":"none";
-    var pc=setupPeer(pub);_call.pc=pc;
-    stream.getTracks().forEach(function(t){pc.addTrack(t,stream)});
-    return pc.createOffer().then(function(offer){
+    return setupPeer(pub).then(function(pc){
+      if(!_call||_call.id!==id){try{pc.close()}catch(e){}return null}
+      _call.pc=pc;
+      stream.getTracks().forEach(function(t){pc.addTrack(t,stream)});
+      return pc.createOffer().then(function(offer){
       return pc.setLocalDescription(offer).then(function(){return offer});
     }).then(function(offer){
       return sendPayloadDm(pub,{t:"call",callId:id,act:"offer",video:!!video,
         sdp:{type:offer.type,sdp:offer.sdp},ts:Date.now()});
-    }).then(function(oks){
-      if(!oks)callFailed("Panggilan tidak sampai ke server. Periksa internetmu lalu coba lagi.");
-      else armCallFailTimer();
+      }).then(function(oks){
+        if(oks===null)return;
+        if(!oks)callFailed("Panggilan tidak sampai ke server. Periksa internetmu lalu coba lagi.");
+        else armCallFailTimer();
+      });
     });
   }).catch(function(){
     cleanupCall();
@@ -3938,6 +4024,21 @@ function handleCallSignal(other,payload){
   if(!payload.callId)return;
   if(payload.act==="offer"){
     if(Date.now()-(payload.ts||0)>45000)return; /* tawaran lama dari relay, abaikan */
+    if(_call&&_call.id===payload.callId){
+      if(payload.restart&&_call.pc&&_call.dir==="in"){
+        /* tawaran ICE-restart dari penelepon: jawab lagi, jangan putuskan */
+        var rpc=_call.pc,rpub=_call.pub,rid=_call.id;
+        rpc.setRemoteDescription(new RTCSessionDescription(payload.sdp)).then(function(){
+          return rpc.createAnswer();
+        }).then(function(answer){
+          return rpc.setLocalDescription(answer).then(function(){return answer});
+        }).then(function(answer){
+          return sendPayloadDm(rpub,{t:"call",callId:rid,act:"answer",
+            sdp:{type:answer.type,sdp:answer.sdp},ts:Date.now()});
+        }).then(function(){armCallFailTimer()}).catch(function(){});
+      }
+      return; /* tawaran yang sama terkirim ulang oleh relay: abaikan */
+    }
     if(_call){
       sendPayloadDm(other,{t:"call",callId:payload.callId,act:"busy",ts:Date.now()}).catch(function(){});
       return;
@@ -3957,6 +4058,7 @@ function handleCallSignal(other,payload){
   }
   if(!_call||_call.id!==payload.callId)return;
   if(payload.act==="answer"&&_call.pc){
+    if(_call.pc.signalingState!=="have-local-offer")return; /* jawaban duplikat */
     _call.pc.setRemoteDescription(new RTCSessionDescription(payload.sdp)).then(function(){
       (_call.pendingIce||[]).forEach(function(c){_call.pc.addIceCandidate(new RTCIceCandidate(c)).catch(function(){})});
       _call.pendingIce=[];
@@ -3988,9 +4090,11 @@ function acceptCall(){
     _call.stream=stream;
     $("callLocal").srcObject=stream;
     $("callLocal").style.display=video?"":"none";
-    var pc=setupPeer(pub);_call.pc=pc;
-    stream.getTracks().forEach(function(t){pc.addTrack(t,stream)});
-    return pc.setRemoteDescription(new RTCSessionDescription(offer)).then(function(){
+    return setupPeer(pub).then(function(pc){
+      if(!_call||_call.id!==id){try{pc.close()}catch(e){}return}
+      _call.pc=pc;
+      stream.getTracks().forEach(function(t){pc.addTrack(t,stream)});
+      return pc.setRemoteDescription(new RTCSessionDescription(offer)).then(function(){
       (_call.pendingIce||[]).forEach(function(c){pc.addIceCandidate(new RTCIceCandidate(c)).catch(function(){})});
       _call.pendingIce=[];
       return pc.createAnswer();
@@ -3999,7 +4103,8 @@ function acceptCall(){
     }).then(function(answer){
       return sendPayloadDm(pub,{t:"call",callId:id,act:"answer",
         sdp:{type:answer.type,sdp:answer.sdp},ts:Date.now()});
-    }).then(function(){armCallFailTimer()});
+      }).then(function(){armCallFailTimer()});
+    });
   }).catch(function(){
     sendPayloadDm(pub,{t:"call",callId:id,act:"reject",ts:Date.now()}).catch(function(){});
     cleanupCall();
@@ -4023,6 +4128,124 @@ function endCall(notifyPeer){
 }
 $("chatCallVideo").onclick=function(){if(curChat)startCall(curChat,true)};
 $("chatCallVoice").onclick=function(){if(curChat)startCall(curChat,false)};
+
+/* ----- kirim gambar di chat (v1.8.2) ----- */
+function showImgViewer(src){
+  var v=$("imgViewer");
+  if(!v){
+    v=document.createElement("div");v.id="imgViewer";
+    v.innerHTML='<img alt="Gambar besar"><button class="ivclose" type="button" aria-label="Tutup">✕</button>';
+    document.body.appendChild(v);
+    v.onclick=function(){v.classList.remove("on")};
+  }
+  v.querySelector("img").src=src;
+  v.classList.add("on");
+}
+function compressImage(file){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      URL.revokeObjectURL(url);
+      var dim=1280,q=0.72,out="";
+      for(var i=0;i<6;i++){
+        var scale=Math.min(1,dim/Math.max(img.width,img.height));
+        var cv=document.createElement("canvas");
+        cv.width=Math.max(1,Math.round(img.width*scale));
+        cv.height=Math.max(1,Math.round(img.height*scale));
+        cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+        out=cv.toDataURL("image/jpeg",q);
+        if(out.length<=420000)break;
+        dim=Math.round(dim*0.75);q=Math.max(0.45,q-0.09);
+      }
+      resolve(out);
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("img"))};
+    img.src=url;
+  });
+}
+function sendImage(pub,dataUrl,caption){
+  var mid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  var b64=dataUrl.split(",")[1]||"";
+  var CH=24000,n=Math.max(1,Math.ceil(b64.length/CH));
+  var msg={id:mid,from:me.pub,type:"img",text:"📷 Gambar",caption:caption||"",
+    img:dataUrl,ts:Date.now(),state:"sending"};
+  msgSeen[mid]=1;
+  storeMsg(pub,msg);
+  if(curChat===pub)appendMsg(msg,true);
+  noteChat(pub,"Kamu: 📷 Gambar"+(caption?" "+caption:""));
+  var jobs=[];
+  for(var i=0;i<n;i++){
+    jobs.push(sendPayloadDm(pub,{t:"imgchunk",mid:mid,idx:i,n:n,caption:caption||"",
+      data:b64.slice(i*CH,(i+1)*CH),ts:msg.ts}));
+  }
+  Promise.all(jobs).then(function(oks){
+    var ok=oks.some(function(x){return x>0});
+    updateMsgState(pub,mid,ok?"relay":"sending");
+    if(!ok)toast("Gambar belum diterima server, periksa internetmu.");
+  }).catch(function(){toast("Gagal mengirim gambar, periksa internetmu.")});
+}
+var _imgParts={};
+function handleImgChunk(other,payload,ts,live){
+  if(!payload.mid||loadMsgs(other).some(function(x){return x.id===payload.mid}))return;
+  var key=other+"|"+payload.mid;
+  var part=_imgParts[key];
+  if(!part){
+    part={n:payload.n,caption:payload.caption||"",ts:payload.ts||ts,chunks:{},got:0};
+    _imgParts[key]=part;
+  }
+  if(part.chunks[payload.idx]===undefined){part.chunks[payload.idx]=payload.data;part.got++}
+  if(part.got<part.n)return;
+  delete _imgParts[key];
+  var b64="";for(var i=0;i<part.n;i++)b64+=part.chunks[i]||"";
+  var wasDeleted=!!deletedIds()[payload.mid];
+  var msg={id:payload.mid,from:other,type:"img",text:"📷 Gambar",caption:part.caption,
+    img:wasDeleted?"":"data:image/jpeg;base64,"+b64,ts:part.ts,deleted:wasDeleted?1:0};
+  storeMsg(other,msg);
+  noteChat(other,"📷 Gambar"+(part.caption?" "+part.caption:""));
+  sendAck(other,payload.mid,curChat===other?"read":"delivered");
+  if(curChat===other){appendMsg(msg,true);return}
+  var uk=ck("unread_"+other.slice(0,24));
+  localStorage.setItem(uk,String((parseInt(localStorage.getItem(uk)||"0",10)||0)+1));
+  renderChats();updateAppBadge();
+  if(live||msg.ts>_dmStart-120000)notifyMsg(other,"📷 Gambar"+(part.caption?": "+part.caption:""));
+}
+(function(){
+  var btn=$("attachBtn");if(!btn)return;
+  btn.onclick=function(){
+    if(!curChat)return;
+    openSheet('<h3>Kirim gambar 📎</h3>'+
+      '<button class="btn" id="attGallery">🖼 Dari galeri</button>'+
+      '<button class="btn ghost" id="attCamera">📷 Dari kamera</button>'+
+      '<button class="btn ghost" id="attCancel">Batal</button>');
+    $("attCancel").onclick=closeSheet;
+    $("attGallery").onclick=function(){closeSheet();$("imgInput").click()};
+    $("attCamera").onclick=function(){closeSheet();$("imgCamInput").click()};
+  };
+  function onPick(input){
+    input.addEventListener("change",function(){
+      var file=input.files&&input.files[0];
+      input.value="";
+      if(!file||!curChat)return;
+      var pub=curChat;
+      toast("Menyiapkan gambar…");
+      compressImage(file).then(function(dataUrl){
+        openSheet('<h3>Pratinjau gambar</h3>'+
+          '<img src="'+dataUrl+'" alt="Pratinjau" style="width:100%;border-radius:12px;display:block">'+
+          '<input id="imgCaption" placeholder="Tambah keterangan (boleh kosong)" maxlength="200" '+
+          'style="width:100%;margin-top:12px;padding:13px 16px;border-radius:999px;border:1px solid var(--line)">'+
+          '<button class="btn" id="imgSend" style="margin-top:12px">➤ Kirim gambar</button>'+
+          '<button class="btn ghost" id="imgCancel">Batal</button>');
+        $("imgCancel").onclick=closeSheet;
+        $("imgSend").onclick=function(){
+          var cap=$("imgCaption").value.trim();
+          closeSheet();
+          sendImage(pub,dataUrl,cap);
+        };
+      }).catch(function(){toast("Gambar tidak bisa dibuka. Coba gambar lain ya.")});
+    });
+  }
+  onPick($("imgInput"));onPick($("imgCamInput"));
+})();
 
 /* ----- status lewat relay Nostr (v1.8) ----- */
 function publishStatusNostr(id,item){
@@ -4163,10 +4386,10 @@ function bindMsgMenu(el,m){
     if(m.deleted)return;
     var mine=m.from===me.pub;
     var canAll=mine&&(Date.now()-m.ts<=24*3600*1000);
-    var quote=m.type==="vn"?"🎤 Pesan suara ("+fmtDur(m.dur||0)+")":String(m.text||"").split("\n").pop().slice(0,80);
+    var quote=m.type==="vn"?"🎤 Pesan suara ("+fmtDur(m.dur||0)+")":(m.type==="img"?"📷 Gambar"+(m.caption?": "+m.caption:""):String(m.text||"").split("\n").pop().slice(0,80));
     openSheet('<h3>Pesan</h3><p>'+esc(quote)+'</p>'+
       '<button class="btn ghost" id="mmReply">↩️ Balas</button>'+
-      (m.type!=="vn"?'<button class="btn ghost" id="mmCopy">📋 Salin teks</button>':"")+
+      ((m.type!=="vn"&&m.type!=="img")?'<button class="btn ghost" id="mmCopy">📋 Salin teks</button>':"")+
       '<button class="btn ghost" id="mmDelMe">🗑 Hapus untuk saya</button>'+
       (canAll?'<button class="btn" id="mmDelAll" style="background:#DC2626">🗑 Hapus untuk semua</button>':
         (mine?'<p style="margin-top:10px">Hapus untuk semua hanya bisa dalam 24 jam setelah pesan terkirim.</p>':""))+
@@ -5085,7 +5308,7 @@ function storeMsg(pub,msg){
   if(arr.some(function(x){return x.id===msg.id}))return;
   arr.push(msg);arr.sort(function(a,b){return a.ts-b.ts});arr=arr.slice(-200);
   try{localStorage.setItem(k,JSON.stringify(arr))}catch(e){
-    arr=arr.filter(function(x){return x.type!=="vn"||x.id===msg.id}).slice(-60);
+    arr=arr.filter(function(x){return (x.type!=="vn"&&x.type!=="img")||x.id===msg.id}).slice(-60);
     try{localStorage.setItem(k,JSON.stringify(arr))}catch(e2){}
   }
 }
@@ -5135,6 +5358,13 @@ function appendMsg(m,scroll){
       (m.from!==me.pub?'<span class="vnheard"'+(m.heard?'':' style="display:none"')+'>✓ didengar</span>':"")+
       '<span style="margin-left:auto">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+tickHtml(m)+'</span></div>';
     bindVnPlayer(d,m);
+  }else if(m.type==="img"){
+    d.className+=" img";
+    d.innerHTML='<img class="chatimg" alt="Gambar" src="'+m.img+'">'+
+      (m.caption?'<div class="imgcap">'+esc(m.caption)+'</div>':"")+
+      '<span class="tm">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+tickHtml(m)+'</span>';
+    var im=d.querySelector(".chatimg");
+    im.onclick=function(){showImgViewer(m.img)};
   }else{
     d.innerHTML=esc(m.text)+'<span class="tm">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+tickHtml(m)+'</span>';
   }
@@ -5693,7 +5923,7 @@ $("menuBtn").onclick=function(){
     });
   }catch(e){}
 })();
-window.__td62={gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats};
+window.__td62={call:function(){return _call},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats};
 })();
 </script>
 <script>if(navigator.userAgent.indexOf("TemanDekat62App")>-1){document.querySelectorAll(".apkdl").forEach(function(el){el.style.display="none"})}</script>
