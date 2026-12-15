@@ -1180,6 +1180,28 @@ select{width:100%;padding:12px;border:2px solid var(--line,#dbe7f3);border-radiu
 .bub.paycard .st{font-weight:900}
 .bub.paycard .acts{display:flex;gap:8px;margin-top:10px}.bub.paycard .acts button{flex:1}
 
+/* ===== v1.9.3 kartu dokumen (PDF/Excel/Word/dll) ===== */
+#adminPay{flex:none;min-height:0}
+.bub.doc{min-width:min(250px,74vw);max-width:86%!important}
+.doccard{display:flex;gap:11px;align-items:center;background:rgba(10,60,110,.07);
+ border:1px solid rgba(10,60,110,.12);border-radius:13px;padding:10px 11px}
+.bub.me .doccard{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.35)}
+.docicon{flex:none;width:46px;height:52px;border-radius:9px;color:#fff;font-weight:900;
+ font-size:12px;display:flex;align-items:center;justify-content:center;letter-spacing:.4px;
+ box-shadow:0 3px 8px rgba(0,0,0,.22)}
+.docinf{flex:1;min-width:0}
+.docname{font-weight:800;font-size:14px;line-height:1.3;overflow-wrap:anywhere;word-break:break-word}
+.docmeta{font-size:12px;opacity:.75;margin-top:2px}
+.docprog{font-size:12px;font-weight:800;margin-top:3px}
+.docacts{display:flex;gap:8px;margin-top:9px}
+.docacts button{flex:1;border:0;border-radius:999px;padding:9px 10px;font-weight:800;
+ font-size:13.5px;cursor:pointer;background:#0B5A7A;color:#fff}
+.docacts button.ghost{background:rgba(10,60,110,.1);color:#0B5A7A}
+.bub.me .docacts button{background:#fff;color:#0B5A7A}
+.bub.me .docacts button.ghost{background:rgba(255,255,255,.25);color:#fff}
+.docacts button[disabled]{opacity:.55;cursor:default}
+.doccap{padding:7px 2px 0;white-space:pre-wrap;word-break:break-word}
+
 /* ===== v1.9.1 chat bersih: gambar kecil, kepala satu baris ===== */
 .bub.img .chatimg{width:min(220px,62vw);max-width:100%;max-height:240px;object-fit:cover}
 .bub.img{max-width:78%!important}
@@ -1273,7 +1295,7 @@ select{width:100%;padding:12px;border:2px solid var(--line,#dbe7f3);border-radiu
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.9.2</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.9.3</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -1551,10 +1573,11 @@ select{width:100%;padding:12px;border:2px solid var(--line,#dbe7f3);border-radiu
     <div id="recBar"><span id="recDot"></span><span id="recTime">0:00</span><div id="recWave"></div>
       <button class="recact" id="recCancel" type="button" aria-label="Batal rekam">🗑</button>
       <button class="recact" id="recSend" type="button" aria-label="Kirim pesan suara">➤</button></div>
-    <button class="attachbtn" id="attachBtn" type="button" aria-label="Lampirkan gambar" title="Kirim gambar">📎</button>
+    <button class="attachbtn" id="attachBtn" type="button" aria-label="Lampirkan gambar atau dokumen" title="Kirim gambar / dokumen">📎</button>
     <button class="cambtn" id="camBtn" type="button" aria-label="Kamera" title="Foto dari kamera">📷</button>
     <input type="file" id="imgInput" accept="image/*" style="display:none">
     <input type="file" id="imgCamInput" accept="image/*" capture="environment" style="display:none">
+    <input type="file" id="docInput" accept=".pdf,.xls,.xlsx,.doc,.docx,.ppt,.pptx,.txt,.csv,.zip,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,text/csv,application/zip" style="display:none">
     <button class="micbtn" id="micBtn" type="button" aria-label="Rekam pesan suara">🎤</button>
     <button class="sendbtn" type="submit" aria-label="Kirim">➤</button>
   </form>
@@ -4227,6 +4250,7 @@ function handleDmEvent(ev,live,tries){
     if(payload&&(payload.t==="paypal_acc"||payload.t==="paypal_rej")){if(m.from!==me.pub)handlePaypalDecision(payload);return}
     if(payload&&payload.t==="vnchunk"){if(m.from!==me.pub)handleVnChunk(other,payload,m.ts||Date.now(),live);return}
     if(payload&&payload.t==="imgchunk"){if(m.from!==me.pub)handleImgChunk(other,payload,m.ts||Date.now(),live);return}
+    if(payload&&payload.t==="docchunk"){if(m.from!==me.pub)handleDocChunk(other,payload,m.ts||Date.now(),live);return}
     /* v1.8.6: gagal dekripsi (epub lawan berubah/profil basi) atau payload
        sinyal tak dikenal TIDAK ditampilkan sebagai bubble placeholder.
        msgSeen sudah ditandai; muat ulang aplikasi akan mencoba lagi dari relay. */
@@ -5470,18 +5494,189 @@ function handleImgChunk(other,payload,ts,live){
   renderChats();updateAppBadge();
   if(live||msg.ts>_dmStart-120000)notifyMsg(other,"📷 Gambar"+(part.caption?": "+part.caption:""));
 }
+/* ----- v1.9.3: dokumen (PDF/Excel/Word/PowerPoint/TXT/CSV/ZIP) -----
+   Jalur sama seperti gambar/VN: base64 dipotong 24.000 karakter, tiap
+   potongan dienkripsi SEA (rahasia bersama) lalu diterbitkan ke relay.
+   Batas 2 MB: base64 ±2,8 juta karakter = ±117 potongan, masih di bawah
+   batas langganan relay 200 event dan muat penyimpanan HP. */
+var DOC_MAX=2*1024*1024;
+var DOC_TYPES={
+  pdf:{label:"PDF",kind:"PDF",color:"#D92D20",mime:"application/pdf"},
+  xls:{label:"XLS",kind:"Excel",color:"#1D7A3A",mime:"application/vnd.ms-excel"},
+  xlsx:{label:"XLSX",kind:"Excel",color:"#1D7A3A",mime:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"},
+  doc:{label:"DOC",kind:"Word",color:"#1B5FBF",mime:"application/msword"},
+  docx:{label:"DOCX",kind:"Word",color:"#1B5FBF",mime:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"},
+  ppt:{label:"PPT",kind:"PowerPoint",color:"#D95D0F",mime:"application/vnd.ms-powerpoint"},
+  pptx:{label:"PPTX",kind:"PowerPoint",color:"#D95D0F",mime:"application/vnd.openxmlformats-officedocument.presentationml.presentation"},
+  txt:{label:"TXT",kind:"Teks",color:"#5B6B7A",mime:"text/plain"},
+  csv:{label:"CSV",kind:"CSV",color:"#0E7A6D",mime:"text/csv"},
+  zip:{label:"ZIP",kind:"ZIP",color:"#7A4FA3",mime:"application/zip"}
+};
+function docExt(name){var m=String(name||"").toLowerCase().match(/\.([a-z0-9]+)$/);return m?m[1]:""}
+function docInfo(ext){return DOC_TYPES[ext]||{label:String(ext||"FILE").toUpperCase().slice(0,4),kind:"Dokumen",color:"#5B6B7A",mime:"application/octet-stream"}}
+function fmtSize(n){
+  n=Number(n)||0;
+  if(n<1024)return n+" B";
+  if(n<1024*1024)return (n/1024).toFixed(n<10240?1:0).replace(".",",")+" KB";
+  return (n/1024/1024).toFixed(2).replace(".",",")+" MB";
+}
+function docBlob(m){
+  var bin=atob(m.data||""),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new Blob([bytes],{type:m.mime||docInfo(m.ext).mime});
+}
+function downloadDoc(m){
+  try{
+    var url=URL.createObjectURL(docBlob(m));
+    var a=document.createElement("a");a.href=url;a.download=m.name||"dokumen";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},4000);
+    toast(t("Mengunduh ","Downloading ")+(m.name||"dokumen")+" ⬇");
+  }catch(e){toast(t("File tidak bisa diunduh di perangkat ini.","This file cannot be downloaded on this device."))}
+}
+function openDoc(m){
+  try{
+    var url=URL.createObjectURL(docBlob(m));
+    var w=window.open(url,"_blank");
+    if(!w)downloadDoc(m);
+    setTimeout(function(){URL.revokeObjectURL(url)},60000);
+  }catch(e){downloadDoc(m)}
+}
+function sendDocument(pub,file,b64,caption){
+  var ext=docExt(file.name),info=docInfo(ext);
+  var mid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  var CH=24000,n=Math.max(1,Math.ceil(b64.length/CH));
+  var msg={id:mid,from:me.pub,type:"doc",text:"📎 "+file.name,name:file.name,
+    size:file.size,ext:ext,mime:file.type||info.mime,caption:caption||"",
+    data:b64,ts:Date.now(),state:"sending"};
+  msgSeen[mid]=1;
+  storeMsg(pub,msg);
+  if(curChat===pub)appendMsg(msg,true);
+  noteChat(pub,"Kamu: 📎 "+file.name);
+  var sent=0,failed=[];
+  function prog(){
+    var el=document.querySelector('[data-docprog="'+mid+'"]');
+    if(el)el.textContent=t("Mengirim… ","Sending… ")+Math.round(sent/n*100)+"%";
+  }
+  function one(i){
+    return sendPayloadDm(pub,{t:"docchunk",mid:mid,idx:i,n:n,name:file.name,
+      size:file.size,ext:ext,mime:msg.mime,caption:caption||"",
+      data:b64.slice(i*CH,(i+1)*CH),ts:msg.ts})
+      .then(function(ok){if(ok>0){sent++;prog()}else failed.push(i)})
+      .catch(function(){failed.push(i)});
+  }
+  function batch(list){
+    var jobs=[];
+    for(var k=0;k<list.length;k+=6){
+      (function(slice){
+        jobs.push(function(){return Promise.all(slice.map(one))});
+      })(list.slice(k,k+6));
+    }
+    return jobs.reduce(function(p,j){return p.then(j)},Promise.resolve());
+  }
+  var all=[];for(var i=0;i<n;i++)all.push(i);
+  batch(all).then(function(){
+    if(!failed.length)return;
+    var retry=failed;failed=[];
+    return batch(retry); /* satu kali coba ulang potongan yang gagal */
+  }).then(function(){
+    var ok=!failed.length;
+    updateMsgState(pub,mid,ok?"relay":"sending");
+    var el=document.querySelector('[data-docprog="'+mid+'"]');
+    if(el)el.remove();
+    toast(ok?t("Dokumen terkirim 📎 ","Document sent 📎 ")+file.name
+      :t("Sebagian dokumen belum diterima server, periksa internetmu lalu kirim lagi.","Part of the document was not accepted by the server; check your connection and send it again."));
+  }).catch(function(){toast(t("Gagal mengirim dokumen, periksa internetmu.","Failed to send the document; check your connection."))});
+}
+var _docParts={};
+function handleDocChunk(other,payload,ts,live){
+  if(!payload.mid||loadMsgs(other).some(function(x){return x.id===payload.mid}))return;
+  var ext=docExt(payload.name)||String(payload.ext||"").toLowerCase();
+  if(!DOC_TYPES[ext])return; /* jenis tidak didukung tidak diterima */
+  if(!(payload.size>0)||payload.size>DOC_MAX||!(payload.n>0)||payload.n>200)return;
+  var key=other+"|"+payload.mid;
+  var part=_docParts[key];
+  if(!part){
+    part={n:payload.n,name:String(payload.name||"Dokumen").slice(0,160),size:payload.size,
+      ext:ext,mime:payload.mime||docInfo(ext).mime,caption:payload.caption||"",
+      ts:payload.ts||ts,chunks:{},got:0};
+    _docParts[key]=part;
+  }
+  if(part.chunks[payload.idx]===undefined){part.chunks[payload.idx]=payload.data;part.got++}
+  if(part.got<part.n)return;
+  delete _docParts[key];
+  var b64="";for(var i=0;i<part.n;i++)b64+=part.chunks[i]||"";
+  var wasDeleted=!!deletedIds()[payload.mid];
+  var msg={id:payload.mid,from:other,type:"doc",text:"📎 "+part.name,name:part.name,
+    size:part.size,ext:part.ext,mime:part.mime,caption:part.caption,
+    data:wasDeleted?"":b64,ts:part.ts,deleted:wasDeleted?1:0};
+  storeMsg(other,msg);
+  noteChat(other,"📎 "+part.name);
+  sendAck(other,payload.mid,curChat===other?"read":"delivered");
+  if(curChat===other){appendMsg(msg,true);return}
+  var uk=ck("unread_"+other.slice(0,24));
+  localStorage.setItem(uk,String((parseInt(localStorage.getItem(uk)||"0",10)||0)+1));
+  renderChats();updateAppBadge();
+  if(live||msg.ts>_dmStart-120000)notifyMsg(other,"📎 "+part.name+" ("+fmtSize(part.size)+")");
+}
 (function(){
   var btn=$("attachBtn");if(!btn)return;
   btn.onclick=function(){
     if(!curChat)return;
-    openSheet('<h3>Kirim gambar 📎</h3>'+
-      '<button class="btn" id="attGallery">🖼 Dari galeri</button>'+
-      '<button class="btn ghost" id="attCamera">📷 Dari kamera</button>'+
-      '<button class="btn ghost" id="attCancel">Batal</button>');
+    openSheet('<h3>'+t("Kirim lampiran","Send attachment")+' 📎</h3>'+
+      '<button class="btn" id="attGallery">🖼 '+t("Galeri (gambar)","Gallery (image)")+'</button>'+
+      '<button class="btn ghost" id="attCamera">📷 '+t("Kamera","Camera")+'</button>'+
+      '<button class="btn ghost" id="attDoc">📄 '+t("Dokumen (PDF, Excel, Word…)","Document (PDF, Excel, Word…)")+'</button>'+
+      '<p style="margin-top:10px">'+t("Dokumen: PDF, Excel, Word, PowerPoint, TXT, CSV, ZIP — maksimal 2 MB, terenkripsi. Pesan suara pakai tombol mikrofon 🎤 di bawah.","Documents: PDF, Excel, Word, PowerPoint, TXT, CSV, ZIP — max 2 MB, encrypted. Voice notes use the microphone button 🎤 below.")+'</p>'+
+      '<button class="btn ghost" id="attCancel">'+t("Batal","Cancel")+'</button>');
     $("attCancel").onclick=closeSheet;
     $("attGallery").onclick=function(){closeSheet();$("imgInput").click()};
     $("attCamera").onclick=function(){closeSheet();$("imgCamInput").click()};
+    $("attDoc").onclick=function(){closeSheet();$("docInput").click()};
   };
+  var docInput=$("docInput");
+  if(docInput)docInput.addEventListener("change",function(){
+    var file=docInput.files&&docInput.files[0];
+    docInput.value="";
+    if(!file||!curChat)return;
+    var pub=curChat,ext=docExt(file.name);
+    if(!DOC_TYPES[ext]){
+      toast(t("Jenis file ","File type ")+(ext?"."+ext:t("ini","this"))+
+        t(" tidak didukung. Yang bisa dikirim: PDF, Excel (.xls/.xlsx), Word (.doc/.docx), PowerPoint (.ppt/.pptx), TXT, CSV, ZIP.",
+          " is not supported. Supported: PDF, Excel (.xls/.xlsx), Word (.doc/.docx), PowerPoint (.ppt/.pptx), TXT, CSV, ZIP."));
+      return;
+    }
+    if(!file.size){toast(t("File kosong, pilih file lain ya.","The file is empty; choose another file."));return}
+    if(file.size>DOC_MAX){
+      toast(t("File terlalu besar (","File too large (")+fmtSize(file.size)+
+        t("). Maksimal 2 MB supaya benar-benar sampai. Kecilkan dulu filenya ya.",
+          "). Maximum 2 MB so it actually arrives. Please shrink the file first."));
+      return;
+    }
+    toast(t("Menyiapkan dokumen…","Preparing document…"));
+    var rd=new FileReader();
+    rd.onload=function(){
+      var b64=String(rd.result||"").split(",")[1]||"";
+      if(!b64){toast(t("Dokumen tidak bisa dibuka. Coba file lain ya.","The document could not be opened. Try another file."));return}
+      var info=docInfo(ext);
+      openSheet('<h3>'+t("Kirim dokumen","Send document")+'</h3>'+
+        '<div class="doccard"><div class="docicon" style="background:'+info.color+'">'+info.label+'</div>'+
+        '<div class="docinf"><div class="docname">'+esc(file.name)+'</div>'+
+        '<div class="docmeta">'+info.kind+' • '+fmtSize(file.size)+'</div></div></div>'+
+        '<input id="docCaption" placeholder="'+t("Tambah keterangan (boleh kosong)","Add a caption (optional)")+'" maxlength="200" '+
+        'style="width:100%;margin-top:12px;padding:13px 16px;border-radius:999px;border:1px solid var(--line)">'+
+        '<button class="btn" id="docSend" style="margin-top:12px">➤ '+t("Kirim dokumen","Send document")+'</button>'+
+        '<button class="btn ghost" id="docCancel">'+t("Batal","Cancel")+'</button>');
+      $("docCancel").onclick=closeSheet;
+      $("docSend").onclick=function(){
+        var cap=$("docCaption").value.trim();
+        closeSheet();
+        sendDocument(pub,file,b64,cap);
+      };
+    };
+    rd.onerror=function(){toast(t("Dokumen tidak bisa dibuka. Coba file lain ya.","The document could not be opened. Try another file."))};
+    rd.readAsDataURL(file);
+  });
   function onPick(input){
     input.addEventListener("change",function(){
       var file=input.files&&input.files[0];
@@ -5596,7 +5791,7 @@ function applyDeleted(pub,mid){
   var arr=loadMsgs(pub),changed=false;
   arr.forEach(function(x){
     if(x.id===mid&&!x.deleted){
-      x.deleted=1;x.text="🚫 Pesan ini telah dihapus";delete x.audio;changed=true;
+      x.deleted=1;x.text="🚫 Pesan ini telah dihapus";delete x.audio;delete x.data;delete x.img;changed=true;
     }
   });
   if(changed)try{localStorage.setItem(ck("msgs_"+pub.slice(0,24)),JSON.stringify(arr))}catch(e){}
@@ -5647,10 +5842,10 @@ function bindMsgMenu(el,m){
     if(m.deleted)return;
     var mine=m.from===me.pub;
     var canAll=mine&&(Date.now()-m.ts<=24*3600*1000);
-    var quote=m.type==="vn"?"🎤 Pesan suara ("+fmtDur(m.dur||0)+")":(m.type==="img"?"📷 Gambar"+(m.caption?": "+m.caption:""):String(m.text||"").split("\n").pop().slice(0,80));
+    var quote=m.type==="vn"?"🎤 Pesan suara ("+fmtDur(m.dur||0)+")":(m.type==="img"?"📷 Gambar"+(m.caption?": "+m.caption:""):(m.type==="doc"?"📎 "+(m.name||"Dokumen"):String(m.text||"").split("\n").pop().slice(0,80)));
     openSheet('<h3>Pesan</h3><p>'+esc(quote)+'</p>'+
       '<button class="btn ghost" id="mmReply">↩️ Balas</button>'+
-      ((m.type!=="vn"&&m.type!=="img")?'<button class="btn ghost" id="mmCopy">📋 Salin teks</button>':"")+
+      ((m.type!=="vn"&&m.type!=="img"&&m.type!=="doc")?'<button class="btn ghost" id="mmCopy">📋 Salin teks</button>':"")+
       '<button class="btn ghost" id="mmDelMe">🗑 Hapus untuk saya</button>'+
       (canAll?'<button class="btn" id="mmDelAll" style="background:#DC2626">🗑 Hapus untuk semua</button>':
         (mine?'<p style="margin-top:10px">Hapus untuk semua hanya bisa dalam 24 jam setelah pesan terkirim.</p>':""))+
@@ -6715,8 +6910,12 @@ function storeMsg(pub,msg){
   if(arr.some(function(x){return x.id===msg.id}))return;
   arr.push(msg);arr.sort(function(a,b){return a.ts-b.ts});arr=arr.slice(-200);
   try{localStorage.setItem(k,JSON.stringify(arr))}catch(e){
-    arr=arr.filter(function(x){return (x.type!=="vn"&&x.type!=="img")||x.id===msg.id}).slice(-60);
-    try{localStorage.setItem(k,JSON.stringify(arr))}catch(e2){}
+    arr=arr.filter(function(x){return (x.type!=="vn"&&x.type!=="img"&&x.type!=="doc")||x.id===msg.id}).slice(-60);
+    try{localStorage.setItem(k,JSON.stringify(arr))}catch(e2){
+      /* penyimpanan HP penuh: kartu dokumen tetap tampil, isinya tidak disimpan */
+      arr.forEach(function(x){if(x.id===msg.id&&x.type==="doc"){x.data="";x.lost=1}});
+      try{localStorage.setItem(k,JSON.stringify(arr))}catch(e3){}
+    }
   }
 }
 function loadMsgs(pub){
@@ -6818,6 +7017,22 @@ function appendMsg(m,scroll){
       (m.from!==me.pub?'<span class="vnheard"'+(m.heard?'':' style="display:none"')+'>✓ didengar</span>':"")+
       '<span style="margin-left:auto">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+tickHtml(m)+'</span></div>';
     bindVnPlayer(d,m);
+  }else if(m.type==="doc"){
+    d.className+=" doc";
+    var di=docInfo(m.ext||docExt(m.name));
+    d.innerHTML='<div class="doccard"><div class="docicon" style="background:'+di.color+'">'+di.label+'</div>'+
+      '<div class="docinf"><div class="docname">'+esc(m.name||"Dokumen")+'</div>'+
+      '<div class="docmeta">'+di.kind+' • '+fmtSize(m.size||0)+'</div>'+
+      (m.state==="sending"?'<div class="docprog" data-docprog="'+esc(m.id)+'">'+t("Mengirim…","Sending…")+'</div>':"")+
+      '</div></div>'+
+      (m.caption?'<div class="doccap">'+esc(m.caption)+'</div>':"")+
+      (m.data?'<div class="docacts"><button type="button" data-docdl="'+esc(m.id)+'">⬇ '+t("Unduh","Download")+'</button>'+
+        '<button type="button" class="ghost" data-docopen="'+esc(m.id)+'">'+t("Buka","Open")+'</button></div>'
+        :'<div class="docacts"><button type="button" disabled>'+t("File tidak tersimpan di HP ini","File not stored on this phone")+'</button></div>')+
+      '<span class="tm">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+tickHtml(m)+'</span>';
+    var dlb=d.querySelector("[data-docdl]"),opb=d.querySelector("[data-docopen]");
+    if(dlb)dlb.onclick=function(ev){ev.stopPropagation();downloadDoc(m)};
+    if(opb)opb.onclick=function(ev){ev.stopPropagation();openDoc(m)};
   }else if(m.type==="img"){
     d.className+=" img";
     d.innerHTML='<img class="chatimg" alt="Gambar" src="'+m.img+'">'+
