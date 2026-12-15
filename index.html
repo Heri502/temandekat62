@@ -12,7 +12,7 @@
 /* Pemeriksa versi v1.6: cegah cache browser/WebView menahan versi lama.
    Ambil version.txt tanpa cache; bila server lebih baru, muat ulang SEKALI
    dengan parameter versi. sessionStorage mencegah loop muat ulang. */
-window.TD_VERSION="v1.9.1";
+window.TD_VERSION="v1.9.4";
 (function(){try{
   if(location.protocol==="file:")return;
   var cur="1.8.5";
@@ -1217,6 +1217,251 @@ select{width:100%;padding:12px;border:2px solid var(--line,#dbe7f3);border-radiu
 .headbtn.vc{width:auto;padding:0 8px;gap:3px;font-size:16px}
 .headbtn .vctag{font-size:10px;white-space:nowrap}
 .chathead .menubtn{flex:none;width:30px;padding:4px 0}
+
+/* ===== v1.9.4 tampilan jauh lebih menarik (lapisan visual saja) ===== */
+:root{--sea2:#00a6ff;--vio:#7c5cff;--love2:#ff2e93;--gold:#ffb703}
+body{background:
+ radial-gradient(640px 420px at 92% -8%,rgba(0,201,232,.42),transparent 62%),
+ radial-gradient(560px 460px at -14% 18%,rgba(124,92,255,.26),transparent 62%),
+ radial-gradient(480px 380px at 112% 72%,rgba(255,46,147,.18),transparent 62%),
+ linear-gradient(180deg,#bfe6ff 0,#e3f4ff 230px,#f4fbff 100%);
+ background-attachment:fixed}
+::selection{background:#00a6ff;color:#fff}
+button{-webkit-tap-highlight-color:transparent}
+.btn,.chatbtn,.scrolllike,.sendbtn,.mmcard,.chip,nav.bottom button{will-change:transform}
+.btn:active,.chatbtn:active{transform:translateY(2px) scale(.97)}
+
+/* ---------- layar masuk/daftar: aurora hidup + kaca ---------- */
+#auth{position:relative;overflow:hidden;
+ background:linear-gradient(160deg,#02101f,#06325c 34%,#0077e6 68%,#00b7e6 88%,#ff2e93 130%);
+ background-size:180% 180%;animation:aurora 14s ease-in-out infinite alternate}
+@keyframes aurora{from{background-position:0% 0%}to{background-position:90% 70%}}
+#auth::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+ right:-150px;top:-140px;pointer-events:none;
+ background:radial-gradient(circle,rgba(0,224,255,.55),transparent 65%);filter:blur(6px);
+ animation:orb 9s ease-in-out infinite alternate}
+#auth::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;
+ left:-150px;bottom:-120px;pointer-events:none;
+ background:radial-gradient(circle,rgba(255,46,147,.5),transparent 65%);filter:blur(6px);
+ animation:orb 11s ease-in-out infinite alternate-reverse}
+@keyframes orb{from{transform:translate(0,0) scale(1)}to{transform:translate(-34px,44px) scale(1.14)}}
+#auth>*{position:relative;z-index:1}
+.coverwrap{border-radius:0 0 34px 34px;overflow:hidden;
+ box-shadow:0 30px 60px rgba(0,10,30,.55)}
+.coverimg{height:min(40dvh,360px);transform:scale(1.03);
+ -webkit-mask-image:linear-gradient(180deg,#000 78%,rgba(0,0,0,.25));
+ mask-image:linear-gradient(180deg,#000 78%,rgba(0,0,0,.25))}
+.promo{margin-top:-26px;z-index:2;font-size:14.5px;letter-spacing:.1px;
+ background:linear-gradient(120deg,#ffb703,#ff7a18 55%,#ff2e93);color:#fff;border:1.5px solid rgba(255,255,255,.75);
+ box-shadow:0 14px 32px rgba(255,122,24,.5),inset 0 1.5px 0 rgba(255,255,255,.7);
+ animation:promopulse 2.6s ease-in-out infinite}
+@keyframes promopulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.authcard{background:rgba(255,255,255,.94);backdrop-filter:blur(18px) saturate(1.4);
+ -webkit-backdrop-filter:blur(18px) saturate(1.4);border-radius:30px;padding:24px 22px;
+ border:1px solid rgba(255,255,255,.95);
+ box-shadow:0 40px 84px rgba(0,10,30,.55),inset 0 1.5px 0 #fff;
+ animation:cardup .55s cubic-bezier(.22,.9,.3,1.08) both}
+@keyframes cardup{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+.tabs{border-radius:999px;padding:5px;background:linear-gradient(180deg,#dceffd,#eef8ff)}
+.tabs button{border-radius:999px;padding:12px;transition:transform .18s,color .18s}
+.tabs button.on{background:linear-gradient(120deg,#0077e6,#00c2ff 70%,#00e0c2)}
+.langrow button{border-radius:999px;transition:transform .15s}
+.langrow button:active{transform:scale(.95)}
+.authcard .btn{border-radius:999px;padding:16px;font-size:16.5px;letter-spacing:.2px;
+ background:linear-gradient(120deg,#0077e6,#00b7e6 55%,#00e0c2);
+ background-size:170% 100%;animation:btnsheen 5s ease-in-out infinite alternate;
+ box-shadow:0 16px 34px rgba(0,150,240,.5),inset 0 1.5px 0 rgba(255,255,255,.65),inset 0 -5px 10px rgba(0,70,140,.35)}
+@keyframes btnsheen{from{background-position:0% 0}to{background-position:95% 0}}
+.authcard .btn.ghost{background:rgba(0,140,230,.09);animation:none;box-shadow:none;color:#0077b6}
+.apkbtn{border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(12px);
+ border:1.5px solid rgba(255,255,255,.55);box-shadow:0 16px 36px rgba(0,10,30,.4)}
+.genderpick label{border-radius:16px;transition:transform .15s,box-shadow .15s}
+.genderpick label:active{transform:scale(.97)}
+
+/* ---------- header ---------- */
+header.top{background:linear-gradient(115deg,#02101f,#06325c 32%,#0077e6 70%,#00c2ff 100%);
+ border-radius:0 0 30px 30px}
+header.top .ttl{font-size:16.5px;letter-spacing:-.3px;gap:6px}
+header.top .ttl small{font-size:11px}
+.pinbadge{width:30px;height:30px}
+.coinpill{background:linear-gradient(180deg,#fff8d6,#ffe9a8);color:#8a5a00;
+ border:1.5px solid rgba(255,255,255,.95);
+ box-shadow:0 10px 22px rgba(0,30,64,.4),inset 0 1.5px 0 #fff,inset 0 -3px 6px rgba(245,158,11,.4)}
+
+/* ---------- menu utama: kartu gradien penuh berilustrasi ---------- */
+.mainmenu{gap:14px}
+.mmcard{min-height:172px;border-radius:28px;padding:19px 17px 16px;border:1px solid rgba(255,255,255,.65);
+ animation:cardup .5s cubic-bezier(.22,.9,.3,1.08) both}
+.mmcard:nth-child(2){animation-delay:.09s}
+.mmcard.gps{background:linear-gradient(150deg,#06325c 0,#0077e6 55%,#00c2ff 100%);color:#fff;
+ box-shadow:0 22px 44px rgba(0,110,220,.45),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -10px 22px rgba(0,40,90,.4)}
+.mmcard.scroll{background:linear-gradient(150deg,#8b1e6e 0,#ff2e93 52%,#ff7a18 105%);color:#fff;
+ box-shadow:0 22px 44px rgba(255,46,147,.42),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -10px 22px rgba(120,10,70,.4)}
+.mmcard::before{height:52%;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0))}
+.mmcard::after{width:170px;height:170px;right:-64px;top:-78px;
+ background:radial-gradient(circle,rgba(255,255,255,.4),transparent 68%)}
+.mmcard.scroll::after{background:radial-gradient(circle,rgba(255,255,255,.42),transparent 68%)}
+.mmcard .mmico{width:58px;height:58px;border-radius:50%;
+ background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.65);
+ backdrop-filter:blur(6px);
+ box-shadow:0 14px 28px rgba(0,20,50,.35),inset 0 2px 0 rgba(255,255,255,.7)}
+.mmcard.scroll .mmico{background:rgba(255,255,255,.22)}
+.mmcard .mmico svg{width:30px;height:30px}
+.mmcard b{color:#fff;font-size:18.5px;text-shadow:0 2px 10px rgba(0,20,50,.45)}
+.mmcard small{color:rgba(255,255,255,.92);font-size:12.8px}
+.mmcard .mmtag{background:rgba(255,255,255,.94);color:#0077b6;font-size:12px;padding:5px 12px;
+ box-shadow:0 8px 18px rgba(0,20,50,.3),inset 0 1px 0 #fff}
+.mmcard.scroll .mmtag{background:rgba(255,255,255,.94);color:#c2187a}
+.mmcard.on{outline:3px solid rgba(255,255,255,.85);outline-offset:-3px}
+.shakebanner{border-radius:26px;padding:17px;
+ box-shadow:0 20px 42px rgba(255,46,147,.42),inset 0 1.5px 0 rgba(255,255,255,.55)}
+.switchrow,.locpanel,.panel{border-radius:26px}
+.sw.on{background:linear-gradient(120deg,#0077e6,#00e0c2)}
+
+/* ---------- kartu pengguna terdekat ---------- */
+#nearList{background:transparent;border:0;box-shadow:none;overflow:visible}
+.nearcard{background:linear-gradient(168deg,#fff,#f2f9ff);border:1px solid rgba(190,228,250,.95);
+ border-radius:26px;margin-bottom:13px;padding:15px;
+ box-shadow:0 16px 36px rgba(4,60,110,.16),inset 0 1.5px 0 #fff;
+ animation:cardup .45s cubic-bezier(.22,.9,.3,1.05) both}
+.nearcard:nth-child(2){animation-delay:.06s}.nearcard:nth-child(3){animation-delay:.12s}
+.nearcard:nth-child(4){animation-delay:.18s}.nearcard:nth-child(5){animation-delay:.24s}
+.nearphoto{border-radius:22px;box-shadow:0 16px 32px rgba(4,60,110,.32),0 0 0 3px #fff,0 0 0 5px rgba(0,182,255,.45)}
+.ava{border-radius:50%}
+.chatrow .ava,.callrow .ava,.chathead .ava{border-radius:50%;
+ box-shadow:0 8px 18px rgba(4,60,110,.28),0 0 0 2.5px #fff,0 0 0 4.5px rgba(0,182,255,.5)}
+.ava .dot.on{animation:dotpulse 1.8s ease-in-out infinite}
+@keyframes dotpulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}55%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+.dist{background:linear-gradient(120deg,#e0f3ff,#e6fff6);color:#0077b6}
+.chatbtn{border-radius:999px;padding:12px 20px}
+
+/* ---------- scroll: foto besar, online berdenyut, love melayang ---------- */
+.scrollhead{border-radius:26px}
+.scrollcard{border-radius:34px;
+ box-shadow:0 34px 70px rgba(4,50,96,.34),0 0 0 1px rgba(255,255,255,.95),inset 0 1.5px 0 #fff}
+.scrollphoto{height:min(400px,58dvh)}
+.scrollphoto::after{background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 30%,transparent 55%,rgba(2,20,42,.55))}
+.scrollphoto .dot{width:20px;height:20px}
+.scrollphoto .dot.on{animation:dotpulse 1.8s ease-in-out infinite}
+.scrollphoto .scrollhint{bottom:16px;padding:8px 16px;font-size:12.5px}
+.scrollinf{padding:18px 19px 6px}
+.scrollinf .nm{font-size:27px;letter-spacing:.1px}
+.scrollact{padding:15px 17px 19px;gap:12px}
+.scrollskip{width:62px;border-radius:999px;font-size:24px}
+.scrolllike{border-radius:999px;padding:16px;font-size:17.5px}
+.scrolllike .loveico{width:52px;height:52px;animation:heartbeat 1.7s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}18%{transform:scale(1.16)}34%{transform:scale(1.02)}52%{transform:scale(1.12)}}
+.scrollnext{border-radius:999px;padding:15px}
+.scrollmsg{border-radius:999px;padding:14px 19px}
+
+/* ---------- daftar chat berkartu ---------- */
+#chatList,#groupList{background:transparent;border:0;box-shadow:none;overflow:visible}
+.chatrow{background:linear-gradient(168deg,#fff,#f4faff);border:1px solid rgba(190,228,250,.95);
+ border-radius:24px;margin-bottom:11px;padding:14px 15px;
+ box-shadow:0 12px 28px rgba(4,60,110,.13),inset 0 1.5px 0 #fff;
+ animation:cardup .42s cubic-bezier(.22,.9,.3,1.05) both;transition:transform .15s}
+.chatrow:nth-child(2){animation-delay:.05s}.chatrow:nth-child(3){animation-delay:.1s}
+.chatrow:nth-child(4){animation-delay:.15s}.chatrow:nth-child(5){animation-delay:.2s}
+.chatrow:active{transform:scale(.982)}
+.chatrow .ava{width:56px;height:56px}
+.chatrow .nm{font-size:16.5px}
+.groupbar button{border-radius:999px;padding:13px 18px;
+ background:linear-gradient(120deg,#0077e6,#00c2ff);color:#fff;font-weight:900;
+ box-shadow:0 14px 30px rgba(0,145,255,.42),inset 0 1.5px 0 rgba(255,255,255,.6)}
+.callrow{border-radius:22px;background:linear-gradient(168deg,#fff,#f4faff);
+ border:1px solid rgba(190,228,250,.9);margin-bottom:10px;padding:13px 14px;
+ box-shadow:0 10px 24px rgba(4,60,110,.12),inset 0 1.5px 0 #fff}
+.callrow .act{background:linear-gradient(145deg,#e0f3ff,#e6fff6)}
+
+/* ---------- ruang chat: pola halus, gelembung lembut, composer kaca ---------- */
+#chatscreen,#groupscreen{background:
+ radial-gradient(rgba(0,140,230,.13) 1.6px,transparent 1.7px),
+ radial-gradient(520px 360px at 94% -4%,rgba(0,201,232,.34),transparent 62%),
+ radial-gradient(420px 320px at -10% 88%,rgba(255,46,147,.13),transparent 62%),
+ linear-gradient(180deg,#cdeeff,#eaf6ff 280px,#f2faff);
+ background-size:26px 26px,auto,auto,auto}
+.chathead{background:linear-gradient(115deg,#02101f,#06325c 38%,#0077e6 82%,#00c2ff);
+ border-radius:0 0 26px 26px}
+.bub{border-radius:22px;padding:10px 14px}
+.bub.me{background:linear-gradient(140deg,#0077e6,#00b7e6 70%,#00d0c2);
+ border-bottom-right-radius:7px;border-top-right-radius:22px}
+.bub.them{border-bottom-left-radius:7px;border-top-left-radius:22px}
+.datesep{background:rgba(255,255,255,.85);backdrop-filter:blur(8px);
+ border:1px solid rgba(255,255,255,.95);color:#0077b6;font-weight:800}
+.composer{margin:0 10px calc(10px + env(safe-area-inset-bottom));border-radius:999px;
+ padding:8px 9px;border:1px solid rgba(255,255,255,.95);
+ background:rgba(255,255,255,.78);backdrop-filter:blur(18px) saturate(1.5);
+ -webkit-backdrop-filter:blur(18px) saturate(1.5);
+ box-shadow:0 20px 44px rgba(4,60,110,.28),inset 0 1.5px 0 #fff}
+.composer input{border-radius:999px;border:0;box-shadow:inset 0 2px 6px rgba(4,60,110,.09)}
+.sendbtn{background:linear-gradient(140deg,#0077e6,#00c2ff 65%,#00e0c2)}
+.emojibtn,.cambtn,.attachbtn,.micbtn{border-radius:50%}
+
+/* ---------- tab bawah kaca + indikator ---------- */
+nav.bottom{left:10px;right:10px;border-radius:30px;padding:8px;
+ background:rgba(255,255,255,.78);backdrop-filter:blur(20px) saturate(1.6);
+ -webkit-backdrop-filter:blur(20px) saturate(1.6);
+ box-shadow:0 24px 52px rgba(4,50,96,.34),inset 0 1.5px 0 #fff}
+nav.bottom button{position:relative;border-radius:22px;padding:8px 0 7px;transition:transform .18s,color .18s,background .18s}
+nav.bottom button svg{width:23px;height:23px;transition:transform .22s cubic-bezier(.22,.9,.3,1.4)}
+nav.bottom button.on{background:linear-gradient(140deg,#0077e6,#00c2ff 70%,#00e0c2);
+ box-shadow:0 12px 26px rgba(0,145,255,.5),inset 0 1.5px 0 rgba(255,255,255,.65)}
+nav.bottom button.on svg{transform:translateY(-1px) scale(1.14)}
+nav.bottom button.on::after{content:"";position:absolute;bottom:3px;left:50%;transform:translateX(-50%);
+ width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.95)}
+.tabbadge{background:linear-gradient(140deg,#ff2e93,#ff7a18);
+ box-shadow:0 6px 14px rgba(255,46,147,.55);animation:promopulse 2s ease-in-out infinite}
+
+/* ---------- profil, status, panel ---------- */
+.profhead .ava{border-radius:50%;
+ box-shadow:0 24px 48px rgba(0,110,200,.4),0 0 0 4px #fff,0 0 0 8px rgba(0,182,255,.55)}
+.statusava{border-radius:50%}
+.statusava.unseen{background:conic-gradient(from 210deg,#00a6ff,#00e0c2,#ff2e93,#ffb703,#00a6ff)}
+.pkg{border-radius:24px}
+.pkg:active{transform:scale(.97)}
+.sheet{border-radius:30px 30px 0 0}
+.toast{border-radius:999px}
+.empty .big{animation:orb 3.4s ease-in-out infinite alternate}
+
+/* ---------- mode gelap sejalan ---------- */
+@media(prefers-color-scheme:dark){
+ body{background:radial-gradient(600px 400px at 92% -8%,rgba(0,160,240,.32),transparent 62%),
+  radial-gradient(480px 380px at -12% 26%,rgba(124,92,255,.24),transparent 62%),
+  linear-gradient(180deg,#02101f,#06223f 260px,#04182e)}
+ .authcard{background:rgba(10,36,60,.92);color:#eaf6ff}
+ .nearcard,.chatrow,.callrow{background:linear-gradient(168deg,#0d2c49,#0a243c 82%);
+  border-color:rgba(70,150,210,.42);box-shadow:0 16px 36px rgba(0,8,20,.5),inset 0 1px 0 rgba(160,215,255,.25)}
+ #chatList,#groupList,#nearList{background:transparent;border:0;box-shadow:none}
+ .chatrow .ava,.callrow .ava,.chathead .ava{box-shadow:0 8px 18px rgba(0,8,20,.5),0 0 0 2.5px #0d2c49,0 0 0 4.5px rgba(0,182,255,.55)}
+ #chatscreen,#groupscreen{background:
+  radial-gradient(rgba(120,200,255,.1) 1.6px,transparent 1.7px),
+  radial-gradient(520px 360px at 94% -4%,rgba(0,150,220,.28),transparent 62%),
+  linear-gradient(180deg,#02101f,#06223f);
+  background-size:26px 26px,auto,auto}
+ .composer{background:rgba(8,34,58,.78);border-color:rgba(140,205,250,.4)}
+ .composer input{background:#0d2c49;color:#eaf6ff}
+ .datesep{background:rgba(13,44,73,.88);color:#7dd3fc;border-color:rgba(140,205,250,.35)}
+ nav.bottom{background:rgba(8,34,58,.78);border-color:rgba(140,205,250,.4)}
+ .scrollcard{background:linear-gradient(168deg,#0d2c49,#0a243c 82%)}
+ .tabs{background:linear-gradient(180deg,#0a243c,#0d2c49)}
+}
+@media(prefers-reduced-motion:reduce){
+ #auth,.promo,.authcard,.authcard .btn,.mmcard,.nearcard,.chatrow,.scrolllike .loveico,
+ .ava .dot.on,.scrollphoto .dot.on,.tabbadge,.empty .big{animation:none!important}
+ #auth::before,#auth::after{animation:none!important}
+}
+
+
+/* v1.9.4 perbaikan header + bahasa (tidak terpotong) */
+header.top{gap:6px;padding-left:12px;padding-right:10px}
+header.top .ttl{min-width:0;flex:1}
+header.top .ttl>span:last-child{flex:none;white-space:nowrap}
+header.top .ttl small{display:block;width:0;min-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hicon{flex:none;width:34px;height:34px}
+.coinpill{flex:none;white-space:nowrap;padding:7px 10px;font-size:13.5px;gap:5px}
+.langrow button{white-space:nowrap;font-size:13.5px;padding:9px 14px}
+@media(max-width:380px){header.top .ttl{font-size:19px}.coinpill{font-size:13.5px;padding:7px 10px}.langrow button{font-size:12.5px;padding:8px 11px}}
+
 </style>
 </head>
 <body>
@@ -1295,7 +1540,7 @@ select{width:100%;padding:12px;border:2px solid var(--line,#dbe7f3);border-radiu
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.9.3</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.9.4</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -1540,7 +1785,7 @@ select{width:100%;padding:12px;border:2px solid var(--line,#dbe7f3);border-radiu
         <div id="blockList"><p style="color:var(--mut);font-size:13.5px">Tidak ada.</p></div>
       </div>
       <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.9.1</span></p>
+      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.9.4</span></p>
       <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:16px">Keluar</button>
     </div>
   </main>
