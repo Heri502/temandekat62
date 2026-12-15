@@ -12,7 +12,7 @@
 /* Pemeriksa versi v1.6: cegah cache browser/WebView menahan versi lama.
    Ambil version.txt tanpa cache; bila server lebih baru, muat ulang SEKALI
    dengan parameter versi. sessionStorage mencegah loop muat ulang. */
-window.TD_VERSION="v1.8.5";
+window.TD_VERSION="v1.8.6";
 (function(){try{
   if(location.protocol==="file:")return;
   var cur="1.8.5";
@@ -840,7 +840,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.5</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.6</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -1051,7 +1051,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
         <div id="blockList"><p style="color:var(--mut);font-size:13.5px">Tidak ada.</p></div>
       </div>
       <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.5</span></p>
+      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.6</span></p>
       <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:16px">Keluar</button>
     </div>
   </main>
@@ -3560,7 +3560,11 @@ function handleDmEvent(ev,live,tries){
     if(payload&&payload.t==="referral"){if(m.from!==me.pub)handleReferralPayload(other,payload);return}
     if(payload&&payload.t==="vnchunk"){if(m.from!==me.pub)handleVnChunk(other,payload,m.ts||Date.now(),live);return}
     if(payload&&payload.t==="imgchunk"){if(m.from!==me.pub)handleImgChunk(other,payload,m.ts||Date.now(),live);return}
-    var msg={id:m.id,from:m.from,text:typeof text==="string"?text:"🔒 pesan terenkripsi",ts:m.ts||Date.now()};
+    /* v1.8.6: gagal dekripsi (epub lawan berubah/profil basi) atau payload
+       sinyal tak dikenal TIDAK ditampilkan sebagai bubble placeholder.
+       msgSeen sudah ditandai; muat ulang aplikasi akan mencoba lagi dari relay. */
+    if(typeof text!=="string"||(payload&&payload.t))return;
+    var msg={id:m.id,from:m.from,text:text,ts:m.ts||Date.now()};
     if(deletedIds()[m.id]){msg.deleted=1;msg.text="🚫 Pesan ini telah dihapus"}
     storeMsg(other,msg);
     noteChat(other,(m.from===me.pub?"Kamu: ":"")+msg.text.split("\n").pop().slice(0,60));
@@ -5637,7 +5641,9 @@ function saveChatsLocal(){
 }
 function loadChatsLocal(){
   try{var c=JSON.parse(localStorage.getItem(ck("chats_list"))||"{}");
-    Object.keys(c).forEach(function(k){if(!chats[k])chats[k]=c[k]})}catch(e){}
+    Object.keys(c).forEach(function(k){
+      if(c[k]&&typeof c[k].last==="string"&&c[k].last.indexOf("pesan terenkripsi")>=0)c[k].last="";
+      if(!chats[k])chats[k]=c[k]})}catch(e){}
 }
 function saveUnlockedLocal(){
   try{localStorage.setItem(ck("unlocked_list"),JSON.stringify(unlocked))}catch(e){}
@@ -5695,19 +5701,26 @@ function listenDm(pub){
   dmRef(pub).map().on(function(m,id){
     if(!m||!m.enc||msgSeen[id])return;
     msgSeen[id]=1;
+    (function tryDec(tries){
     sharedSecret(pub).then(function(sec){
+      if(!sec&&tries<6){setTimeout(function(){tryDec(tries+1)},3000);return}
       var dec=sec?SEA.decrypt(m.enc,sec):Promise.resolve(null);
       return dec.then(function(text){
-        var msg={id:id,from:m.from,text:typeof text==="string"?text:"🔒 pesan terenkripsi",ts:m.ts||0};
+        if(typeof text!=="string")return; /* v1.8.6: sembunyikan, jangan placeholder */
+        var pl=null;if(text.charAt(0)==="{"){try{pl=JSON.parse(text)}catch(e){}}
+        if(pl&&pl.t)return; /* payload sinyal/potongan, bukan bubble teks */
+        var msg={id:id,from:m.from,text:text,ts:m.ts||0};
         storeMsg(pub,msg);
         if(curChat===pub)appendMsg(msg,true);
         else if(m.from!==me.pub){var uk=ck("unread_"+pub.slice(0,24));localStorage.setItem(uk,String((parseInt(localStorage.getItem(uk)||"0",10)||0)+1));renderChats()}
         noteChat(pub,(m.from===me.pub?"Kamu: ":"")+msg.text.split("\n").pop().slice(0,60));
       });
     }).catch(function(){});
+    })(0);
   });
 }
 function storeMsg(pub,msg){
+  if(!msg||msg.text==="🔒 pesan terenkripsi")return; /* v1.8.6 */
   var k=ck("msgs_"+pub.slice(0,24)),arr=[];
   try{arr=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){}
   if(arr.some(function(x){return x.id===msg.id}))return;
@@ -5718,7 +5731,16 @@ function storeMsg(pub,msg){
   }
 }
 function loadMsgs(pub){
-  try{return JSON.parse(localStorage.getItem(ck("msgs_"+pub.slice(0,24)))||"[]")}catch(e){return[]}
+  var k=ck("msgs_"+pub.slice(0,24)),arr=[];
+  try{arr=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}
+  /* v1.8.6: buang placeholder lama + duplikat id dari penyimpanan */
+  var seen={},clean=arr.filter(function(x){
+    if(!x||x.text==="🔒 pesan terenkripsi")return false;
+    if(x.id){if(seen[x.id])return false;seen[x.id]=1}
+    return true;
+  });
+  if(clean.length!==arr.length){try{localStorage.setItem(k,JSON.stringify(clean))}catch(e){}}
+  return clean;
 }
 function unreadOf(pub){try{return parseInt(localStorage.getItem(ck("unread_"+pub.slice(0,24)))||"0",10)||0}catch(e){return 0}}
 function openChat(pub){
@@ -5748,7 +5770,10 @@ function renderChatHead(){
   $("chatStatus").textContent=p?(isOnline(p)?"online":ago(p.lastSeen))+(p.city?" • "+p.city:""):"";
 }
 function appendMsg(m,scroll){
-  var box=$("msgs"),d=document.createElement("div");
+  var box=$("msgs");
+  if(m.text==="🔒 pesan terenkripsi")return; /* v1.8.6 */
+  if(m.id&&box.querySelector('[data-mid="'+m.id+'"]'))return;
+  var d=document.createElement("div");
   d.className="bub "+(m.from===me.pub?"me":"them")+(m.type==="vn"?" vn":"");
   d.setAttribute("data-mid",m.id);
   if(m.deleted){
@@ -6388,7 +6413,15 @@ function groupMembersFetch(id){
   }).catch(function(){return []});
 }
 function groupMsgsLoad(id){
-  try{return JSON.parse(localStorage.getItem(ck("gmsgs_"+id))||"[]")}catch(e){return[]}
+  var k=ck("gmsgs_"+id),arr=[];
+  try{arr=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}
+  var seen={},clean=arr.filter(function(x){
+    if(!x||x.text==="🔒 pesan terenkripsi")return false;
+    if(x.id){if(seen[x.id])return false;seen[x.id]=1}
+    return true;
+  });
+  if(clean.length!==arr.length){try{localStorage.setItem(k,JSON.stringify(clean))}catch(e){}}
+  return clean;
 }
 function groupMsgStore(g,msg){
   var arr=groupMsgsLoad(g.id);
@@ -6421,7 +6454,10 @@ function renderGroupMsgs(g){
   box.scrollTop=box.scrollHeight;
 }
 function appendGroupMsg(g,m,scroll){
-  var box=$("gmsgs"),d=document.createElement("div");
+  var box=$("gmsgs");
+  if(m.text==="🔒 pesan terenkripsi")return; /* v1.8.6 */
+  if(m.id&&box.querySelector('[data-gmid="'+m.id+'"]'))return;
+  var d=document.createElement("div");
   d.className="bub "+(m.from===me.pub?"me":"them");
   d.setAttribute("data-gmid",m.id);
   d.innerHTML=(m.from===me.pub?"":'<span class="gsender">'+esc(m.fromName||"Anggota")+'</span>')+
