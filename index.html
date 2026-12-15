@@ -12,10 +12,10 @@
 /* Pemeriksa versi v1.6: cegah cache browser/WebView menahan versi lama.
    Ambil version.txt tanpa cache; bila server lebih baru, muat ulang SEKALI
    dengan parameter versi. sessionStorage mencegah loop muat ulang. */
-window.TD_VERSION="v1.8.2";
+window.TD_VERSION="v1.8.3";
 (function(){try{
   if(location.protocol==="file:")return;
-  var cur="1.8.2";
+  var cur="1.8.3";
   function cmp(a,b){var x=a.split("."),y=b.split(".");for(var i=0;i<Math.max(x.length,y.length);i++){var d=(+x[i]||0)-(+y[i]||0);if(d)return d}return 0}
   fetch("version.txt?ts="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){
     var m=String(t).match(/v?(\d+\.\d+(?:\.\d+)?)/);if(!m)return;
@@ -745,6 +745,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
 #callAva{width:104px;height:104px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#fff;background-size:cover;background-position:center;border:3px solid rgba(255,255,255,.65)}
 #callName{font-size:26px;font-weight:900}
 #callStat{font-size:15px;opacity:.92;margin-top:5px}
+#callDiag{font-size:12.5px;line-height:1.55;opacity:.95;margin:12px auto 0;max-width:340px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 12px;white-space:pre-line;text-align:center}
 #callBtns{position:relative;z-index:2;margin-top:auto;display:flex;justify-content:center;gap:16px;padding:20px 14px calc(30px + env(safe-area-inset-bottom));flex-wrap:wrap}
 .callbtn{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
 .callbtn.off{background:#fff;color:#B91C1C}
@@ -827,7 +828,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.2</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.3</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -1026,7 +1027,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
         <div id="blockList"><p style="color:var(--mut);font-size:13.5px">Tidak ada.</p></div>
       </div>
       <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.2</span></p>
+      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.3</span></p>
       <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:16px">Keluar</button>
     </div>
   </main>
@@ -1071,6 +1072,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
     <div id="callAva">?</div>
     <div id="callName">—</div>
     <div id="callStat">Menghubungkan…</div>
+    <div id="callDiag"></div>
   </div>
   <div id="callBtns"></div>
 </section>
@@ -2825,13 +2827,14 @@ function validAlias(a){return /^[a-z0-9_]{3,20}$/i.test(a||"")}
 function myAlias(){var a=(me&&me.alias)||(myProfile&&myProfile.username)||"";return validAlias(a)?a.toLowerCase():""}
 function isOwner(){return myAlias()===OWNER}
 function getCoins(){if(isOwner())return Infinity;var v=localStorage.getItem(ck("coins"));return v===null?0:parseInt(v,10)||0}
-function setCoins(n){localStorage.setItem(ck("coins"),String(n));renderCoins()}
+function setCoins(n){if(isOwner()){renderCoins();return}localStorage.setItem(ck("coins"),String(n));renderCoins()}
 function addTx(label,delta){
   var tx=[];try{tx=JSON.parse(localStorage.getItem(ck("tx"))||"[]")}catch(e){}
   tx.unshift({label:label,delta:delta,ts:Date.now()});tx=tx.slice(0,50);
   localStorage.setItem(ck("tx"),JSON.stringify(tx));renderTx();
 }
 function initCoins(){
+  if(isOwner()){renderCoins();return}
   if(localStorage.getItem(ck("coins"))===null){
     localStorage.setItem(ck("coins"),String(BONUS));
     addTx("Bonus pengguna baru",BONUS);
@@ -2839,8 +2842,8 @@ function initCoins(){
   renderCoins();
 }
 function renderCoins(){
-  var label=isOwner()?"∞":String(getCoins());
-  $("coinBal").textContent=label;$("profCoin").textContent=label;
+  $("coinBal").textContent=isOwner()?"∞ pemilik":String(getCoins());
+  $("profCoin").textContent=isOwner()?"∞ (pemilik, unlimited)":String(getCoins());
 }
 function renderTx(){
   var tx=[];try{tx=JSON.parse(localStorage.getItem(ck("tx"))||"[]")}catch(e){}
@@ -3767,7 +3770,14 @@ var _call=null,_ringTimer=null;
    ICE gagal dan panggilan mati begitu diangkat. Tambahkan server TURN
    (Open Relay) supaya media bisa lewat relay. Kredensial staticauth
    dihitung di perangkat: username=batas waktu, credential=HMAC-SHA1. */
-var _rtcCfgCache=null;
+/* v1.8.3: panggilan masih mati di HP asli walau uji lokal lulus.
+   Penyebab paling mungkin: TURN publik mati/tidak terjangkau + CGNAT,
+   dan sinyal trickle ICE lewat relay lambat (tiap kandidat = 1 event).
+   Perbaikan: (1) SDP dikirim SEKALI setelah kandidat terkumpul
+   (non-trickle), (2) percobaan ulang otomatis 3x: biasa -> relay-only
+   -> biasa, (3) disconnected tidak pernah langsung membunuh panggilan,
+   (4) diagnosis jujur di layar panggilan supaya bisa di-screenshot. */
+var _rtcCfgCache={};
 function _hmacSha1B64(secret,msg){
   return crypto.subtle.importKey("raw",new TextEncoder().encode(secret),
     {name:"HMAC",hash:"SHA-1"},false,["sign"]).then(function(k){
@@ -3776,32 +3786,36 @@ function _hmacSha1B64(secret,msg){
     return btoa(String.fromCharCode.apply(null,new Uint8Array(sig)));
   });
 }
-function rtcConfig(){
-  if(_rtcCfgCache)return Promise.resolve(_rtcCfgCache);
+function rtcConfig(policy){
+  policy=policy||"all";
+  if(_rtcCfgCache[policy])return Promise.resolve(_rtcCfgCache[policy]);
   var base=[
     {urls:"stun:stun.l.google.com:19302"},
     {urls:"stun:stun1.l.google.com:19302"},
-    {urls:"stun:stun.cloudflare.com:3478"}];
+    {urls:"stun:stun.cloudflare.com:3478"},
+    {urls:"stun:global.stun.twilio.com:3478"}];
+  function finish(servers){
+    var cfg={iceServers:servers,iceCandidatePoolSize:4};
+    if(policy==="relay")cfg.iceTransportPolicy="relay";
+    _rtcCfgCache[policy]=cfg;return cfg;
+  }
   try{
     var q=new URLSearchParams(location.search),t=q.get("turn");
     if(t){var pp=t.split(":");
-      _rtcCfgCache={iceServers:base.concat([{urls:"turn:"+pp[0]+":"+pp[1]+"?transport=tcp",
-        username:pp[2],credential:pp[3]}])};
-      return Promise.resolve(_rtcCfgCache);}
+      return Promise.resolve(finish(base.concat([{urls:"turn:"+pp[0]+":"+pp[1]+"?transport=tcp",
+        username:pp[2],credential:pp[3]}])));}
   }catch(e){}
   var exp=String(Math.floor(Date.now()/1000)+86400);
   return _hmacSha1B64("openrelayprojectsecret",exp).then(function(cred){
-    _rtcCfgCache={iceServers:base.concat([
+    return finish(base.concat([
       {urls:"turn:staticauth.openrelay.metered.ca:80",username:exp,credential:cred},
-      {urls:"turn:staticauth.openrelay.metered.ca:443",username:exp,credential:cred},
       {urls:"turn:staticauth.openrelay.metered.ca:443?transport=tcp",username:exp,credential:cred},
       {urls:"turns:staticauth.openrelay.metered.ca:443?transport=tcp",username:exp,credential:cred},
-      {urls:"turn:openrelay.metered.ca:80",username:"openrelayproject",credential:"openrelayproject"},
-      {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
-      {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"}
-    ])};
-    return _rtcCfgCache;
-  }).catch(function(){_rtcCfgCache={iceServers:base};return _rtcCfgCache});
+      {urls:"turn:freeturn.net:3478",username:"free",credential:"free"},
+      {urls:"turn:freeturn.net:3478?transport=tcp",username:"free",credential:"free"},
+      {urls:"turns:freeturn.net:5349?transport=tcp",username:"free",credential:"free"}
+    ]));
+  }).catch(function(){return finish(base)});
 }
 function callNameOf(pub){var p=people[pub];return (p&&p.name)||(chats[pub]&&chats[pub].name)||"Teman"}
 function showCallScreen(pub,stat){
@@ -3811,11 +3825,27 @@ function showCallScreen(pub,stat){
   $("callName").textContent=p.name;
   $("callStat").textContent=stat;
   $("callscreen").classList.add("on");
+  callDiag();
+}
+function callDiag(extra){
+  var el=$("callDiag");if(!el)return;
+  var c=_call||{};
+  var jalur=c.policy==="relay"?"relay saja":"langsung+relay";
+  var relay=c.cand&&c.cand.relay?"ada":"belum ada";
+  var lines=[window.TD_VERSION+" • percobaan "+(c.attempt||1)+"/3 • jalur "+jalur,
+    "kandidat relay: "+relay+" • ICE: "+(c.iceState||"-")+" • lawan: "+(c.peerVer||"belum tahu")];
+  if(c.peerVer&&c.peerVer!==window.TD_VERSION)
+    lines.push("⚠️ Lawan memakai versi lama ("+c.peerVer+"). Minta ia tutup-buka aplikasi sampai "+window.TD_VERSION+".");
+  if(extra)lines.push(extra);
+  el.textContent=lines.join("\n");
 }
 function callBtnsHtml(state){
   if(state==="incoming"){
     return '<span class="calllbl"><button class="callbtn end" id="callReject" type="button">📞</button>Tolak</span>'+
            '<span class="calllbl"><button class="callbtn accept" id="callAccept" type="button">📞</button>Terima</span>';
+  }
+  if(state==="failed"){
+    return '<span class="calllbl"><button class="callbtn end" id="callCloseDiag" type="button">✕</button>Tutup</span>';
   }
   var c=_call||{};
   return '<span class="calllbl"><button class="callbtn'+(c.muted?" off":"")+'" id="callMute" type="button">'+(c.muted?"🔇":"🎤")+'</button>'+(c.muted?"Bisu":"Mikrofon")+'</span>'+
@@ -3829,6 +3859,7 @@ function bindCallBtns(){
   on("callReject",function(){rejectCall()});
   on("callAccept",function(){acceptCall()});
   on("callEnd",function(){endCall(true)});
+  on("callCloseDiag",function(){cleanupCall()});
   on("callMute",function(){
     if(!_call||!_call.stream)return;
     _call.muted=!_call.muted;
@@ -3867,7 +3898,6 @@ function bindCallBtns(){
 }
 function ringStart(){
   ringStop();
-  var n=0;
   var beep=function(){
     try{
       _audioCtx=_audioCtx||new (window.AudioContext||window.webkitAudioContext)();
@@ -3893,16 +3923,26 @@ function getCallMedia(video){
     audio:{echoCancellation:true,noiseSuppression:true},
     video:video?{facingMode:"user",width:{ideal:640},height:{ideal:480}}:false});
 }
-function setupPeer(pub){
-  return rtcConfig().then(function(cfg){return setupPeerWith(pub,cfg)});
+function setupPeer(pub,policy){
+  return rtcConfig(policy).then(function(cfg){return setupPeerWith(pub,cfg)});
 }
 function setupPeerWith(pub,cfg){
   var pc=new RTCPeerConnection(cfg);
   pc.onicecandidate=function(ev){
-    if(ev.candidate&&_call){
-      sendPayloadDm(pub,{t:"call",callId:_call.id,act:"ice",
-        candidate:ev.candidate.toJSON?ev.candidate.toJSON():ev.candidate,ts:Date.now()}).catch(function(){});
+    if(!_call||_call.pc!==pc)return;
+    if(ev.candidate){
+      var m=/ typ (\w+)/.exec(ev.candidate.candidate||"");
+      if(m){_call.cand=_call.cand||{};_call.cand[m[1]]=(_call.cand[m[1]]||0)+1;callDiag();}
+      /* kandidat awal ikut di dalam SDP; yang datang belakangan dikirim susulan */
+      if(_call.sdpSent)
+        sendPayloadDm(pub,{t:"call",callId:_call.id,act:"ice",attempt:_call.attempt,
+          candidate:ev.candidate.toJSON?ev.candidate.toJSON():ev.candidate,ts:Date.now()}).catch(function(){});
     }
+  };
+  pc.oniceconnectionstatechange=function(){
+    if(!_call||_call.pc!==pc)return;
+    _call.iceState=pc.iceConnectionState;callDiag();
+    if(pc.iceConnectionState==="failed")onCallPathFailed(pc);
   };
   pc.ontrack=function(ev){
     var rv=$("callRemote");
@@ -3914,71 +3954,106 @@ function setupPeerWith(pub,cfg){
     if(!_call||_call.pc!==pc)return;
     var st=pc.connectionState;
     if(st==="connected"||st==="completed"){
-      clearTimeout(_call.failTimer);clearTimeout(_call.discTimer);
+      clearTimeout(_call.failTimer);clearTimeout(_call.discTimer);clearTimeout(_call.attemptTimer);
       if(!_call.connectedAt){
         _call.connectedAt=Date.now();
         _call.durTimer=setInterval(function(){
           if(_call)$("callStat").textContent="Terhubung • "+fmtDur((Date.now()-_call.connectedAt)/1000);
         },500);
         $("callStat").textContent="Terhubung • 0:00";
-      }
+      }else $("callStat").textContent="Terhubung • "+fmtDur((Date.now()-_call.connectedAt)/1000);
+      callDiag();
     }else if(st==="disconnected"){
-      /* putus sesaat itu wajar di jaringan seluler: beri waktu pulih,
-         jangan langsung matikan panggilan yang baru diangkat */
-      if(_call.connectedAt)$("callStat").textContent="Koneksi terganggu, menyambung ulang…";
+      /* putus sesaat itu wajar: TIDAK pernah langsung mematikan panggilan */
+      $("callStat").textContent="Koneksi terganggu, menyambung ulang…";
+      callDiag("Jaringan goyang, menunggu pulih (panggilan tidak dimatikan).");
       clearTimeout(_call.discTimer);
       _call.discTimer=setTimeout(function(){
-        if(_call&&_call.pc===pc&&(pc.connectionState==="disconnected"||pc.connectionState==="failed"))
-          restartOrFail(pc);
-      },10000);
+        if(_call&&_call.pc===pc&&pc.connectionState!=="connected"&&pc.connectionState!=="completed")
+          onCallPathFailed(pc);
+      },20000);
     }else if(st==="failed"){
-      restartOrFail(pc);
+      onCallPathFailed(pc);
     }
   };
   return pc;
 }
-function restartOrFail(pc){
-  if(!_call||_call.pc!==pc)return;
-  if(_call.dir==="out"&&!_call.restarted){
-    _call.restarted=true;
-    $("callStat").textContent="Menghubungkan ulang…";
-    pc.createOffer({iceRestart:true}).then(function(offer){
-      return pc.setLocalDescription(offer).then(function(){return offer});
-    }).then(function(offer){
-      return sendPayloadDm(_call.pub,{t:"call",callId:_call.id,act:"offer",restart:1,
-        video:!!_call.video,sdp:{type:offer.type,sdp:offer.sdp},ts:Date.now()});
-    }).then(function(){armCallFailTimer()}).catch(function(){
-      callFailed("Panggilan gagal tersambung. Coba lagi atau pakai Wi-Fi.");
+function waitGather(pc){
+  return new Promise(function(resolve){
+    if(pc.iceGatheringState==="complete")return resolve();
+    var done=false;
+    var to=setTimeout(function(){if(!done){done=true;resolve()}},6000);
+    pc.addEventListener("icegatheringstatechange",function(){
+      if(pc.iceGatheringState==="complete"&&!done){done=true;clearTimeout(to);resolve()}
     });
-    return;
-  }
-  if(_call.dir==="in"&&!_call.restarted){
-    /* penerima menunggu tawaran restart dari penelepon */
-    _call.restarted=true;
-    $("callStat").textContent="Menghubungkan ulang…";
-    armCallFailTimer();
-    return;
-  }
-  callFailed("Panggilan gagal tersambung. Coba lagi atau pakai Wi-Fi.");
+  });
 }
-function armCallFailTimer(){
+function policyForAttempt(n){
+  try{if(new URLSearchParams(location.search).get("callrelay")==="1")return "relay"}catch(e){}
+  return n===2?"relay":"all";
+}
+function onCallPathFailed(pc){
+  if(!_call||_call.pc!==pc||_call.retrying)return;
+  if(_call.dir==="out"){
+    if(_call.attempt<3){
+      _call.retrying=true;
+      $("callStat").textContent="Jalur gagal, mencoba jalur lain…";
+      callDiag("Percobaan "+_call.attempt+" gagal, lanjut percobaan "+(_call.attempt+1)+".");
+      setTimeout(function(){
+        if(!_call)return;_call.retrying=false;
+        callerAttempt(_call.attempt+1);
+      },1200);
+    }else{
+      callFailed("Panggilan gagal tersambung (jaringan).",
+        "3 percobaan gagal. Kandidat relay "+(_call.cand&&_call.cand.relay?"ada, tapi media tetap tidak tembus":"tidak ada — server relay tidak terjangkau dari jaringan ini")+
+        ". Coba Wi-Fi, atau screenshot layar ini dan kirim ke admin.");
+    }
+  }else{
+    $("callStat").textContent="Menghubungkan ulang…";
+    callDiag("Jalur gagal di sisi penerima, menunggu percobaan ulang penelepon.");
+    armCallFailTimer(60000);
+  }
+}
+function armAttemptTimer(){
+  if(!_call||_call.dir!=="out")return;
+  clearTimeout(_call.attemptTimer);
+  _call.attemptTimer=setTimeout(function(){
+    if(_call&&_call.pc&&_call.pc.connectionState!=="connected"&&_call.pc.connectionState!=="completed")
+      onCallPathFailed(_call.pc);
+  },25000);
+}
+function armCallFailTimer(ms){
   if(!_call)return;
   clearTimeout(_call.failTimer);
   _call.failTimer=setTimeout(function(){
     if(_call&&!_call.connectedAt)
-      callFailed("Panggilan tidak tersambung. Mungkin temanmu offline atau jaringannya ketat. Coba lagi atau pakai Wi-Fi.");
-  },45000);
+      callFailed("Panggilan tidak tersambung.",
+        "Lawan tidak menjawab / sinyal tidak sampai. Pastikan lawan membuka aplikasi "+window.TD_VERSION+" dan internetnya menyala.");
+  },ms||90000);
 }
-function callFailed(msg){
+function callFailed(msg,diag){
   var pub=_call?_call.pub:null;
-  cleanupCall();
-  toast(msg);
-  if(pub)noteChat(pub,"📞 Panggilan gagal tersambung");
+  ringStop();
+  if(_call){
+    clearTimeout(_call.failTimer);clearTimeout(_call.discTimer);
+    clearTimeout(_call.attemptTimer);clearInterval(_call.durTimer);
+    if(_call.stream)try{_call.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
+    if(_call.pc)try{_call.pc.close()}catch(e){}
+    _call.pc=null;_call.stream=null;
+  }
+  /* layar tetap tampil dengan alasan jujur, tidak mati diam-diam */
+  $("callStat").textContent=msg;
+  callDiag(diag||"Screenshot layar ini dan kirim ke admin bila terus gagal.");
+  $("callBtns").innerHTML=callBtnsHtml("failed");bindCallBtns();
+  if(pub)noteChat(pub,"📞 "+msg);
+  var dead=_call;_call=null;
+  if(dead){/* pertahankan diagnosis di layar; _call dikosongkan agar bisa menelepon lagi */}
 }
 function cleanupCall(){
   ringStop();
   if(_call){
-    clearTimeout(_call.failTimer);clearTimeout(_call.discTimer);clearInterval(_call.durTimer);
+    clearTimeout(_call.failTimer);clearTimeout(_call.discTimer);
+    clearTimeout(_call.attemptTimer);clearInterval(_call.durTimer);
     if(_call.stream)try{_call.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
     if(_call.pc)try{_call.pc.close()}catch(e){}
   }
@@ -3987,11 +4062,39 @@ function cleanupCall(){
   $("callLocal").style.display="";$("callAva").style.display="";
   $("callscreen").classList.remove("on");
 }
+function checkVersionThen(cb){
+  /* paksa versi sama: kalau server lebih baru, muat ulang sebelum menelepon */
+  try{
+    if(location.protocol==="file:")return cb();
+    var done=false;
+    var to=setTimeout(function(){if(!done){done=true;cb()}},3000);
+    fetch("version.txt?ts="+Date.now(),{cache:"no-store"})
+      .then(function(r){return r.ok?r.text():""})
+      .then(function(t){
+        if(done)return;done=true;clearTimeout(to);
+        var m=String(t).match(/v?(\d+\.\d+(?:\.\d+)?)/);
+        var cur=String(window.TD_VERSION).replace(/^v/,"");
+        if(m&&m[1]!==cur){
+          toast("Ada versi baru v"+m[1]+", aplikasi dimuat ulang dulu…");
+          var u=new URL(location.href);u.searchParams.set("v",m[1]);
+          u.searchParams.set("ts",String(Date.now()));
+          setTimeout(function(){location.replace(u.toString())},600);
+          return;
+        }
+        cb();
+      }).catch(function(){if(!done){done=true;clearTimeout(to);cb()}});
+  }catch(e){cb()}
+}
 function startCall(pub,video){
   if(_call){toast("Kamu sedang dalam panggilan.");return}
   if(!people[pub]||!people[pub].epub){toast("Profil teman belum termuat, coba lagi sebentar.");return}
+  checkVersionThen(function(){startCallNow(pub,video)});
+}
+function startCallNow(pub,video){
+  if(_call)return;
   var id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-  _call={id:id,pub:pub,video:!!video,dir:"out",muted:false,camOff:false,speaker:true,facing:"user",pendingIce:[]};
+  _call={id:id,pub:pub,video:!!video,dir:"out",muted:false,camOff:false,speaker:true,
+    facing:"user",pendingIce:[],attempt:0,cand:{},iceState:"-",peerVer:""};
   showCallScreen(pub,(video?"Video call":"Panggilan suara")+" • memanggil…");
   $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
   getCallMedia(video).then(function(stream){
@@ -3999,52 +4102,100 @@ function startCall(pub,video){
     _call.stream=stream;
     $("callLocal").srcObject=stream;
     $("callLocal").style.display=video?"":"none";
-    return setupPeer(pub).then(function(pc){
-      if(!_call||_call.id!==id){try{pc.close()}catch(e){}return null}
-      _call.pc=pc;
-      stream.getTracks().forEach(function(t){pc.addTrack(t,stream)});
-      return pc.createOffer().then(function(offer){
-      return pc.setLocalDescription(offer).then(function(){return offer});
-    }).then(function(offer){
-      return sendPayloadDm(pub,{t:"call",callId:id,act:"offer",video:!!video,
-        sdp:{type:offer.type,sdp:offer.sdp},ts:Date.now()});
-      }).then(function(oks){
-        if(oks===null)return;
-        if(!oks)callFailed("Panggilan tidak sampai ke server. Periksa internetmu lalu coba lagi.");
-        else armCallFailTimer();
-      });
+    armCallFailTimer(90000);
+    return callerAttempt(1);
+  }).catch(function(err){
+    var why=(err&&err.name)||"tidak diketahui";
+    callFailed("Mikrofon/kamera tidak bisa dibuka ("+why+").",
+      "Aktifkan izin "+(video?"kamera & mikrofon":"mikrofon")+" untuk TemanDekat62 di pengaturan HP, lalu coba lagi.");
+  });
+}
+function callerAttempt(n){
+  if(!_call||_call.dir!=="out"||!_call.stream)return Promise.resolve();
+  var id=_call.id,pub=_call.pub;
+  if(_call.pc)try{_call.pc.close()}catch(e){}
+  _call.attempt=n;_call.policy=policyForAttempt(n);_call.cand={};_call.sdpSent=false;
+  _call.pendingIce=[];_call.answered=false;
+  $("callStat").textContent=n>1?"Mencoba jalur lain (percobaan "+n+"/3)…":"Menghubungkan…";
+  callDiag();
+  return setupPeer(pub,_call.policy).then(function(pc){
+    if(!_call||_call.id!==id){try{pc.close()}catch(e){}return}
+    _call.pc=pc;
+    _call.stream.getTracks().forEach(function(t){pc.addTrack(t,_call.stream)});
+    return pc.createOffer().then(function(offer){
+      return pc.setLocalDescription(offer);
+    }).then(function(){return waitGather(pc)}).then(function(){
+      if(!_call||_call.id!==id)return;
+      _call.sdpSent=true;callDiag();
+      return sendPayloadDm(pub,{t:"call",callId:id,act:"offer",attempt:n,
+        ver:window.TD_VERSION,video:!!_call.video,
+        sdp:{type:pc.localDescription.type,sdp:pc.localDescription.sdp},ts:Date.now()});
+    }).then(function(oks){
+      if(oks===0)callDiag("Sinyal panggilan belum diterima server, menunggu…");
     });
-  }).catch(function(){
-    cleanupCall();
-    toast(video?"Izin kamera/mikrofon ditolak. Aktifkan izin kamera & mikrofon untuk TemanDekat62 ya."
-               :"Izin mikrofon ditolak. Aktifkan izin mikrofon untuk TemanDekat62 ya.");
+  }).catch(function(err){
+    callDiag("Gagal membuat tawaran panggilan: "+((err&&err.name)||err));
+    onCallPathFailed(_call&&_call.pc);
+  });
+}
+function receiverAnswer(payload){
+  if(!_call||_call.dir!=="in"||!_call.stream)return Promise.resolve();
+  var id=_call.id,pub=_call.pub;
+  if(_call.pc)try{_call.pc.close()}catch(e){}
+  _call.attempt=payload.attempt||1;
+  _call.policy=policyForAttempt(_call.attempt);
+  _call.cand={};_call.sdpSent=false;
+  $("callStat").textContent=_call.attempt>1?
+    "Mencoba jalur lain (percobaan "+_call.attempt+"/3)…":"Menghubungkan…";
+  callDiag();
+  return setupPeer(pub,_call.policy).then(function(pc){
+    if(!_call||_call.id!==id){try{pc.close()}catch(e){}return}
+    _call.pc=pc;
+    _call.stream.getTracks().forEach(function(t){pc.addTrack(t,_call.stream)});
+    return pc.setRemoteDescription(new RTCSessionDescription(payload.sdp)).then(function(){
+      (_call.pendingIce||[]).forEach(function(c){
+        if(!c.attempt||c.attempt===_call.attempt)
+          pc.addIceCandidate(new RTCIceCandidate(c.candidate)).catch(function(){})});
+      _call.pendingIce=[];
+      return pc.createAnswer();
+    }).then(function(answer){
+      return pc.setLocalDescription(answer);
+    }).then(function(){return waitGather(pc)}).then(function(){
+      if(!_call||_call.id!==id)return;
+      _call.sdpSent=true;callDiag();
+      return sendPayloadDm(pub,{t:"call",callId:id,act:"answer",attempt:_call.attempt,
+        ver:window.TD_VERSION,
+        sdp:{type:pc.localDescription.type,sdp:pc.localDescription.sdp},ts:Date.now()});
+    });
+  }).catch(function(err){
+    callFailed("Panggilan gagal dijawab ("+((err&&err.name)||err)+").",
+      "Screenshot layar ini dan kirim ke admin.");
   });
 }
 function handleCallSignal(other,payload){
   if(!payload.callId)return;
   if(payload.act==="offer"){
-    if(Date.now()-(payload.ts||0)>45000)return; /* tawaran lama dari relay, abaikan */
+    if(Date.now()-(payload.ts||0)>90000)return;
+    if((payload.ts||0)<_dmStart-5000)return; /* tawaran lama hasil putar-ulang relay setelah muat ulang */
     if(_call&&_call.id===payload.callId){
-      if(payload.restart&&_call.pc&&_call.dir==="in"){
-        /* tawaran ICE-restart dari penelepon: jawab lagi, jangan putuskan */
-        var rpc=_call.pc,rpub=_call.pub,rid=_call.id;
-        rpc.setRemoteDescription(new RTCSessionDescription(payload.sdp)).then(function(){
-          return rpc.createAnswer();
-        }).then(function(answer){
-          return rpc.setLocalDescription(answer).then(function(){return answer});
-        }).then(function(answer){
-          return sendPayloadDm(rpub,{t:"call",callId:rid,act:"answer",
-            sdp:{type:answer.type,sdp:answer.sdp},ts:Date.now()});
-        }).then(function(){armCallFailTimer()}).catch(function(){});
+      _call.peerVer=payload.ver||"lama";
+      if(_call.dir==="in"&&_call.accepted&&(payload.attempt||1)>(_call.attempt||1)){
+        receiverAnswer(payload); /* percobaan ulang penelepon: jawab lagi */
       }
-      return; /* tawaran yang sama terkirim ulang oleh relay: abaikan */
-    }
-    if(_call){
-      sendPayloadDm(other,{t:"call",callId:payload.callId,act:"busy",ts:Date.now()}).catch(function(){});
+      callDiag();
       return;
     }
-    _call={id:payload.callId,pub:other,video:!!payload.video,dir:"in",muted:false,camOff:false,
-      speaker:true,facing:"user",pendingIce:[],offer:payload.sdp};
+    if(_call&&_call.dir==="in"&&!_call.accepted&&_call.pub===other){
+      cleanupCall(); /* panggilan masuk lama yang belum diangkat diganti yang baru */
+    }
+    if(_call){
+      sendPayloadDm(other,{t:"call",callId:payload.callId,act:"busy",
+        ver:window.TD_VERSION,ts:Date.now()}).catch(function(){});
+      return;
+    }
+    _call={id:payload.callId,pub:other,video:!!payload.video,dir:"in",muted:false,
+      camOff:false,speaker:true,facing:"user",pendingIce:[],offer:payload,
+      attempt:payload.attempt||1,cand:{},iceState:"-",peerVer:payload.ver||"lama"};
     showCallScreen(other,(payload.video?"📹 Video call masuk":"📞 Panggilan suara masuk"));
     $("callBtns").innerHTML=callBtnsHtml("incoming");bindCallBtns();
     ringStart();
@@ -4053,24 +4204,37 @@ function handleCallSignal(other,payload){
         payload.video?"Video call masuk":"Panggilan suara masuk",other);
       else notifyMsg(other,payload.video?"📹 Video call masuk":"📞 Panggilan suara masuk");
     }catch(e){}
-    armCallFailTimer();
+    armCallFailTimer(90000);
     return;
   }
   if(!_call||_call.id!==payload.callId)return;
+  if(payload.ver)_call.peerVer=payload.ver;
   if(payload.act==="answer"&&_call.pc){
-    if(_call.pc.signalingState!=="have-local-offer")return; /* jawaban duplikat */
-    _call.pc.setRemoteDescription(new RTCSessionDescription(payload.sdp)).then(function(){
-      (_call.pendingIce||[]).forEach(function(c){_call.pc.addIceCandidate(new RTCIceCandidate(c)).catch(function(){})});
-      _call.pendingIce=[];
-      $("callStat").textContent="Menghubungkan…";
-    }).catch(function(){callFailed("Panggilan gagal tersambung. Coba lagi atau pakai Wi-Fi.")});
+    if((payload.attempt||1)!==(_call.attempt||1))return;
+    if(_call.pc.signalingState!=="have-local-offer")return;
+    var pc=_call.pc;
+    pc.setRemoteDescription(new RTCSessionDescription(payload.sdp)).then(function(){
+      if(!_call||_call.pc!==pc)return;
+      (_call.pendingIce||[]).forEach(function(c){
+        if(!c.attempt||c.attempt===_call.attempt)
+          pc.addIceCandidate(new RTCIceCandidate(c.candidate)).catch(function(){})});
+      _call.pendingIce=[];_call.answered=true;
+      $("callStat").textContent="Diangkat, menghubungkan suara/gambar…";
+      callDiag();armAttemptTimer();
+    }).catch(function(err){
+      callDiag("Jawaban lawan gagal dipasang: "+((err&&err.name)||err));
+      onCallPathFailed(pc);
+    });
   }else if(payload.act==="ice"&&payload.candidate){
-    if(_call.pc&&_call.pc.remoteDescription)
+    if(_call.pc&&_call.pc.remoteDescription&&(payload.attempt||1)===(_call.attempt||1))
       _call.pc.addIceCandidate(new RTCIceCandidate(payload.candidate)).catch(function(){});
-    else _call.pendingIce.push(payload.candidate);
+    else _call.pendingIce.push({attempt:payload.attempt||1,candidate:payload.candidate});
   }else if(payload.act==="reject"||payload.act==="busy"){
-    var pub=_call.pub;cleanupCall();
-    toast(payload.act==="busy"?"Temanmu sedang dalam panggilan lain.":"Panggilan ditolak.");
+    var pub=_call.pub;
+    callFailed(payload.act==="busy"?"Temanmu sedang dalam panggilan lain.":
+      "Panggilan ditolak"+(payload.why?" ("+payload.why+")":"")+".",
+      payload.why==="izin"?"HP lawan menolak izin mikrofon/kamera. Minta ia mengaktifkan izin TemanDekat62.":
+      "Lawan menekan Tolak atau izinnya bermasalah.");
     noteChat(pub,"📞 Panggilan "+(payload.act==="busy"?"sibuk":"ditolak"));
   }else if(payload.act==="bye"){
     var pub2=_call.pub,was=_call.connectedAt;
@@ -4081,8 +4245,9 @@ function handleCallSignal(other,payload){
 }
 function acceptCall(){
   if(!_call||_call.dir!=="in")return;
-  var pub=_call.pub,video=_call.video,offer=_call.offer,id=_call.id;
+  var pub=_call.pub,video=_call.video,id=_call.id,offer=_call.offer;
   ringStop();
+  _call.accepted=true;
   $("callStat").textContent="Menghubungkan…";
   $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
   getCallMedia(video).then(function(stream){
@@ -4090,39 +4255,27 @@ function acceptCall(){
     _call.stream=stream;
     $("callLocal").srcObject=stream;
     $("callLocal").style.display=video?"":"none";
-    return setupPeer(pub).then(function(pc){
-      if(!_call||_call.id!==id){try{pc.close()}catch(e){}return}
-      _call.pc=pc;
-      stream.getTracks().forEach(function(t){pc.addTrack(t,stream)});
-      return pc.setRemoteDescription(new RTCSessionDescription(offer)).then(function(){
-      (_call.pendingIce||[]).forEach(function(c){pc.addIceCandidate(new RTCIceCandidate(c)).catch(function(){})});
-      _call.pendingIce=[];
-      return pc.createAnswer();
-    }).then(function(answer){
-      return pc.setLocalDescription(answer).then(function(){return answer});
-    }).then(function(answer){
-      return sendPayloadDm(pub,{t:"call",callId:id,act:"answer",
-        sdp:{type:answer.type,sdp:answer.sdp},ts:Date.now()});
-      }).then(function(){armCallFailTimer()});
-    });
-  }).catch(function(){
-    sendPayloadDm(pub,{t:"call",callId:id,act:"reject",ts:Date.now()}).catch(function(){});
-    cleanupCall();
-    toast(video?"Izin kamera/mikrofon ditolak. Aktifkan izin kamera & mikrofon untuk TemanDekat62 ya."
-               :"Izin mikrofon ditolak. Aktifkan izin mikrofon untuk TemanDekat62 ya.");
+    armCallFailTimer(90000);
+    return receiverAnswer(offer);
+  }).catch(function(err){
+    var why=(err&&err.name)||"tidak diketahui";
+    sendPayloadDm(pub,{t:"call",callId:id,act:"reject",why:"izin",
+      ver:window.TD_VERSION,ts:Date.now()}).catch(function(){});
+    callFailed("Mikrofon/kamera tidak bisa dibuka ("+why+").",
+      "Aktifkan izin "+(video?"kamera & mikrofon":"mikrofon")+" untuk TemanDekat62 di pengaturan HP, lalu minta ditelepon lagi.");
   });
 }
 function rejectCall(){
   if(!_call)return;
   var pub=_call.pub,id=_call.id;
-  sendPayloadDm(pub,{t:"call",callId:id,act:"reject",ts:Date.now()}).catch(function(){});
+  sendPayloadDm(pub,{t:"call",callId:id,act:"reject",ver:window.TD_VERSION,ts:Date.now()}).catch(function(){});
   cleanupCall();
   noteChat(pub,"📞 Panggilan ditolak");
 }
 function endCall(notifyPeer){
   if(!_call)return;
   var pub=_call.pub,id=_call.id,was=_call.connectedAt;
-  if(notifyPeer)sendPayloadDm(pub,{t:"call",callId:id,act:"bye",ts:Date.now()}).catch(function(){});
+  if(notifyPeer)sendPayloadDm(pub,{t:"call",callId:id,act:"bye",ver:window.TD_VERSION,ts:Date.now()}).catch(function(){});
   cleanupCall();
   noteChat(pub,was?"📞 Panggilan berakhir":"📞 Panggilan dibatalkan");
 }
@@ -5413,7 +5566,7 @@ function rupiah(n){return "Rp"+n.toLocaleString("id-ID")}
 var selPkg=1;
 function openShop(){
   var uniq=uniqueCode(me.alias);
-  openSheet('<h3>Beli coin 🪙</h3><p>Saldo kamu: <b>'+(isOwner()?"∞ (pemilik)":getCoins()+" coin")+'</b>. Coin masuk setelah pembayaran dikonfirmasi admin.</p>'+
+  openSheet('<h3>Beli coin 🪙</h3><p>Saldo kamu: <b>'+(isOwner()?"∞ (pemilik, unlimited)":getCoins()+" coin")+'</b>. Coin masuk setelah pembayaran dikonfirmasi admin.</p>'+
     PACKAGES.map(function(p,i){
       return '<button class="pkg'+(i===selPkg?" sel":"")+(i===1?" best":"")+'" data-pkg="'+i+'">'+(i===1?'<span class="besttag">⭐ TERLARIS</span>':"")+'<span class="pc">🪙</span><span class="pi"><b>'+p.coins+' coin</b><p>bisa buka '+Math.floor(p.coins/COST)+' chat baru</p></span><span class="pr">'+rupiah(p.price)+'</span></button>';
     }).join("")+
