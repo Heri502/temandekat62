@@ -5631,8 +5631,11 @@ function tryOpenChat(pub){
 function watchChats(){
   user.get("td62").get("chats").map().on(function(v,k){
     if(!v||!v.pub)return;
-    if(!chats[k])chats[k]={pub:k,name:v.name||"",ts:v.ts||0,last:v.last||""};
-    else{chats[k].ts=Math.max(chats[k].ts||0,v.ts||0);if(v.last)chats[k].last=v.last;if(v.name)chats[k].name=v.name}
+    var lastOk=v.last&&String(v.last).indexOf("pesan terenkripsi")<0?v.last:""; /* v1.8.6 */
+    if(!chats[k])chats[k]={pub:k,name:v.name||"",ts:v.ts||0,last:lastOk};
+    else{chats[k].ts=Math.max(chats[k].ts||0,v.ts||0);if(lastOk)chats[k].last=lastOk;
+      if(chats[k].last&&String(chats[k].last).indexOf("pesan terenkripsi")>=0)chats[k].last="";
+      if(v.name)chats[k].name=v.name}
     renderChats();renderStatus();
   });
 }
@@ -5653,6 +5656,7 @@ function loadUnlockedLocal(){
     Object.keys(u).forEach(function(k){unlocked[k]=1})}catch(e){}
 }
 function noteChat(pub,last){
+  if(last&&String(last).indexOf("pesan terenkripsi")>=0)last=""; /* v1.8.6 */
   var p=people[pub];
   var name=(p&&p.name)||(chats[pub]&&chats[pub].name)||"Teman";
   chats[pub]={pub:pub,name:name,ts:Date.now(),last:last||(chats[pub]&&chats[pub].last)||""};
@@ -5678,7 +5682,7 @@ function renderChats(){
     var un=unreadOf(c.pub);totalUnread+=un;
     return '<button class="chatrow" data-open="'+esc(c.pub)+'"><div class="ava" style="'+avaBg(people[c.pub]||{name:name})+'">'+avaTxt(people[c.pub]||{name:name})+
       '<span class="dot'+(isOnline(p)?" on":"")+'"></span></div><div class="inf"><div class="nm">'+esc(name)+(p&&p.gender?' <span class="gicon">'+genderIcon(p.gender,15)+'</span>':"")+'</div>'+
-      '<div class="last'+(un?' unread':'')+'">'+esc(c.last||"Mulai ngobrol…")+'</div></div><div class="side"><div class="when'+(un?' unread':'')+'">'+when+'</div>'+(un?'<span class="unreadbadge">'+(un>99?"99+":un)+'</span>':"")+'</div></button>';
+      '<div class="last'+(un?' unread':'')+'">'+esc((c.last&&String(c.last).indexOf("pesan terenkripsi")<0)?c.last:"Mulai ngobrol…")+'</div></div><div class="side"><div class="when'+(un?' unread':'')+'">'+when+'</div>'+(un?'<span class="unreadbadge">'+(un>99?"99+":un)+'</span>':"")+'</div></button>';
   }).join("");
   var tb=$("chatTabBadge");if(tb){tb.textContent=totalUnread>99?"99+":totalUnread;tb.classList.toggle("hidden",!totalUnread)}
   Array.prototype.forEach.call(box.querySelectorAll("[data-open]"),function(b){
@@ -6363,6 +6367,8 @@ $("menuBtn").onclick=function(){
 var myGroups=[],curGroup=null,_groupSubs={},_groupSeen={};
 function groupsLoad(){
   try{myGroups=JSON.parse(localStorage.getItem(ck("groups"))||"[]")}catch(e){myGroups=[]}
+  if(Array.isArray(myGroups))myGroups.forEach(function(g){
+    if(g&&g.last&&String(g.last).indexOf("pesan terenkripsi")>=0)g.last="";}); /* v1.8.6 */
   if(!Array.isArray(myGroups))myGroups=[];
   return myGroups;
 }
