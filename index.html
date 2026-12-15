@@ -12,7 +12,7 @@
 /* Pemeriksa versi v1.6: cegah cache browser/WebView menahan versi lama.
    Ambil version.txt tanpa cache; bila server lebih baru, muat ulang SEKALI
    dengan parameter versi. sessionStorage mencegah loop muat ulang. */
-window.TD_VERSION="v1.8.9";
+window.TD_VERSION="v1.9.0";
 (function(){try{
   if(location.protocol==="file:")return;
   var cur="1.8.5";
@@ -1091,7 +1091,7 @@ input:focus,textarea:focus,select:focus{border-color:#00a6ff;
  .scrolllike .loveico{animation:none}
 }
 
-/* ===== v1.8.9 panggilan + chat rapi ===== */
+/* ===== v1.9.0 panggilan + chat rapi ===== */
 html,body{overflow-x:hidden;max-width:100vw}
 #msgs,#gmsgs{overflow-x:hidden}
 .bub{max-width:78%!important;min-width:0;box-sizing:border-box;overflow-wrap:anywhere;word-break:break-word}
@@ -1108,7 +1108,7 @@ html,body{overflow-x:hidden;max-width:100vw}
 #callTap{position:relative;z-index:4;margin:14px auto 0;display:none;background:rgba(255,255,255,.92);color:#073a68;border:0;border-radius:999px;padding:11px 20px;font-weight:800;font-size:14px;box-shadow:0 12px 28px rgba(0,0,0,.35)}
 #callTap.on{display:block}
 
-/* v1.8.9 layar Panggilan + daftar jelas */
+/* v1.9.0 layar Panggilan + daftar jelas */
 nav.bottom button{font-size:10.5px;padding-left:2px;padding-right:2px}
 .callhist{display:flex;flex-direction:column;gap:2px}
 .callrow{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:transparent;border:0;padding:11px 8px;border-radius:16px}
@@ -1122,7 +1122,7 @@ nav.bottom button{font-size:10.5px;padding-left:2px;padding-right:2px}
 .callrow .act{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#0284c7;background:rgba(2,132,199,.1)}
 .callsec{font-weight:900;font-size:15px;margin:8px 4px 6px;color:var(--ink,#0A2438)}
 
-/* v1.8.9 batas ruang chat jelas */
+/* v1.9.0 batas ruang chat jelas */
 #chatscreen,#groupscreen{overflow:hidden}
 #chatscreen .chathead,#groupscreen .chathead{flex:none;position:relative;z-index:3}
 #msgs,#gmsgs{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden}
@@ -1136,7 +1136,7 @@ nav.bottom button{font-size:10.5px;padding-left:2px;padding-right:2px}
 #emojiRow button{font-size:24px;padding:4px 6px;flex:none}
 @media(max-width:380px){.emojibtn,.cambtn{width:38px;height:38px;font-size:18px}}
 
-/* v1.8.9 ikon kecil tidak mengganggu */
+/* v1.9.0 ikon kecil tidak mengganggu */
 .attachbtn,.micbtn{width:40px;height:40px;font-size:19px}
 .emojibtn,.cambtn{width:38px;height:38px;font-size:18px}
 .sendbtn{width:44px;height:44px;font-size:18px}
@@ -1147,7 +1147,7 @@ nav.bottom button svg{width:22px;height:22px}
 .composer{gap:6px}
 .composer input{padding:11px 14px}
 
-/* v1.8.9 layar panggilan panel bawah */
+/* v1.9.0 layar panggilan panel bawah */
 #callAva{width:140px;height:140px;font-size:54px}
 #callEnc{font-size:12.5px;opacity:.85;margin-top:4px}
 #callBtns{background:rgba(4,24,46,.72);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.18);
@@ -1156,6 +1156,29 @@ nav.bottom button svg{width:22px;height:22px}
 .callbtn{width:56px;height:56px;font-size:22px}
 .callbtn.end,.callbtn.accept{width:62px;height:62px;font-size:25px}
 #callLocal{width:96px;height:132px;border-radius:18px;z-index:4}
+
+/* ===== v1.9.0 semua negara + bahasa + PayPal ===== */
+.langrow{display:flex;gap:8px;justify-content:center;margin:0 0 12px}
+.langrow button{border:2px solid var(--line,#dbe7f3);background:#fff;border-radius:999px;padding:7px 16px;font-weight:800;cursor:pointer}
+.langrow button.on{background:linear-gradient(135deg,#0A2E4F,#1B9AAA);color:#fff;border-color:transparent}
+.countryrow{display:flex;gap:8px}.countryrow select{flex:0 0 46%}.countryrow input{flex:1;min-width:0}
+select{width:100%;padding:12px;border:2px solid var(--line,#dbe7f3);border-radius:14px;font-size:15px;background:#fff;color:inherit}
+.paypalbtn{display:block;width:100%;margin-top:12px;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:900;color:#fff;cursor:pointer;background:linear-gradient(135deg,#003087,#0079C1);box-shadow:0 8px 20px rgba(0,48,135,.35)}
+.paypalbtn:active{transform:translateY(2px)}
+.ppnote{font-size:13px;color:var(--mut);line-height:1.55;margin-top:10px}
+.ppreq{border:2px solid var(--line,#dbe7f3);border-radius:16px;padding:12px;margin-top:10px;background:#fff}
+.ppreq .acts{display:flex;gap:8px;margin-top:10px}.ppreq .acts button{flex:1}
+.ppreq .st{font-weight:800}
+
+/* v1.9.0 chat Admin resmi + kartu pembayaran */
+.adminrow{border:2px solid #1B9AAA!important;background:linear-gradient(150deg,#eaf7ff,#fff)!important}
+.adminbadge{display:inline-block;background:linear-gradient(135deg,#003087,#1B9AAA);color:#fff;font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+#adminPay{max-height:48%;overflow-y:auto;padding:12px 14px;background:linear-gradient(170deg,#eef7ff,#fff);border-bottom:2px solid #cfe8f7}
+#adminPay h3{margin:2px 0 4px;font-size:16px}
+#adminPay .pkg{padding:10px 12px;margin-top:8px}
+.bub.paycard{max-width:86%;background:#fff;border:2px solid #bfe3f5;color:#123}
+.bub.paycard .st{font-weight:900}
+.bub.paycard .acts{display:flex;gap:8px;margin-top:10px}.bub.paycard .acts button{flex:1}
 </style>
 </head>
 <body>
@@ -1167,6 +1190,10 @@ nav.bottom button svg{width:22px;height:22px}
 
   <div class="authcard">
     <div class="banner hidden" id="refNote" style="margin-bottom:12px"></div>
+    <div class="langrow" role="group" aria-label="Bahasa / Language">
+      <button id="langId" type="button">🇮🇩 Bahasa Indonesia</button>
+      <button id="langEn" type="button">🇬🇧 English</button>
+    </div>
     <div class="tabs">
       <button id="tabLogin" class="on" type="button">Masuk</button>
       <button id="tabReg" type="button">Daftar</button>
@@ -1194,8 +1221,10 @@ nav.bottom button svg{width:22px;height:22px}
       <input id="rgUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="mis. sari_jakarta">
       <label>Kata sandi (min. 6 huruf)</label>
       <input id="rgPass" name="password" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="buat kata sandi">
+      <label>Negara / Country</label>
+      <select id="rgCountry" aria-label="Negara / Country"></select>
       <label>Nomor HP (WhatsApp)</label>
-      <input id="rgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="mis. 081234567890">
+      <div class="countryrow"><input id="rgPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+62 81234567890"></div>
       <p class="note">Nomor HP jadi identitas kontakmu dan <b>tidak ditampilkan</b> ke pengguna lain. Belum terverifikasi SMS.</p>
       <label>Nama tampilan</label>
       <input id="rgName" placeholder="nama yang dilihat teman">
@@ -1226,7 +1255,7 @@ nav.bottom button svg{width:22px;height:22px}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.9</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.9.0</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -1373,6 +1402,9 @@ nav.bottom button svg{width:22px;height:22px}
           <option value="1000">1000 coin — Rp30.000</option>
         </select>
         <button class="btn" id="accBtn" type="button">Buat Kode</button>
+        <h3 style="margin-top:20px">💳 Permintaan Pembayaran (PayPal + GoPay)</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Cek PayPal kamu (heriharyadi502@gmail.com) dulu: pastikan ID transaksi dan jumlah dolarnya benar-benar masuk sebelum menekan ACC. Coin pembeli bertambah sesudah ACC.</p>
+        <div id="paypalReqList"><p class="note">Belum ada permintaan PayPal.</p></div>
         <div class="hidden" id="accResult">
           <div class="acccode" id="accCode"></div>
           <button class="btn ghost" id="accCopy" type="button">📋 Salin Kode</button>
@@ -1401,8 +1433,10 @@ nav.bottom button svg{width:22px;height:22px}
       <div class="phonebanner hidden" id="phoneBanner">
         <h3>📱 Lengkapi nomor HP</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:4px">Akunmu belum punya nomor HP. Tambahkan sekarang, tidak perlu daftar ulang. Nomor ini tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.</p>
+        <label>Negara / Country</label>
+        <select id="bannerCountry" aria-label="Negara / Country"></select>
         <label>Nomor HP (WhatsApp)</label>
-        <input id="bannerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="mis. 081234567890">
+        <input id="bannerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+62 81234567890">
         <button class="btn" id="bannerPhoneBtn" type="button">Simpan nomor HP</button>
       </div>
       <div class="phonebanner hidden" id="genderBanner">
@@ -1435,7 +1469,11 @@ nav.bottom button svg{width:22px;height:22px}
       <div class="panel">
         <h3>Edit profil</h3>
         <label>Nama tampilan</label><input id="edName">
-        <label>Nomor HP (tidak ditampilkan ke orang lain)</label><input id="edPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="mis. 081234567890">
+        <label>Bahasa / Language</label>
+        <select id="edLang"><option value="id">🇮🇩 Bahasa Indonesia</option><option value="en">🇬🇧 English</option></select>
+        <label>Negara / Country</label>
+        <select id="edCountry" aria-label="Negara / Country"></select>
+        <label>Nomor HP (tidak ditampilkan ke orang lain)</label><input id="edPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+62 81234567890">
         <p class="note">Nomor HP belum terverifikasi SMS, hanya identitas kontak.</p>
         <label>Jenis kelamin</label>
         <div class="genderpick" id="edGender">
@@ -1462,7 +1500,7 @@ nav.bottom button svg{width:22px;height:22px}
         <div id="blockList"><p style="color:var(--mut);font-size:13.5px">Tidak ada.</p></div>
       </div>
       <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.9</span></p>
+      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.9.0</span></p>
       <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:16px">Keluar</button>
     </div>
   </main>
@@ -1485,6 +1523,7 @@ nav.bottom button svg{width:22px;height:22px}
     <button class="headbtn" id="chatCallVoice" type="button" aria-label="Panggilan suara">📞</button><button class="headbtn vc" id="chatCallVideo" type="button" aria-label="Video call • 20¢/menit" title="Video call • 20¢/menit">📹<span class="vctag">20¢/mnt</span></button><button class="menubtn" id="chatMenu" type="button" style="color:#fff;font-size:20px">⋮</button>
   </div>
   <div id="friendBar"><span id="friendBarTx"></span><button id="friendAcceptBtn" type="button">Terima &amp; berteman</button></div>
+  <div id="adminPay" class="hidden"></div>
   <div id="msgs"></div>
   <div id="replyBar"><span>↩️</span><span class="rt" id="replyText"></span><button id="replyCancel" type="button" aria-label="Batal balas">✕</button></div>
   <div id="emojiRow"></div>
@@ -3240,6 +3279,185 @@ var ROOT="temandekat62/v1";
 var OWNER="heri62", COST=5, BONUS=200, VC_COST=20, REF_BONUS=50, SCROLL_COST=2; /* scroll pencarian pengguna aktif: 2 coin sekali scroll */ /* ajak teman daftar: yang mengajak +50 coin otomatis */ /* video call 20 coin/menit, penelepon yang bayar */
 var PACKAGES=[{coins:100,price:5000},{coins:300,price:12000},{coins:1000,price:30000}];
 var GOPAY="085695447938", WA="6285695447938";
+var PAYPAL_EMAIL="heriharyadi502@gmail.com";
+var PAYPAL_PACKAGES=[{coins:100,usd:2},{coins:300,usd:5},{coins:700,usd:10},{coins:1600,usd:20}];
+/* ===== v1.9.0: semua negara + Bahasa Indonesia/English ===== */
+var COUNTRIES=[
+["ID","Indonesia","62","🇮🇩"],["MY","Malaysia","60","🇲🇾"],["SG","Singapore","65","🇸🇬"],["TH","Thailand","66","🇹🇭"],
+["PH","Philippines","63","🇵🇭"],["VN","Vietnam","84","🇻🇳"],["BN","Brunei","673","🇧🇳"],["KH","Cambodia","855","🇰🇭"],
+["MM","Myanmar","95","🇲🇲"],["LA","Laos","856","🇱🇦"],["TL","Timor-Leste","670","🇹🇱"],["US","United States","1","🇺🇸"],
+["CA","Canada","1","🇨🇦"],["GB","United Kingdom","44","🇬🇧"],["AU","Australia","61","🇦🇺"],["NZ","New Zealand","64","🇳🇿"],
+["JP","Japan","81","🇯🇵"],["KR","South Korea","82","🇰🇷"],["CN","China","86","🇨🇳"],["HK","Hong Kong","852","🇭🇰"],
+["TW","Taiwan","886","🇹🇼"],["IN","India","91","🇮🇳"],["PK","Pakistan","92","🇵🇰"],["BD","Bangladesh","880","🇧🇩"],
+["LK","Sri Lanka","94","🇱🇰"],["NP","Nepal","977","🇳🇵"],["AE","UAE","971","🇦🇪"],["SA","Saudi Arabia","966","🇸🇦"],
+["QA","Qatar","974","🇶🇦"],["KW","Kuwait","965","🇰🇼"],["TR","Türkiye","90","🇹🇷"],["DE","Germany","49","🇩🇪"],
+["FR","France","33","🇫🇷"],["NL","Netherlands","31","🇳🇱"],["ES","Spain","34","🇪🇸"],["IT","Italy","39","🇮🇹"],
+["PT","Portugal","351","🇵🇹"],["SE","Sweden","46","🇸🇪"],["NO","Norway","47","🇳🇴"],["DK","Denmark","45","🇩🇰"],
+["FI","Finland","358","🇫🇮"],["PL","Poland","48","🇵🇱"],["RU","Russia","7","🇷🇺"],["UA","Ukraine","380","🇺🇦"],
+["BR","Brazil","55","🇧🇷"],["MX","Mexico","52","🇲🇽"],["AR","Argentina","54","🇦🇷"],["CL","Chile","56","🇨🇱"],
+["CO","Colombia","57","🇨🇴"],["PE","Peru","51","🇵🇪"],["NG","Nigeria","234","🇳🇬"],["ZA","South Africa","27","🇿🇦"],
+["EG","Egypt","20","🇪🇬"],["KE","Kenya","254","🇰🇪"],["MA","Morocco","212","🇲🇦"],["DZ","Algeria","213","🇩🇿"]];
+function countryByIso(iso){for(var i=0;i<COUNTRIES.length;i++)if(COUNTRIES[i][0]===iso)return COUNTRIES[i];return COUNTRIES[0]}
+function dialOf(iso){return countryByIso(iso)[2]}
+function countryLabel(p){if(!p||!p.country)return "";var c=countryByIso(p.country);return c[3]+" "+c[1]}
+function fillCountrySelect(sel,iso){
+  if(!sel)return;
+  sel.innerHTML=COUNTRIES.map(function(c){
+    return '<option value="'+c[0]+'">'+c[3]+" "+c[1]+" (+"+c[2]+")</option>"}).join("");
+  sel.value=iso||"ID";
+}
+/* bahasa: pilihan tersimpan; bawaan mengikuti bahasa HP/browser */
+var LANG="id";
+try{var _lg=localStorage.getItem("td62_lang");
+  LANG=(_lg==="en"||_lg==="id")?_lg:(((navigator.language||"id").toLowerCase().indexOf("id")===0)?"id":"en");
+}catch(e){}
+function t(id,en){return LANG==="en"?en:id}
+var I18N=[
+["Pengguna baru dapat 200 coin gratis","New users get 200 free coins"],
+["Masuk pakai kode pindah","Log in with transfer code"],
+["Punya kode pindah dari web? Tempel kodenya di sini, lalu masukkan PIN 6 angka yang kamu buat saat membuat kode.","Have a transfer code from the web? Paste it here, then enter the 6-digit PIN you created with the code."],
+["Kode pindah","Transfer code"],["PIN 6 angka","6-digit PIN"],
+["Username (tanpa spasi)","Username (no spaces)"],["Kata sandi (min. 6 huruf)","Password (min. 6 characters)"],
+["Kata sandi","Password"],["kata sandi","password"],["buat kata sandi","create a password"],
+["username kamu","your username"],["mis. sari_jakarta","e.g. sari_jakarta"],
+["Nomor HP (WhatsApp)","Mobile number (WhatsApp)"],
+["Nomor HP jadi identitas kontakmu dan","Your mobile number is your contact identity and"],
+["tidak ditampilkan","is not shown"],["ke pengguna lain. Belum terverifikasi SMS.","to other users. Not SMS-verified yet."],
+["Nama tampilan","Display name"],["nama yang dilihat teman","name your friends see"],
+["Umur","Age"],["Kota","City"],["mis. Jakarta","e.g. Jakarta"],["Jenis kelamin","Gender"],
+["Laki-laki","Male"],["Perempuan","Female"],["Bio singkat","Short bio"],
+["Halo! Suka ngopi dan jalan sore…","Hi! I like coffee and evening walks…"],
+["Foto profil (boleh kosong)","Profile photo (optional)"],
+["Pilih foto dari galeri / kamera","Choose a photo from gallery / camera"],
+["Foto otomatis dikecilkan supaya ringan. Tanpa foto, avatar inisial namamu yang tampil.","Photos are resized to stay light. Without a photo, your initial avatar is shown."],
+["Saya berusia","I am"],["18 tahun ke atas","18 or older"],
+["dan setuju bersikap sopan. TemanDekat62 khusus dewasa.","and agree to be polite. TemanDekat62 is adults only."],
+["Daftar & dapat 200 coin","Sign up & get 200 coins"],
+["Download aplikasi Android","Download the Android app"],
+["Install di HP, lebih cepat dibuka","Install on your phone, opens faster"],
+["Menghubungkan ke server…","Connecting to server…"],["Terhubung ke server","Connected to server"],
+["Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.","Sign up with a username + mobile number. Your number is not shown to other users and is not SMS-verified yet."],
+["Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.","Your location is only shared if you turn it on, blurred to ±1 km."],
+["Teman baru di sekitarmu","New friends around you"],
+["Masuk","Log in"],["Daftar","Sign up"],["Keluar","Log out"],
+["Terdekat","Nearby"],["Panggilan","Calls"],["Profil","Profile"],["Status","Status"],
+["Cari nama teman…","Search friend name…"],
+["Notifikasi belum aktif — pesan & telepon masuk bisa terlewat.","Notifications are off — you may miss messages & calls."],
+["Aktifkan","Enable"],["Pencarian GPS","GPS Search"],["Scroll Pencarian","Scroll Search"],
+["Buka chat baru","Open a new chat"],["sekali scroll","per scroll"],
+["Tampil di sekitar","Show me nearby"],["Perbarui lokasi saya","Update my location"],
+["Mencari teman terdekat...","Finding friends nearby..."],["Mencari teman terdekat","Finding friends nearby"],
+["Beli coin","Buy coins"],["Coin saya:","My coins:"],
+["Coin dipakai membuka profil lengkap & memulai chat dengan orang baru.","Coins open full profiles & start chats with new people."],
+["Kode aktivasi dari admin","Activation code from admin"],
+["Tukar kode jadi coin","Redeem code for coins"],
+["Ajak teman, dapat 50 coin","Invite friends, get 50 coins"],
+["Bagikan link ajakanmu. Setiap teman yang","Share your invite link. Every friend who"],
+["mendaftar","signs up"],
+["lewat link ini, kamu otomatis dapat","through this link automatically earns you"],
+["tanpa menunggu ACC admin. Temanmu tetap dapat bonus 200 coin pengguna baru.","with no admin approval needed. Your friend still gets the 200-coin new-user bonus."],
+["Link ajakanmu","Your invite link"],["Salin link ajakan","Copy invite link"],
+["Bagikan ke WhatsApp","Share to WhatsApp"],["Teman diajak:","Friends invited:"],
+["Coin dari ajakan:","Coins from invites:"],
+["Edit profil","Edit profile"],
+["Nomor HP (tidak ditampilkan ke orang lain)","Mobile number (not shown to others)"],
+["Nomor HP belum terverifikasi SMS, hanya identitas kontak.","Mobile number is not SMS-verified, contact identity only."],
+["Ganti foto dari galeri / kamera","Change photo from gallery / camera"],
+["Foto tampil di kartu terdekat, daftar chat, dan header chat.","Your photo shows on nearby cards, chat list, and chat header."],
+["Simpan profil","Save profile"],["Riwayat coin","Coin history"],
+["Belum ada transaksi.","No transactions yet."],["Pengguna diblokir","Blocked users"],["Tidak ada.","None."],
+["ACC Pembeli Coin","Approve Coin Buyers"],["Khusus pemilik. Buat kode aktivasi untuk pembeli yang sudah transfer.","Owner only. Create an activation code for a buyer who has paid."],
+["Cek GoPay kamu dulu, pastikan uang pembeli sudah masuk sebelum membuat dan mengirim kode.","Check your GoPay first and make sure the buyer's money arrived before creating and sending a code."],
+["Username pembeli","Buyer username"],["Paket coin","Coin package"],["Buat Kode","Create Code"],["Salin Kode","Copy Code"],
+["Statistik Pemilik","Owner Statistics"],["Perbarui","Refresh"],
+["Total pengguna terdaftar","Total registered users"],["Online sekarang","Online now"],
+["Pengguna baru hari ini","New users today"],["Sedang tampil di Terdekat","Showing in Nearby"],
+["Status aktif 24 jam","Active statuses (24h)"],["Pengguna terbaru","Newest users"],
+["Lengkapi nomor HP","Add your mobile number"],["Simpan nomor HP","Save mobile number"],
+["Akunmu belum punya nomor HP. Tambahkan sekarang, tidak perlu daftar ulang. Nomor ini tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.","Your account has no mobile number yet. Add it now, no need to sign up again. It is not shown to other users and is not SMS-verified yet."],
+["Lengkapi jenis kelamin","Add your gender"],["Simpan jenis kelamin","Save gender"],
+["Pilih jenis kelaminmu supaya logo profilmu tampil benar di pencarian terdekat.","Choose your gender so your profile badge shows correctly in nearby search."],
+["Promo pengguna baru:","New-user promo:"],["kamu dapat","you get"],["200 coin gratis","200 free coins"],
+["(cukup untuk 40 chat baru). Membuka profil & chat orang baru = 5 coin, chat lanjutan gratis.","(enough for 40 new chats). Opening a new profile & chat = 5 coins, follow-up chats are free."],
+["Ketik pesan…","Type a message…"],["Pesan terenkripsi","Encrypted messages"],
+["Terima & berteman","Accept & become friends"],
+["Senyapkan","Mute"],["Akhiri","End"],["Speaker","Speaker"],["Video","Video"],["Lainnya","More"],
+["Terenkripsi end-to-end","End-to-end encrypted"],
+["Panggilan suara","Voice call"],["Video call","Video call"],
+["Saldo kamu:","Your balance:"],["Coin masuk setelah pembayaran dikonfirmasi admin.","Coins are added after the admin confirms payment."],
+["Tutup","Close"],["TERLARIS","BEST SELLER"],["chat baru / video call","new chats / video call"],
+["menit","minutes"],["Transfer GoPay ke nomor:","Transfer GoPay to:"],
+["atas nama pemilik aplikasi","in the app owner's name"],["Jumlah persis:","Exact amount:"],
+["Kirim bukti via WhatsApp","Send proof via WhatsApp"],
+["Permintaan PayPal","PayPal Requests"],
+["pemilik, unlimited","owner, unlimited"],["pemilik","owner"],
+["online","online"],["terakhir","last seen"],["dari kamu","from you"],
+["Suka & kirim pesan","Like & send a message"],["Disukai","Liked"],["Lewati","Skip"],["Berikutnya","Next"],
+["Buat grup baru","Create a new group"],["Gabung grup","Join group"],
+["Hari ini","Today"],["Kemarin","Yesterday"],["buka","open"],["harga","price"],
+["kode unik","unique code"],["supaya admin mudah mencocokkan","so the admin can match it easily"],
+["dari username kamu","from your username"],
+["Setelah admin cek GoPay masuk, kamu dikirim","After the admin checks your GoPay payment, you will be sent a"],
+["kode aktivasi","activation code"],
+["Masukkan kode itu di tab Profil","Enter that code in the Profile tab"],
+["Coin masuk setelah pembayaran dikonfirmasi admin, bukan otomatis.","Coins are added after the admin confirms payment, not automatically."]
+];
+function translateNode(root,toEn){
+  var pairs=I18N.slice().sort(function(a,b){return (toEn?b[0].length-a[0].length:b[1].length-a[1].length)});
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    var el=n.parentElement;if(!el)return;
+    if(el.closest("#msgs,.bub,script,style,textarea,#chatList .nm,#nearList .nm,.scrollbio"))return;
+    var v=n.nodeValue;if(!v||!v.trim())return;
+    pairs.forEach(function(pr){
+      var from=toEn?pr[0]:pr[1],to=toEn?pr[1]:pr[0];
+      if(!from||v.indexOf(from)<0)return;
+      var rx=new RegExp("(?<![A-Za-z])"+from.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![A-Za-z])","g");
+      v=v.replace(rx,to);
+    });
+    if(v!==n.nodeValue)n.nodeValue=v;
+  });
+  root.querySelectorAll&&root.querySelectorAll("input[placeholder]").forEach(function(inp){
+    pairs.forEach(function(pr){
+      var from=toEn?pr[0]:pr[1],to=toEn?pr[1]:pr[0];
+      if(!from||inp.placeholder.indexOf(from)<0)return;
+      var rx=new RegExp("(?<![A-Za-z])"+from.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![A-Za-z])","g");
+      inp.placeholder=inp.placeholder.replace(rx,to);
+    });
+  });
+}
+var _langObs=null;
+function applyLang(){
+  document.documentElement.lang=LANG;
+  var bi=$("langId"),be=$("langEn");
+  if(bi)bi.classList.toggle("on",LANG==="id");
+  if(be)be.classList.toggle("on",LANG==="en");
+  var el=$("edLang");if(el)el.value=LANG;
+  translateNode(document.body,LANG==="en");
+  if(_langObs)_langObs.disconnect();
+  if(LANG==="en"){
+    _langObs=new MutationObserver(function(muts){
+      muts.forEach(function(m){
+        m.addedNodes&&m.addedNodes.forEach(function(n){
+          if(n.nodeType===1)translateNode(n,true);
+          else if(n.nodeType===3&&n.parentElement)translateNode(n.parentElement,true);
+        });
+      });
+    });
+    _langObs.observe(document.body,{childList:true,subtree:true});
+  }
+}
+function setLang(l){
+  if(l!=="en"&&l!=="id")return;
+  var prev=LANG;LANG=l;
+  try{localStorage.setItem("td62_lang",l)}catch(e){}
+  if(prev!==l&&l==="id"){location.reload();return}
+  applyLang();
+}
+fillCountrySelect(document.getElementById("rgCountry"),"ID");fillCountrySelect(document.getElementById("edCountry"),"ID");fillCountrySelect(document.getElementById("bannerCountry"),"ID");(function(){var a=document.getElementById("langId"),b=document.getElementById("langEn");if(a)a.onclick=function(){setLang("id")};if(b)b.onclick=function(){setLang("en")};var el=document.getElementById("edLang");if(el)el.onchange=function(){setLang(el.value)};setTimeout(applyLang,0);})();
+
+
 
 var me=null;            // {alias,pub,epub}
 var myProfile=null;     // profile object
@@ -3462,13 +3680,13 @@ function cleanDirectory(d,pub){
   if(joined<1577836800000||joined>now+5*60*1000)return null;
   if(lastSeen>now)lastSeen=now;
   return {pub:pub,username:String(d.username).toLowerCase(),
-    name:String(d.name||d.username).slice(0,60),city:String(d.city||"").slice(0,60),gender:(d.gender==="m"||d.gender==="f")?d.gender:"",
+    name:String(d.name||d.username).slice(0,60),city:String(d.city||"").slice(0,60),country:/^[A-Z]{2}$/.test(d.country||"")?d.country:"",gender:(d.gender==="m"||d.gender==="f")?d.gender:"",
     joined:joined,lastSeen:lastSeen,visible:d.visible?1:0};
 }
 function writeDirectory(){
   if(!me||!myProfile||!myJoined||!myAlias())return;
   try{gun.get("td62/directory").get(me.pub).put({
-    pub:me.pub,username:myAlias(),name:myProfile.name||myAlias(),city:myProfile.city||"",gender:myProfile.gender||"",
+    pub:me.pub,username:myAlias(),name:myProfile.name||myAlias(),city:myProfile.city||"",country:myProfile.country||"",gender:myProfile.gender||"",
     joined:myJoined,lastSeen:Date.now(),visible:visible?1:0
   })}catch(e){}
   if(typeof publishDirectoryNostr==="function")publishDirectoryNostr();
@@ -3539,11 +3757,19 @@ $("statsRefresh").onclick=function(){writeDirectory();fetchDirectoryNostr(true);
   setTimeout(renderStats,1200);toast("Statistik diperbarui 📊")};
 
 /* ---------- nomor HP (pribadi, terenkripsi) ---------- */
-function normPhone(v){
-  var d=String(v||"").replace(/[^0-9+]/g,"");
-  if(d.indexOf("+62")===0)d="0"+d.slice(3);
-  else if(d.indexOf("62")===0&&d.length>10)d="0"+d.slice(2);
-  return /^08\d{8,12}$/.test(d)?d:null;
+function normPhone(v,dial){
+  dial=String(dial||"62").replace(/[^0-9]/g,"")||"62";
+  var d=String(v||"").trim().replace(/[^0-9+]/g,"");
+  if(d.indexOf("00")===0)d="+"+d.slice(2);
+  if(d.charAt(0)==="+"){
+    d="+"+d.slice(1).replace(/[^0-9]/g,"");
+  }else{
+    d=d.replace(/[^0-9]/g,"");
+    if(d.charAt(0)==="0")d=dial+d.slice(1);
+    else if(d.indexOf(dial)!==0||d.length<dial.length+7)d=dial+d;
+    d="+"+d;
+  }
+  return /^\+[1-9]\d{6,14}$/.test(d)?d:null;
 }
 function phoneSecret(){return SEA.secret(me.epub,user._.sea)}
 function savePhone(phone){
@@ -3979,6 +4205,8 @@ function handleDmEvent(ev,live,tries){
     if(payload&&payload.t==="referral"){if(m.from!==me.pub)handleReferralPayload(other,payload);return}
     if(payload&&payload.t==="scroll_like"){if(m.from!==me.pub)handleScrollLike(other,payload);return}
     if(payload&&payload.t==="scroll_accept"){if(m.from!==me.pub)handleScrollAccept(other,payload);return}
+    if(payload&&(payload.t==="paypal_req"||payload.t==="pay_req")){if(m.from!==me.pub)handlePaypalReq(other,payload);return}
+    if(payload&&(payload.t==="paypal_acc"||payload.t==="paypal_rej")){if(m.from!==me.pub)handlePaypalDecision(payload);return}
     if(payload&&payload.t==="vnchunk"){if(m.from!==me.pub)handleVnChunk(other,payload,m.ts||Date.now(),live);return}
     if(payload&&payload.t==="imgchunk"){if(m.from!==me.pub)handleImgChunk(other,payload,m.ts||Date.now(),live);return}
     /* v1.8.6: gagal dekripsi (epub lawan berubah/profil basi) atau payload
@@ -5718,10 +5946,10 @@ $("formReg").addEventListener("submit",function(ev){
   var alias=normAlias($("rgUser").value),pass=$("rgPass").value;
   var name=$("rgName").value.trim(),age=parseInt($("rgAge").value,10),city=$("rgCity").value.trim(),bio=$("rgBio").value.trim();
   var genderEl=document.querySelector("input[name=rgGender]:checked"),gender=genderEl?genderEl.value:"";
-  var phone=normPhone($("rgPhone").value);
+  var phone=normPhone($("rgPhone").value,dialOf($("rgCountry").value));
   if(!/^[a-z0-9_]{3,20}$/.test(alias))return authErr("Username 3–20 huruf kecil/angka/garis bawah, tanpa spasi.");
   if(pass.length<6)return authErr("Kata sandi minimal 6 huruf.");
-  if(!phone)return authErr("Nomor HP tidak valid. Pakai format Indonesia 08..., 10–14 digit.");
+  if(!phone)return authErr(t("Nomor HP tidak valid. Pakai format internasional, mis. +62 81234567890 atau +1 4155550132.","Invalid mobile number. Use international format, e.g. +62 81234567890 or +1 4155550132."));
   if(!name)return authErr("Isi nama tampilan dulu.");
   if(gender!=="m"&&gender!=="f")return authErr("Pilih jenis kelamin dulu: Laki-laki atau Perempuan.");
   if(!age||age<18)return authErr("Maaf, TemanDekat62 khusus 18 tahun ke atas.");
@@ -5733,7 +5961,7 @@ $("formReg").addEventListener("submit",function(ev){
     authRetry(alias,pass,function(ack2){
       busy(form,false);
       if(ack2&&ack2.err)return authErr("Akun dibuat tapi gagal masuk. Coba tab Masuk.");
-      onLoggedIn(alias,{name:name,age:age,gender:gender,city:city,bio:bio,phone:phone,photo:pendingRegPhoto});
+      onLoggedIn(alias,{name:name,age:age,gender:gender,city:city,country:$("rgCountry").value,bio:bio,phone:phone,photo:pendingRegPhoto});
     });
   });
 });
@@ -5783,7 +6011,7 @@ function onLoggedIn(alias,freshProfile){
   // profile: write fresh or load existing
   var profRef=user.get("td62").get("profile");
   if(freshProfile){
-    myProfile={username:alias,name:freshProfile.name,age:freshProfile.age,gender:freshProfile.gender||"",city:freshProfile.city,bio:freshProfile.bio,photo:freshProfile.photo||"",epub:me.epub,visible:0,lat:0,lng:0,lastSeen:Date.now()};
+    myProfile={username:alias,name:freshProfile.name,age:freshProfile.age,gender:freshProfile.gender||"",city:freshProfile.city,country:freshProfile.country||"ID",bio:freshProfile.bio,photo:freshProfile.photo||"",epub:me.epub,visible:0,lat:0,lng:0,lastSeen:Date.now()};
     profRef.put(myProfile);
     if(freshProfile.phone)savePhone(freshProfile.phone);
     afterProfile();
@@ -5794,7 +6022,7 @@ function onLoggedIn(alias,freshProfile){
       if(data&&data.name){myProfile=cleanProfile(data);
         if(cache&&(cache.updatedAt||0)>(myProfile.updatedAt||0)){myProfile=cache;touchPresence(true);}}
       else if(cache){myProfile=cache;myProfile.epub=me.epub;profRef.put(myProfile);}
-      else{myProfile={username:alias,name:alias,age:18,city:"",bio:"",photo:"",epub:me.epub,visible:0,lat:0,lng:0,lastSeen:Date.now()};profRef.put(myProfile);}
+      else{myProfile={username:alias,name:alias,age:18,city:"",country:"ID",bio:"",photo:"",epub:me.epub,visible:0,lat:0,lng:0,lastSeen:Date.now()};profRef.put(myProfile);}
       myProfile.epub=me.epub;
       if(!me.alias&&myProfile.username){me.alias=myProfile.username;localStorage.setItem("td62_last_alias",me.alias);initCoins();loadBlocked();loadStatusSeen()}
       if(!myProfile.username&&me.alias)myProfile.username=me.alias;
@@ -5831,7 +6059,7 @@ function cleanProfile(d){
   var lat=typeof d.lat==="number"&&Math.abs(d.lat)<=90?d.lat:0;
   var lng=typeof d.lng==="number"&&Math.abs(d.lng)<=180?d.lng:0;
   if(!lat||!lng){lat=0;lng=0}
-  return {username:validAlias(d.username)?d.username.toLowerCase():"",name:d.name||"",age:d.age||"",gender:(d.gender==="m"||d.gender==="f")?d.gender:"",city:d.city||"",bio:d.bio||"",photo:(typeof d.photo==="string"&&/^data:image\//.test(d.photo))?d.photo:"",epub:d.epub||"",
+  return {username:validAlias(d.username)?d.username.toLowerCase():"",name:d.name||"",age:d.age||"",gender:(d.gender==="m"||d.gender==="f")?d.gender:"",city:d.city||"",country:/^[A-Z]{2}$/.test(d.country||"")?d.country:"",bio:d.bio||"",photo:(typeof d.photo==="string"&&/^data:image\//.test(d.photo))?d.photo:"",epub:d.epub||"",
     visible:d.visible?1:0,lat:lat,lng:lng,lastSeen:ts(d.lastSeen),locAt:ts(d.locAt),updatedAt:d.updatedAt||0};
 }
 function afterProfile(){
@@ -5850,8 +6078,8 @@ function renderMyProfile(){
   $("myAva").setAttribute("style",avaBg(myProfile));
   if(pendingEditPhoto===null)setPhotoPrev("edPhotoPrev",myProfile.photo||"");
   $("myName").textContent=myProfile.name+(isOwner()?" 👑":"");
-  $("myMeta").textContent="@"+(myAlias()||"pengguna")+(myProfile.age?" • "+myProfile.age+" th":"")+(myProfile.city?" • "+myProfile.city:"")+(myPhone?" • 📱 "+myPhone:"");
-  if(!window._profDirty){$("edName").value=myProfile.name||"";$("edCity").value=myProfile.city||"";$("edBio").value=myProfile.bio||"";}
+  $("myMeta").textContent="@"+(myAlias()||"pengguna")+(myProfile.age?" • "+myProfile.age+" th":"")+(myProfile.city?" • "+myProfile.city:"")+(myProfile.country?" • "+countryLabel(myProfile):"")+(myPhone?" • 📱 "+myPhone:"");
+  if(!window._profDirty){$("edName").value=myProfile.name||"";$("edCity").value=myProfile.city||"";$("edBio").value=myProfile.bio||"";if(myProfile.country)$("edCountry").value=myProfile.country;}var _el=$("edLang");if(_el)_el.value=LANG;
   if(document.activeElement!==$("edPhone"))$("edPhone").value=myPhone||"";
   $("phoneBanner").classList.toggle("hidden",!!myPhone);
   $("myGenderBadge").innerHTML=genderBadge(myProfile);
@@ -5861,7 +6089,7 @@ function renderMyProfile(){
   $("ownerPanel").classList.toggle("hidden",!isOwner());
   $("statsPanel").classList.toggle("hidden",!isOwner());
   watchDirectory();renderStats();
-  renderCoins();renderReferral();
+  renderCoins();renderReferral();if(typeof renderPaypalReqs==="function")renderPaypalReqs();
 }
 function touchPresence(full){
   if(!me||!myProfile)return;
@@ -5870,7 +6098,7 @@ function touchPresence(full){
   if(visible&&myLoc){slat=round2(myLoc.lat);slng=round2(myLoc.lng);slocAt=myLocAt||Date.now()}
   else if(visible&&myProfile.lat){slat=myProfile.lat;slng=myProfile.lng;slocAt=myProfile.locAt||0}
   myProfile.lat=slat;myProfile.lng=slng;myProfile.locAt=slocAt;
-  var p=full?{username:myAlias(),name:myProfile.name,age:myProfile.age,gender:myProfile.gender||"",city:myProfile.city,bio:myProfile.bio,photo:myProfile.photo||"",epub:me.epub,
+  var p=full?{username:myAlias(),name:myProfile.name,age:myProfile.age,gender:myProfile.gender||"",city:myProfile.city,country:myProfile.country||"",bio:myProfile.bio,photo:myProfile.photo||"",epub:me.epub,
     visible:visible?1:0,lastSeen:myProfile.lastSeen,lat:slat,lng:slng,locAt:slocAt}
    :{visible:visible?1:0,lastSeen:myProfile.lastSeen,lat:slat,lng:slng,locAt:slocAt};
   user.get("td62").get("profile").put(p);
@@ -5936,12 +6164,13 @@ $("visSw").onclick=function(){
 $("saveProf").onclick=function(){
   var btn=this;
   var rawPhone=$("edPhone").value.trim();
-  var ph=rawPhone?normPhone(rawPhone):myPhone;
-  if(rawPhone&&!ph)return toast("Nomor HP tidak valid. Pakai format 08..., 10–14 digit.");
+  var ph=rawPhone?normPhone(rawPhone,dialOf($("edCountry").value)):myPhone;
+  if(rawPhone&&!ph)return toast(t("Nomor HP tidak valid. Pakai format internasional +kode negara.","Invalid mobile number. Use international format with country code."));
   btn.disabled=true;btn.textContent="Menyimpan…";
   myProfile.name=$("edName").value.trim()||myProfile.name;
   var edG=document.querySelector("input[name=edGender]:checked");if(edG)myProfile.gender=edG.value;
   myProfile.city=$("edCity").value.trim();
+  myProfile.country=$("edCountry").value||myProfile.country||"ID";
   myProfile.bio=$("edBio").value.trim();
   if(pendingEditPhoto!==null){myProfile.photo=pendingEditPhoto;pendingEditPhoto=null}
   myProfile.updatedAt=Date.now();
@@ -5957,7 +6186,7 @@ $("saveProf").onclick=function(){
     toast("Profil tersimpan ✓");
   }
   try{
-    var p={username:myAlias(),name:myProfile.name,age:myProfile.age,gender:myProfile.gender||"",city:myProfile.city,bio:myProfile.bio,
+    var p={username:myAlias(),name:myProfile.name,age:myProfile.age,gender:myProfile.gender||"",city:myProfile.city,country:myProfile.country||"",bio:myProfile.bio,
       photo:myProfile.photo||"",epub:me.epub,visible:visible?1:0,lastSeen:Date.now(),updatedAt:myProfile.updatedAt,
       lat:visible&&myLoc?round2(myLoc.lat):(visible?(myProfile.lat||0):0),
       lng:visible&&myLoc?round2(myLoc.lng):(visible?(myProfile.lng||0):0),
@@ -5975,8 +6204,8 @@ $("bannerGenderBtn").onclick=function(){
   toast("Jenis kelamin tersimpan "+(el.value==="m"?"💙":"💗"));
 };
 $("bannerPhoneBtn").onclick=function(){
-  var ph=normPhone($("bannerPhone").value);
-  if(!ph)return toast("Nomor HP tidak valid. Pakai format 08..., 10–14 digit.");
+  var ph=normPhone($("bannerPhone").value,dialOf($("bannerCountry").value));
+  if(!ph)return toast(t("Nomor HP tidak valid. Pakai format internasional +kode negara.","Invalid mobile number. Use international format with country code."));
   savePhone(ph);toast("Nomor HP tersimpan 📱");
 };
 if($("notifBtn"))$("notifBtn").onclick=enableNotif;
@@ -6144,7 +6373,7 @@ function renderNear(){
       '<span class="dot'+(isOnline(p)?" on":"")+'"></span></div>'+
       '<div class="nearinf"><div class="nm" data-card-pub="'+esc(p.pub)+'">'+esc(p.name)+((p.username||"").toLowerCase()===OWNER?' <span class="badge">👑 Pemilik</span>':"")+'</div>'+
       (p.gender?'<span class="gbadge '+p.gender+'"><span class="gicon">'+genderIcon(p.gender,13)+'</span>'+(p.age?esc(p.age)+" th":genderLabel(p.gender))+'</span>':"")+
-      (p.city?'<div class="meta">📍 '+esc(p.city)+'</div>':"")+
+      ((p.city||p.country)?'<div class="meta">📍 '+esc([p.city,countryLabel(p)].filter(Boolean).join(", "))+'</div>':"")+
       '</div>'+
       '<div class="nearright"><div class="neardist">'+(p._dl?'<b>'+esc(p._dl)+'</b> | ':"")+esc(agoShort)+'</div>'+
       (p.bio?'<div class="biobubble'+(p.gender==="f"?" f":"")+'">'+esc(p.bio)+'</div>':"")+
@@ -6173,7 +6402,7 @@ function openPersonCard(pub){
   openSheet('<div style="text-align:center"><div class="ava" id="pcPhoto" style="width:132px;height:132px;border-radius:50%;margin:0 auto;font-size:46px;'+avaBg(p)+'">'+avaTxt(p)+'</div>'+
     '<h3 style="margin-top:12px;font-size:23px">'+esc(p.name)+((p.username||"").toLowerCase()===OWNER?' 👑':"")+'</h3>'+
     '<p style="margin-top:6px">'+genderBadge(p)+'</p>'+
-    '<p>@'+esc(p.username||"")+(p.city?' • 📍 '+esc(p.city):"")+'</p>'+
+    '<p>@'+esc(p.username||"")+((p.city||p.country)?' • 📍 '+esc([p.city,countryLabel(p)].filter(Boolean).join(", ")):"")+'</p>'+
     '<p>'+(isOnline(p)?'<b style="color:#15803d">● online</b>':esc(ago(p.lastSeen)))+'</p>'+
     (d?'<p style="margin-top:8px"><span class="dist">📍 '+esc(d.label)+' dari kamu (perkiraan, area buram ±1 km)</span></p>':"")+
     (p.bio?'<p style="margin-top:12px">'+esc(p.bio)+'</p>':"")+'</div>'+
@@ -6289,11 +6518,12 @@ function renderChats(){
   if(!list.length){
     var tb0=$("chatTabBadge");
     if(tb0){var gu=groupUnreadTotal();tb0.textContent=gu>99?"99+":gu;tb0.classList.toggle("hidden",!gu)}
-    box.innerHTML=myGroups.length?"":'<div class="empty"><div class="big">💬</div><b>Belum ada chat</b><br>Cari teman di tab Terdekat, lalu mulai ngobrol. Atau buat grup sendiri di atas.</div>';
+    box.innerHTML=adminChatRowHtml()+(myGroups.length?"":'<div class="empty"><div class="big">💬</div><b>Belum ada chat</b><br>Cari teman di tab Terdekat, lalu mulai ngobrol. Atau buat grup sendiri di atas.</div>');
+    bindAdminChatRow(box);
     return;
   }
   var totalUnread=groupUnreadTotal();
-  box.innerHTML=list.map(function(c){
+  box.innerHTML=adminChatRowHtml()+list.map(function(c){
     var p=people[c.pub],name=(p&&p.name)||c.name||"Teman";
     var when=c.ts?new Date(c.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):"";
     var un=unreadOf(c.pub);totalUnread+=un;
@@ -6302,6 +6532,7 @@ function renderChats(){
       '<div class="last'+(un?' unread':'')+'">'+(scrollFriends()[c.pub]?'<span class="friendbadge">🤝 Berteman</span> ':"")+esc((c.last&&String(c.last).indexOf("pesan terenkripsi")<0)?c.last:"Mulai ngobrol…")+'</div></div><div class="side"><div class="when'+(un?' unread':'')+'">'+when+'</div>'+(un?'<span class="unreadbadge">'+(un>99?"99+":un)+'</span>':"")+'</div></button>';
   }).join("");
   var tb=$("chatTabBadge");if(tb){tb.textContent=totalUnread>99?"99+":totalUnread;tb.classList.toggle("hidden",!totalUnread)}
+  bindAdminChatRow(box);
   Array.prototype.forEach.call(box.querySelectorAll("[data-open]"),function(b){
     b.onclick=function(){openChat(b.getAttribute("data-open"))};
     var av=b.querySelector(".ava");
@@ -6376,8 +6607,9 @@ function openChat(pub){
   noteChat(pub);
   listenDm(pub);
   renderChatHead();
+  if(typeof renderAdminPay==="function")renderAdminPay();
   var box=$("msgs");
-  box.innerHTML='<div class="sysmsg">🔒 Pesan terenkripsi</div>';box.removeAttribute("data-lastday");
+  box.innerHTML='<div class="sysmsg">🔒 '+t("Pesan terenkripsi","Encrypted messages")+'</div>';box.removeAttribute("data-lastday");
   loadMsgs(pub).forEach(function(m){appendMsg(m,false)});
   box.scrollTop=box.scrollHeight;
   $("chatscreen").classList.add("on");
@@ -6387,8 +6619,11 @@ function renderChatHead(){
   var p=people[curChat],name=(p&&p.name)||(chats[curChat]&&chats[curChat].name)||"Teman";
   $("chatAva").textContent=(p&&p.photo)?"":initials(name);
   $("chatAva").setAttribute("style",avaBg(p||{name:name}));
-  $("chatName").innerHTML=esc(name)+(p&&p.gender?' <span class="gicon">'+genderIcon(p.gender,15)+"</span>":"")+(p&&(p.username||"").toLowerCase()===OWNER?" 👑":"");
-  $("chatStatus").textContent=(scrollFriends()[curChat]?"🤝 Berteman • ":"")+(p?(isOnline(p)?"online":ago(p.lastSeen))+(p.city?" • "+p.city:""):"");
+  var _adm=typeof isAdminChat==="function"&&isAdminChat(curChat);
+  $("chatName").innerHTML=_adm?('Admin TemanDekat62<span class="adminbadge">'+t("Admin resmi","Official admin")+'</span>')
+    :esc(name)+(p&&p.gender?' <span class="gicon">'+genderIcon(p.gender,15)+"</span>":"")+(p&&(p.username||"").toLowerCase()===OWNER?" 👑":"");
+  $("chatStatus").textContent=_adm?t("Admin resmi • pembayaran coin di sini","Official admin • coin payments here")
+    :(scrollFriends()[curChat]?"🤝 Berteman • ":"")+(p?(isOnline(p)?"online":ago(p.lastSeen))+(p.city?" • "+p.city:""):"");
   renderFriendBar();
 }
 function appendMsg(m,scroll){
@@ -6398,7 +6633,7 @@ function appendMsg(m,scroll){
     if(box.getAttribute("data-lastday")!==dk){
       box.setAttribute("data-lastday",dk);
       var today=new Date(),yest=new Date(Date.now()-864e5);
-      var lbl=dk===today.toDateString()?"Hari ini":dk===yest.toDateString()?"Kemarin":
+      var lbl=dk===today.toDateString()?t("Hari ini","Today"):dk===yest.toDateString()?t("Kemarin","Yesterday"):
         new Date(m.ts).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
       var sep=document.createElement("div");sep.className="datesep";sep.textContent=lbl;
       box.appendChild(sep);
@@ -6409,7 +6644,24 @@ function appendMsg(m,scroll){
   var d=document.createElement("div");
   d.className="bub "+(m.from===me.pub?"me":"them")+(m.type==="vn"?" vn":"");
   d.setAttribute("data-mid",m.id);
-  if(m.type==="call"){
+  if(m.type==="paycard"){
+    d.className="bub paycard "+(m.from===me.pub?"me":"them");
+    var amt=m.method==="paypal"?("$"+Number(m.usd||0).toFixed(2)+" USD"):rupiah(m.rp||0);
+    var st=m.status==="acc"?t("✅ Berhasil — coin masuk","✅ Success — coins added")
+      :m.status==="tolak"?t("❌ Ditolak pemilik","❌ Rejected by owner")
+      :t("⏳ Menunggu ACC pemilik","⏳ Waiting for owner approval");
+    d.innerHTML='<b>💳 '+t("Pembayaran coin","Coin payment")+' — '+(m.method==="paypal"?"PayPal":"GoPay")+'</b><br>'+
+      m.coins+' coin • '+amt+'<br><small>'+t("ID/bukti: ","ID/proof: ")+esc(m.txn||"")+'</small><br>'+
+      '<span class="st">'+st+'</span>'+
+      '<span class="tm">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+'</span>'+
+      ((isOwner()&&m.from!==me.pub&&m.status==="menunggu")
+        ?'<div class="acts"><button class="btn" data-payacc="'+esc(m.txn)+'" type="button">✅ ACC +'+m.coins+' coin</button>'+
+         '<button class="btn ghost" data-payrej="'+esc(m.txn)+'" type="button">'+t("Tolak","Reject")+'</button></div>':"");
+    Array.prototype.forEach.call(d.querySelectorAll("[data-payacc]"),function(b){
+      b.onclick=function(){decidePayByTxn(b.getAttribute("data-payacc"),true)}});
+    Array.prototype.forEach.call(d.querySelectorAll("[data-payrej]"),function(b){
+      b.onclick=function(){decidePayByTxn(b.getAttribute("data-payrej"),false)}});
+  }else if(m.type==="call"){
     d.className="sysmsg";d.textContent=m.text;
   }else if(m.deleted){
     d.className+=" deleted";
@@ -6484,7 +6736,9 @@ function openShop(){
       return '<button class="pkg'+(i===selPkg?" sel":"")+(i===1?" best":"")+'" data-pkg="'+i+'">'+(i===1?'<span class="besttag">⭐ TERLARIS</span>':"")+'<span class="pc">🪙</span><span class="pi"><b>'+p.coins+' coin</b><p>buka '+Math.floor(p.coins/COST)+' chat baru / video call '+Math.floor(p.coins/VC_COST)+' menit</p></span><span class="pr">'+rupiah(p.price)+'</span></button>';
     }).join("")+
     '<div id="payArea"></div>'+
+    '<div id="paypalArea"></div>'+
     '<button class="btn ghost" id="shopClose">Tutup</button>');
+  renderPaypalShop();
   $("shopClose").onclick=closeSheet;
   Array.prototype.forEach.call(document.querySelectorAll("[data-pkg]"),function(b){
     b.onclick=function(){selPkg=parseInt(b.getAttribute("data-pkg"),10);openShop();showPay(uniq)};
@@ -6514,7 +6768,7 @@ function expectedCode(alias,coins){
 }
 $("redeemBtn").onclick=function(){
   var code=$("redeemInput").value.trim().toUpperCase();
-  var m=code.match(/^TD62-(100|300|1000)-([A-Z2-9]{10})$/);
+  var m=code.match(/^TD62-(100|300|700|1000|1600)-([A-Z2-9]{10})$/);
   if(!m)return toast("Format kode salah. Contoh: TD62-300-XXXXXXXXXX");
   var coins=parseInt(m[1],10);
   var used=[];try{used=JSON.parse(localStorage.getItem(ck("usedcodes"))||"[]")}catch(e){}
@@ -6535,7 +6789,7 @@ $("accBtn").onclick=function(){
   var alias=$("accUser").value.trim().toLowerCase().replace(/^@/,"");
   var coins=parseInt($("accPkg").value,10);
   if(!/^[a-z0-9_]{3,20}$/.test(alias))return toast("Username pembeli tidak valid. Isi persis username akun pembeli, tanpa spasi.");
-  if([100,300,1000].indexOf(coins)<0)return toast("Pilih paket coin dulu.");
+  if([100,300,700,1000,1600].indexOf(coins)<0)return toast("Pilih paket coin dulu.");
   expectedCode(alias,coins).then(function(code){
     $("accCode").textContent=code;
     $("accNote").textContent="Kode untuk @"+alias+" • "+coins+" coin. Kirim kode ini ke pembeli lewat WhatsApp.";
@@ -6558,6 +6812,279 @@ $("accCopy").onclick=function(){
   }
 };
 
+
+
+/* ===== v1.9.0 coin PayPal (mulai $2) + ACC pemilik ===== */
+var selPpPkg=0;
+function paypalUrl(p){
+  return "https://www.paypal.com/cgi-bin/webscr?cmd=_xclick"+
+    "&business="+encodeURIComponent(PAYPAL_EMAIL)+
+    "&item_name="+encodeURIComponent("TemanDekat62 "+p.coins+" coin")+
+    "&amount="+p.usd.toFixed(2)+"&currency_code=USD&no_shipping=1";
+}
+function ppLoad(k){try{return JSON.parse(localStorage.getItem(ck(k))||"[]")}catch(e){return[]}}
+function ppSave(k,v){try{localStorage.setItem(ck(k),JSON.stringify(v))}catch(e){}}
+function renderPaypalShop(){
+  var box=$("paypalArea");if(!box)return;
+  var p=PAYPAL_PACKAGES[selPpPkg];
+  box.innerHTML='<h3 style="margin-top:22px">💳 '+t("Bayar dengan PayPal (semua negara)","Pay with PayPal (all countries)")+'</h3>'+
+    '<p class="ppnote">'+t("Pembayaran PayPal ke email pemilik","PayPal payment to the owner email")+' <b>'+PAYPAL_EMAIL+'</b>. '+
+    t("Coin masuk setelah pembayaran dikonfirmasi pemilik (ACC), bukan otomatis.","Coins are added after the owner confirms payment (approval), not automatically.")+'</p>'+
+    PAYPAL_PACKAGES.map(function(pp,i){
+      return '<button class="pkg'+(i===selPpPkg?" sel":"")+'" data-pppkg="'+i+'"><span class="pc">🪙</span>'+
+        '<span class="pi"><b>'+pp.coins+' coin</b><p>$'+pp.usd.toFixed(2)+' USD</p></span>'+
+        '<b class="pp">$'+pp.usd+'</b></button>';
+    }).join("")+
+    '<form id="paypalForm" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" rel="noopener">'+
+      '<input type="hidden" name="cmd" value="_xclick">'+
+      '<input type="hidden" name="business" value="'+PAYPAL_EMAIL+'">'+
+      '<input type="hidden" name="item_name" value="TemanDekat62 '+p.coins+' coin">'+
+      '<input type="hidden" name="amount" value="'+p.usd.toFixed(2)+'">'+
+      '<input type="hidden" name="currency_code" value="USD">'+
+      '<input type="hidden" name="no_shipping" value="1">'+
+      '<button class="paypalbtn" id="paypalPayBtn" type="submit">PayPal • '+t("Bayar","Pay")+' $'+p.usd.toFixed(2)+' — '+p.coins+' coin</button>'+
+    '</form>'+
+    '<p class="ppnote">'+t("Sesudah membayar di PayPal, masukkan ID transaksi PayPal (atau nama/email pengirim) di sini supaya pemilik bisa mencocokkan dan ACC:","After paying on PayPal, enter your PayPal transaction ID (or sender name/email) here so the owner can match and approve it:")+'</p>'+
+    '<input id="ppTxn" autocomplete="off" placeholder="'+t("ID transaksi PayPal / nama pengirim","PayPal transaction ID / sender name")+'">'+
+    '<button class="btn" id="ppSubmit" type="button">'+t("Kirim bukti PayPal ke pemilik","Send PayPal proof to owner")+'</button>';
+  Array.prototype.forEach.call(box.querySelectorAll("[data-pppkg]"),function(b){
+    b.onclick=function(){selPpPkg=parseInt(b.getAttribute("data-pppkg"),10);renderPaypalShop()};
+  });
+  $("ppSubmit").onclick=submitPaypalProof;
+}
+function resolveOwnerPub(){
+  if(isOwner())return Promise.resolve(me.pub);
+  try{var c=localStorage.getItem("td62_owner_pub");if(c)return Promise.resolve(c)}catch(e){}
+  return nostrQuery({kinds:[30078,1],"#d":["td62-acct-"+OWNER],limit:20},8000).then(function(events){
+    var rec=null;
+    events.forEach(function(ev){
+      try{var r=JSON.parse(ev.content);
+        if(r&&r.kind==="acct"&&r.pub&&String(r.aliasExact||"").toLowerCase()===OWNER&&(!rec||(r.ts||0)>(rec.ts||0)))rec=r;
+      }catch(e){}
+    });
+    if(!rec)return null;
+    var epub=rec.epub||(rec.profile&&rec.profile.epub)||"";
+    if(epub&&(!people[rec.pub]||!people[rec.pub].epub))
+      people[rec.pub]=Object.assign({},people[rec.pub]||{},{username:OWNER,name:(rec.profile&&rec.profile.name)||OWNER,epub:epub});
+    try{localStorage.setItem("td62_owner_pub",rec.pub)}catch(e){}
+    return rec.pub;
+  }).catch(function(){return null});
+}
+function submitPaypalProof(){
+  var txn=($("ppTxn").value||"").trim();
+  var p=PAYPAL_PACKAGES[selPpPkg];
+  if(txn.length<4)return toast(t("Masukkan ID transaksi PayPal / nama pengirim dulu.","Enter your PayPal transaction ID / sender name first."));
+  var mine=ppLoad("paypal_mine");
+  if(mine.some(function(r){return r.txn.toLowerCase()===txn.toLowerCase()}))
+    return toast(t("ID transaksi ini sudah pernah dikirim. Satu ID hanya bisa dipakai sekali.","This transaction ID was already submitted. One ID can only be used once."));
+  var req={txn:txn,coins:p.coins,usd:p.usd,from:myAlias(),name:(myProfile&&myProfile.name)||myAlias(),ts:Date.now(),status:"menunggu"};
+  mine.unshift(req);ppSave("paypal_mine",mine);
+  if(isOwner()){handlePaypalReq(me.pub,req);toast(t("Permintaan PayPal masuk daftar ACC 👑","PayPal request added to the approval list 👑"));return}
+  toast(t("Mengirim bukti PayPal ke pemilik…","Sending PayPal proof to the owner…"));
+  resolveOwnerPub().then(function(pub){
+    if(!pub){toast(t("Pemilik belum ditemukan di server. Coba lagi sebentar lagi.","Owner not found on the server yet. Please try again shortly."));return}
+    storeMsg(pub,{id:"pay-"+req.txn,from:me.pub,type:"paycard",method:"paypal",coins:req.coins,
+      usd:req.usd,txn:req.txn,status:"menunggu",ts:req.ts});
+    noteChat(pub,"💳 Pembayaran PayPal "+req.coins+" coin — menunggu ACC");
+    return sendPayloadDm(pub,Object.assign({t:"pay_req",method:"paypal"},req));
+  }).then(function(){
+    toast(t("Bukti PayPal terkirim ✓ Coin masuk setelah pembayaran dikonfirmasi pemilik.","PayPal proof sent ✓ Coins are added after the owner confirms payment."));
+    closeSheet();
+  }).catch(function(){toast(t("Gagal mengirim, periksa internetmu.","Failed to send, check your connection."))});
+}
+function handlePaypalReq(other,payload){
+  if(!isOwner()||!payload||!payload.txn)return;
+  var list=ppLoad("paypal_reqs");
+  if(list.some(function(r){return r.txn.toLowerCase()===String(payload.txn).toLowerCase()}))return;
+  var coins=parseInt(payload.coins,10),usd=Number(payload.usd)||0,rp=parseInt(payload.rp,10)||0;
+  var method=payload.method==="gopay"?"gopay":"paypal";
+  var okPkg=method==="paypal"
+    ?PAYPAL_PACKAGES.some(function(p){return p.coins===coins&&p.usd===usd})
+    :PACKAGES.some(function(p){return p.coins===coins&&rp>=p.price&&rp<p.price+1000});
+  if(!okPkg)return;
+  list.unshift({txn:String(payload.txn).slice(0,80),coins:coins,usd:usd,rp:rp,method:method,
+    from:String(payload.from||"").slice(0,30),name:String(payload.name||"").slice(0,60),
+    pub:other,ts:payload.ts||Date.now(),status:"menunggu"});
+  ppSave("paypal_reqs",list.slice(0,100));
+  renderPaypalReqs();
+  /* kartu permintaan tampil di chat admin sisi pemilik */
+  if(other!==me.pub){
+    storeMsg(other,{id:"pay-"+payload.txn,from:other,type:"paycard",method:method,coins:coins,
+      usd:usd,rp:rp,txn:String(payload.txn),status:"menunggu",ts:payload.ts||Date.now()});
+    noteChat(other,"💳 Pembayaran "+(method==="paypal"?"PayPal":"GoPay")+" "+coins+" coin — menunggu ACC");
+    if(curChat===other)openChat(other);
+  }
+  toast("💳 Permintaan pembayaran baru: @"+String(payload.from||"")+" • "+
+    (method==="paypal"?"$"+usd:rupiah(rp))+" • "+coins+" coin");
+  try{notifySound()}catch(e){}
+}
+function decidePayByTxn(txn,acc){
+  var list=ppLoad("paypal_reqs");
+  for(var i=0;i<list.length;i++)
+    if(list[i].txn.toLowerCase()===String(txn).toLowerCase()){decidePaypal(i,acc);return}
+}
+function renderPaypalReqs(){
+  var box=$("paypalReqList");if(!box||!isOwner())return;
+  var list=ppLoad("paypal_reqs");
+  if(!list.length){box.innerHTML='<p class="note">Belum ada permintaan PayPal.</p>';return}
+  box.innerHTML=list.map(function(r,i){
+    return '<div class="ppreq"><div><b>@'+esc(r.from)+'</b> ('+esc(r.name)+')<br>'+
+      r.coins+' coin • <b>'+(r.method==="gopay"?("GoPay "+rupiah(r.rp||0)):("PayPal $"+Number(r.usd).toFixed(2)+" USD"))+'</b><br>'+
+      '<small>ID/nama pengirim: '+esc(r.txn)+'</small><br>'+
+      '<span class="st">'+(r.status==="acc"?"✅ Sudah ACC":r.status==="tolak"?"❌ Ditolak":"⏳ Menunggu ACC")+'</span></div>'+
+      (r.status==="menunggu"?'<div class="acts"><button class="btn" data-ppacc="'+i+'" type="button">✅ ACC +'+r.coins+' coin</button>'+
+      '<button class="btn ghost" data-pprej="'+i+'" type="button">Tolak</button></div>':"")+'</div>';
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("[data-ppacc]"),function(b){
+    b.onclick=function(){decidePaypal(parseInt(b.getAttribute("data-ppacc"),10),true)};
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-pprej]"),function(b){
+    b.onclick=function(){decidePaypal(parseInt(b.getAttribute("data-pprej"),10),false)};
+  });
+}
+function decidePaypal(i,acc){
+  if(!isOwner())return;
+  var list=ppLoad("paypal_reqs"),r=list[i];
+  if(!r||r.status!=="menunggu")return;
+  r.status=acc?"acc":"tolak";ppSave("paypal_reqs",list);renderPaypalReqs();
+  var payload={t:acc?"paypal_acc":"paypal_rej",txn:r.txn,coins:r.coins,usd:r.usd,rp:r.rp||0,method:r.method||"paypal",ts:Date.now()};
+  updatePayCard(r.pub,r.txn,r.status);
+  if(r.pub===me.pub){handlePaypalDecision(payload);return}
+  sendPayloadDm(r.pub,payload).then(function(){
+    toast(acc?"✅ ACC terkirim ke @"+r.from:"Permintaan @"+r.from+" ditolak");
+  }).catch(function(){toast("Gagal mengirim keputusan, periksa internetmu.")});
+}
+function updatePayCard(pub,txn,status){
+  if(!pub)return;
+  var k=ck("msgs_"+pub.slice(0,24)),arr=loadMsgs(pub),changed=false;
+  arr.forEach(function(m){if(m.type==="paycard"&&String(m.txn).toLowerCase()===String(txn).toLowerCase()){
+    m.status=status;changed=true}});
+  if(changed){try{localStorage.setItem(k,JSON.stringify(arr))}catch(e){}
+    if(curChat===pub)openChat(pub);}
+}
+function handlePaypalDecision(payload){
+  if(!payload||!payload.txn)return;
+  resolveOwnerPub().then(function(pub){updatePayCard(pub,payload.txn,payload.t==="paypal_acc"?"acc":"tolak")});
+  var credited=ppLoad("paypal_credited");
+  if(payload.t==="paypal_acc"){
+    if(credited.some(function(x){return String(x).toLowerCase()===String(payload.txn).toLowerCase()}))return;
+    credited.push(payload.txn);ppSave("paypal_credited",credited);
+    var coins=parseInt(payload.coins,10)||0;
+    if(!isOwner()&&coins>0)setCoins(getCoins()+coins);
+    addTx(payload.method==="gopay"?("GoPay "+rupiah(payload.rp||0)):("PayPal $"+Number(payload.usd||0).toFixed(2)),coins);
+    toast(t("Pembayaran PayPal dikonfirmasi pemilik ✓ +","PayPal payment confirmed by owner ✓ +")+coins+" coin 🎉");
+  }else if(payload.t==="paypal_rej"){
+    toast(t("Permintaan PayPal ditolak pemilik. Cek ID transaksi/jumlah bayarmu.","PayPal request rejected by the owner. Check your transaction ID / payment amount."));
+  }
+}
+
+
+/* ===== v1.9.0 chat Admin resmi: semua pembayaran di dalam aplikasi ===== */
+function isAdminChat(pub){
+  if(!pub)return false;
+  var p=people[pub];
+  if(p&&(p.username||"").toLowerCase()===OWNER)return true;
+  try{return localStorage.getItem("td62_owner_pub")===pub}catch(e){return false}
+}
+function adminChatRowHtml(){
+  if(!me)return "";
+  return '<button class="chatrow adminrow" data-admin="1" type="button">'+
+    '<div class="ava" style="background:linear-gradient(135deg,#003087,#1B9AAA);color:#fff">👑</div>'+
+    '<div class="inf"><div class="nm">Admin TemanDekat62<span class="adminbadge">'+
+      t("Admin resmi","Official admin")+'</span></div>'+
+    '<div class="last">'+(isOwner()
+      ?t("Permintaan pembayaran coin masuk ke sini","Coin payment requests arrive here")
+      :t("Beli coin GoPay / PayPal di sini, kirim bukti langsung di chat","Buy coins with GoPay / PayPal here, send proof right in chat"))+
+    '</div></div><div class="side"><div class="when">📌</div></div></button>';
+}
+function bindAdminChatRow(box){
+  var b=box.querySelector("[data-admin]");if(!b)return;
+  b.onclick=openAdminChat;
+}
+function openAdminChat(){
+  if(isOwner()){
+    document.querySelector('nav.bottom button[data-view="profile"]').click();
+    setTimeout(function(){var el=$("ownerPanel");if(el)el.scrollIntoView({behavior:"smooth"})},300);
+    toast(t("Kamu adminnya 👑 Permintaan pembayaran ada di panel ACC + chat pembeli.","You are the admin 👑 Payment requests are in the approval panel + buyer chats."));
+    return;
+  }
+  toast(t("Membuka chat Admin…","Opening Admin chat…"));
+  resolveOwnerPub().then(function(pub){
+    if(!pub){toast(t("Admin belum ditemukan di server. Coba lagi sebentar lagi.","Admin not found on the server yet. Please try again shortly."));return}
+    if(!people[pub])people[pub]={username:OWNER,name:"Admin TemanDekat62"};
+    people[pub].username=OWNER;
+    openChat(pub);
+  });
+}
+var selAdmIdr=1,selAdmPp=0;
+function renderAdminPay(){
+  var box=$("adminPay");if(!box)return;
+  if(!curChat||isOwner()||!isAdminChat(curChat)){box.classList.add("hidden");box.innerHTML="";return}
+  var uniq=uniqueCode(me.alias),idr=PACKAGES[selAdmIdr],pp=PAYPAL_PACKAGES[selAdmPp];
+  box.classList.remove("hidden");
+  box.innerHTML='<h3>💳 '+t("Pembayaran coin di chat Admin","Coin payment in Admin chat")+'</h3>'+
+    '<p class="ppnote">'+t("Pilih paket, bayar, lalu kirim bukti/ID transaksi langsung di chat ini. Coin masuk setelah pembayaran dikonfirmasi pemilik (ACC), bukan otomatis.",
+      "Choose a package, pay, then send your proof/transaction ID right in this chat. Coins are added after the owner confirms payment (approval), not automatically.")+'</p>'+
+    '<b>🇮🇩 GoPay (Rupiah)</b>'+
+    PACKAGES.map(function(p,i){
+      return '<button class="pkg'+(i===selAdmIdr?" sel":"")+'" data-admidr="'+i+'" type="button"><span class="pc">🪙</span>'+
+        '<span class="pi"><b>'+p.coins+' coin</b><p>'+rupiah(p.price)+'</p></span></button>'}).join("")+
+    '<div class="paybox">Transfer GoPay: <span class="big">'+GOPAY+'</span><br>'+
+      t("Jumlah persis: ","Exact amount: ")+'<span class="big">'+rupiah(idr.price+uniq)+'</span> '+
+      '<small>('+rupiah(idr.price)+' + '+t("kode unik","unique code")+' '+uniq+')</small></div>'+
+    '<input id="admTxnIdr" autocomplete="off" placeholder="'+t("Nama pengirim GoPay / bukti transfer","GoPay sender name / transfer proof")+'">'+
+    '<button class="btn" id="admSendIdr" type="button">'+t("Kirim bukti GoPay di chat ini","Send GoPay proof in this chat")+'</button>'+
+    '<b style="display:block;margin-top:18px">🌍 PayPal (USD, '+t("mulai","from")+' $2)</b>'+
+    PAYPAL_PACKAGES.map(function(p,i){
+      return '<button class="pkg'+(i===selAdmPp?" sel":"")+'" data-admpp="'+i+'" type="button"><span class="pc">🪙</span>'+
+        '<span class="pi"><b>'+p.coins+' coin</b><p>$'+p.usd.toFixed(2)+' USD</p></span></button>'}).join("")+
+    '<form id="admPaypalForm" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank" rel="noopener">'+
+      '<input type="hidden" name="cmd" value="_xclick">'+
+      '<input type="hidden" name="business" value="'+PAYPAL_EMAIL+'">'+
+      '<input type="hidden" name="item_name" value="TemanDekat62 '+pp.coins+' coin">'+
+      '<input type="hidden" name="amount" value="'+pp.usd.toFixed(2)+'">'+
+      '<input type="hidden" name="currency_code" value="USD">'+
+      '<input type="hidden" name="no_shipping" value="1">'+
+      '<button class="paypalbtn" id="admPaypalBtn" type="submit">PayPal • '+t("Bayar","Pay")+' $'+pp.usd.toFixed(2)+' — '+pp.coins+' coin</button>'+
+    '</form>'+
+    '<p class="ppnote">'+t("Pembayaran PayPal ke email pemilik","PayPal payment to the owner email")+' <b>'+PAYPAL_EMAIL+'</b></p>'+
+    '<input id="admTxnPp" autocomplete="off" placeholder="'+t("ID transaksi PayPal / nama pengirim","PayPal transaction ID / sender name")+'">'+
+    '<button class="btn" id="admSendPp" type="button">'+t("Kirim bukti PayPal di chat ini","Send PayPal proof in this chat")+'</button>';
+  Array.prototype.forEach.call(box.querySelectorAll("[data-admidr]"),function(b){
+    b.onclick=function(){selAdmIdr=parseInt(b.getAttribute("data-admidr"),10);renderAdminPay()}});
+  Array.prototype.forEach.call(box.querySelectorAll("[data-admpp]"),function(b){
+    b.onclick=function(){selAdmPp=parseInt(b.getAttribute("data-admpp"),10);renderAdminPay()}});
+  $("admSendIdr").onclick=function(){submitAdminProof("gopay")};
+  $("admSendPp").onclick=function(){submitAdminProof("paypal")};
+}
+function submitAdminProof(method){
+  var pub=curChat;
+  var input=$(method==="gopay"?"admTxnIdr":"admTxnPp");
+  var txn=(input.value||"").trim();
+  if(txn.length<4)return toast(t("Masukkan ID transaksi / nama pengirim dulu.","Enter your transaction ID / sender name first."));
+  var mine=ppLoad("paypal_mine");
+  if(mine.some(function(r){return r.txn.toLowerCase()===txn.toLowerCase()}))
+    return toast(t("ID/bukti ini sudah pernah dikirim. Satu bukti hanya bisa dipakai sekali.","This ID/proof was already submitted. One proof can only be used once."));
+  var req;
+  if(method==="gopay"){
+    var p=PACKAGES[selAdmIdr];
+    req={txn:txn,coins:p.coins,rp:p.price+uniqueCode(me.alias),usd:0,method:"gopay",
+      from:myAlias(),name:(myProfile&&myProfile.name)||myAlias(),ts:Date.now(),status:"menunggu"};
+  }else{
+    var pp=PAYPAL_PACKAGES[selAdmPp];
+    req={txn:txn,coins:pp.coins,usd:pp.usd,rp:0,method:"paypal",
+      from:myAlias(),name:(myProfile&&myProfile.name)||myAlias(),ts:Date.now(),status:"menunggu"};
+  }
+  mine.unshift(req);ppSave("paypal_mine",mine);
+  var card={id:"pay-"+txn,from:me.pub,type:"paycard",method:method,coins:req.coins,
+    usd:req.usd,rp:req.rp,txn:txn,status:"menunggu",ts:req.ts};
+  storeMsg(pub,card);appendMsg(card,true);
+  noteChat(pub,"💳 Pembayaran "+(method==="paypal"?"PayPal":"GoPay")+" "+req.coins+" coin — menunggu ACC");
+  sendPayloadDm(pub,Object.assign({t:"pay_req"},req)).then(function(){
+    toast(t("Bukti terkirim ke Admin ✓ Coin masuk setelah pembayaran dikonfirmasi pemilik.",
+      "Proof sent to Admin ✓ Coins are added after the owner confirms payment."));
+  }).catch(function(){toast(t("Gagal mengirim, periksa internetmu.","Failed to send, check your connection."))});
+}
 
 /* ---------- Status (foto/tulisan, 24 jam) ---------- */
 var STATUS_COLORS=[
@@ -7083,7 +7610,7 @@ function renderScroll(){
     (p.gender?' <span class="gicon">'+genderIcon(p.gender,20)+'</span>':"")+
     ((p.username||"").toLowerCase()===OWNER?' <span class="badge">👑 Pemilik</span>':"")+'</div>'+
     '<div class="meta">'+(isOnline(p)?'<b style="color:#15803d">● online sekarang</b>':esc(ago(p.lastSeen)))+
-    (p.city?' • 📍 '+esc(p.city):"")+(p._dl?' • '+esc(p._dl)+' dari kamu':"")+
+    ((p.city||p.country)?' • 📍 '+esc([p.city,countryLabel(p)].filter(Boolean).join(", ")):"")+(p._dl?' • '+esc(p._dl)+' dari kamu':"")+
     (p.gender?' • '+genderLabel(p.gender):"")+'</div>'+
     (p.bio?'<div class="bio">'+esc(p.bio)+'</div>':"")+'</div>'+
     '<input class="scrollmsg" id="scrollMsg" maxlength="300" placeholder="Pesan pembuka (boleh kosong)… contoh: Hai, salam kenal!">'+
