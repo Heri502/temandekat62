@@ -12,7 +12,7 @@
 /* Pemeriksa versi v1.6: cegah cache browser/WebView menahan versi lama.
    Ambil version.txt tanpa cache; bila server lebih baru, muat ulang SEKALI
    dengan parameter versi. sessionStorage mencegah loop muat ulang. */
-window.TD_VERSION="v1.8.6";
+window.TD_VERSION="v1.8.7";
 (function(){try{
   if(location.protocol==="file:")return;
   var cur="1.8.5";
@@ -770,6 +770,79 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
 #replyBar.on{display:flex}
 #replyBar .rt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #replyBar button{font-size:17px;color:#0B5A7A;padding:2px 6px}
+
+/* ===== v1.8.7 menu utama profesional + Scroll Pencarian ===== */
+.mainmenu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.mmcard{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:#fff;border:1.5px solid #DCEFFB;border-radius:20px;padding:16px 15px;cursor:pointer;box-shadow:0 8px 22px rgba(0,110,200,.10);transition:.16s;font-family:inherit}
+.mmcard:active{transform:scale(.98)}
+.mmcard.on{border-color:#0091FF;box-shadow:0 10px 24px rgba(0,145,255,.22)}
+.mmcard .mmico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.mmcard .mmico svg{width:26px;height:26px}
+.mmcard.gps .mmico{background:linear-gradient(135deg,#0091FF,#00C9E8)}
+.mmcard.scroll .mmico{background:linear-gradient(135deg,#FF7A18,#FF4FA3)}
+.mmcard b{font-size:16.5px;font-weight:900;color:#0A2438;line-height:1.2}
+.mmcard small{font-size:12.5px;color:#5B7C93;line-height:1.45;font-weight:600}
+.mmcard .mmtag{margin-top:auto;font-size:11.5px;font-weight:900;border-radius:999px;padding:4px 10px;background:#E0F3FF;color:#0077B6}
+.mmcard.scroll .mmtag{background:#FFE9F4;color:#C2187A}
+.scrollhead{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #DCEFFB;border-radius:18px;padding:12px 15px;margin-bottom:12px;box-shadow:0 8px 22px rgba(0,110,200,.08)}
+.scrollhead .shico{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#FF7A18,#FF4FA3);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.scrollhead .shico svg{width:24px;height:24px}
+.scrollhead b{font-size:16.5px;font-weight:900;color:#0A2438;display:block;line-height:1.2}
+.scrollhead small{font-size:12.5px;color:#5B7C93;font-weight:600;line-height:1.4;display:block}
+.scrollhead .shcoin{margin-left:auto;text-align:right;flex:none}
+.scrollhead .shcoin b{color:#B45309;font-size:16px}
+.scrollhead .shcoin small{font-size:11.5px}
+.scrollcard{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 16px 36px rgba(0,90,160,.16);border:1.5px solid #E3F2FC;animation:rowin .4s cubic-bezier(.2,.9,.3,1.15) both}
+.scrollphoto{height:320px;overflow:hidden;position:relative;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#fff;font-size:92px;font-weight:900;touch-action:pan-y;user-select:none}
+.scrollphoto .dot{position:absolute;right:16px;top:16px;width:18px;height:18px;border-radius:50%;border:3px solid #fff;background:#B0BEC5;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.scrollphoto .dot.on{background:#22C55E}
+.scrollphoto .gcorner{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.95);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+.scrollphoto .gcorner svg{width:22px;height:22px}
+.scrollphoto .scrollhint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(10,36,56,.55);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:6px 13px;white-space:nowrap}
+.scrollinf{padding:16px 17px 6px}
+.scrollinf .nm{font-size:24px;font-weight:900;color:#0A2438;line-height:1.15;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scrollinf .meta{font-size:14px;color:#5B7C93;font-weight:700;margin-top:6px;line-height:1.55}
+.scrollinf .bio{font-size:14.5px;color:#33475B;line-height:1.55;margin-top:9px}
+.friendbadge{display:inline-flex;align-items:center;gap:4px;background:#E7F8EE;color:#15803D;font-size:12px;font-weight:900;border-radius:999px;padding:4px 10px;vertical-align:middle}
+.scrollmsg{width:calc(100% - 34px);margin:12px 17px 0;padding:13px 15px;border:1.5px solid #DCEFFB;border-radius:14px;font-size:15px;font-family:inherit;background:#F7FCFF;color:#0A2438}
+.scrollact{display:flex;gap:11px;padding:14px 17px 17px;align-items:stretch}
+.scrollskip{width:58px;flex:none;border-radius:16px;border:1.5px solid #F3C6DA;background:#FFF5F9;color:#C2187A;font-size:22px;font-weight:900;cursor:pointer}
+.scrolllike{flex:1;border:0;border-radius:16px;background:linear-gradient(120deg,#FF4FA3,#FF7A18);color:#fff;font-size:17px;font-weight:900;padding:15px;cursor:pointer;box-shadow:0 10px 22px rgba(255,79,163,.35);display:flex;align-items:center;justify-content:center;gap:9px;font-family:inherit}
+.scrolllike svg{width:22px;height:22px}
+.scrolllike:disabled{opacity:.55;box-shadow:none}
+.scrollnext{width:100%;margin-top:12px;border:1.5px solid #BFE6FF;background:#fff;color:#0077B6;border-radius:16px;padding:14px;font-size:15.5px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 6px 16px rgba(0,120,220,.10)}
+.scrollcount{text-align:center;font-size:12.5px;color:#7A93A8;font-weight:700;margin-top:10px}
+#friendBar{display:none;align-items:center;gap:10px;background:#FFF0F7;border-bottom:1.5px solid #FFD3E8;padding:10px 14px;font-size:13.5px;font-weight:700;color:#831843}
+#friendBar.on{display:flex}
+#friendBar span{flex:1;line-height:1.4}
+#friendBar button{flex:none;border:0;border-radius:999px;background:linear-gradient(120deg,#FF4FA3,#FF7A18);color:#fff;font-weight:900;padding:9px 15px;cursor:pointer;font-family:inherit}
+@media(prefers-color-scheme:dark){.mmcard,.scrollhead,.scrollcard{background:#0E2A42;border-color:#17405F}.mmcard b,.scrollhead b,.scrollinf .nm{color:#E9EDEF}.scrollinf .bio{color:#BFE3F2}.scrollmsg{background:#0B2236;color:#E9EDEF;border-color:#17405F}.scrollnext{background:#0E2A42}}
+
+/* ===== v1.8.7 loading kodok melompat (pencarian GPS) ===== */
+#frogLoading{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(224,243,255,.72);backdrop-filter:blur(3px)}
+#frogLoading.on{display:flex}
+.frogbox{background:#fff;border-radius:26px;padding:26px 34px 20px;text-align:center;box-shadow:0 22px 48px rgba(0,90,160,.28);border:1.5px solid #DCEFFB}
+.frogstage{position:relative;width:150px;height:128px;margin:0 auto}
+.frogjump{position:absolute;left:50%;bottom:26px;width:104px;margin-left:-52px;animation:froghop .82s cubic-bezier(.36,0,.64,1) infinite;transform-origin:50% 100%}
+@keyframes froghop{0%,100%{transform:translateY(0) scale(1.08,.88)}30%{transform:translateY(-42px) scale(.94,1.07)}55%{transform:translateY(-50px) scale(1,1)}78%{transform:translateY(-12px) scale(.97,1.04)}}
+.frogshadow{position:absolute;left:50%;bottom:14px;width:86px;height:16px;margin-left:-43px;border-radius:50%;background:rgba(11,90,122,.28);animation:frogshadow .82s cubic-bezier(.36,0,.64,1) infinite}
+@keyframes frogshadow{0%,100%{transform:scale(1);opacity:.85}55%{transform:scale(.52);opacity:.4}}
+.frogripple{position:absolute;left:50%;bottom:6px;width:104px;height:26px;margin-left:-52px;border:3px solid rgba(0,166,255,.55);border-radius:50%;animation:frogripple 1.64s ease-out infinite}
+.frogripple.r2{animation-delay:.82s}
+@keyframes frogripple{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.frogbox b{display:block;font-size:17px;font-weight:900;color:#0A2438;margin-top:6px}
+.frogbox small{display:block;font-size:13px;color:#5B7C93;font-weight:600;margin-top:3px}
+.frogdots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#00A6FF;margin:10px 3px 0;animation:frogdot 1s ease-in-out infinite}
+.frogdots i:nth-child(2){animation-delay:.18s;background:#22C55E}
+.frogdots i:nth-child(3){animation-delay:.36s;background:#FF4FA3}
+@keyframes frogdot{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-6px);opacity:1}}
+@media(prefers-color-scheme:dark){.frogbox{background:#0E2A42;border-color:#17405F}.frogbox b{color:#E9EDEF}}
+.scrollimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.scrollphoto .gcorner,.scrollphoto .dot,.scrollphoto .scrollhint{z-index:2}
+.scrolllike .loveico{width:42px;height:42px;flex:none;border-radius:50%;background:#fff;color:#FF2E93;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.scrolllike .loveico svg{width:27px;height:27px}
+.scrolllike.loved{background:linear-gradient(120deg,#FFD3E8,#FFE3D3);color:#C2187A;box-shadow:none}
+.scrolllike.loved .loveico{background:#FF2E93;color:#fff}
 </style>
 </head>
 <body>
@@ -840,10 +913,12 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.6</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.7</span></p>
 </section>
 
 <!-- ================= APP ================= -->
+<div id="frogLoading" role="status" aria-label="Mencari teman terdekat"><div class="frogbox"><div class="frogstage"><span class="frogripple"></span><span class="frogripple r2"></span><span class="frogshadow"></span><svg class="frogjump" viewBox="0 0 120 96" aria-hidden="true"><ellipse cx="22" cy="84" rx="17" ry="8" fill="#16A34A"/><ellipse cx="98" cy="84" rx="17" ry="8" fill="#16A34A"/><ellipse cx="60" cy="58" rx="42" ry="34" fill="#22C55E"/><ellipse cx="60" cy="68" rx="27" ry="21" fill="#DCFCE7"/><circle cx="38" cy="26" r="15" fill="#22C55E"/><circle cx="82" cy="26" r="15" fill="#22C55E"/><circle cx="38" cy="26" r="10" fill="#fff"/><circle cx="82" cy="26" r="10" fill="#fff"/><circle cx="38" cy="28" r="5" fill="#0A2438"/><circle cx="82" cy="28" r="5" fill="#0A2438"/><circle cx="40" cy="25" r="1.8" fill="#fff"/><circle cx="84" cy="25" r="1.8" fill="#fff"/><circle cx="30" cy="56" r="7" fill="#FFB3D1" opacity=".85"/><circle cx="90" cy="56" r="7" fill="#FFB3D1" opacity=".85"/><path d="M44 56 Q60 70 76 56" fill="none" stroke="#14532D" stroke-width="4" stroke-linecap="round"/><path d="M60 78c-2-2-5-.6-5 1.6 0 2.4 2.8 4 5 5.6 2.2-1.6 5-3.2 5-5.6 0-2.2-3-3.6-5-1.6z" fill="#FF4FA3"/></svg></div><b>Mencari teman terdekat...</b><small>Kodoknya lagi melompat mencari GPS</small><span class="frogdots"><i></i><i></i><i></i></span></div></div>
+
 <section id="app">
   <div id="notifBanner" role="button" aria-label="Pesan baru"><div class="nava" id="notifAva">?</div><div class="ninf"><div class="nnm" id="notifName">Pesan baru</div><div class="ntx" id="notifText"></div></div><div class="nbell">🔔</div></div>
   <header class="top">
@@ -857,6 +932,10 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
   <main>
     <!-- TERDEKAT -->
     <div class="view on" id="view-near">
+      <div class="mainmenu" role="navigation" aria-label="Menu utama pencarian">
+        <button class="mmcard gps on" id="mmGps" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><b>Pencarian GPS</b><small>Teman terdekat di sekitarmu, urut jarak dan radius.</small><span class="mmtag">Buka chat baru 5¢</span></button>
+        <button class="mmcard scroll" id="mmScroll" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span><b>Scroll Pencarian</b><small>Geser pengguna aktif satu per satu, sukai dan berteman.</small><span class="mmtag">2¢ / scroll</span></button>
+      </div>
       <button class="shakebanner" id="shakeBanner" type="button"><span class="shakephone"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><rect x="7" y="2.5" width="10" height="19" rx="2.6" fill="#fff"/><rect x="8.6" y="5" width="6.8" height="12.4" rx="1" fill="#FF4FA3"/><path d="M12 19.6c.9-1 2.1-1.5 2.1-2.6 0-.7-.5-1.2-1.1-1.2-.4 0-.8.2-1 .6-.2-.4-.6-.6-1-.6-.6 0-1.1.5-1.1 1.2 0 1.1 1.2 1.6 2.1 2.6Z" fill="#fff"/><path d="M3.5 8c-.8 1.4-.8 3 0 4.4M20.5 8c.8 1.4.8 3 0 4.4" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></span><span><b>Goyang HP, dapat teman baru!</b><span>Nyalakan “Tampil di sekitar” dan lihat siapa yang dekat denganmu sekarang.</span></span><span class="shakehearts">💙🩷</span></button>
       <div class="banner">🛡️ <b>Jaga keamananmu:</b> jangan bagikan alamat rumah, nomor HP, atau kirim uang ke orang yang baru dikenal. Lokasi yang tampil diburamkan ±1 km, bukan titik persis.</div>
       <div class="switchrow">
@@ -896,6 +975,19 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
       <div id="nearList"></div>
     </div>
 
+
+    <!-- SCROLL PENCARIAN (v1.8.7) -->
+    <div class="view" id="view-scroll">
+      <div class="mainmenu" role="navigation" aria-label="Menu utama pencarian">
+        <button class="mmcard gps" id="mmGps2" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><b>Pencarian GPS</b><small>Teman terdekat di sekitarmu, urut jarak dan radius.</small><span class="mmtag">Buka chat baru 5¢</span></button>
+        <button class="mmcard scroll on" id="mmScroll2" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span><b>Scroll Pencarian</b><small>Geser pengguna aktif satu per satu, sukai dan berteman.</small><span class="mmtag">2¢ / scroll</span></button>
+      </div>
+      <div class="scrollhead"><span class="shico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <span><b>Pengguna aktif</b><small>Kartu pertama gratis, scroll berikutnya 2¢. Suka + pesan pertama gratis, tanpa potongan 5¢.</small></span>
+        <span class="shcoin"><b id="scrollCoin">0 ¢</b><small>sisa coin</small></span>
+      </div>
+      <div id="scrollBox"></div>
+    </div>
     <!-- CHAT LIST -->
     <div class="view" id="view-chats">
       <div class="groupbar"><button id="createGroupBtn" type="button">👥 Buat grup baru</button></div>
@@ -1051,12 +1143,13 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
         <div id="blockList"><p style="color:var(--mut);font-size:13.5px">Tidak ada.</p></div>
       </div>
       <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.6</span></p>
+      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.7</span></p>
       <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:16px">Keluar</button>
     </div>
   </main>
   <nav class="bottom">
     <button data-view="near" class="on" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Terdekat</button>
+    <button data-view="scroll" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg>Scroll</button>
     <button data-view="chats" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg>Chat<span class="tabbadge hidden" id="chatTabBadge"></span></button>
     <button data-view="status" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5" stroke-dasharray="4.5 3.2"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>Status</button>
     <button data-view="profile" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</button>
@@ -1071,6 +1164,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
     <div class="inf"><div class="nm" id="chatName">—</div><div class="st" id="chatStatus">—</div></div>
     <button class="headbtn" id="chatCallVoice" type="button" aria-label="Panggilan suara">📞</button><button class="headbtn vc" id="chatCallVideo" type="button" aria-label="Video call • 20¢/menit" title="Video call • 20¢/menit">📹<span class="vctag">20¢/mnt</span></button><button class="menubtn" id="chatMenu" type="button" style="color:#fff;font-size:20px">⋮</button>
   </div>
+  <div id="friendBar"><span id="friendBarTx"></span><button id="friendAcceptBtn" type="button">Terima &amp; berteman</button></div>
   <div id="msgs"></div>
   <div id="replyBar"><span>↩️</span><span class="rt" id="replyText"></span><button id="replyCancel" type="button" aria-label="Batal balas">✕</button></div>
   <form class="composer" id="composer">
@@ -2819,7 +2913,7 @@ try{var q=new URLSearchParams(location.search);if(q.get("peer"))PEERS.unshift(q.
 var gun=Gun({peers:PEERS,localStorage:true});
 var user=gun.user();
 var ROOT="temandekat62/v1";
-var OWNER="heri62", COST=5, BONUS=200, VC_COST=20, REF_BONUS=50; /* ajak teman daftar: yang mengajak +50 coin otomatis */ /* video call 20 coin/menit, penelepon yang bayar */
+var OWNER="heri62", COST=5, BONUS=200, VC_COST=20, REF_BONUS=50, SCROLL_COST=2; /* scroll pencarian pengguna aktif: 2 coin sekali scroll */ /* ajak teman daftar: yang mengajak +50 coin otomatis */ /* video call 20 coin/menit, penelepon yang bayar */
 var PACKAGES=[{coins:100,price:5000},{coins:300,price:12000},{coins:1000,price:30000}];
 var GOPAY="085695447938", WA="6285695447938";
 
@@ -2883,6 +2977,7 @@ function initCoins(){
 function renderCoins(){
   $("coinBal").textContent=isOwner()?"∞ pemilik":String(getCoins());
   $("profCoin").textContent=isOwner()?"∞ (pemilik, unlimited)":String(getCoins());
+  var sc=$("scrollCoin");if(sc)sc.textContent=isOwner()?"∞ pemilik":(getCoins()+" ¢");
 }
 function renderTx(){
   var tx=[];try{tx=JSON.parse(localStorage.getItem(ck("tx"))||"[]")}catch(e){}
@@ -3558,6 +3653,8 @@ function handleDmEvent(ev,live,tries){
     if(payload&&payload.t==="del"){if(m.from!==me.pub)handleDeleteForAll(other,payload);return}
     if(payload&&payload.t==="call"){if(m.from!==me.pub)handleCallSignal(other,payload);return}
     if(payload&&payload.t==="referral"){if(m.from!==me.pub)handleReferralPayload(other,payload);return}
+    if(payload&&payload.t==="scroll_like"){if(m.from!==me.pub)handleScrollLike(other,payload);return}
+    if(payload&&payload.t==="scroll_accept"){if(m.from!==me.pub)handleScrollAccept(other,payload);return}
     if(payload&&payload.t==="vnchunk"){if(m.from!==me.pub)handleVnChunk(other,payload,m.ts||Date.now(),live);return}
     if(payload&&payload.t==="imgchunk"){if(m.from!==me.pub)handleImgChunk(other,payload,m.ts||Date.now(),live);return}
     /* v1.8.6: gagal dekripsi (epub lawan berubah/profil basi) atau payload
@@ -3565,6 +3662,7 @@ function handleDmEvent(ev,live,tries){
        msgSeen sudah ditandai; muat ulang aplikasi akan mencoba lagi dari relay. */
     if(typeof text!=="string"||(payload&&payload.t))return;
     var msg={id:m.id,from:m.from,text:text,ts:m.ts||Date.now()};
+    if(m.from!==me.pub&&scrollLiked()[other]&&!scrollFriends()[other])markFriend(other,true);
     if(deletedIds()[m.id]){msg.deleted=1;msg.text="🚫 Pesan ini telah dihapus"}
     storeMsg(other,msg);
     noteChat(other,(m.from===me.pub?"Kamu: ":"")+msg.text.split("\n").pop().slice(0,60));
@@ -5278,14 +5376,15 @@ function renderLocInfo(msg){
       (visible?"<br>Kamu tampil sebagai area buram ±1 km.":"<br>Kamu tidak tampil ke orang lain sampai “Tampil di sekitar” dinyalakan.");
   }else e.textContent="Lokasi saya belum dibaca. Ketuk tombol untuk mengaktifkan GPS.";
 }
+function showFrogLoading(on){var f=$("frogLoading");if(f)f.classList.toggle("on",!!on)}
 function getLocalLocation(share,manual){
   if(locBusy)return;
   if(!navigator.geolocation){renderLocInfo("HP/browser ini tidak mendukung lokasi GPS.");if(share)toast("HP/browser ini tidak mendukung lokasi.");return}
-  locBusy=true;
+  locBusy=true;showFrogLoading(true);
   var btn=$("locRefresh");if(btn){btn.disabled=true;btn.textContent="📍 Mencari GPS…"}
   renderLocInfo("⏳ Membaca GPS… izinkan akses lokasi bila diminta HP.");
   navigator.geolocation.getCurrentPosition(function(pos){
-    locBusy=false;
+    locBusy=false;showFrogLoading(false);
     myLoc={lat:pos.coords.latitude,lng:pos.coords.longitude};
     myLocAcc=pos.coords.accuracy||0;
     myLocAt=pos.timestamp||Date.now();
@@ -5295,7 +5394,7 @@ function getLocalLocation(share,manual){
     renderNear(true);
     if(manual)toast("Lokasi diperbarui 📍");
   },function(err){
-    locBusy=false;
+    locBusy=false;showFrogLoading(false);
     if(btn){btn.disabled=false;btn.textContent="📍 Perbarui lokasi saya"}
     var m="Lokasi tidak terbaca. Coba lagi di tempat terbuka.";
     if(err&&err.code===1)m="Izin lokasi ditolak. Aktifkan izin lokasi untuk TemanDekat62 di pengaturan HP/browser.";
@@ -5682,7 +5781,7 @@ function renderChats(){
     var un=unreadOf(c.pub);totalUnread+=un;
     return '<button class="chatrow" data-open="'+esc(c.pub)+'"><div class="ava" style="'+avaBg(people[c.pub]||{name:name})+'">'+avaTxt(people[c.pub]||{name:name})+
       '<span class="dot'+(isOnline(p)?" on":"")+'"></span></div><div class="inf"><div class="nm">'+esc(name)+(p&&p.gender?' <span class="gicon">'+genderIcon(p.gender,15)+'</span>':"")+'</div>'+
-      '<div class="last'+(un?' unread':'')+'">'+esc((c.last&&String(c.last).indexOf("pesan terenkripsi")<0)?c.last:"Mulai ngobrol…")+'</div></div><div class="side"><div class="when'+(un?' unread':'')+'">'+when+'</div>'+(un?'<span class="unreadbadge">'+(un>99?"99+":un)+'</span>':"")+'</div></button>';
+      '<div class="last'+(un?' unread':'')+'">'+(scrollFriends()[c.pub]?'<span class="friendbadge">🤝 Berteman</span> ':"")+esc((c.last&&String(c.last).indexOf("pesan terenkripsi")<0)?c.last:"Mulai ngobrol…")+'</div></div><div class="side"><div class="when'+(un?' unread':'')+'">'+when+'</div>'+(un?'<span class="unreadbadge">'+(un>99?"99+":un)+'</span>':"")+'</div></button>';
   }).join("");
   var tb=$("chatTabBadge");if(tb){tb.textContent=totalUnread>99?"99+":totalUnread;tb.classList.toggle("hidden",!totalUnread)}
   Array.prototype.forEach.call(box.querySelectorAll("[data-open]"),function(b){
@@ -5771,7 +5870,8 @@ function renderChatHead(){
   $("chatAva").textContent=(p&&p.photo)?"":initials(name);
   $("chatAva").setAttribute("style",avaBg(p||{name:name}));
   $("chatName").innerHTML=esc(name)+(p&&p.gender?' <span class="gicon">'+genderIcon(p.gender,15)+"</span>":"")+(p&&(p.username||"").toLowerCase()===OWNER?" 👑":"");
-  $("chatStatus").textContent=p?(isOnline(p)?"online":ago(p.lastSeen))+(p.city?" • "+p.city:""):"";
+  $("chatStatus").textContent=(scrollFriends()[curChat]?"🤝 Berteman • ":"")+(p?(isOnline(p)?"online":ago(p.lastSeen))+(p.city?" • "+p.city:""):"");
+  renderFriendBar();
 }
 function appendMsg(m,scroll){
   var box=$("msgs");
@@ -5837,6 +5937,7 @@ $("composer").addEventListener("submit",function(ev){
   var text=$("msgInput").value.trim();
   if(!text||!curChat)return;
   var pub=curChat;$("msgInput").value="";
+  if(scrollPendingIn()[pub]&&!scrollFriends()[pub])acceptScrollFriend(pub);
   if(_replyTo&&_replyTo.pub===pub){text='↩️ "'+_replyTo.quote+'"\n'+text;clearReply()}
   sendDm(pub,text);
 });
@@ -6270,6 +6371,214 @@ $("svReplyForm").addEventListener("submit",function(ev){
   sendDm(pub,msg,function(){openChat(pub);toast("Balasan status terkirim (gratis)")});
 });
 
+
+/* ---------- v1.8.7 Scroll Pencarian pengguna aktif (2 coin/scroll) ----------
+   Kartu pertama gratis; tiap scroll ke pengguna berikutnya potong 2 coin
+   (Heri62 ∞ tidak terpotong). Suka + pesan pembuka terkirim terenkripsi
+   (payload "scroll_like", tidak tampil sebagai gelembung sampah) dan TIDAK
+   kena potongan buka-chat 5 coin — sudah bayar lewat scroll. Penerima yang
+   menekan Terima atau membalas pesan otomatis berteman (payload
+   "scroll_accept"), chat lanjut gratis. */
+var scrollQueue=[],scrollIdx=-1,scrollFreeUsed=false,_scrollBusy=false;
+function scrollLoad(k){try{return JSON.parse(localStorage.getItem(ck(k))||"{}")}catch(e){return{}}}
+function scrollSave(k,o){try{localStorage.setItem(ck(k),JSON.stringify(o))}catch(e){}}
+function scrollLiked(){return scrollLoad("scroll_liked")}
+function scrollFriends(){return scrollLoad("scroll_friends")}
+function scrollPendingIn(){return scrollLoad("scroll_pending")}
+function markFriend(pub,notify){
+  var f=scrollFriends();if(f[pub])return false;
+  f[pub]=Date.now();scrollSave("scroll_friends",f);
+  var pend=scrollPendingIn();if(pend[pub]){delete pend[pub];scrollSave("scroll_pending",pend)}
+  unlocked[pub]=1;saveUnlockedLocal();
+  var p=people[pub],name=(p&&p.name)||(chats[pub]&&chats[pub].name)||"Teman";
+  noteChat(pub,"🤝 Sekarang kalian berteman");
+  renderChats();renderFriendBar();if(curChat===pub)renderChatHead();
+  if(notify){toast("🤝 "+name+" menerima — sekarang kalian berteman!");
+    notifyMsg(pub,"🤝 "+name+" menerima sukamu, sekarang kalian berteman!");}
+  return true;
+}
+function acceptScrollFriend(pub){
+  if(scrollFriends()[pub])return;
+  markFriend(pub,false);
+  sendPayloadDm(pub,{t:"scroll_accept",name:(myProfile&&myProfile.name)||myAlias(),ts:Date.now()}).catch(function(){});
+  var p=people[pub];
+  toast("🤝 Kamu berteman dengan "+((p&&p.name)||"dia")+". Chat lanjut gratis!");
+}
+function handleScrollLike(other,payload){
+  if(!me||other===me.pub||blocked[other])return;
+  var name=String(payload.name||(people[other]&&people[other].name)||"Seseorang").slice(0,60);
+  var msg=String(payload.msg||"").slice(0,300);
+  var already=!!scrollPendingIn()[other]||!!scrollFriends()[other];
+  if(!scrollFriends()[other]){
+    var pend=scrollPendingIn();pend[other]={name:name,ts:payload.ts||Date.now()};scrollSave("scroll_pending",pend);
+  }
+  unlocked[other]=1;saveUnlockedLocal(); /* penerima chat gratis, tanpa 5 coin */
+  if(msg){
+    var m={id:payload.mid||("like-"+other.slice(0,16)),from:other,text:msg,ts:payload.ts||Date.now()};
+    var isNew=!loadMsgs(other).some(function(x){return x.id===m.id});
+    storeMsg(other,m);
+    if(curChat===other&&isNew)appendMsg(m,true);
+  }
+  noteChat(other,"❤️ "+name+" menyukaimu"+(msg?": "+msg.slice(0,50):""));
+  if(curChat!==other&&!already){
+    var uk=ck("unread_"+other.slice(0,24));
+    localStorage.setItem(uk,String((parseInt(localStorage.getItem(uk)||"0",10)||0)+1));
+    renderChats();updateAppBadge();
+  }
+  renderFriendBar();
+  if(!already)notifyMsg(other,"❤️ "+name+" menyukaimu"+(msg?": "+msg:" — buka chat untuk menerima & berteman"));
+}
+function handleScrollAccept(other,payload){
+  markFriend(other,true);
+}
+function renderFriendBar(){
+  var bar=$("friendBar");if(!bar)return;
+  var pend=curChat?scrollPendingIn()[curChat]:null;
+  if(pend&&!scrollFriends()[curChat]){
+    var p=people[curChat],name=(p&&p.name)||pend.name||"Dia";
+    $("friendBarTx").textContent="❤️ "+name+" menyukaimu. Terima atau balas pesannya, kalian otomatis berteman.";
+    bar.classList.add("on");
+    $("friendAcceptBtn").onclick=function(){acceptScrollFriend(curChat)};
+  }else bar.classList.remove("on");
+}
+function scrollCandidates(){
+  var now=Date.now(),liked=scrollLiked(),friends=scrollFriends();
+  var list=Object.keys(people).map(function(k){return people[k]}).filter(function(p){
+    if(!p||p.pub===me.pub||blocked[p.pub]||liked[p.pub]||friends[p.pub])return false;
+    if(!p.name||!p.epub)return false;
+    if(now-(p.lastSeen||0)>=30*60*1000)return false; /* hanya pengguna aktif */
+    if(nearGender&&p.gender!==nearGender)return false;
+    return true;
+  });
+  list.forEach(function(p){var d=distLabel(p);p._km=d?d.km:99999;p._dl=d?d.label:null});
+  list.sort(function(a,b){
+    return ((isOnline(b)?1:0)-(isOnline(a)?1:0))||(a._km-b._km)||((b.lastSeen||0)-(a.lastSeen||0))});
+  return list;
+}
+function scrollCurrent(){
+  if(scrollIdx<0||scrollIdx>=scrollQueue.length)return null;
+  return people[scrollQueue[scrollIdx]]||null;
+}
+function scrollPaywall(){
+  openSheet('<h3>Coin kurang untuk scroll</h3>'+
+    '<p>Scroll Pencarian memakai <b>2 coin sekali scroll</b> ke pengguna aktif berikutnya. Saldo kamu <b>'+getCoins()+' coin</b>.</p>'+
+    '<p style="margin-top:8px">Pesan, gambar, voice note, dan telepon suara tetap gratis. Suka + pesan pertama dari scroll juga gratis.</p>'+
+    '<button class="btn" id="scrollBuy">🪙 Beli coin</button>'+
+    '<button class="btn ghost" id="scrollNo">Nanti saja</button>');
+  $("scrollNo").onclick=closeSheet;
+  $("scrollBuy").onclick=function(){openShop()};
+}
+function scrollCharge(){
+  if(isOwner())return true;
+  if(getCoins()<SCROLL_COST){scrollPaywall();return false}
+  setCoins(getCoins()-SCROLL_COST);
+  addTx("Scroll pengguna aktif",-SCROLL_COST);
+  return true;
+}
+function enterScroll(){
+  nostrFetchProfiles();
+  if(!scrollCurrent()){
+    scrollQueue=scrollCandidates().map(function(p){return p.pub});
+    scrollIdx=-1;
+    if(scrollQueue.length){
+      if(scrollFreeUsed){if(!scrollCharge()){renderScroll();return}}
+      else scrollFreeUsed=true;
+      scrollIdx=0;
+    }
+  }
+  renderScroll();
+}
+function nextScroll(){
+  if(_scrollBusy)return;
+  var liked=scrollLiked(),friends=scrollFriends(),nxt=-1;
+  for(var i=scrollIdx+1;i<scrollQueue.length;i++){
+    var pub=scrollQueue[i];
+    if(!liked[pub]&&!friends[pub]&&!blocked[pub]&&people[pub]){nxt=i;break}
+  }
+  if(nxt<0){scrollIdx=scrollQueue.length;renderScroll();return}
+  if(!scrollCharge()){renderScroll();return} /* coin <2: berhenti, kartu tidak berganti */
+  scrollIdx=nxt;renderScroll();
+}
+function refreshScroll(){
+  scrollQueue=scrollCandidates().map(function(p){return p.pub});
+  scrollIdx=-1;
+  if(scrollQueue.length){
+    if(scrollFreeUsed){if(!scrollCharge()){renderScroll();return}}
+    else scrollFreeUsed=true;
+    scrollIdx=0;
+  }
+  renderScroll();
+}
+function likeCurrent(){
+  var p=scrollCurrent();if(!p||_scrollBusy)return;
+  var liked=scrollLiked();
+  if(liked[p.pub]){toast("Kamu sudah menyukai "+p.name);return}
+  var inp=$("scrollMsg"),msg=inp?inp.value.trim().slice(0,300):"";
+  liked[p.pub]=Date.now();scrollSave("scroll_liked",liked);
+  unlocked[p.pub]=1;saveUnlockedLocal(); /* chat dari like scroll: tanpa potongan 5 coin */
+  var mid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  if(msg){
+    storeMsg(p.pub,{id:mid,from:me.pub,text:msg,ts:Date.now(),state:"relay"});
+    noteChat(p.pub,"Kamu: "+msg.slice(0,60));
+  }else noteChat(p.pub,"❤️ Kamu menyukai "+p.name);
+  _scrollBusy=true;
+  sendPayloadDm(p.pub,{t:"scroll_like",name:(myProfile&&myProfile.name)||myAlias(),
+    msg:msg,mid:mid,ts:Date.now()}).then(function(){
+    toast("❤️ Suka terkirim ke "+p.name+". Kalau dia menerima atau membalas, kalian otomatis berteman.");
+  }).catch(function(){
+    toast("Suka tersimpan, tapi belum terkirim — periksa internetmu.");
+  }).then(function(){_scrollBusy=false;nextScroll()});
+}
+function renderScroll(){
+  var box=$("scrollBox");if(!box||!me)return;
+  renderCoins();
+  var p=scrollCurrent();
+  if(!p){
+    box.innerHTML='<div class="empty"><div class="big">🔥</div><b>Belum ada pengguna aktif lain</b><br>'+
+      'Pengguna yang online / baru aktif akan muncul di sini satu per satu. '+
+      'Ajak temanmu membuka TemanDekat62, lalu muat ulang.'+
+      '<br><button class="scrollnext" id="scrollRefresh" type="button">Muat ulang pengguna aktif</button></div>';
+    $("scrollRefresh").onclick=refreshScroll;
+    return;
+  }
+  var sisa=scrollQueue.slice(scrollIdx+1).filter(function(pub){
+    return !scrollLiked()[pub]&&!scrollFriends()[pub]}).length;
+  var photoHtml=(p.photo&&/^data:image\//.test(p.photo))?'<img class="scrollimg" alt="Foto profil '+esc(p.name)+'" src="'+p.photo+'">':avaTxt(p);
+  box.innerHTML='<div class="scrollcard"><div class="scrollphoto" id="scrollPhoto" style="'+avaBg(p)+'">'+photoHtml+
+    (p.gender?'<span class="gcorner">'+genderIcon(p.gender,22)+'</span>':"")+
+    '<span class="dot'+(isOnline(p)?" on":"")+'"></span>'+
+    '<span class="scrollhint">Geser ke atas / Berikutnya • 2¢/scroll</span></div>'+
+    '<div class="scrollinf"><div class="nm">'+esc(p.name)+(p.age?', '+esc(p.age):"")+
+    (p.gender?' <span class="gicon">'+genderIcon(p.gender,20)+'</span>':"")+
+    ((p.username||"").toLowerCase()===OWNER?' <span class="badge">👑 Pemilik</span>':"")+'</div>'+
+    '<div class="meta">'+(isOnline(p)?'<b style="color:#15803d">● online sekarang</b>':esc(ago(p.lastSeen)))+
+    (p.city?' • 📍 '+esc(p.city):"")+(p._dl?' • '+esc(p._dl)+' dari kamu':"")+
+    (p.gender?' • '+genderLabel(p.gender):"")+'</div>'+
+    (p.bio?'<div class="bio">'+esc(p.bio)+'</div>':"")+'</div>'+
+    '<input class="scrollmsg" id="scrollMsg" maxlength="300" placeholder="Pesan pembuka (boleh kosong)… contoh: Hai, salam kenal!">'+
+    '<div class="scrollact"><button class="scrollskip" id="scrollSkip" type="button" aria-label="Lewati">✕</button>'+
+    '<button class="scrolllike'+(scrollLiked()[p.pub]?' loved':'')+'" id="scrollLike" type="button" aria-label="Suka"'+(scrollLiked()[p.pub]?' disabled':'')+'><span class="loveico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg></span>'+(scrollLiked()[p.pub]?'Disukai':'Suka &amp; kirim pesan')+'</button></div></div>'+
+    '<button class="scrollnext" id="scrollNext" type="button">Berikutnya • 2¢/scroll</button>'+
+    '<div class="scrollcount">'+(sisa?sisa+" pengguna aktif lagi di antrean":"Pengguna aktif terakhir di antrean")+
+    ' • sisa coin '+(isOwner()?"∞ pemilik":getCoins()+" ¢")+'</div>';
+  $("scrollSkip").onclick=nextScroll;
+  $("scrollNext").onclick=nextScroll;
+  $("scrollLike").onclick=likeCurrent;
+  var ph=$("scrollPhoto"),ty=null;
+  ph.addEventListener("touchstart",function(e){ty=e.touches[0].clientY},{passive:true});
+  ph.addEventListener("touchend",function(e){
+    if(ty!==null&&ty-e.changedTouches[0].clientY>55)nextScroll();ty=null},{passive:true});
+  ph.addEventListener("wheel",function(e){if(e.deltaY>24)nextScroll()},{passive:true});
+}
+function goView(name){
+  var b=document.querySelector('nav.bottom button[data-view="'+name+'"]');
+  if(b)b.click();
+}
+$("mmScroll").onclick=function(){goView("scroll")};
+$("mmScroll2").onclick=function(){goView("scroll")};
+$("mmGps").onclick=function(){goView("near")};
+$("mmGps2").onclick=function(){goView("near")};
+
 /* ---------- modal + nav ---------- */
 function openSheet(html){$("sheet").innerHTML=html;$("modal").classList.add("on")}
 function closeSheet(){$("modal").classList.remove("on")}
@@ -6281,6 +6590,7 @@ Array.prototype.forEach.call(document.querySelectorAll("nav.bottom button"),func
     Array.prototype.forEach.call(document.querySelectorAll(".view"),function(v){v.classList.remove("on")});
     $("view-"+b.getAttribute("data-view")).classList.add("on");
     if(b.getAttribute("data-view")==="near")renderNear();
+    if(b.getAttribute("data-view")==="scroll")enterScroll();
     if(b.getAttribute("data-view")==="chats")renderChats();
     if(b.getAttribute("data-view")==="status"){enableStatusWatch();fetchStatusesNostr(true);renderStatus(true)}
     if(b.getAttribute("data-view")==="profile"){renderCoins();renderTx();renderBlocked();enableStats()}
@@ -6715,7 +7025,7 @@ try{
   }
 }catch(e){}
 
-window.__td62={call:function(){return _call},coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,groups:function(){return myGroups},curGroup:function(){return curGroup},referral:function(){return{link:refLinkOf(myAlias()),stats:refStatsLoad(),pending:pendingRef()}},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats};
+window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,current:(scrollCurrent()||{}).pub||null,liked:scrollLiked(),friends:scrollFriends(),pending:scrollPendingIn()}},call:function(){return _call},coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,groups:function(){return myGroups},curGroup:function(){return curGroup},referral:function(){return{link:refLinkOf(myAlias()),stats:refStatsLoad(),pending:pendingRef()}},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats};
 })();
 </script>
 <script>if(navigator.userAgent.indexOf("TemanDekat62App")>-1){document.querySelectorAll(".apkdl").forEach(function(el){el.style.display="none"})}</script>
