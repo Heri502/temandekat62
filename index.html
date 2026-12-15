@@ -12,7 +12,7 @@
 /* Pemeriksa versi v1.6: cegah cache browser/WebView menahan versi lama.
    Ambil version.txt tanpa cache; bila server lebih baru, muat ulang SEKALI
    dengan parameter versi. sessionStorage mencegah loop muat ulang. */
-window.TD_VERSION="v1.9.5";
+window.TD_VERSION="v1.9.6";
 (function(){try{
   if(location.protocol==="file:")return;
   var cur="1.8.5";
@@ -639,9 +639,9 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
 #notifBanner .nnm{font-weight:900;font-size:15px}
 #notifBanner .ntx{font-size:13.5px;color:#33566E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #notifBanner .nbell{font-size:20px}
-#notifBar{display:flex;gap:10px;align-items:center;background:#FFF3CD;color:#664D03;padding:10px 14px;font-size:13.5px;font-weight:700;border-bottom:1px solid #FFECB5}
-#notifBar span{flex:1}
-#notifBar button{background:#0B5A7A;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13.5px;flex:none}
+#notifBar,#micBar{display:flex;gap:10px;align-items:center;background:#FFF3CD;color:#664D03;padding:10px 14px;font-size:13.5px;font-weight:700;border-bottom:1px solid #FFECB5}
+#notifBar span,#micBar span{flex:1}
+#notifBar button,#micBar button{background:#0B5A7A;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13.5px;flex:none}
 /* banner goyang ceria */
 .shakebanner{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;width:100%;text-align:left;color:#fff;background:linear-gradient(118deg,#FF7A18 0,#FF4FA3 52%,#8B5CF6 100%);border-radius:20px;padding:15px 16px;margin-bottom:12px;box-shadow:0 12px 26px rgba(255,79,163,.35);cursor:pointer}
 .shakebanner::before,.shakebanner::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.18)}
@@ -1542,7 +1542,7 @@ header.top .ttl small{display:block;width:0;min-width:100%;white-space:nowrap;ov
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.9.5</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.9.6</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -1558,6 +1558,7 @@ header.top .ttl small{display:block;width:0;min-width:100%;white-space:nowrap;ov
   </header>
   <div class="searchbar hidden" id="searchBar"><input id="searchInput" placeholder="Cari nama teman…" autocomplete="off"></div>
   <div id="notifBar" class="hidden"><span id="notifBarTx">🔔 Notifikasi belum aktif — pesan &amp; telepon masuk bisa terlewat.</span><button id="notifBarBtn" type="button">Aktifkan</button></div>
+  <div id="micBar" class="hidden"><span id="micBarTx">🎤 Mikrofon belum aktif — telepon &amp; video call tidak bisa jalan.</span><button id="micBarBtn" type="button">Aktifkan</button></div>
   <main>
     <!-- TERDEKAT -->
     <div class="view on" id="view-near">
@@ -4926,7 +4927,12 @@ function rtcConfig(policy){
       {urls:"turn:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"},
       {urls:"turn:numb.viagenie.ca:3478",username:"webrtc@live.com",credential:"muazkh"},
       {urls:"turn:numb.viagenie.ca:3478?transport=tcp",username:"webrtc@live.com",credential:"muazkh"},
-      {urls:"turn:turn.anyfirewall.com:443?transport=tcp",username:"webrtc",credential:"webrtc"}
+      {urls:"turn:turn.anyfirewall.com:443?transport=tcp",username:"webrtc",credential:"webrtc"},
+      {urls:"turn:openrelay.metered.ca:443",username:"openrelayproject",credential:"openrelayproject"},
+      {urls:"turns:openrelay.metered.ca:443?transport=tcp",username:"openrelayproject",credential:"openrelayproject"},
+      {urls:"turn:turn.bistri.com:80",username:"homeo",credential:"homeo"},
+      {urls:"turn:turn.bistri.com:80?transport=tcp",username:"homeo",credential:"homeo"},
+      {urls:"turns:turn.bistri.com:443?transport=tcp",username:"homeo",credential:"homeo"}
     ]));
   }).catch(function(){return finish(base)});
 }
@@ -4949,16 +4955,36 @@ function permState(){
       raw.split(",").forEach(function(kv){var p=kv.split("=");o[p[0]]=p[1]});
       return {mic:o.mic==="1",cam:o.cam==="1",notif:o.notif==="1",loc:o.loc==="1",
         micPermanent:o.micPermanent==="1",camPermanent:o.camPermanent==="1",
-        apk:apkVersion()};
+        last:o.last||"",apk:apkVersion()};
     }
   }catch(e){}
   return null;
 }
-var _permWaiters=[];
+var _permWaiters=[];var _lastPermTap="belum ada ketukan";
+function permStatusLine(){
+  var st=permState();if(!st)return "Izin: browser • APK: - • ketukan terakhir: "+_lastPermTap;
+  var f=function(ok,perm){return ok?"aktif":(perm?"ditolak permanen":"belum diizinkan")};
+  return "Mikrofon: "+f(st.mic,st.micPermanent)+" • Kamera: "+f(st.cam,st.camPermanent)+
+    " • APK "+(st.apk||"lama")+" • ketukan terakhir: "+_lastPermTap+
+    (st.last?" ("+st.last+")":"");
+}
+function renderMicBar(){
+  var bar=$("micBar");if(!bar)return;var st=permState();
+  if(!st||st.mic){bar.classList.add("hidden");return}
+  bar.classList.remove("hidden");
+  var tx=$("micBarTx"),btn=$("micBarBtn");
+  if(tx)tx.textContent=st.micPermanent?
+    "🎤 Mikrofon belum aktif — ketuk untuk mengaktifkan di Pengaturan, supaya telepon & video call bisa jalan.":
+    "🎤 Mikrofon belum aktif — ketuk Aktifkan, lalu pilih Izinkan pada jendela Android.";
+  if(btn)btn.textContent=st.micPermanent?"Buka Pengaturan":"Aktifkan";
+}
 window.TDOnMediaPermission=function(granted,state){
+  var st=permState();
+  _lastPermTap=granted?"diizinkan ✅":(st&&st.micPermanent?
+    "ditolak permanen — tombol berubah jadi Buka Pengaturan":"belum diizinkan");
   var ws=_permWaiters;_permWaiters=[];
   ws.forEach(function(w){try{w(!!granted)}catch(e){}});
-  renderPermPanel();
+  renderPermPanel();renderMicBar();
 };
 /* Minta izin mikrofon+kamera SEKARANG (jendela Android muncul otomatis).
    cb(true) bila mikrofon diizinkan. Di browser: langsung cb(true),
@@ -4969,8 +4995,11 @@ function requestMediaPermAuto(cb){
   if(st.mic){cb(true);return}
   if(st.micPermanent){cb(false);return}
   _permWaiters.push(cb);
-  try{TDAndroid.requestMediaPermissions()}catch(e){
-    try{TDAndroid.requestMedia()}catch(e2){}
+  _lastPermTap="meminta jendela izin Android…";
+  try{var r=TDAndroid.requestMediaPermissions();
+    if(r)_lastPermTap="jembatan APK: "+r;
+  }catch(e){
+    try{TDAndroid.requestMedia()}catch(e2){_lastPermTap="jembatan APK gagal: "+e2}
   }
   setTimeout(function(){
     var i=_permWaiters.indexOf(cb);
@@ -4981,7 +5010,7 @@ function renderPermPanel(){
   var el=$("permStat"),btn=$("permBtn"),av=$("appVerStat");
   if(!el)return;
   var st=permState();
-  if(av)av.textContent=st?("Aplikasi Android versi "+(st.apk||"lama (sebelum 1.9.5)")+" • web "+window.TD_VERSION)
+  if(av)av.textContent=st?("Aplikasi Android versi "+(st.apk||"lama (sebelum 1.9.6)")+" • web "+window.TD_VERSION)
     :("Dibuka lewat browser • web "+window.TD_VERSION);
   if(!st){
     el.textContent="Di browser, izin mikrofon/kamera diminta otomatis saat kamu menelepon atau mengangkat panggilan.";
@@ -4994,13 +5023,17 @@ function renderPermPanel(){
     (st.micPermanent?"\n⚠️ Mikrofon ditolak permanen di HP ini — Android tidak menampilkan jendela izin lagi, jadi tombol di bawah membuka Pengaturan aplikasi (satu-satunya jalan).":"");
   el.style.whiteSpace="pre-line";
   if(btn)btn.textContent=(st.mic&&st.cam&&st.notif)?"✅ Semua izin aktif":
-    (st.micPermanent?"⚙️ Buka Pengaturan aplikasi":"🎤📹 Izinkan mikrofon & kamera");
+    (st.micPermanent?"⚙️ Buka Pengaturan — aktifkan Mikrofon & Kamera":"🎤📹 Izinkan mikrofon & kamera");
+  renderMicBar();
 }
 function permBtnClick(){
   var st=permState();
   if(st&&st.micPermanent){
-    try{TDAndroid.openAppSettings()}catch(e){}
+    _lastPermTap="membuka Pengaturan izin aplikasi…";
+    var r2="";try{r2=TDAndroid.openAppSettings()||""}catch(e){r2="gagal:"+e}
+    _lastPermTap="Pengaturan dibuka ("+(r2||"ok")+") — aktifkan Mikrofon & Kamera lalu kembali";
     toast("Aktifkan Mikrofon & Kamera, lalu kembali — aplikasi melanjutkan sendiri.");
+    renderPermPanel();
     return;
   }
   if(st){
@@ -5025,7 +5058,7 @@ function autoRequestPermsOnOpen(){
   var st=permState();renderPermPanel();
   if(!st)return;
   if(st.mic&&st.cam&&st.notif)return;
-  if(st.micPermanent&&st.camPermanent)return; /* tidak bisa otomatis lagi */
+  if(st.micPermanent){renderMicBar();return} /* jendela tidak akan muncul: banner jelas */
   setTimeout(function(){
     try{TDAndroid.requestMediaPermissions()}catch(e){}
     try{if(!st.notif&&TDAndroid.requestNotif)TDAndroid.requestNotif()}catch(e){}
@@ -5035,7 +5068,7 @@ function autoRequestPermsOnOpen(){
 /* Kembali dari Pengaturan / aplikasi dibuka lagi: bila panggilan sedang
    menunggu izin, lanjutkan sendiri tanpa ketuk apa pun. */
 window.TDOnResume=function(){
-  renderPermPanel();
+  renderPermPanel();renderMicBar();
   if(_call&&_call.waitingPerm){
     var st=permState();
     if(!st||st.mic){_call.waitingPerm=false;retryPermCall()}
@@ -5087,7 +5120,7 @@ function callBtnsHtml(state){
     var st=permState(),permanent=!!(st&&st.micPermanent);
     return '<div style="width:100%">'+
       (permanent
-        ?'<button class="callbigbtn settings" id="callOpenSettings" type="button">⚙️ Buka Pengaturan aplikasi</button>'
+        ?'<button class="callbigbtn settings" id="callOpenSettings" type="button">⚙️ Buka Pengaturan — aktifkan Mikrofon &amp; Kamera</button>'
         :'<button class="callbigbtn" id="callRetryPerm" type="button">🎤📹 Izinkan mikrofon &amp; kamera</button>')+
       '</div>'+
       '<span class="calllbl"><button class="callbtn end" id="callClosePerm" type="button">✕</button>Tutup panggilan</span>';
@@ -5109,10 +5142,16 @@ function bindCallBtns(){
   on("callAccept",function(){acceptCall()});
   on("callEnd",function(){endCall(true)});
   on("callCloseDiag",function(){cleanupCall()});
-  on("callRetryPerm",function(){retryPermCall()});
+  on("callRetryPerm",function(){
+    _lastPermTap="tombol Izinkan ditekan "+new Date().toLocaleTimeString("id-ID");
+    callDiag(permStatusLine());retryPermCall();
+  });
   on("callOpenSettings",function(){
-    try{TDAndroid.openAppSettings()}catch(e){}
+    _lastPermTap="membuka Pengaturan izin aplikasi…";callDiag(permStatusLine());
+    var r="";try{r=TDAndroid.openAppSettings()||""}catch(e){r="gagal:"+e}
+    _lastPermTap="Pengaturan dibuka ("+(r||"ok")+") — aktifkan Mikrofon & Kamera lalu kembali";
     toast("Aktifkan Mikrofon & Kamera, lalu kembali — panggilan lanjut sendiri.");
+    permFailed(_call&&_call.video,{name:"NotAllowedError"});
   });
   on("callClosePerm",function(){
     if(_call&&_call.dir==="in"&&!_call.stream)
@@ -5228,10 +5267,10 @@ function permFailed(video,err){
     callDiag("Izin mikrofon ditolak permanen di HP ini, jadi Android tidak menampilkan jendela izin lagi.\n"+
       "Ketuk tombol oranye di bawah, aktifkan Mikrofon"+(video?" & Kamera":"")+
       ", lalu kembali — panggilan lanjut sendiri.\n"+
-      "Coin tidak terpotong untuk panggilan yang gagal izin.");
+      "Coin tidak terpotong untuk panggilan yang gagal izin.\n"+permStatusLine());
   }else{
     callDiag("Ketuk tombol hijau di bawah — jendela izin Android muncul otomatis, pilih Izinkan, panggilan langsung lanjut sendiri.\n"+
-      "Tidak perlu masuk Pengaturan HP. Coin tidak terpotong untuk panggilan yang gagal izin.");
+      "Tidak perlu masuk Pengaturan HP. Coin tidak terpotong untuk panggilan yang gagal izin.\n"+permStatusLine());
   }
   $("callBtns").innerHTML=callBtnsHtml("perm");bindCallBtns();
   /* beri tahu penelepon supaya ia tahu lawan sedang mengizinkan */
@@ -5353,6 +5392,9 @@ function waitGather(pc){
       if(pc.iceGatheringState==="complete")return fin();
       /* relay sudah dapat + kandidat lain cukup terkumpul: jangan tunggu penuh */
       if(_call&&_call.cand&&_call.cand.relay&&Date.now()-t0>2500)fin();
+      /* v1.9.6: relay mati jangan ditunggu lama — host+srflx cukup untuk
+         mencoba jalur langsung; kandidat relay susulan tetap dikirim trickle */
+      if(_call&&_call.cand&&_call.cand.srflx&&Date.now()-t0>3500)fin();
     },250);
     pc.addEventListener("icegatheringstatechange",function(){
       if(pc.iceGatheringState==="complete")fin();
@@ -6967,6 +7009,7 @@ if($("notifBtn"))$("notifBtn").onclick=enableNotif;
 if($("permBtn"))$("permBtn").onclick=permBtnClick;
 renderPermPanel();
 if($("notifBarBtn"))$("notifBarBtn").onclick=enableNotif;
+if($("micBarBtn"))$("micBarBtn").onclick=function(){permBtnClick()};
 $("logoutBtn").onclick=function(){
   visible=false;touchPresence();
   try{localStorage.removeItem("td62_session")}catch(e){}
