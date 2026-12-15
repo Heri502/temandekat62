@@ -12,10 +12,10 @@
 /* Pemeriksa versi v1.6: cegah cache browser/WebView menahan versi lama.
    Ambil version.txt tanpa cache; bila server lebih baru, muat ulang SEKALI
    dengan parameter versi. sessionStorage mencegah loop muat ulang. */
-window.TD_VERSION="v1.8.3";
+window.TD_VERSION="v1.8.4";
 (function(){try{
   if(location.protocol==="file:")return;
-  var cur="1.8.3";
+  var cur="1.8.4";
   function cmp(a,b){var x=a.split("."),y=b.split(".");for(var i=0;i<Math.max(x.length,y.length);i++){var d=(+x[i]||0)-(+y[i]||0);if(d)return d}return 0}
   fetch("version.txt?ts="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){
     var m=String(t).match(/v?(\d+\.\d+(?:\.\d+)?)/);if(!m)return;
@@ -633,6 +633,9 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
 #notifBanner .nnm{font-weight:900;font-size:15px}
 #notifBanner .ntx{font-size:13.5px;color:#33566E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #notifBanner .nbell{font-size:20px}
+#notifBar{display:flex;gap:10px;align-items:center;background:#FFF3CD;color:#664D03;padding:10px 14px;font-size:13.5px;font-weight:700;border-bottom:1px solid #FFECB5}
+#notifBar span{flex:1}
+#notifBar button{background:#0B5A7A;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13.5px;flex:none}
 /* banner goyang ceria */
 .shakebanner{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;width:100%;text-align:left;color:#fff;background:linear-gradient(118deg,#FF7A18 0,#FF4FA3 52%,#8B5CF6 100%);border-radius:20px;padding:15px 16px;margin-bottom:12px;box-shadow:0 12px 26px rgba(255,79,163,.35);cursor:pointer}
 .shakebanner::before,.shakebanner::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.18)}
@@ -708,6 +711,8 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
 /* ===== v1.8: VN + panggilan suara/video ===== */
 .headbtn{width:40px;height:40px;border-radius:50%;color:#fff;font-size:19px;flex:none;display:flex;align-items:center;justify-content:center}
 .headbtn:active{background:rgba(255,255,255,.18)}
+.headbtn.vc{width:auto;border-radius:999px;padding:0 9px;gap:3px;font-size:17px;background:rgba(255,255,255,.16)}
+.headbtn .vctag{font-size:10.5px;font-weight:800;letter-spacing:.2px}
 .attachbtn{width:48px;height:48px;border-radius:50%;background:#fff;color:#0B5A7A;font-size:21px;flex:none;box-shadow:0 1px 3px rgba(11,20,26,.3);display:flex;align-items:center;justify-content:center;border:0;cursor:pointer}
 .bub.img{padding:5px 5px 7px}.bub.img .chatimg{max-width:min(240px,68vw);width:100%;border-radius:9px;display:block;cursor:pointer}
 .bub.img .imgcap{padding:5px 6px 0;white-space:pre-wrap;word-break:break-word}
@@ -828,7 +833,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.3</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.8.4</span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -841,6 +846,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
     <button class="coinpill" id="coinPill" type="button"><span class="c">¢</span><span id="coinBal">0</span></button>
   </header>
   <div class="searchbar hidden" id="searchBar"><input id="searchInput" placeholder="Cari nama teman…" autocomplete="off"></div>
+  <div id="notifBar" class="hidden"><span id="notifBarTx">🔔 Notifikasi belum aktif — pesan &amp; telepon masuk bisa terlewat.</span><button id="notifBarBtn" type="button">Aktifkan</button></div>
   <main>
     <!-- TERDEKAT -->
     <div class="view on" id="view-near">
@@ -1027,7 +1033,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
         <div id="blockList"><p style="color:var(--mut);font-size:13.5px">Tidak ada.</p></div>
       </div>
       <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.3</span></p>
+      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.8.4</span></p>
       <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:16px">Keluar</button>
     </div>
   </main>
@@ -1045,7 +1051,7 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
     <button class="backbtn" id="chatBack" type="button">‹</button>
     <div class="ava" id="chatAva">?</div>
     <div class="inf"><div class="nm" id="chatName">—</div><div class="st" id="chatStatus">—</div></div>
-    <button class="headbtn" id="chatCallVoice" type="button" aria-label="Panggilan suara">📞</button><button class="headbtn" id="chatCallVideo" type="button" aria-label="Video call">📹</button><button class="menubtn" id="chatMenu" type="button" style="color:#fff;font-size:20px">⋮</button>
+    <button class="headbtn" id="chatCallVoice" type="button" aria-label="Panggilan suara">📞</button><button class="headbtn vc" id="chatCallVideo" type="button" aria-label="Video call • 20¢/menit" title="Video call • 20¢/menit">📹<span class="vctag">20¢/mnt</span></button><button class="menubtn" id="chatMenu" type="button" style="color:#fff;font-size:20px">⋮</button>
   </div>
   <div id="msgs"></div>
   <div id="replyBar"><span>↩️</span><span class="rt" id="replyText"></span><button id="replyCancel" type="button" aria-label="Batal balas">✕</button></div>
@@ -2780,7 +2786,7 @@ try{var q=new URLSearchParams(location.search);if(q.get("peer"))PEERS.unshift(q.
 var gun=Gun({peers:PEERS,localStorage:true});
 var user=gun.user();
 var ROOT="temandekat62/v1";
-var OWNER="heri62", COST=5, BONUS=200;
+var OWNER="heri62", COST=5, BONUS=200, VC_COST=20; /* video call 20 coin/menit, penelepon yang bayar */
 var PACKAGES=[{coins:100,price:5000},{coins:300,price:12000},{coins:1000,price:30000}];
 var GOPAY="085695447938", WA="6285695447938";
 
@@ -3499,23 +3505,57 @@ function notifyMsg(pub,text){
     }
   }catch(e){}
 }
+function notifState(){
+  if(window.TDAndroid)return "app";
+  if(!("Notification" in window))return "unsupported";
+  return Notification.permission; /* granted | denied | default */
+}
 function renderNotifBtn(){
-  var btn=$("notifBtn"),st=$("notifStat");if(!btn)return;
-  var inApp=!!window.TDAndroid;
-  var granted=inApp||("Notification" in window&&Notification.permission==="granted");
-  btn.textContent=granted?"✅ Notifikasi pesan aktif":"Aktifkan notifikasi pesan";
+  var btn=$("notifBtn"),st=$("notifStat"),bar=$("notifBar"),barTx=$("notifBarTx");
+  var state=notifState();
+  var granted=(state==="granted"||state==="app");
+  if(btn)btn.textContent=granted?"✅ Notifikasi pesan & telepon aktif":
+    (state==="denied"?"⚠️ Notifikasi belum aktif — aktifkan sekarang":"🔔 Aktifkan notifikasi pesan & telepon");
   if(st)st.textContent=granted
-    ?"Chat masuk akan memunculkan pemberitahuan, bunyi, dan getar."
-    :"Ketuk tombol ini lalu izinkan notifikasi supaya chat masuk tidak terlewat.";
+    ?"Pesan dan telepon masuk akan memunculkan pemberitahuan, bunyi, getar, dan badge angka."
+    :(state==="denied"
+      ?"Izin notifikasi ditolak di HP/browser ini. Ketuk tombol di atas; kalau tetap tidak muncul, aktifkan manual: Pengaturan HP → Aplikasi → TemanDekat62 → Notifikasi → Izinkan. Aplikasi tidak bisa menyalakan izin yang ditolak di pengaturan HP."
+      :"Ketuk tombol ini lalu pilih Izinkan supaya pesan dan telepon masuk tidak terlewat.");
+  if(bar){
+    bar.classList.toggle("hidden",granted||state==="unsupported");
+    if(barTx)barTx.textContent=state==="denied"
+      ?"⚠️ Notifikasi belum aktif (izin ditolak) — pesan & telepon masuk bisa terlewat."
+      :"🔔 Notifikasi belum aktif — pesan & telepon masuk bisa terlewat.";
+  }
+  return state;
 }
 function enableNotif(){
-  try{if(window.TDAndroid&&TDAndroid.requestNotif){TDAndroid.requestNotif();renderNotifBtn();toast("Izinkan notifikasi TemanDekat62 ya");return}}catch(e){}
+  try{if(window.TDAndroid&&TDAndroid.requestNotif){TDAndroid.requestNotif();renderNotifBtn();toast("Izinkan notifikasi TemanDekat62 ya 🔔");setTimeout(renderNotifBtn,1500);return}}catch(e){}
   if("Notification" in window){
     Notification.requestPermission().then(function(r){
       renderNotifBtn();
-      toast(r==="granted"?"Notifikasi pesan aktif 🔔":"Notifikasi belum diizinkan");
-    });
-  }else toast("Browser ini tidak mendukung notifikasi; banner+bunyi tetap aktif di aplikasi.");
+      toast(r==="granted"?"Notifikasi pesan & telepon aktif 🔔":
+        "Notifikasi belum diizinkan — aktifkan di Pengaturan HP → Aplikasi → TemanDekat62 → Notifikasi");
+    }).catch(function(){renderNotifBtn()});
+  }else toast("Browser ini tidak mendukung notifikasi sistem; banner, bunyi, getar, dan badge tetap aktif di aplikasi.");
+}
+function promptNotifOnOpen(){
+  /* notifikasi bawaan menyala untuk semua akun: minta izin jelas saat masuk,
+     bukan tersembunyi di Profil. Izin sistem tetap keputusan pengguna. */
+  var state=renderNotifBtn();
+  if(state==="granted"||state==="app"||state==="unsupported")return;
+  var shown=false;try{shown=sessionStorage.getItem("td62_notif_prompted")==="1"}catch(e){}
+  if(shown)return; /* pengingat kuning di atas aplikasi tetap tampil */
+  try{sessionStorage.setItem("td62_notif_prompted","1")}catch(e){}
+  openSheet('<h3>🔔 Aktifkan notifikasi</h3>'+
+    '<p>Supaya kamu tidak melewatkan <b>pesan dan telepon masuk</b>, izinkan notifikasi TemanDekat62. '+
+    'Pesan masuk akan memunculkan pemberitahuan, bunyi, getar, dan badge angka; telepon masuk akan berdering di layar.</p>'+
+    (state==="denied"?'<p style="margin-top:8px">Izin sebelumnya ditolak. Kalau tombol di bawah tidak memunculkan pilihan, aktifkan manual: <b>Pengaturan HP → Aplikasi → TemanDekat62 → Notifikasi → Izinkan</b>.</p>':"")+
+    '<button class="btn" id="notifPromptBtn">🔔 Aktifkan notifikasi</button>'+
+    '<button class="btn ghost" id="notifPromptLater">Nanti saja</button>');
+  $("notifPromptBtn").onclick=function(){closeSheet();enableNotif()};
+  $("notifPromptLater").onclick=function(){closeSheet();renderNotifBtn();
+    toast("Notifikasi belum aktif — tombol Aktifkan ada di bagian atas aplikasi 🔔")};
 }
 
 function tickHtml(m){
@@ -3778,6 +3818,7 @@ var _call=null,_ringTimer=null;
    -> biasa, (3) disconnected tidak pernah langsung membunuh panggilan,
    (4) diagnosis jujur di layar panggilan supaya bisa di-screenshot. */
 var _rtcCfgCache={};
+var _vcMinuteMs=60000; /* tarif video call: 20 coin per menit, penelepon yang bayar */
 function _hmacSha1B64(secret,msg){
   return crypto.subtle.importKey("raw",new TextEncoder().encode(secret),
     {name:"HMAC",hash:"SHA-1"},false,["sign"]).then(function(k){
@@ -3834,6 +3875,11 @@ function callDiag(extra){
   var relay=c.cand&&c.cand.relay?"ada":"belum ada";
   var lines=[window.TD_VERSION+" • percobaan "+(c.attempt||1)+"/3 • jalur "+jalur,
     "kandidat relay: "+relay+" • ICE: "+(c.iceState||"-")+" • lawan: "+(c.peerVer||"belum tahu")];
+  if(c.video){
+    if(c.dir==="in")lines.push("Video call masuk • gratis untuk penerima");
+    else if(isOwner())lines.push("Video call • pemilik ∞, tidak terpotong coin");
+    else lines.push("Video call • 20¢/menit • terpotong "+((c.vcPaid||0)*VC_COST)+"¢ • sisa coin "+getCoins());
+  }
   if(c.peerVer&&c.peerVer!==window.TD_VERSION)
     lines.push("⚠️ Lawan memakai versi lama ("+c.peerVer+"). Minta ia tutup-buka aplikasi sampai "+window.TD_VERSION+".");
   if(extra)lines.push(extra);
@@ -3958,8 +4004,13 @@ function setupPeerWith(pub,cfg){
       if(!_call.connectedAt){
         _call.connectedAt=Date.now();
         _call.durTimer=setInterval(function(){
-          if(_call)$("callStat").textContent="Terhubung • "+fmtDur((Date.now()-_call.connectedAt)/1000);
+          if(!_call)return;
+          var t="Terhubung • "+fmtDur((Date.now()-_call.connectedAt)/1000);
+          if(_call.video&&_call.dir==="out")
+            t+=isOwner()?" • ∞ pemilik":" • sisa "+getCoins()+"¢";
+          $("callStat").textContent=t;
         },500);
+        startVcBilling();
         $("callStat").textContent="Terhubung • 0:00";
       }else $("callStat").textContent="Terhubung • "+fmtDur((Date.now()-_call.connectedAt)/1000);
       callDiag();
@@ -4036,7 +4087,7 @@ function callFailed(msg,diag){
   ringStop();
   if(_call){
     clearTimeout(_call.failTimer);clearTimeout(_call.discTimer);
-    clearTimeout(_call.attemptTimer);clearInterval(_call.durTimer);
+    clearTimeout(_call.attemptTimer);clearInterval(_call.durTimer);clearVcTimers(_call);
     if(_call.stream)try{_call.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
     if(_call.pc)try{_call.pc.close()}catch(e){}
     _call.pc=null;_call.stream=null;
@@ -4053,7 +4104,7 @@ function cleanupCall(){
   ringStop();
   if(_call){
     clearTimeout(_call.failTimer);clearTimeout(_call.discTimer);
-    clearTimeout(_call.attemptTimer);clearInterval(_call.durTimer);
+    clearTimeout(_call.attemptTimer);clearInterval(_call.durTimer);clearVcTimers(_call);
     if(_call.stream)try{_call.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
     if(_call.pc)try{_call.pc.close()}catch(e){}
   }
@@ -4085,17 +4136,75 @@ function checkVersionThen(cb){
       }).catch(function(){if(!done){done=true;clearTimeout(to);cb()}});
   }catch(e){cb()}
 }
+function vcCoinKurang(){
+  openSheet('<h3>📹 Video call • 20¢/menit</h3>'+
+    '<p>Coin kamu <b>'+getCoins()+' coin</b>, video call butuh minimal <b>20 coin</b> untuk menit pertama. '+
+    'Coin hanya terpotong saat video call benar-benar tersambung, lalu 20 coin tiap menit berikutnya.</p>'+
+    '<p style="margin-top:8px">Pesan teks, gambar, voice note, dan telepon suara tetap <b>gratis</b>.</p>'+
+    '<button class="btn" id="vcBuyBtn">🪙 Beli coin</button>'+
+    '<button class="btn ghost" id="vcLaterBtn">Nanti saja</button>');
+  $("vcBuyBtn").onclick=function(){openShop()};
+  $("vcLaterBtn").onclick=closeSheet;
+}
+function vcGateOk(video){
+  if(!video||isOwner())return true;
+  if(getCoins()>=VC_COST)return true;
+  vcCoinKurang();return false;
+}
+function clearVcTimers(c){
+  if(!c)return;
+  clearTimeout(c.vcTimer);clearTimeout(c.vcWarnTimer);
+}
+function startVcBilling(){
+  if(!_call||_call.dir!=="out"||!_call.video)return;
+  if(isOwner()){callDiag();return}
+  vcChargeMinute(1);
+}
+function vcChargeMinute(n){
+  if(!_call||_call.dir!=="out"||!_call.video||isOwner())return;
+  if(getCoins()<VC_COST){endVcCoinHabis();return}
+  setCoins(getCoins()-VC_COST);
+  addTx("Video call menit "+n,-VC_COST);
+  _call.vcPaid=n;
+  callDiag();
+  clearVcTimers(_call);
+  var id=_call.id,ms=_vcMinuteMs;
+  var warnAt=ms>15000?ms-10000:Math.round(ms*0.7);
+  _call.vcWarnTimer=setTimeout(function(){
+    if(!_call||_call.id!==id||isOwner())return;
+    if(getCoins()<VC_COST){
+      toast("⚠️ Coin tidak cukup untuk menit berikutnya — video call akan berakhir");
+      callDiag("⚠️ Coin habis: video call berakhir saat menit ini selesai. Beli coin untuk lanjut video call.");
+    }
+  },warnAt);
+  _call.vcTimer=setTimeout(function(){
+    if(!_call||_call.id!==id)return;
+    vcChargeMinute(n+1);
+  },ms);
+}
+function endVcCoinHabis(){
+  if(!_call)return;
+  var pub=_call.pub,id=_call.id;
+  sendPayloadDm(pub,{t:"call",callId:id,act:"bye",why:"coin",
+    ver:window.TD_VERSION,ts:Date.now()}).catch(function(){});
+  callFailed("Video call berakhir: coin habis.",
+    "Coin kamu tidak cukup untuk menit berikutnya (20 coin), jadi video call diakhiri dan tidak ada potongan sebagian. "+
+    "Beli coin untuk video call lagi. Pesan, voice note, dan telepon suara tetap gratis.");
+  noteChat(pub,"📹 Video call berakhir (coin habis)");
+}
 function startCall(pub,video){
   if(_call){toast("Kamu sedang dalam panggilan.");return}
+  if(!vcGateOk(video))return;
   if(!people[pub]||!people[pub].epub){toast("Profil teman belum termuat, coba lagi sebentar.");return}
   checkVersionThen(function(){startCallNow(pub,video)});
 }
 function startCallNow(pub,video){
   if(_call)return;
+  if(!vcGateOk(video))return;
   var id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
   _call={id:id,pub:pub,video:!!video,dir:"out",muted:false,camOff:false,speaker:true,
     facing:"user",pendingIce:[],attempt:0,cand:{},iceState:"-",peerVer:""};
-  showCallScreen(pub,(video?"Video call":"Panggilan suara")+" • memanggil…");
+  showCallScreen(pub,video?"Video call • 20¢/menit • memanggil…":"Panggilan suara • gratis • memanggil…");
   $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
   getCallMedia(video).then(function(stream){
     if(!_call||_call.id!==id){stream.getTracks().forEach(function(t){t.stop()});return}
@@ -4196,7 +4305,7 @@ function handleCallSignal(other,payload){
     _call={id:payload.callId,pub:other,video:!!payload.video,dir:"in",muted:false,
       camOff:false,speaker:true,facing:"user",pendingIce:[],offer:payload,
       attempt:payload.attempt||1,cand:{},iceState:"-",peerVer:payload.ver||"lama"};
-    showCallScreen(other,(payload.video?"📹 Video call masuk":"📞 Panggilan suara masuk"));
+    showCallScreen(other,(payload.video?"📹 Video call masuk • gratis untukmu":"📞 Panggilan suara masuk • gratis"));
     $("callBtns").innerHTML=callBtnsHtml("incoming");bindCallBtns();
     ringStart();
     try{
@@ -4239,7 +4348,8 @@ function handleCallSignal(other,payload){
   }else if(payload.act==="bye"){
     var pub2=_call.pub,was=_call.connectedAt;
     cleanupCall();
-    toast(was?"Panggilan berakhir":"Panggilan dibatalkan");
+    toast(payload.why==="coin"?"Video call berakhir: coin penelepon habis":
+      (was?"Panggilan berakhir":"Panggilan dibatalkan"));
     noteChat(pub2,"📞 Panggilan berakhir");
   }
 }
@@ -4905,6 +5015,7 @@ function onLoggedIn(alias,freshProfile){
   try{localStorage.setItem("td62_session",JSON.stringify({alias:alias,pair:user._.sea}))}catch(e){}
   if(alias)localStorage.setItem("td62_last_alias",alias);
   $("auth").style.display="none";$("app").style.display="block";
+  setTimeout(promptNotifOnOpen,1500);
   initCoins();loadBlocked();loadStatusSeen();
   if(isOwner())$("ownerBadge").classList.remove("hidden");
   $("ownerPanel").classList.toggle("hidden",!isOwner());
@@ -4945,7 +5056,7 @@ function onLoggedIn(alias,freshProfile){
   heartbeat=setInterval(function(){if(document.hidden)return;
     if(visible&&(!myLoc||Date.now()-myLocAt>5*60*1000))getLocalLocation(false,false);
     touchPresence();renderLocInfo();},60000);
-  document.addEventListener("visibilitychange",function(){if(!document.hidden)touchPresence()});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden){touchPresence();renderNotifBtn()}});
   window.addEventListener("beforeunload",function(){touchPresence()});
 }
 function cacheProfile(){
@@ -5109,6 +5220,7 @@ $("bannerPhoneBtn").onclick=function(){
   savePhone(ph);toast("Nomor HP tersimpan 📱");
 };
 if($("notifBtn"))$("notifBtn").onclick=enableNotif;
+if($("notifBarBtn"))$("notifBarBtn").onclick=enableNotif;
 $("logoutBtn").onclick=function(){
   visible=false;touchPresence();
   try{localStorage.removeItem("td62_session")}catch(e){}
@@ -5306,8 +5418,8 @@ function openPersonCard(pub){
     (d?'<p style="margin-top:8px"><span class="dist">📍 '+esc(d.label)+' dari kamu (perkiraan, area buram ±1 km)</span></p>':"")+
     (p.bio?'<p style="margin-top:12px">'+esc(p.bio)+'</p>':"")+'</div>'+
     stHtml+
-    '<div style="display:flex;gap:10px"><button class="btn" id="pcCallVideo" style="flex:1">📹 Video call</button>'+
-    '<button class="btn" id="pcCallVoice" style="flex:1">📞 Panggilan suara</button></div>'+
+    '<div style="display:flex;gap:10px"><button class="btn" id="pcCallVideo" style="flex:1">📹 Video call • 20¢/menit</button>'+
+    '<button class="btn" id="pcCallVoice" style="flex:1">📞 Telepon suara • gratis</button></div>'+
     '<button class="btn" id="pcChat">'+((unlocked[pub]||isOwner()||chats[pub])?"💬 Chat":"Chat • 5¢")+'</button>'+
     '<div style="display:flex;gap:10px"><button class="btn ghost" id="pcBlock" style="flex:1">🚫 Blokir</button>'+
     '<button class="btn ghost" id="pcReport" style="flex:1">⚠️ Laporkan</button></div>'+
@@ -5568,7 +5680,7 @@ function openShop(){
   var uniq=uniqueCode(me.alias);
   openSheet('<h3>Beli coin 🪙</h3><p>Saldo kamu: <b>'+(isOwner()?"∞ (pemilik, unlimited)":getCoins()+" coin")+'</b>. Coin masuk setelah pembayaran dikonfirmasi admin.</p>'+
     PACKAGES.map(function(p,i){
-      return '<button class="pkg'+(i===selPkg?" sel":"")+(i===1?" best":"")+'" data-pkg="'+i+'">'+(i===1?'<span class="besttag">⭐ TERLARIS</span>':"")+'<span class="pc">🪙</span><span class="pi"><b>'+p.coins+' coin</b><p>bisa buka '+Math.floor(p.coins/COST)+' chat baru</p></span><span class="pr">'+rupiah(p.price)+'</span></button>';
+      return '<button class="pkg'+(i===selPkg?" sel":"")+(i===1?" best":"")+'" data-pkg="'+i+'">'+(i===1?'<span class="besttag">⭐ TERLARIS</span>':"")+'<span class="pc">🪙</span><span class="pi"><b>'+p.coins+' coin</b><p>buka '+Math.floor(p.coins/COST)+' chat baru / video call '+Math.floor(p.coins/VC_COST)+' menit</p></span><span class="pr">'+rupiah(p.price)+'</span></button>';
     }).join("")+
     '<div id="payArea"></div>'+
     '<button class="btn ghost" id="shopClose">Tutup</button>');
@@ -6076,7 +6188,7 @@ $("menuBtn").onclick=function(){
     });
   }catch(e){}
 })();
-window.__td62={call:function(){return _call},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats};
+window.__td62={call:function(){return _call},coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats};
 })();
 </script>
 <script>if(navigator.userAgent.indexOf("TemanDekat62App")>-1){document.querySelectorAll(".apkdl").forEach(function(el){el.style.display="none"})}</script>
