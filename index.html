@@ -9,25 +9,13 @@
 <meta name="description" content="TemanDekat62: cari teman baru di sekitarmu dan chat langsung. Khusus 18+.">
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>
-/* Pemeriksa versi v1.6: cegah cache browser/WebView menahan versi lama.
-   Ambil version.txt tanpa cache; bila server lebih baru, muat ulang SEKALI
-   dengan parameter versi. sessionStorage mencegah loop muat ulang. */
-window.TD_VERSION="v1.9.6";
-(function(){try{
-  if(location.protocol==="file:")return;
-  var cur="1.8.5";
-  function cmp(a,b){var x=a.split("."),y=b.split(".");for(var i=0;i<Math.max(x.length,y.length);i++){var d=(+x[i]||0)-(+y[i]||0);if(d)return d}return 0}
-  fetch("version.txt?ts="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){
-    var m=String(t).match(/v?(\d+\.\d+(?:\.\d+)?)/);if(!m)return;
-    var srv=m[1];
-    if(cmp(srv,cur)>0){
-      var key="td62_reload_"+srv;
-      try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,"1")}catch(e){}
-      var u=new URL(location.href);u.searchParams.set("v",srv);u.searchParams.set("ts",String(Date.now()));
-      location.replace(u.toString());
-    }
-  }).catch(function(){});
-}catch(e){}})();
+/* v1.9.7: pemberitahuan update di dalam aplikasi. Versi berjalan dicatat
+   di sini; pemeriksa berkala (checkForUpdate di skrip utama) mengambil
+   version.txt + apk-version.txt tanpa cache dan menampilkan banner bila
+   server lebih baru. Aplikasi TIDAK memuat ulang sendiri — pengguna yang
+   mengetuk banner, jadi panggilan/chat tidak terganggu. */
+window.TD_VERSION="v1.9.7";
+window.TD_APK_LATEST_FALLBACK="1.9.6";
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -642,6 +630,12 @@ nav.bottom button.on svg{transform:translateY(-1px) scale(1.08)}
 #notifBar,#micBar{display:flex;gap:10px;align-items:center;background:#FFF3CD;color:#664D03;padding:10px 14px;font-size:13.5px;font-weight:700;border-bottom:1px solid #FFECB5}
 #notifBar span,#micBar span{flex:1}
 #notifBar button,#micBar button{background:#0B5A7A;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13.5px;flex:none}
+/* v1.9.7 banner update */
+#updateBar{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;z-index:35;display:flex;gap:10px;align-items:center;background:linear-gradient(120deg,#0077E6,#00A6FF 55%,#FF4FA3);color:#fff;border-radius:18px;box-shadow:0 14px 34px rgba(0,90,180,.45);padding:12px 12px 12px 16px;cursor:pointer;border:1.5px solid rgba(255,255,255,.65)}
+#updateBarTx{flex:1;font-size:14.5px;font-weight:900;line-height:1.35;text-shadow:0 1px 4px rgba(0,60,120,.35)}
+#updateBarBtn{background:#fff;color:#0077E6;border:0;border-radius:999px;padding:9px 18px;font-weight:900;font-size:14px;flex:none;box-shadow:0 4px 12px rgba(0,60,120,.3)}
+#updateBarClose{background:rgba(255,255,255,.22);color:#fff;border:0;border-radius:50%;width:30px;height:30px;font-size:15px;font-weight:900;flex:none;line-height:1}
+body.upd-on{padding-top:82px}
 /* banner goyang ceria */
 .shakebanner{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;width:100%;text-align:left;color:#fff;background:linear-gradient(118deg,#FF7A18 0,#FF4FA3 52%,#8B5CF6 100%);border-radius:20px;padding:15px 16px;margin-bottom:12px;box-shadow:0 12px 26px rgba(255,79,163,.35);cursor:pointer}
 .shakebanner::before,.shakebanner::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.18)}
@@ -1467,6 +1461,7 @@ header.top .ttl small{display:block;width:0;min-width:100%;white-space:nowrap;ov
 </style>
 </head>
 <body>
+<div id="updateBar" class="hidden" role="alert"><span id="updateBarTx">🔄 Versi baru tersedia</span><button id="updateBarBtn" type="button">Perbarui</button><button id="updateBarClose" type="button" aria-label="Tutup pemberitahuan update">✕</button></div>
 <!-- ================= AUTH ================= -->
 <section id="auth">
   <h1 class="sr-only">TemanDekat62 — Teman baru di sekitarmu</h1>
@@ -1542,7 +1537,7 @@ header.top .ttl small{display:block;width:0;min-width:100%;white-space:nowrap;ov
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.65">TemanDekat62 v1.9.6</span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v1.9.7</span></span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -1667,6 +1662,13 @@ header.top .ttl small{display:block;width:0;min-width:100%;white-space:nowrap;ov
         <p class="note" id="permStat">Memeriksa izin…</p>
         <button class="btn" id="permBtn" type="button">🎤📹 Izinkan mikrofon &amp; kamera</button>
         <p class="note" id="appVerStat"></p>
+      </div>
+      <div class="panel" id="updatePanel">
+        <h3>🔄 Update aplikasi</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.</p>
+        <p class="note" id="updateStat">Versi berjalan: web v1.9.7</p>
+        <button class="btn" id="checkUpdateBtn" type="button">🔄 Periksa update</button>
+        <p class="note" id="updateCheckStat"></p>
       </div>
       <div class="panel" id="transferPanel">
         <h3>📲 Pindah akun ke aplikasi</h3>
@@ -1795,7 +1797,7 @@ header.top .ttl small{display:block;width:0;min-width:100%;white-space:nowrap;ov
         <div id="blockList"><p style="color:var(--mut);font-size:13.5px">Tidak ada.</p></div>
       </div>
       <a class="apkbtn apkdl" href="temandekat62.apk" download>⬇ Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.9.4</span></p>
+      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v1.9.7</span></p>
       <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:16px">Keluar</button>
     </div>
   </main>
@@ -3696,7 +3698,10 @@ var I18N=[
 ["Setelah admin cek GoPay masuk, kamu dikirim","After the admin checks your GoPay payment, you will be sent a"],
 ["kode aktivasi","activation code"],
 ["Masukkan kode itu di tab Profil","Enter that code in the Profile tab"],
-["Coin masuk setelah pembayaran dikonfirmasi admin, bukan otomatis.","Coins are added after the admin confirms payment, not automatically."]
+["Coin masuk setelah pembayaran dikonfirmasi admin, bukan otomatis.","Coins are added after the admin confirms payment, not automatically."],
+["Update aplikasi","App updates"],
+["Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.","The app checks for new versions automatically. When an update is available, a notice appears at the top — tap to update; your login session and data stay."],
+["Periksa update","Check for updates"],["Perbarui","Update"]
 ];
 function translateNode(root,toEn){
   var pairs=I18N.slice().sort(function(a,b){return (toEn?b[0].length-a[0].length:b[1].length-a[1].length)});
@@ -5010,7 +5015,7 @@ function renderPermPanel(){
   var el=$("permStat"),btn=$("permBtn"),av=$("appVerStat");
   if(!el)return;
   var st=permState();
-  if(av)av.textContent=st?("Aplikasi Android versi "+(st.apk||"lama (sebelum 1.9.6)")+" • web "+window.TD_VERSION)
+  if(av)av.textContent=st?("Aplikasi Android versi "+(st.apk||"lama (sebelum 1.9.5)")+" • web "+window.TD_VERSION)
     :("Dibuka lewat browser • web "+window.TD_VERSION);
   if(!st){
     el.textContent="Di browser, izin mikrofon/kamera diminta otomatis saat kamu menelepon atau mengangkat panggilan.";
@@ -5065,10 +5070,135 @@ function autoRequestPermsOnOpen(){
     setTimeout(renderPermPanel,2500);
   },1200);
 }
+
+/* ===== v1.9.7: pemberitahuan update di dalam aplikasi =====
+   Memeriksa version.txt (versi web) + apk-version.txt (versi APK terbaru)
+   tanpa cache: saat aplikasi dibuka, tiap 3 menit, dan saat kembali ke
+   depan. Bila server lebih baru, banner jelas tampil di atas; aplikasi
+   TIDAK memuat ulang sendiri (panggilan/chat tidak terganggu) — pengguna
+   mengetuk banner untuk memperbarui / mengunduh APK. */
+var _upd={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",version:"",ok:false};
+function parseVer(v){var m=String(v||"").match(/(\d+)\.(\d+)(?:\.(\d+))?/);return m?[+m[1],+m[2],+(m[3]||0)]:null}
+function cmpVer(a,b){var x=parseVer(a),y=parseVer(b);if(!x||!y)return 0;
+  for(var i=0;i<3;i++){if(x[i]!==y[i])return x[i]-y[i]}return 0}
+function curWebVer(){return String(window.TD_VERSION||"").replace(/^v/,"")}
+function updDismissed(kind,ver){
+  try{return sessionStorage.getItem("td62_upd_dismiss_"+kind+"_"+ver)==="1"}catch(e){return false}}
+function renderUpdatePanel(msg){
+  var st=$("updateStat"),cs=$("updateCheckStat"),av=$("appVersion"),au=$("authVersion");
+  var apk=apkVersion();
+  if(av)av.textContent=window.TD_VERSION;
+  if(au)au.textContent=window.TD_VERSION;
+  if(st)st.textContent=t("Versi berjalan: web ","Running version: web ")+window.TD_VERSION+
+    (window.TDAndroid?(" • APK "+(apk?("v"+apk):t("lama","old"))):t(" • dibuka lewat browser"," • opened in browser"))+
+    (_upd.serverWeb?(t(" • server web v"," • server web v")+_upd.serverWeb):"")+
+    (_upd.serverApk?(t(" • APK terbaru v"," • latest APK v")+_upd.serverApk):"");
+  if(cs&&msg!==undefined)cs.textContent=msg;
+}
+function renderUpdateBar(){
+  var bar=$("updateBar"),tx=$("updateBarTx"),btn=$("updateBarBtn");
+  if(!bar)return;
+  if(!_upd.kind||updDismissed(_upd.kind,_upd.version)){
+    bar.classList.add("hidden");document.body.classList.remove("upd-on");return}
+  if(tx)tx.textContent=_upd.kind==="apk"
+    ?t("📱 APK baru v"+_upd.version+" tersedia — ketuk untuk unduh",
+       "📱 New APK v"+_upd.version+" available — tap to download")
+    :t("🔄 Versi baru v"+_upd.version+" tersedia — ketuk untuk memperbarui",
+       "🔄 New version v"+_upd.version+" available — tap to update");
+  if(btn)btn.textContent=_upd.kind==="apk"?t("Unduh","Download"):t("Perbarui","Update");
+  bar.classList.remove("hidden");document.body.classList.add("upd-on");
+}
+function applyUpdate(){
+  if(_upd.kind==="apk"){
+    var a=document.createElement("a");
+    a.href="temandekat62.apk?ts="+Date.now();a.download="temandekat62.apk";
+    document.body.appendChild(a);a.click();a.remove();
+    toast(t("Mengunduh APK baru… sesudah selesai, install untuk memperbarui 📱",
+            "Downloading the new APK… install it when done to update 📱"));
+    return;
+  }
+  if(_upd.kind!=="web")return;
+  if(typeof _call!=="undefined"&&_call){
+    toast(t("Selesaikan panggilan dulu, lalu ketuk Perbarui ya 📞",
+            "Finish the call first, then tap Update 📞"));return;
+  }
+  try{if(typeof curChat!=="undefined"&&curChat)sessionStorage.setItem("td62_open_chat",curChat)}catch(e){}
+  var u=new URL(location.href);
+  u.searchParams.set("v",_upd.version);u.searchParams.set("ts",String(Date.now()));
+  location.replace(u.toString()); /* sesi login & data di localStorage tetap */
+}
+function fetchVerText(path){
+  return fetch(path+"?ts="+Date.now(),{cache:"no-store",
+    headers:{"Cache-Control":"no-cache"}})
+    .then(function(r){return r.ok?r.text():""})
+    .then(function(tx){var m=String(tx).trim().split(/\s+/)[0].match(/^v?(\d+\.\d+(?:\.\d+)?)$/);return m?m[1]:""})
+    .catch(function(){return ""});
+}
+function checkForUpdate(manual){
+  if(location.protocol==="file:"){
+    if(manual)renderUpdatePanel(t("Update hanya bisa diperiksa dari link aplikasi.",
+      "Updates can only be checked from the app link."));
+    return Promise.resolve(_upd);
+  }
+  if(_upd.checking)return Promise.resolve(_upd);
+  _upd.checking=true;_upd.lastCheck=Date.now();
+  var btn=$("checkUpdateBtn");
+  if(manual&&btn){btn.disabled=true;btn.textContent=t("⏳ Memeriksa update…","⏳ Checking for updates…")}
+  return Promise.all([fetchVerText("version.txt"),fetchVerText("apk-version.txt")])
+  .then(function(vs){
+    _upd.checking=false;
+    if(btn){btn.disabled=false;btn.textContent=t("🔄 Periksa update","🔄 Check for updates")}
+    _upd.serverWeb=vs[0]||"";
+    _upd.serverApk=vs[1]||window.TD_APK_LATEST_FALLBACK||"";
+    _upd.ok=!!vs[0];
+    var webNew=_upd.serverWeb&&cmpVer(_upd.serverWeb,curWebVer())>0;
+    var installed=apkVersion();
+    var apkNew=!!window.TDAndroid&&_upd.serverApk&&
+      (!installed||cmpVer(_upd.serverApk,installed)>0);
+    if(webNew){_upd.kind="web";_upd.version=_upd.serverWeb}
+    else if(apkNew){_upd.kind="apk";_upd.version=_upd.serverApk}
+    else{_upd.kind="";_upd.version=""}
+    if(manual&&_upd.kind){
+      try{sessionStorage.removeItem("td62_upd_dismiss_"+_upd.kind+"_"+_upd.version)}catch(e){}
+    }
+    renderUpdateBar();
+    if(manual){
+      if(_upd.kind==="web")
+        renderUpdatePanel(t("🔄 Versi baru v"+_upd.version+" tersedia — ketuk banner di atas untuk memperbarui.",
+          "🔄 New version v"+_upd.version+" available — tap the banner above to update."));
+      else if(_upd.kind==="apk")
+        renderUpdatePanel(t("📱 APK baru v"+_upd.version+" tersedia — ketuk banner di atas untuk unduh.",
+          "📱 New APK v"+_upd.version+" available — tap the banner above to download."));
+      else if(_upd.ok){
+        var msg=t("✅ Sudah versi terbaru "+window.TD_VERSION,
+                  "✅ Already on the latest version "+window.TD_VERSION);
+        renderUpdatePanel(msg);toast(msg);
+      }else
+        renderUpdatePanel(t("Belum bisa memeriksa update. Periksa internetmu lalu coba lagi.",
+          "Could not check for updates. Check your connection and try again."));
+    }else renderUpdatePanel();
+    return _upd;
+  });
+}
+window.TDCheckUpdate=checkForUpdate;
+var _updStarted=false;
+function startUpdateChecker(){
+  if(_updStarted)return;_updStarted=true;
+  renderUpdatePanel();
+  setTimeout(function(){checkForUpdate(false)},900);
+  setInterval(function(){if(!document.hidden)checkForUpdate(false)},3*60*1000);
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden&&Date.now()-_upd.lastCheck>30000)checkForUpdate(false);
+  });
+  window.addEventListener("focus",function(){
+    if(Date.now()-_upd.lastCheck>30000)checkForUpdate(false);
+  });
+}
 /* Kembali dari Pengaturan / aplikasi dibuka lagi: bila panggilan sedang
    menunggu izin, lanjutkan sendiri tanpa ketuk apa pun. */
 window.TDOnResume=function(){
   renderPermPanel();renderMicBar();
+  if(Date.now()-_upd.lastCheck>30000)checkForUpdate(false);
   if(_call&&_call.waitingPerm){
     var st=permState();
     if(!st||st.mic){_call.waitingPerm=false;retryPermCall()}
@@ -5492,12 +5622,11 @@ function checkVersionThen(cb){
         if(done)return;done=true;clearTimeout(to);
         var m=String(t).match(/v?(\d+\.\d+(?:\.\d+)?)/);
         var cur=String(window.TD_VERSION).replace(/^v/,"");
-        if(m&&m[1]!==cur){
-          toast("Ada versi baru v"+m[1]+", aplikasi dimuat ulang dulu…");
-          var u=new URL(location.href);u.searchParams.set("v",m[1]);
-          u.searchParams.set("ts",String(Date.now()));
-          setTimeout(function(){location.replace(u.toString())},600);
-          return;
+        if(m&&cmpVer(m[1],cur)>0){
+          _upd.serverWeb=m[1];_upd.kind="web";_upd.version=m[1];_upd.ok=true;
+          renderUpdateBar();renderUpdatePanel();
+          toast(t("Ada versi baru v"+m[1]+" — ketuk banner di atas untuk memperbarui 🔄",
+                  "New version v"+m[1]+" available — tap the banner above to update 🔄"));
         }
         cb();
       }).catch(function(){if(!done){done=true;clearTimeout(to);cb()}});
@@ -7010,6 +7139,14 @@ if($("permBtn"))$("permBtn").onclick=permBtnClick;
 renderPermPanel();
 if($("notifBarBtn"))$("notifBarBtn").onclick=enableNotif;
 if($("micBarBtn"))$("micBarBtn").onclick=function(){permBtnClick()};
+if($("checkUpdateBtn"))$("checkUpdateBtn").onclick=function(){checkForUpdate(true)};
+if($("updateBar"))$("updateBar").onclick=function(){applyUpdate()};
+if($("updateBarClose"))$("updateBarClose").onclick=function(ev){
+  ev.stopPropagation();
+  try{sessionStorage.setItem("td62_upd_dismiss_"+_upd.kind+"_"+_upd.version,"1")}catch(e){}
+  renderUpdateBar();
+};
+startUpdateChecker();
 $("logoutBtn").onclick=function(){
   visible=false;touchPresence();
   try{localStorage.removeItem("td62_session")}catch(e){}
