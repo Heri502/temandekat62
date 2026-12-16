@@ -28,7 +28,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.0.9";
+window.TD_VERSION="v2.1.0";
 window.TD_APK_LATEST_FALLBACK="1.9.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2380,6 +2380,7 @@ nav.bottom button.on{background:var(--accent-soft);color:var(--accent)}
  .mmcard,.mmcard.gps,.mmcard.scroll{padding:14px 13px 12px;min-height:146px}
  .mmcard b{font-size:15px}
 }
+#notifBanner{z-index:10002}
 </style>
 </head>
 <body>
@@ -2460,7 +2461,7 @@ nav.bottom button.on{background:var(--accent-soft);color:var(--accent)}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.0.9</span></span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.1.0</span></span></p>
   <p class="legallinks authlegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
 </section>
 
@@ -2619,7 +2620,7 @@ nav.bottom button.on{background:var(--accent-soft);color:var(--accent)}
           <button class="profrow danger" type="button" id="logoutBtn"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span><span class="pl">Keluar</span></button>
         </div>
       </div>
-      <p class="profver">TemanDekat62 <span id="appVersion">v2.0.9</span></p>
+      <p class="profver">TemanDekat62 <span id="appVersion">v2.1.0</span></p>
       <p class="legallinks proflegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
     </div>
     <div class="profpage hidden" id="profpage-edit">
@@ -2752,7 +2753,7 @@ nav.bottom button.on{background:var(--accent-soft);color:var(--accent)}
 <div class="panel" id="updatePanel">
         <h3>Update aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.0.9</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.1.0</p>
         <button class="btn" id="checkUpdateBtn" type="button">Periksa update</button>
         <p class="note" id="updateCheckStat"></p>
       </div>
@@ -5569,16 +5570,63 @@ function handleDmEvent(ev,live,tries){
     if(deletedIds()[m.id]){msg.deleted=1;msg.text="🚫 Pesan ini telah dihapus"}
     storeMsg(other,msg);
     noteChat(other,(m.from===me.pub?"Kamu: ":"")+msg.text.split("\n").pop().slice(0,60));
-    if(m.from!==me.pub)sendAck(other,m.id,curChat===other?"read":"delivered");
-    if(curChat===other){appendMsg(msg,true);return}
-    if(m.from!==me.pub){
-      var uk=ck("unread_"+other.slice(0,24));
-      localStorage.setItem(uk,String((parseInt(localStorage.getItem(uk)||"0",10)||0)+1));
-      renderChats();updateAppBadge();
-      if(live||msg.ts>_dmStart-120000)notifyMsg(other,msg.text);
-    }
+    if(m.from!==me.pub)sendAck(other,m.id,chatVisible(other)?"read":"delivered");
+    if(curChat===other)appendMsg(msg,true);
+    if(m.from!==me.pub)incomingNotice(other,msg.text,msg.ts,live,m.id);
   }).catch(function(){});
 }
+
+/* ---------- v2.1.0 notifikasi chat andal ----------
+   Setiap pesan baru lawan wajib memicu banner/bunyi/getar/badge +
+   notifikasi sistem (APK Android / web), kecuali chat itu sedang
+   benar-benar terlihat di layar depan. Chat terbuka tapi aplikasi
+   di latar belakang TETAP dinotif. Pesan relay lambat / datang
+   sesudah reconnect (sebelum EOSE) tetap dinotif selama lebih baru
+   dari tanda air notifikasi terakhir; riwayat lama saat pertama
+   masuk tidak membanjiri notifikasi. ID pesan didedupe supaya
+   relay ganda tidak membuat notif dobel. */
+var _notifiedIds=null;
+function chatVisible(pub){
+  var cs=$("chatscreen");
+  return curChat===pub&&!document.hidden&&!!cs&&cs.classList.contains("on");
+}
+function groupVisible(id){
+  var gs=$("groupscreen");
+  return curGroup===id&&!document.hidden&&!!gs&&gs.classList.contains("on");
+}
+function _notifiedSet(){
+  if(_notifiedIds)return _notifiedIds;
+  _notifiedIds={};
+  try{(JSON.parse(localStorage.getItem(ck("notified_ids"))||"[]")).forEach(function(x){_notifiedIds[x]=1})}catch(e){}
+  return _notifiedIds;
+}
+function _markNotified(id){
+  if(!id)return;
+  var set=_notifiedSet();set[id]=1;
+  try{localStorage.setItem(ck("notified_ids"),JSON.stringify(Object.keys(set).slice(-120)))}catch(e){}
+}
+function shouldNotifyIncoming(ts,live,id){
+  if(id&&_notifiedSet()[id])return false;
+  var wm=0;
+  try{wm=parseInt(localStorage.getItem(ck("notif_wm"))||"0",10)||0}catch(e){}
+  if(!wm){wm=_dmStart-120000;try{localStorage.setItem(ck("notif_wm"),String(wm))}catch(e){}}
+  var fresh=!!live||(ts||0)>wm;
+  if((ts||0)>wm){try{localStorage.setItem(ck("notif_wm"),String(ts))}catch(e){}}
+  if(fresh)_markNotified(id);
+  return fresh;
+}
+function incomingNotice(other,text,ts,live,id){
+  if(id&&_notifiedSet()[id])return; /* relay ganda: tanpa notif/badge dobel */
+  if(chatVisible(other)){
+    try{localStorage.removeItem(ck("unread_"+other.slice(0,24)))}catch(e){}
+    _markNotified(id);renderChats();updateAppBadge();return;
+  }
+  var uk=ck("unread_"+other.slice(0,24));
+  localStorage.setItem(uk,String((parseInt(localStorage.getItem(uk)||"0",10)||0)+1));
+  renderChats();updateAppBadge();
+  if(shouldNotifyIncoming(ts,live,id))notifyMsg(other,text,id);
+}
+window.TDIncomingNotice=incomingNotice;
 function updateAppBadge(){
   var total=groupUnreadTotal();
   Object.keys(chats).forEach(function(k){total+=unreadOf(k)});
@@ -5601,7 +5649,7 @@ function notifySound(){
     });
   }catch(e){}
 }
-function notifyMsg(pub,text){
+function notifyMsg(pub,text,msgId){
   var p=people[pub],name=(p&&p.name)||(chats[pub]&&chats[pub].name)||"Teman";
   var b=$("notifBanner");
   if(b){
@@ -5618,11 +5666,12 @@ function notifyMsg(pub,text){
   notifySound();
   try{if(navigator.vibrate)navigator.vibrate([120,60,120])}catch(e){}
   try{
+    if(window.TDAndroid&&TDAndroid.notifyMsg){TDAndroid.notifyMsg(name,text,pub,msgId||"");return}
     if(window.TDAndroid&&TDAndroid.notify){TDAndroid.notify(name,text,pub);return}
   }catch(e){}
   try{
-    if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){
-      var n=new Notification(name,{body:text,tag:"td62-"+pub});
+    if((document.hidden||!document.hasFocus())&&"Notification" in window&&Notification.permission==="granted"){
+      var n=new Notification(name,{body:text,tag:"td62-"+(msgId||pub)});
       n.onclick=function(){window.focus();openChat(pub);n.close()};
     }
   }catch(e){}
@@ -5864,12 +5913,9 @@ function handleVnChunk(other,payload,ts,live){
     mime:part.mime,wave:part.wave,audio:wasDeleted?"":"data:"+(part.mime||"audio/webm")+";base64,"+b64,ts:part.ts,deleted:wasDeleted?1:0};
   storeMsg(other,msg);
   noteChat(other,"🎤 Pesan suara ("+fmtDur(part.dur)+")");
-  sendAck(other,payload.mid,curChat===other?"read":"delivered");
-  if(curChat===other){appendMsg(msg,true);return}
-  var uk=ck("unread_"+other.slice(0,24));
-  localStorage.setItem(uk,String((parseInt(localStorage.getItem(uk)||"0",10)||0)+1));
-  renderChats();updateAppBadge();
-  if(live||msg.ts>_dmStart-120000)notifyMsg(other,"🎤 Pesan suara ("+fmtDur(part.dur)+")");
+  sendAck(other,payload.mid,chatVisible(other)?"read":"delivered");
+  if(curChat===other)appendMsg(msg,true);
+  incomingNotice(other,"🎤 Pesan suara ("+fmtDur(part.dur)+")",msg.ts,live,payload.mid);
 }
 
 /* ----- VN: putar ----- */
@@ -7306,12 +7352,9 @@ function handleImgChunk(other,payload,ts,live){
     img:wasDeleted?"":"data:image/jpeg;base64,"+b64,ts:part.ts,deleted:wasDeleted?1:0};
   storeMsg(other,msg);
   noteChat(other,"📷 Gambar"+(part.caption?" "+part.caption:""));
-  sendAck(other,payload.mid,curChat===other?"read":"delivered");
-  if(curChat===other){appendMsg(msg,true);return}
-  var uk=ck("unread_"+other.slice(0,24));
-  localStorage.setItem(uk,String((parseInt(localStorage.getItem(uk)||"0",10)||0)+1));
-  renderChats();updateAppBadge();
-  if(live||msg.ts>_dmStart-120000)notifyMsg(other,"📷 Gambar"+(part.caption?": "+part.caption:""));
+  sendAck(other,payload.mid,chatVisible(other)?"read":"delivered");
+  if(curChat===other)appendMsg(msg,true);
+  incomingNotice(other,"📷 Gambar"+(part.caption?": "+part.caption:""),msg.ts,live,payload.mid);
 }
 /* ----- v1.9.3: dokumen (PDF/Excel/Word/PowerPoint/TXT/CSV/ZIP) -----
    Jalur sama seperti gambar/VN: base64 dipotong 24.000 karakter, tiap
@@ -7431,12 +7474,9 @@ function handleDocChunk(other,payload,ts,live){
     data:wasDeleted?"":b64,ts:part.ts,deleted:wasDeleted?1:0};
   storeMsg(other,msg);
   noteChat(other,"📎 "+part.name);
-  sendAck(other,payload.mid,curChat===other?"read":"delivered");
-  if(curChat===other){appendMsg(msg,true);return}
-  var uk=ck("unread_"+other.slice(0,24));
-  localStorage.setItem(uk,String((parseInt(localStorage.getItem(uk)||"0",10)||0)+1));
-  renderChats();updateAppBadge();
-  if(live||msg.ts>_dmStart-120000)notifyMsg(other,"📎 "+part.name+" ("+fmtSize(part.size)+")");
+  sendAck(other,payload.mid,chatVisible(other)?"read":"delivered");
+  if(curChat===other)appendMsg(msg,true);
+  incomingNotice(other,"📎 "+part.name+" ("+fmtSize(part.size)+")",msg.ts,live,payload.mid);
 }
 
 /* ----- v2.0.2: kirim video (MP4/WebM/MOV) -----
@@ -7597,12 +7637,9 @@ function handleVidChunk(other,payload,ts,live){
   });
   storeMsg(other,msg);
   noteChat(other,"🎬 Video");
-  sendAck(other,payload.mid,curChat===other?"read":"delivered");
-  if(curChat===other){appendMsg(msg,true);return}
-  var uk=ck("unread_"+other.slice(0,24));
-  localStorage.setItem(uk,String((parseInt(localStorage.getItem(uk)||"0",10)||0)+1));
-  renderChats();updateAppBadge();
-  if(live||msg.ts>_dmStart-120000)notifyMsg(other,"🎬 "+t("Video","Video")+" ("+fmtSize(part.size)+")");
+  sendAck(other,payload.mid,chatVisible(other)?"read":"delivered");
+  if(curChat===other)appendMsg(msg,true);
+  incomingNotice(other,"🎬 "+t("Video","Video")+" ("+fmtSize(part.size)+")",msg.ts,live,payload.mid);
 }
 function openVideoMenu(){
   openSheet('<h3>'+t("Kirim video","Send video")+'</h3>'+
@@ -9149,10 +9186,11 @@ function listenDm(pub){
         var pl=null;if(text.charAt(0)==="{"){try{pl=JSON.parse(text)}catch(e){}}
         if(pl&&pl.t)return; /* payload sinyal/potongan, bukan bubble teks */
         var msg={id:id,from:m.from,text:text,ts:m.ts||0};
+        if(loadMsgs(pub).some(function(x){return x.id===id}))return;
         storeMsg(pub,msg);
         if(curChat===pub)appendMsg(msg,true);
-        else if(m.from!==me.pub){var uk=ck("unread_"+pub.slice(0,24));localStorage.setItem(uk,String((parseInt(localStorage.getItem(uk)||"0",10)||0)+1));renderChats()}
         noteChat(pub,(m.from===me.pub?"Kamu: ":"")+msg.text.split("\n").pop().slice(0,60));
+        if(m.from!==me.pub)incomingNotice(pub,msg.text,msg.ts,false,id);
       });
     }).catch(function(){});
     })(0);
@@ -9198,6 +9236,7 @@ function openChat(pub){
   curChat=pub;
   try{sendReadAcks(pub)}catch(e){}
   try{localStorage.removeItem(ck("unread_"+pub.slice(0,24)))}catch(e){}
+  renderChats();updateAppBadge();
   if(!people[pub]){
     gun.user(pub).get("td62").get("profile").once(function(p){
       if(p&&p.name){people[pub]=cleanProfile(p);people[pub].pub=pub;renderChatHead()}
@@ -10090,13 +10129,13 @@ function handleScrollLike(other,payload){
     if(curChat===other&&isNew)appendMsg(m,true);
   }
   noteChat(other,"❤️ "+name+" menyukaimu"+(msg?": "+msg.slice(0,50):""));
-  if(curChat!==other&&!already){
+  if(!chatVisible(other)&&!already){
     var uk=ck("unread_"+other.slice(0,24));
     localStorage.setItem(uk,String((parseInt(localStorage.getItem(uk)||"0",10)||0)+1));
     renderChats();updateAppBadge();
   }
   renderFriendBar();
-  if(!already)notifyMsg(other,"❤️ "+name+" menyukaimu"+(msg?": "+msg:" — buka chat untuk menerima & berteman"));
+  if(!already&&!chatVisible(other))notifyMsg(other,"❤️ "+name+" menyukaimu"+(msg?": "+msg:" — buka chat untuk menerima & berteman"));
 }
 function handleScrollAccept(other,payload){
   markFriend(other,true);
@@ -10510,9 +10549,10 @@ function handleGroupEvent(ev,live){
     if(!groupMsgStore(g,msg))return;
     g.last=(m.from===me.pub?"Kamu: ":(msg.fromName+": "))+text.slice(0,60);
     g.lastTs=msg.ts;
-    if(curGroup===g.id){appendGroupMsg(g,msg,true)}
-    else if(m.from!==me.pub){g.unread=(g.unread||0)+1;
-      if(live||msg.ts>_dmStart-120000)notifyGroup(g,msg.fromName,text);}
+    if(curGroup===g.id)appendGroupMsg(g,msg,true);
+    if(m.from!==me.pub&&!groupVisible(g.id)){g.unread=(g.unread||0)+1;
+      if(shouldNotifyIncoming(msg.ts,live,m.id))notifyGroup(g,msg.fromName,text);}
+    else if(m.from!==me.pub)_markNotified(m.id);
     groupsSave();renderGroupList();renderChats();updateAppBadge();
   }).catch(function(){});
 }
@@ -10844,8 +10884,8 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"New look "+window.TD_VERSION+" is here — a cleaner, more elegant home screen."
-        :"Tampilan baru "+window.TD_VERSION+" sudah aktif — beranda kini lebih rapi dan elegan.")
+        ?"New in "+window.TD_VERSION+" — chat notifications are now more reliable."
+        :"Baru di "+window.TD_VERSION+" — notifikasi chat kini lebih andal, pesan lawan tidak terlewat.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
