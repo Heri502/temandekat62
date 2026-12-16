@@ -28,7 +28,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.1.0";
+window.TD_VERSION="v2.1.1";
 window.TD_APK_LATEST_FALLBACK="1.9.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2461,7 +2461,7 @@ nav.bottom button.on{background:var(--accent-soft);color:var(--accent)}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.1.0</span></span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.1.1</span></span></p>
   <p class="legallinks authlegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
 </section>
 
@@ -2604,6 +2604,7 @@ nav.bottom button.on{background:var(--accent-soft);color:var(--accent)}
         <div class="profcard">
           <button class="profrow" type="button" data-profpage="notif"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9ZM10 20a2.2 2.2 0 0 0 4 0"/></svg></span><span class="pl">Notifikasi pesan</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
           <button class="profrow" type="button" data-profpage="perm"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><span class="pl">Izin mikrofon &amp; kamera<small>Status izin panggilan</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button class="profrow" type="button" id="srvRow"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><span class="pl">Server TemanDekat62<small id="srvStat">Memeriksa sambungan server…</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
           <button class="profrow" type="button" data-profpage="update"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3.5v5h-5"/></svg></span><span class="pl">Update aplikasi</span><span class="pv" id="profVerMenu"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
           <a class="profrow" id="profInstallRow" href="temandekat62.apk" download><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg></span><span class="pl">Unduh aplikasi Android<small>Install di HP, lebih cepat dibuka</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
         </div>
@@ -2620,7 +2621,7 @@ nav.bottom button.on{background:var(--accent-soft);color:var(--accent)}
           <button class="profrow danger" type="button" id="logoutBtn"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span><span class="pl">Keluar</span></button>
         </div>
       </div>
-      <p class="profver">TemanDekat62 <span id="appVersion">v2.1.0</span></p>
+      <p class="profver">TemanDekat62 <span id="appVersion">v2.1.1</span></p>
       <p class="legallinks proflegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
     </div>
     <div class="profpage hidden" id="profpage-edit">
@@ -2753,7 +2754,7 @@ nav.bottom button.on{background:var(--accent-soft);color:var(--accent)}
 <div class="panel" id="updatePanel">
         <h3>Update aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.1.0</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.1.1</p>
         <button class="btn" id="checkUpdateBtn" type="button">Periksa update</button>
         <p class="note" id="updateCheckStat"></p>
       </div>
@@ -4877,6 +4878,270 @@ function renderTx(){
     return '<div class="txrow"><span>'+esc(t.label)+'<br><small>'+ds+'</small></span><b class="'+(t.delta>=0?"plus":"minus")+'">'+(t.delta>=0?"+":"")+t.delta+' ¢</b></div>';
   }).join(""):'<p style="color:var(--mut);font-size:13.5px">Belum ada transaksi.</p>';
 }
+
+/* ---------- v2.1.1 backend Cloudflare (bertahap, relay tetap cadangan) ----------
+   Login jembatan: pengguna lama masuk username+kata sandi sama seperti
+   biasa (dibuktikan jalur lama Gun/Nostr), lalu aplikasi mendaftarkan/
+   masuk akun server di belakang layar dengan kata sandi yang sama.
+   Profil naik otomatis, pencarian wilayah membaca server, coin tercatat
+   server dengan klaim saldo lokal sekali (batas total 2.000 di server).
+   Backend gagal/dimatikan: semua fitur tetap jalan jalur relay lama;
+   potongan coin antre di perangkat dan disinkronkan saat server kembali. */
+var SRV_BASE="https://temandekat62.temandekat62.workers.dev";
+try{var _apiQ=new URLSearchParams(location.search).getAll("api").pop();
+  if(_apiQ==="off")SRV_BASE="";
+  else if(_apiQ&&/^https?:\/\//.test(_apiQ))SRV_BASE=_apiQ.replace(/\/+$/,"");}catch(e){}
+var _srvToken="",_srvOn=false,_srvBusy=false,_srvLastProfile=0,_srvLastNearby=0;
+var _pendingBridge=null,_srvLocalBal=null; /* {pass,fresh} dari form masuk/daftar, hanya di memori */
+function srvKey(k){return "td62_srv_"+k+"_"+myAlias()}
+function srvExtra(){try{return parseInt(localStorage.getItem(srvKey("extra"))||"0",10)||0}catch(e){return 0}}
+function srvSetExtra(n){try{localStorage.setItem(srvKey("extra"),String(Math.max(0,n)))}catch(e){}}
+function srvStatus(txt){
+  var e=$("srvStat");if(e)e.textContent=txt;
+}
+function srvRenderStatus(){
+  if(!SRV_BASE)return srvStatus(t("Server dimatikan di perangkat ini — jalur relay tetap jalan.","Server is off on this device — the relay path still works."));
+  if(_srvOn)return srvStatus(t("Tersambung ✓ akun, profil, pencarian & coin tercatat di server.","Connected ✓ account, profile, search & coins are on the server."));
+  if(_srvToken)return srvStatus(t("Sesi server ada, sedang menyambung… ketuk untuk coba lagi.","Server session found, connecting… tap to retry."));
+  return srvStatus(t("Belum tersambung — ketuk untuk sambungkan dengan kata sandimu.","Not connected yet — tap to connect with your password."));
+}
+function apiFetch(path,opts,timeoutMs){
+  if(!SRV_BASE)return Promise.resolve(null);
+  opts=opts||{};
+  var ctrl=null,timer=null;
+  try{ctrl=new AbortController();timer=setTimeout(function(){ctrl.abort()},timeoutMs||7000)}catch(e){}
+  var headers={"Content-Type":"application/json"};
+  if(_srvToken&&!opts.noAuth)headers.Authorization="Bearer "+_srvToken;
+  return fetch(SRV_BASE+path,{method:opts.method||"GET",headers:headers,
+    body:opts.body!==undefined?JSON.stringify(opts.body):undefined,
+    signal:ctrl?ctrl.signal:undefined,cache:"no-store"})
+  .then(function(r){clearTimeout(timer);
+    return r.text().then(function(tx){
+      var data=null;try{data=JSON.parse(tx)}catch(e){}
+      return {ok:r.ok,status:r.status,data:data};});})
+  .catch(function(){clearTimeout(timer);return null}); /* null = jaringan/server gagal */
+}
+function srvSyncCoin(serverCoin){
+  if(isOwner()||typeof serverCoin!=="number")return;
+  try{localStorage.setItem(srvKey("coin"),String(serverCoin))}catch(e){}
+  setCoins(serverCoin+srvExtra());
+}
+function srvSaveToken(token){
+  _srvToken=token||"";
+  try{if(token)localStorage.setItem(srvKey("token"),token);
+      else localStorage.removeItem(srvKey("token"))}catch(e){}
+}
+function srvLoadToken(){
+  try{_srvToken=localStorage.getItem(srvKey("token"))||""}catch(e){_srvToken=""}
+  return _srvToken;
+}
+/* kredit lokal yang belum ada di server (kode aktivasi, ACC jalur lama,
+   referral jalur lama): ditambah di atas saldo server di perangkat ini. */
+function localCredit(amount,label){
+  if(isOwner()){addTx(label,amount);return}
+  if(_srvOn)srvSetExtra(srvExtra()+amount);
+  setCoins(getCoins()+amount);addTx(label,amount);
+}
+/* potong coin: cermin lokal langsung, server menyusul; gagal jaringan
+   antre dengan kunci idempotency yang sama supaya tidak dobel. */
+function spendCoin(kind,amount,label,target){
+  if(isOwner())return true;
+  if(getCoins()<amount)return false;
+  setCoins(getCoins()-amount);addTx(label,-amount);
+  if(!SRV_BASE)return true;
+  var idem=kind+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10);
+  srvSpendSend({kind:kind,idempotency_key:idem,target:target||""});
+  return true;
+}
+function srvSpendQueue(){
+  try{return JSON.parse(localStorage.getItem(srvKey("spendq"))||"[]")}catch(e){return[]}
+}
+function srvSpendSend(item){
+  if(!_srvToken){srvQueueSpend(item);return Promise.resolve()}
+  return apiFetch("/api/coin/spend",{method:"POST",body:item}).then(function(r){
+    if(!r){srvQueueSpend(item);return}
+    if(r.ok&&r.data)srvSyncCoin(r.data.coin);
+    else if(r.status===402&&r.data){srvSyncCoin(r.data.coin);
+      toast(t("Saldo coin server lebih kecil, saldo disesuaikan. Beli coin untuk lanjut.","Your server coin balance is lower and has been adjusted. Buy coins to continue."));}
+    else if(r.status===401){_srvOn=false;srvRenderStatus();srvQueueSpend(item)}
+  });
+}
+function srvQueueSpend(item){
+  var q=srvSpendQueue();
+  if(q.some(function(x){return x.idempotency_key===item.idempotency_key}))return;
+  q.push(item);q=q.slice(-50);
+  try{localStorage.setItem(srvKey("spendq"),JSON.stringify(q))}catch(e){}
+}
+function srvFlushSpends(){
+  if(!_srvToken)return Promise.resolve();
+  var q=srvSpendQueue();if(!q.length)return Promise.resolve();
+  try{localStorage.removeItem(srvKey("spendq"))}catch(e){}
+  return Promise.all(q.map(function(item){return srvSpendSend(item)}));
+}
+function srvClaim(){
+  if(isOwner()||!_srvToken)return Promise.resolve();
+  var done=false;try{done=!!localStorage.getItem(srvKey("claimed"))}catch(e){}
+  if(done)return Promise.resolve();
+  var bal=(typeof _srvLocalBal==="number")?_srvLocalBal:getCoins();
+  return apiFetch("/api/coin/claim",{method:"POST",body:{balance:bal}}).then(function(r){
+    if(!r||!r.ok||!r.data)return; /* gagal: coba lagi login berikutnya */
+    try{localStorage.setItem(srvKey("claimed"),"1")}catch(e){}
+    if(!r.data.duplicate)srvSetExtra(0); /* kredit lokal ikut terklaim */
+    _srvLocalBal=null;
+    srvSyncCoin(r.data.coin);
+    if(r.data.capped)toast(t("Saldo lokalmu di atas batas klaim server 2.000 coin. Saldo server kini 2.000; selisihnya hubungi Admin.","Your local balance is above the 2,000 server claim limit. Server balance is now 2,000; contact Admin for the rest."));
+    else if(r.data.claimed>0)toast(t("Saldo coin lokalmu sudah pindah ke server ✓ ","Your local coin balance moved to the server ✓ ")+getCoins()+" coin");
+  });
+}
+function srvProfileUp(force){
+  if(!_srvOn||!_srvToken||!me||!myProfile)return Promise.resolve();
+  var now=Date.now();
+  if(!force&&now-_srvLastProfile<5*60*1000)return Promise.resolve();
+  _srvLastProfile=now;
+  var age=parseInt(myProfile.age,10);
+  var body={name:myProfile.name||"",age:(age>=18&&age<=99)?age:null,
+    gender:myProfile.gender||"",city:myProfile.city||"",country:myProfile.country||"",
+    bio:myProfile.bio||"",phone:myPhone||"",pub:me.pub||"",epub:me.epub||"",
+    visible:visible?1:0,
+    lat:(visible&&myLoc)?round2(myLoc.lat):null,
+    lng:(visible&&myLoc)?round2(myLoc.lng):null,photo_url:""};
+  return apiFetch("/api/profile",{method:"PUT",body:body}).then(function(r){
+    if(r&&r.ok&&r.data)srvSyncCoin(r.data.coin);
+    else if(r&&r.status===401){_srvOn=false;srvRenderStatus()}
+  });
+}
+function srvNearby(){
+  if(!_srvOn||!_srvToken||!me||!myLoc)return;
+  var now=Date.now();if(now-_srvLastNearby<30000)return;
+  _srvLastNearby=now;
+  var radius=nearRadius<999?nearRadius:50;
+  var q="/api/nearby?lat="+encodeURIComponent(round2(myLoc.lat))+"&lng="+encodeURIComponent(round2(myLoc.lng))+
+    "&radius_km="+radius+"&limit=50"+(nearGender?"&gender="+nearGender:"");
+  apiFetch(q).then(function(r){
+    if(!r||!r.ok||!r.data||!Array.isArray(r.data.users))return;
+    var changed=false;
+    r.data.users.forEach(function(u){
+      var uname=String(u.username||"").toLowerCase();
+      if(!uname||uname===myAlias())return;
+      var pub=u.pub||("srv:"+uname);
+      var old=people[pub];
+      if(!old){ /* cocokkan profil relay yang sudah ada lewat username */
+        var ks=Object.keys(people);
+        for(var i=0;i<ks.length;i++){
+          if(String(people[ks[i]].username||"").toLowerCase()===uname){pub=ks[i];old=people[pub];break}}
+      }
+      var p=old||{pub:pub,photo:""};
+      p.pub=pub;p.username=uname;
+      if(u.name)p.name=u.name;
+      if(u.age)p.age=u.age;
+      if(u.gender)p.gender=u.gender;
+      if(u.city)p.city=u.city;
+      if(u.country)p.country=u.country;
+      if(u.bio)p.bio=u.bio;
+      if(u.epub)p.epub=u.epub;
+      p.visible=1;
+      p.lastSeen=Math.max(p.lastSeen||0,u.last_seen||0,Date.now()-60000);
+      p._srvKm=typeof u.distance_km==="number"?u.distance_km:null;
+      if(!p.lat||!p.lng){ /* titik perkiraan arah utara sejauh jarak server */
+        var km=p._srvKm||1;
+        p.lat=myLoc.lat+km/111;p.lng=myLoc.lng;
+      }
+      p.locAt=Date.now();
+      people[pub]=p;changed=true;
+      if(u.epub&&pub.indexOf("srv:")!==0)listenDm(pub);
+    });
+    if(changed)renderNear(true);
+  });
+}
+function srvAfterConnect(data){
+  if(typeof _srvLocalBal!=="number"&&!isOwner())_srvLocalBal=getCoins();
+  _srvOn=true;srvRenderStatus();
+  if(data)srvSyncCoin(data.coin);
+  /* antrean potongan dulu, baru klaim: saldo lokal yang diklaim sudah
+     sesudah potongan itu, jadi tidak terpotong dua kali. */
+  srvFlushSpends().then(function(){return srvClaim()});
+  setTimeout(function(){srvProfileUp(true);srvNearby()},600);
+}
+function srvBridge(pass,fresh){
+  if(!SRV_BASE||!me||_srvBusy)return Promise.resolve(false);
+  _srvBusy=true;
+  var alias=myAlias();
+  function done(ok){_srvBusy=false;srvRenderStatus();return ok}
+  function register(){
+    var body={username:alias,password:pass};
+    var ref=pendingRef();if(fresh&&ref&&ref!==alias)body.ref=ref;
+    return apiFetch("/api/register",{method:"POST",body:body,noAuth:true}).then(function(r){
+      if(r&&r.ok&&r.data&&r.data.token){
+        srvSaveToken(r.data.token);
+        if(r.data.referral_credited){
+          try{localStorage.setItem("td62_ref_done_"+alias,"server");
+              sessionStorage.removeItem("td62_ref_pending")}catch(e){}
+        }
+        srvAfterConnect(r.data);return done(true);
+      }
+      if(r&&r.status===409){
+        /* akun server sudah ada tapi kata sandi beda dari akun lama:
+           jangan ditimpa, aplikasi tetap jalan jalur relay. */
+        srvStatus(t("Akun server username ini kata sandinya beda — tetap jalan jalur relay. Hubungi Admin bila perlu.","The server account for this username has a different password — staying on the relay path. Contact Admin if needed."));
+        return done(false);
+      }
+      return done(false); /* server gagal: diam, jalur relay tetap jalan */
+    });
+  }
+  return apiFetch("/api/login",{method:"POST",body:{username:alias,password:pass},noAuth:true})
+  .then(function(r){
+    if(r&&r.ok&&r.data&&r.data.token){
+      srvSaveToken(r.data.token);srvAfterConnect(r.data);return done(true);
+    }
+    if(r&&(r.status===401||r.status===400))return register();
+    return done(false);
+  }).catch(function(){return done(false)});
+}
+function srvOnLogin(){
+  if(!me)return;
+  srvLoadToken();srvRenderStatus();
+  if(!SRV_BASE)return;
+  if(_srvToken){
+    apiFetch("/api/me").then(function(r){
+      if(r&&r.ok&&r.data){srvAfterConnect(r.data);return}
+      if(r&&r.status===401){
+        srvSaveToken("");_srvOn=false;srvRenderStatus();
+        if(_pendingBridge)srvBridge(_pendingBridge.pass,_pendingBridge.fresh);
+      }
+      /* jaringan gagal: sesi server disimpan, coba lagi nanti */
+    });
+    return;
+  }
+  if(_pendingBridge){
+    var pb=_pendingBridge;_pendingBridge=null;
+    srvBridge(pb.pass,pb.fresh);
+  }
+}
+function srvConnectPrompt(){
+  if(!me)return;
+  if(_srvOn){srvProfileUp(true);srvNearby();
+    return toast(t("Server tersambung ✓ profil & pencarian diperbarui.","Server connected ✓ profile & search refreshed."));}
+  openSheet('<h3>'+t("Sambungkan ke server TemanDekat62","Connect to the TemanDekat62 server")+'</h3>'+
+    '<p>'+t("Masukkan kata sandi akunmu sekali. Username dan kata sandi tetap sama, tidak daftar ulang. Profil, pencarian terdekat, dan coin jadi tercatat di server yang lebih kuat.",
+             "Enter your account password once. Same username and password, no re-registration. Your profile, nearby search and coins move to the stronger server.")+'</p>'+
+    '<label>'+t("Kata sandi","Password")+'</label><input id="srvPass" type="password" autocomplete="current-password">'+
+    '<button class="btn" id="srvGo" type="button">'+t("Sambungkan","Connect")+'</button>'+
+    '<button class="btn ghost" id="srvNo" type="button">'+t("Nanti saja","Later")+'</button>');
+  $("srvNo").onclick=closeSheet;
+  $("srvGo").onclick=function(){
+    var pass=$("srvPass").value;
+    if(!pass)return toast(t("Isi kata sandi dulu.","Enter your password first."));
+    this.disabled=true;this.textContent=t("Menyambungkan…","Connecting…");
+    srvBridge(pass,false).then(function(ok){
+      closeSheet();
+      toast(ok?t("Tersambung ke server ✓","Connected to the server ✓")
+              :t("Belum tersambung. Cek kata sandi/internet, aplikasi tetap jalan jalur relay.","Not connected yet. Check password/internet; the app keeps working via relay."));
+    });
+  };
+}
+window.TDSrv={on:function(){return _srvOn},bridge:srvBridge,nearby:srvNearby,
+  profileUp:srvProfileUp,claim:srvClaim,base:function(){return SRV_BASE}};
+
 /* ---------- referral: ajak teman daftar, yang mengajak +50 coin ----------
    Link ajakan: https://heri502.github.io/temandekat62/?ref=<username>
    Akun baru yang daftar lewat link itu mengirim pemberitahuan terenkripsi
@@ -4913,8 +5178,20 @@ function handleReferralPayload(other,payload){
   var st=refStatsLoad();
   if(st.claimed[other])return; /* satu akun baru hanya memberi hadiah sekali */
   st.claimed[other]=1;st.count++;st.total+=REF_BONUS;refStatsSave(st);
-  if(!isOwner())setCoins(getCoins()+REF_BONUS);
-  addTx("Bonus ajak teman",REF_BONUS);
+  if(_srvOn&&!isOwner()){
+    /* pengajak yang sudah di server mungkin sudah dikredit server saat
+       teman daftar; cek riwayat supaya tidak dobel, bila belum ada
+       (teman daftar jalur lama) kredit lokal di atas saldo server. */
+    apiFetch("/api/coin/history?limit=50").then(function(r){
+      var from=String((payload&&payload.from)||"").toLowerCase();
+      var sudah=r&&r.ok&&r.data&&Array.isArray(r.data.transactions)&&
+        r.data.transactions.some(function(x){return x.kind==="referral"&&
+          String(x.meta||"").toLowerCase()===from});
+      if(sudah){apiFetch("/api/me").then(function(m){if(m&&m.ok)srvSyncCoin(m.data.coin)})}
+      else localCredit(REF_BONUS,"Bonus ajak teman");
+    });
+  }else if(!isOwner())localCredit(REF_BONUS,"Bonus ajak teman");
+  else addTx("Bonus ajak teman",REF_BONUS);
   renderReferral();renderCoins();
   var who=String((payload&&payload.name)||"Teman barumu").slice(0,40);
   toast("🎁 "+who+" mendaftar lewat link ajakanmu! +"+REF_BONUS+" coin masuk.");
@@ -5576,7 +5853,7 @@ function handleDmEvent(ev,live,tries){
   }).catch(function(){});
 }
 
-/* ---------- v2.1.0 notifikasi chat andal ----------
+/* ---------- v2.1.1 notifikasi chat andal ----------
    Setiap pesan baru lawan wajib memicu banner/bunyi/getar/badge +
    notifikasi sistem (APK Android / web), kecuali chat itu sedang
    benar-benar terlihat di layar depan. Chat terbuka tapi aplikasi
@@ -6928,8 +7205,8 @@ function startVcBilling(){
 function vcChargeMinute(n){
   if(!_call||_call.dir!=="out"||!_call.video||isOwner())return;
   if(getCoins()<VC_COST){endVcCoinHabis();return}
-  setCoins(getCoins()-VC_COST);
-  addTx("Video call menit "+n,-VC_COST);
+  if(!spendCoin("video_minute",VC_COST,"Video call menit "+n,
+    (people[_call.pub]&&people[_call.pub].username)||"")){endVcCoinHabis();return}
   _call.vcPaid=n;
   callDiag();
   clearVcTimers(_call);
@@ -8482,6 +8759,7 @@ $("formReg").addEventListener("submit",function(ev){
   if(!age||age<18)return authErr("Maaf, TemanDekat62 khusus 18 tahun ke atas.");
   if(age>99)return authErr("Umur tidak masuk akal.");
   if(!$("rgAdult").checked)return authErr("Centang pernyataan umur 18+ dulu.");
+  _pendingBridge={pass:pass,fresh:true};
   busy(this,true);var form=this;
   var fresh={name:name,age:age,gender:gender,city:city,country:$("rgCountry").value,bio:bio,phone:phone,photo:pendingRegPhoto};
   function taken(){
@@ -8544,6 +8822,7 @@ $("formLogin").addEventListener("submit",function(ev){
   $("authErr").style.display="none";
   var raw=$("liUser").value,pass=$("liPass").value;
   if(!raw.trim()||!pass)return authErr("Isi username dan kata sandi.");
+  _pendingBridge={pass:pass,fresh:false};
   busy(this,true);var form=this;
   var cs=$("connStat");if(cs)cs.textContent="⏳ Menghubungkan ke server, mohon tunggu…";
   authVariants(raw,pass,function(res){
@@ -8611,6 +8890,7 @@ function onLoggedIn(alias,freshProfile){
   gun.get(ROOT+"/members").get(me.pub).put({pub:me.pub,u:myAlias(),ts:Date.now()});
   loadPhone();
   loadChatsLocal();loadUnlockedLocal();
+  setTimeout(srvOnLogin,900);
   watchMembers();watchChats();watchUnlocked();loadMyStatuses();watchStatus(me.pub);renderStatus(true);
   getLocalLocation(false);
   clearInterval(heartbeat);
@@ -8644,6 +8924,7 @@ function afterProfile(){
   setTimeout(function(){publishSync(true)},6000);
   $("visSw").classList.toggle("on",visible);
   renderMyProfile();renderStatus();touchPresence(true);
+  setTimeout(function(){srvProfileUp(true)},1500);
   if(visible)getLocalLocation(true);
 }
 function renderMyProfile(){
@@ -8732,7 +9013,7 @@ $("visSw").onclick=function(){
   $("visSw").classList.toggle("on",visible);
   if(visible){getLocalLocation(true,true);toast("Menyalakan tampil di sekitar… lokasi diburamkan ±1 km");}
   else{touchPresence();renderLocInfo();toast("Kamu hilang dari daftar orang lain");}
-  touchPresence();
+  touchPresence();srvProfileUp(true);
 };
 ["edName","edCity","edBio","edPhone"].forEach(function(id){
   $(id).addEventListener("input",function(){window._profDirty=true});});
@@ -8767,7 +9048,7 @@ $("saveProf").onclick=function(){
       lng:visible&&myLoc?round2(myLoc.lng):(visible?(myProfile.lng||0):0),
       locAt:visible?(myLocAt||myProfile.locAt||0):0};
     user.get("td62").get("profile").put(p,function(){finish()});
-    writeDirectory();publishSync(true);
+    writeDirectory();publishSync(true);srvProfileUp(true);
   }catch(e){}
   setTimeout(finish,4000);              // relay lambat: tetap selesai, sinkron menyusul
 };
@@ -8836,9 +9117,14 @@ function closeProfPage(){
 })();
 $("logoutBtn").onclick=function(){
   visible=false;touchPresence();
+  if(_srvToken)apiFetch("/api/logout",{method:"POST"});
+  srvSaveToken("");_srvOn=false;
   try{localStorage.removeItem("td62_session")}catch(e){}
   setTimeout(function(){try{user.leave()}catch(e){}location.reload()},350);
 };
+
+if($("srvRow"))$("srvRow").onclick=srvConnectPrompt;
+srvRenderStatus();
 
 /* ---------- members / nearby ---------- */
 var watchedPubs={};
@@ -8920,7 +9206,9 @@ function nearPeople(){
       if(now-locTs>=15*60*1000)return false;                    // lokasi kedaluwarsa
       return true;
     });
-  list.forEach(function(p){var d=distLabel(p);p._km=d?d.km:99999;p._dl=d?d.label:null});
+  list.forEach(function(p){var d=distLabel(p);p._km=d?d.km:99999;p._dl=d?d.label:null;
+    if(typeof p._srvKm==="number"){p._km=p._srvKm;
+      p._dl=p._srvKm<1?"±"+Math.max(100,Math.round(p._srvKm*10)*100)+" m":("±"+(p._srvKm<10?String(p._srvKm).replace(".",","):Math.round(p._srvKm))+" km");}});
   if(myLoc&&nearRadius<999)list=list.filter(function(p){return p._km<=nearRadius});
   if(nearGender)list=list.filter(function(p){return p.gender===nearGender});
   if(nearSort==="online")list.sort(function(a,b){
@@ -8975,7 +9263,7 @@ function renderNearMap(list){
 }
 function renderNear(){
   var box=$("nearList");if(!me)return;
-  nostrFetchProfiles();
+  nostrFetchProfiles();srvNearby();
   syncNearControls();renderLocInfo();
   var list=nearPeople();
   renderNearMap(list);
@@ -9077,6 +9365,8 @@ function watchUnlocked(){
 function tryOpenChat(pub){
   var p=people[pub];
   if(blocked[pub])return toast("Pengguna ini kamu blokir.");
+  if(String(pub).indexOf("srv:")===0&&!(p&&p.epub))
+    return toast(t("Profil teman ini baru ada di server, data chatnya belum termuat. Coba lagi sebentar lagi.","This friend is on the server but their chat data has not loaded yet. Try again shortly."));
   if(unlocked[pub]||isOwner()||chats[pub])return openChat(pub);
   var bal=getCoins();
   openSheet('<h3>Buka profil &amp; chat '+(p?esc(p.name):"")+'</h3>'+
@@ -9088,8 +9378,7 @@ function tryOpenChat(pub){
     '<button class="btn ghost" id="uNo">Nanti saja</button>');
   $("uNo").onclick=closeSheet;
   if(bal>=COST)$("uYes").onclick=function(){
-    setCoins(getCoins()-COST);
-    addTx("Buka chat "+(p?p.name:""),-COST);
+    if(!spendCoin("open_chat",COST,"Buka chat "+(p?p.name:""),(p&&p.username)||""))return;
     unlocked[pub]=1;saveUnlockedLocal();
     user.get("td62").get("unlocked").get(pub).put(1);
     closeSheet();renderNear();openChat(pub);
@@ -9467,8 +9756,8 @@ $("redeemBtn").onclick=function(){
   expectedCode(me.alias,coins).then(function(exp){
     if(exp!==code)return toast("Kode tidak cocok untuk username @"+me.alias+". Cek lagi kodenya.");
     used.push(code);localStorage.setItem(ck("usedcodes"),JSON.stringify(used));
-    if(!isOwner())setCoins(getCoins()+coins);
-    addTx("Kode aktivasi "+coins+" coin",coins);
+    if(!isOwner())localCredit(coins,"Kode aktivasi "+coins+" coin");
+    else addTx("Kode aktivasi "+coins+" coin",coins);
     $("redeemInput").value="";
     toast("Berhasil! +"+coins+" coin masuk 🎉");
   }).catch(function(){toast("Browser tidak mendukung verifikasi kode.")});
@@ -9617,6 +9906,11 @@ function decidePaypal(i,acc){
   var list=ppLoad("paypal_reqs"),r=list[i];
   if(!r||r.status!=="menunggu")return;
   r.status=acc?"acc":"tolak";ppSave("paypal_reqs",list);renderPaypalReqs();
+  if(acc&&_srvOn&&r.from){
+    apiFetch("/api/owner/coin/grant",{method:"POST",body:{username:r.from,
+      amount:r.coins,idempotency_key:"acc-"+String(r.txn).replace(/[^A-Za-z0-9_.-]/g,"-").slice(0,60),
+      meta:(r.method||"paypal")+" "+r.txn}}).catch(function(){});
+  }
   var payload={t:acc?"paypal_acc":"paypal_rej",txn:r.txn,coins:r.coins,usd:r.usd,rp:r.rp||0,method:r.method||"paypal",ts:Date.now()};
   updatePayCard(r.pub,r.txn,r.status);
   if(r.pub===me.pub){handlePaypalDecision(payload);return}
@@ -9640,8 +9934,17 @@ function handlePaypalDecision(payload){
     if(credited.some(function(x){return String(x).toLowerCase()===String(payload.txn).toLowerCase()}))return;
     credited.push(payload.txn);ppSave("paypal_credited",credited);
     var coins=parseInt(payload.coins,10)||0;
-    if(!isOwner()&&coins>0)setCoins(getCoins()+coins);
-    addTx(payload.method==="gopay"?("GoPay "+rupiah(payload.rp||0)):("PayPal $"+Number(payload.usd||0).toFixed(2)),coins);
+    var label=payload.method==="gopay"?("GoPay "+rupiah(payload.rp||0)):("PayPal $"+Number(payload.usd||0).toFixed(2));
+    if(!isOwner()&&coins>0&&_srvOn){
+      var before=0;try{before=parseInt(localStorage.getItem(srvKey("coin"))||"0",10)||0}catch(e){}
+      apiFetch("/api/me").then(function(m){
+        if(m&&m.ok&&m.data&&typeof m.data.coin==="number"&&m.data.coin>=before+coins){
+          srvSyncCoin(m.data.coin);addTx(label,coins);renderCoins();
+        }else localCredit(coins,label); /* ACC server belum masuk: kredit lokal */
+      });
+    }
+    else if(!isOwner()&&coins>0)localCredit(coins,label);
+    else addTx(label,coins);
     toast(t("Pembayaran PayPal dikonfirmasi pemilik ✓ +","PayPal payment confirmed by owner ✓ +")+coins+" coin 🎉");
   }else if(payload.t==="paypal_rej"){
     toast(t("Permintaan PayPal ditolak pemilik. Cek ID transaksi/jumlah bayarmu.","PayPal request rejected by the owner. Check your transaction ID / payment amount."));
@@ -10180,9 +10483,8 @@ function scrollPaywall(){
 function scrollCharge(){
   if(isOwner())return true;
   if(getCoins()<SCROLL_COST){scrollPaywall();return false}
-  setCoins(getCoins()-SCROLL_COST);
-  addTx("Scroll pengguna aktif",-SCROLL_COST);
-  return true;
+  return spendCoin("scroll_active",SCROLL_COST,"Scroll pengguna aktif",
+    (scrollCurrent()&&scrollCurrent().username)||"");
 }
 function enterScroll(){
   nostrFetchProfiles();
@@ -10884,8 +11186,8 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"New in "+window.TD_VERSION+" — chat notifications are now more reliable."
-        :"Baru di "+window.TD_VERSION+" — notifikasi chat kini lebih andal, pesan lawan tidak terlewat.")
+        ?"New in "+window.TD_VERSION+" — now connected to the TemanDekat62 server: stronger nearby search and server coins. Same username and password."
+        :"Baru di "+window.TD_VERSION+" — kini tersambung server TemanDekat62: pencarian terdekat lebih kuat dan coin tercatat di server. Username + kata sandi tetap sama.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
