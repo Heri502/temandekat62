@@ -23,7 +23,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.0.0";
+window.TD_VERSION="v2.0.1";
 window.TD_APK_LATEST_FALLBACK="1.9.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -1952,6 +1952,49 @@ header.top .pinbadge{background:var(--accent-soft);box-shadow:none}
 header.top .ttl{display:flex;align-items:center;gap:8px;min-width:0}
 @media(max-width:430px){header.top .ttl{font-size:16px}.coinpill{padding:6px 9px;font-size:12.5px}.hicon{width:32px;height:32px}}
 
+/* v2.0.1 layar telepon: ikon garis halus kecil, latar biru laut (keluhan Heri 16 Des) */
+#callscreen{background:linear-gradient(180deg,#0b4a73 0%,#0a6ebd 55%,#084a7d 100%);color:#fff}
+#callRemote{background:#0a4a73}
+#callLocal{width:88px;height:120px;border-radius:14px;border:1.5px solid rgba(255,255,255,.55)}
+#callInfo{padding-top:calc(48px + env(safe-area-inset-top))}
+#callAva{width:96px;height:96px;font-size:38px;font-weight:700;border:2px solid rgba(255,255,255,.55);margin-bottom:16px;box-shadow:0 8px 24px rgba(3,40,70,.25)}
+#callName{font-size:24px;font-weight:700;letter-spacing:.2px}
+#callStat{font-size:14.5px;opacity:.92;margin-top:6px;font-weight:500}
+#callEnc{font-size:12px;opacity:.75;margin-top:5px;display:flex;align-items:center;justify-content:center;gap:5px}
+#callEnc .lic{width:13px;height:13px}
+#callInfoBtn{width:32px;height:32px;font-size:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}
+#callInfoBtn .lic{width:17px;height:17px}
+#callBtns{background:rgba(6,52,88,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.16);border-radius:24px 24px 0 0;padding:16px 10px calc(20px + env(safe-area-inset-bottom));gap:6px;justify-content:space-evenly}
+.calllbl{gap:6px;font-size:11px;font-weight:600;min-width:56px;color:rgba(255,255,255,.92)}
+.callbtn{width:48px;height:48px;font-size:0;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);box-shadow:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.callbtn .lic{width:21px;height:21px}
+.callbtn:active{background:rgba(255,255,255,.30)}
+.callbtn.off{background:#fff;color:#b91c1c;border-color:#fff}
+.callbtn.end,.callbtn.accept{width:52px;height:52px;font-size:0;transform:none;box-shadow:0 6px 16px rgba(3,40,70,.30)}
+.callbtn.end{background:#e0342c;border-color:rgba(255,255,255,.25)}
+.callbtn.end .lic{transform:rotate(135deg)}
+.callbtn.accept{background:#1a9e54;border-color:rgba(255,255,255,.25)}
+.callbtn.end .lic,.callbtn.accept .lic{width:20px;height:20px}
+.callbigbtn{font-size:15px;font-weight:700;padding:14px 18px;box-shadow:none}
+#callTap{font-size:13.5px;font-weight:700;box-shadow:0 6px 18px rgba(3,40,70,.30)}
+@media(max-width:380px){.callbtn{width:44px;height:44px}.callbtn.end,.callbtn.accept{width:48px;height:48px}.calllbl{min-width:52px;font-size:10.5px}#callAva{width:88px;height:88px}}
+
+/* v2.0.1 menu pesan kecil rapi + edit pesan (keluhan Heri 16 Des) */
+.msgmenu{margin:-6px -4px -4px}
+.msgmenu .mmquote{color:var(--mut);font-size:13.5px;line-height:1.45;margin:0 4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmrow{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;background:transparent;color:var(--ink);font-size:14.5px;font-weight:500;text-align:left;border-radius:12px;cursor:pointer}
+.mmrow:active{background:var(--accent-soft)}
+.mmrow .lic{width:20px;height:20px;color:var(--mut);flex:none}
+.mmrow.danger{color:#c62828}.mmrow.danger .lic{color:#c62828}
+.mmrow+.mmrow{border-top:1px solid var(--line)}
+.mmnote{color:var(--mut);font-size:12.5px;margin:8px 4px 0;line-height:1.5}
+.mmedit{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.mmedit:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);outline:none}
+.mmacts{display:flex;gap:10px;margin-top:12px}
+.mmacts .btn{flex:1;margin:0;padding:12px;font-size:14.5px}
+.bub .editedtag{font-style:italic;opacity:.75;margin-right:4px}
+@media(prefers-color-scheme:dark){.mmedit{background:#122636;color:var(--ink)}}
+
 </style>
 </head>
 <body>
@@ -2031,7 +2074,7 @@ header.top .ttl{display:flex;align-items:center;gap:8px;min-width:0}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.0.0</span></span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.0.1</span></span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -2161,7 +2204,7 @@ header.top .ttl{display:flex;align-items:center;gap:8px;min-width:0}
       <div class="panel" id="updatePanel">
         <h3>🔄 Update aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.0.0</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.0.1</p>
         <button class="btn" id="checkUpdateBtn" type="button">🔄 Periksa update</button>
         <p class="note" id="updateCheckStat"></p>
       </div>
@@ -2292,7 +2335,7 @@ header.top .ttl{display:flex;align-items:center;gap:8px;min-width:0}
         <div id="blockList"><p style="color:var(--mut);font-size:13.5px">Tidak ada.</p></div>
       </div>
       <a class="apkbtn apkdl" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v2.0.0</span></p>
+      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v2.0.1</span></p>
       <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:16px">Keluar</button>
     </div>
   </main>
@@ -2354,16 +2397,16 @@ header.top .ttl{display:flex;align-items:center;gap:8px;min-width:0}
 
 <!-- ================= LAYAR PANGGILAN (v1.8) ================= -->
 <section id="callscreen" aria-label="Panggilan">
-  <button id="callInfoBtn" type="button" aria-label="Info diagnosis panggilan">ⓘ</button>
+  <button id="callInfoBtn" type="button" aria-label="Info diagnosis panggilan"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg></button>
   <video id="callRemote" autoplay playsinline disablepictureinpicture></video>
   <video id="callLocal" autoplay playsinline muted></video>
   <div id="callInfo">
     <div id="callAva">?</div>
     <div id="callName">—</div>
-    <div id="callStat">Menghubungkan…</div><div id="callEnc">🔒 Terenkripsi end-to-end</div>
+    <div id="callStat">Menghubungkan…</div><div id="callEnc"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Terenkripsi end-to-end</div>
     <div id="callDiag"></div>
   </div>
-  <button id="callTap" type="button">🔊 Ketuk untuk menampilkan suara &amp; gambar</button>
+  <button id="callTap" type="button">Ketuk untuk menampilkan suara &amp; gambar</button>
   <div id="callBtns"></div>
 </section>
 
@@ -5016,6 +5059,7 @@ function handleDmEvent(ev,live,tries){
       return;
     }
     if(payload&&payload.t==="del"){if(m.from!==me.pub)handleDeleteForAll(other,payload);return}
+    if(payload&&payload.t==="edit"){if(m.from!==me.pub)handleEditMsg(other,payload);return}
     if(payload&&payload.t==="call"){if(m.from!==me.pub)handleCallSignal(other,payload);return}
     if(payload&&payload.t==="referral"){if(m.from!==me.pub)handleReferralPayload(other,payload);return}
     if(payload&&payload.t==="scroll_like"){if(m.from!==me.pub)handleScrollLike(other,payload);return}
@@ -5879,10 +5923,32 @@ function callDiag(extra,force){
   if(extra)lines.push(extra);
   el.textContent=lines.join("\n");
 }
+
+function callIcon(n){
+  var p={
+    speaker:'<path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M14.5 9.2a4 4 0 0 1 0 5.6"/><path d="M17 6.8a7.5 7.5 0 0 1 0 10.4"/>',
+    speakerOff:'<path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="m15 9.5 5 5M20 9.5l-5 5"/>',
+    video:'<rect x="2.5" y="6.5" width="12.5" height="11" rx="2.5"/><path d="m15 10.8 6.5-3.8v10L15 13.2"/>',
+    videoOff:'<rect x="2.5" y="6.5" width="12.5" height="11" rx="2.5"/><path d="m15 10.8 6.5-3.8v10L15 13.2"/><path d="m3 3 18 18"/>',
+    mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/>',
+    micOff:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/><path d="m4 4 16 16"/>',
+    more:'<circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/>',
+    flip:'<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/>',
+    phone:'<path d="M5.5 3.5h3l1.7 4.6-2.1 1.6a12.5 12.5 0 0 0 6.2 6.2l1.6-2.1 4.6 1.7v3a2 2 0 0 1-2.1 2A17.5 17.5 0 0 1 3.5 5.6a2 2 0 0 1 2-2.1Z"/>',
+    x:'<path d="m6 6 12 12M18 6 6 18"/>',
+    lock:'<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/>',
+    reply:'<path d="M9 7 4 12l5 5"/><path d="M4 12h9a7 7 0 0 1 7 7v1"/>',
+    copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    edit:'<path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1 1-4L16.5 4.5Z"/><path d="m14.5 6.5 3 3"/>',
+    trash:'<path d="M4 7h16"/><path d="M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2"/><path d="M6.5 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5L18 7"/><path d="M10 11v6M14 11v6"/>'
+  }[n]||"";
+  return '<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+}
 function callBtnsHtml(state){
   if(state==="incoming"){
-    return '<span class="calllbl"><button class="callbtn end" id="callReject" type="button">📞</button>Tolak</span>'+
-           '<span class="calllbl"><button class="callbtn accept" id="callAccept" type="button">📞</button>Terima</span>';
+    return '<span class="calllbl"><button class="callbtn end" id="callReject" type="button" aria-label="Tolak">'+callIcon("phone")+'</button>Tolak</span>'+
+           '<span class="calllbl"><button class="callbtn accept" id="callAccept" type="button" aria-label="Terima">'+callIcon("phone")+'</button>Terima</span>';
   }
   if(state==="perm"){
     var st=permState(),permanent=!!(st&&st.micPermanent),bDenied=browserPermDenied();
@@ -5893,18 +5959,18 @@ function callBtnsHtml(state){
         ?'<button class="callbigbtn settings" id="callBrowserGuide" type="button">⚙️ Mikrofon diblokir browser — ketuk untuk cara membuka</button>'
         :'<button class="callbigbtn" id="callRetryPerm" type="button">🎤📹 Izinkan mikrofon &amp; kamera</button>')+
       '</div>'+
-      '<span class="calllbl"><button class="callbtn end" id="callClosePerm" type="button">✕</button>Tutup panggilan</span>';
+      '<span class="calllbl"><button class="callbtn end" id="callClosePerm" type="button" aria-label="Tutup panggilan">'+callIcon("x")+'</button>Tutup panggilan</span>';
   }
   if(state==="failed"){
-    return '<span class="calllbl"><button class="callbtn end" id="callCloseDiag" type="button">✕</button>Tutup</span>';
+    return '<span class="calllbl"><button class="callbtn end" id="callCloseDiag" type="button" aria-label="Tutup">'+callIcon("x")+'</button>Tutup</span>';
   }
   var c=_call||{};
-  return '<span class="calllbl"><button class="callbtn'+(c.speaker?"":" off")+'" id="callSpeaker" type="button">🔊</button>Speaker</span>'+
-    '<span class="calllbl"><button class="callbtn'+(c.video&&c.camOff?" off":"")+'" id="callCam" type="button">📹</button>Video</span>'+
-    '<span class="calllbl"><button class="callbtn'+(c.muted?" off":"")+'" id="callMute" type="button">'+(c.muted?"🔇":"🎤")+'</button>Senyapkan</span>'+
-    (c.video?'<span class="calllbl"><button class="callbtn" id="callFlip" type="button">🔄</button>Ganti kamera</span>'
-      :'<span class="calllbl"><button class="callbtn" id="callMore" type="button">⋯</button>Lainnya</span>')+
-    '<span class="calllbl"><button class="callbtn end" id="callEnd" type="button">📞</button>Akhiri</span>';
+  return '<span class="calllbl"><button class="callbtn'+(c.speaker?"":" off")+'" id="callSpeaker" type="button" aria-label="Speaker">'+callIcon(c.speaker?"speaker":"speakerOff")+'</button>Speaker</span>'+
+    '<span class="calllbl"><button class="callbtn'+(c.video&&c.camOff?" off":"")+'" id="callCam" type="button" aria-label="Video">'+callIcon(c.video&&c.camOff?"videoOff":"video")+'</button>Video</span>'+
+    '<span class="calllbl"><button class="callbtn'+(c.muted?" off":"")+'" id="callMute" type="button" aria-label="Senyapkan">'+callIcon(c.muted?"micOff":"mic")+'</button>Senyapkan</span>'+
+    (c.video?'<span class="calllbl"><button class="callbtn" id="callFlip" type="button" aria-label="Ganti kamera">'+callIcon("flip")+'</button>Ganti kamera</span>'
+      :'<span class="calllbl"><button class="callbtn" id="callMore" type="button" aria-label="Lainnya">'+callIcon("more")+'</button>Lainnya</span>')+
+    '<span class="calllbl"><button class="callbtn end" id="callEnd" type="button" aria-label="Akhiri">'+callIcon("phone")+'</button>Akhiri</span>';
 }
 function bindCallBtns(){
   var on=function(id,fn){var e=$(id);if(e)e.onclick=fn};
@@ -6556,7 +6622,7 @@ function handleCallSignal(other,payload){
     _call={id:payload.callId,pub:other,video:!!payload.video,dir:"in",muted:false,
       camOff:false,speaker:true,facing:"user",pendingIce:[],offer:payload,
       attempt:payload.attempt||1,cand:{},iceState:"-",peerVer:payload.ver||"lama"};
-    showCallScreen(other,(payload.video?"📹 Video call masuk • gratis untukmu":"📞 Panggilan suara masuk • gratis"));
+    showCallScreen(other,(payload.video?"Video call masuk • gratis untukmu":"Panggilan suara masuk • gratis"));
     $("callBtns").innerHTML=callBtnsHtml("incoming");bindCallBtns();
     callLog(other,"masuk",!!payload.video);
     ringStart();
@@ -7099,6 +7165,37 @@ function deleteForAll(pub,m){
     toast(oks>0?"Pesan dihapus untuk semua":"Perintah hapus belum sampai ke server, periksa internetmu.");
   }).catch(function(){toast("Perintah hapus gagal terkirim, periksa internetmu.")});
 }
+function applyEdited(pub,mid,text,ets){
+  var arr=loadMsgs(pub),changed=false,target=null;
+  arr.forEach(function(x){
+    if(x.id===mid&&!x.deleted&&!x.type){x.text=text;x.edited=1;x.editedTs=ets||Date.now();changed=true;target=x}
+  });
+  if(!changed)return false;
+  try{localStorage.setItem(ck("msgs_"+pub.slice(0,24)),JSON.stringify(arr))}catch(e){}
+  if(curChat===pub){
+    var el=document.querySelector('[data-mid="'+mid+'"]');
+    if(el&&target)el.innerHTML=esc(target.text)+'<span class="tm"><span class="editedtag">'+
+      t("diedit","edited")+'</span>'+new Date(target.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+tickHtml(target)+'</span>';
+  }
+  noteChat(pub,(target.from===me.pub?"Kamu: ":"")+String(text).split("\n").pop().slice(0,60));
+  return true;
+}
+function handleEditMsg(other,payload){
+  if(!payload.mid||typeof payload.text!=="string"||!payload.text.trim())return;
+  /* hanya pengirim asli yang boleh mengedit pesannya */
+  var orig=loadMsgs(other).filter(function(x){return x.id===payload.mid})[0];
+  if(!orig||orig.from!==other)return;
+  applyEdited(other,payload.mid,String(payload.text).slice(0,4000),payload.ts);
+}
+function editOwnMsg(pub,m,newText){
+  newText=String(newText||"").trim();
+  if(!newText||newText===m.text)return;
+  applyEdited(pub,m.id,newText,Date.now());
+  m.text=newText;m.edited=1;
+  sendPayloadDm(pub,{t:"edit",mid:m.id,text:newText,ts:Date.now()}).then(function(oks){
+    toast(oks>0?"Pesan diedit":"Edit belum sampai ke server, periksa internetmu.");
+  }).catch(function(){toast("Edit gagal terkirim, periksa internetmu.")});
+}
 function bindMsgMenu(el,m){
   var timer=null;
   function open(ev){
@@ -7106,14 +7203,18 @@ function bindMsgMenu(el,m){
     if(m.deleted)return;
     var mine=m.from===me.pub;
     var canAll=mine&&(Date.now()-m.ts<=24*3600*1000);
-    var quote=m.type==="vn"?"🎤 Pesan suara ("+fmtDur(m.dur||0)+")":(m.type==="img"?"📷 Gambar"+(m.caption?": "+m.caption:""):(m.type==="doc"?"📎 "+(m.name||"Dokumen"):String(m.text||"").split("\n").pop().slice(0,80)));
-    openSheet('<h3>Pesan</h3><p>'+esc(quote)+'</p>'+
-      '<button class="btn ghost" id="mmReply">↩️ Balas</button>'+
-      ((m.type!=="vn"&&m.type!=="img"&&m.type!=="doc")?'<button class="btn ghost" id="mmCopy">📋 Salin teks</button>':"")+
-      '<button class="btn ghost" id="mmDelMe">🗑 Hapus untuk saya</button>'+
-      (canAll?'<button class="btn" id="mmDelAll" style="background:#DC2626">🗑 Hapus untuk semua</button>':
-        (mine?'<p style="margin-top:10px">Hapus untuk semua hanya bisa dalam 24 jam setelah pesan terkirim.</p>':""))+
-      '<button class="btn ghost" id="mmClose">Batal</button>');
+    var isText=!m.type;
+    var quote=m.type==="vn"?"Pesan suara ("+fmtDur(m.dur||0)+")":(m.type==="img"?"Gambar"+(m.caption?": "+m.caption:""):(m.type==="doc"?(m.name||"Dokumen"):String(m.text||"").split("\n").pop().slice(0,80)));
+    var row=function(id,icon,label,cls){
+      return '<button class="mmrow'+(cls?" "+cls:"")+'" id="'+id+'" type="button">'+callIcon(icon)+esc(label)+'</button>'};
+    openSheet('<div class="msgmenu"><p class="mmquote">'+esc(quote)+'</p>'+
+      row("mmReply","reply","Balas")+
+      (isText?row("mmCopy","copy","Salin teks"):"")+
+      ((mine&&isText)?row("mmEdit","edit","Edit pesan"):"")+
+      row("mmDelMe","trash","Hapus untuk saya")+
+      (canAll?row("mmDelAll","trash","Hapus untuk semua","danger"):
+        (mine?'<p class="mmnote">Hapus untuk semua hanya bisa dalam 24 jam setelah pesan terkirim.</p>':""))+
+      row("mmClose","x","Batal")+'</div>');
     $("mmClose").onclick=closeSheet;
     $("mmReply").onclick=function(){
       closeSheet();
@@ -7123,11 +7224,26 @@ function bindMsgMenu(el,m){
       $("msgInput").focus();
     };
     if($("mmCopy"))$("mmCopy").onclick=function(){
-      var done=function(){toast("Teks tersalin 📋")};
+      var done=function(){toast("Teks tersalin")};
       if(navigator.clipboard&&navigator.clipboard.writeText)
         navigator.clipboard.writeText(m.text||"").then(done).catch(function(){toast("Tidak bisa menyalin di perangkat ini.")});
       else toast("Tidak bisa menyalin di perangkat ini.");
       closeSheet();
+    };
+    if($("mmEdit"))$("mmEdit").onclick=function(){
+      var pub=curChat;
+      openSheet('<div class="msgmenu"><p class="mmquote">Edit pesan</p>'+
+        '<textarea class="mmedit" id="mmEditText" maxlength="4000"></textarea>'+
+        '<div class="mmacts"><button class="btn ghost" id="mmEditCancel" type="button">Batal</button>'+
+        '<button class="btn" id="mmEditSave" type="button">Simpan</button></div></div>');
+      var ta=$("mmEditText");ta.value=m.text||"";
+      setTimeout(function(){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)},60);
+      $("mmEditCancel").onclick=closeSheet;
+      $("mmEditSave").onclick=function(){
+        var v=ta.value.trim();
+        if(!v){toast("Pesan tidak boleh kosong.");return}
+        closeSheet();editOwnMsg(pub,m,v);
+      };
     };
     $("mmDelMe").onclick=function(){closeSheet();deleteForMe(curChat,m.id)};
     if(canAll)$("mmDelAll").onclick=function(){closeSheet();deleteForAll(curChat,m)};
@@ -8354,7 +8470,7 @@ function appendMsg(m,scroll){
     if(im.complete&&im.naturalWidth&&im.onload)im.onload();
     if(im.complete&&!im.naturalWidth)imgBroken();
   }else{
-    d.innerHTML=esc(m.text)+'<span class="tm">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+tickHtml(m)+'</span>';
+    d.innerHTML=esc(m.text)+'<span class="tm">'+(m.edited?'<span class="editedtag">'+t("diedit","edited")+'</span>':"")+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+tickHtml(m)+'</span>';
   }
   bindMsgMenu(d,m);
   box.appendChild(d);
