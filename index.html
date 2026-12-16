@@ -23,7 +23,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.0.2";
+window.TD_VERSION="v2.0.3";
 window.TD_APK_LATEST_FALLBACK="1.9.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2013,6 +2013,35 @@ header.top .ttl{display:flex;align-items:center;gap:8px;min-width:0}
 .bub .editedtag{font-style:italic;opacity:.75;margin-right:4px}
 @media(prefers-color-scheme:dark){.mmedit{background:#122636;color:var(--ink)}}
 
+
+/* v2.0.3 menu Profil rapi berkelompok (keluhan Heri 16 Des) */
+.profcoin{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent);
+ font-weight:800;font-size:13.5px;padding:6px 14px;border-radius:999px;margin-top:10px}
+.profcoin .lic{width:16px;height:16px}
+.profgroup{margin-top:18px}
+.profgroup>h4{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+ color:var(--mut);margin:0 4px 8px}
+.profcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.profrow{display:flex;align-items:center;gap:13px;width:100%;padding:12px 14px;background:transparent;
+ border:0;color:var(--ink);font-size:15px;font-weight:600;text-align:left;cursor:pointer;text-decoration:none}
+.profrow+.profrow{border-top:1px solid var(--line)}
+.profrow:active{background:var(--accent-soft)}
+.profrow .pic{width:34px;height:34px;flex:none;border-radius:10px;background:var(--accent-soft);
+ color:var(--accent);display:flex;align-items:center;justify-content:center}
+.profrow .pic .lic{width:19px;height:19px}
+.profrow .pl{flex:1;min-width:0}
+.profrow .pl small{display:block;font-size:12.5px;font-weight:500;color:var(--mut);margin-top:1px}
+.profrow .pv{font-size:13.5px;font-weight:700;color:var(--mut);white-space:nowrap}
+.profrow .chev{width:18px;height:18px;color:var(--mut);flex:none}
+.profrow.danger{color:#c62828}
+.profrow.danger .pic{background:#fdecec;color:#c62828}
+.profpagehead{display:flex;align-items:center;gap:10px;margin:2px 0 4px}
+.profback{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid var(--line);
+ background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.profback .lic{width:19px;height:19px}
+.profpagehead h3{font-size:17px;font-weight:800;margin:0}
+.profver{text-align:center;color:var(--mut);font-size:13px;margin:20px 0 4px}
+@media(prefers-color-scheme:dark){.profrow.danger .pic{background:#3a1a1a}}
 </style>
 </head>
 <body>
@@ -2092,7 +2121,7 @@ header.top .ttl{display:flex;align-items:center;gap:8px;min-width:0}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.0.2</span></span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.0.3</span></span></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -2200,126 +2229,59 @@ header.top .ttl{display:flex;align-items:center;gap:8px;min-width:0}
 
     <!-- PROFIL -->
     <div class="view" id="view-profile">
-      <div class="profhead">
+    <div id="profMenu">
+<div class="profhead">
         <div class="ava" id="myAva">?</div>
         <h2 id="myName">—</h2>
         <p class="meta" id="myMeta">—</p>
         <p style="margin-top:8px"><span id="myGenderBadge"></span> <span class="badge hidden" id="ownerBadge">Pemilik</span></p>
+              <p><span class="profcoin"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg><span id="profCoinHead">0</span> coin</span></p>
       </div>
-      <div class="panel" id="notifPanel">
-        <h3>🔔 Notifikasi pesan</h3>
-        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aktifkan supaya setiap chat masuk memunculkan pemberitahuan, bunyi, dan getar, walau aplikasi sedang di latar.</p>
-        <button class="btn" id="notifBtn" type="button">Aktifkan notifikasi pesan</button>
-        <p class="note" id="notifStat"></p>
-      </div>
-      <div class="panel" id="permPanel">
-        <h3>🎤📹 Izin mikrofon, kamera &amp; notifikasi</h3>
-        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Izin ini diminta <b>otomatis</b> oleh aplikasi. Kamu cukup ketuk <b>Izinkan</b> pada jendela Android yang muncul — tidak perlu masuk Pengaturan HP.</p>
-        <p class="note" id="permStat">Memeriksa izin…</p>
-        <button class="btn" id="permBtn" type="button">🎤📹 Izinkan mikrofon &amp; kamera</button>
-        <p class="note" id="appVerStat"></p>
-      </div>
-      <div class="panel" id="updatePanel">
-        <h3>🔄 Update aplikasi</h3>
-        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.0.2</p>
-        <button class="btn" id="checkUpdateBtn" type="button">🔄 Periksa update</button>
-        <p class="note" id="updateCheckStat"></p>
-      </div>
-      <div class="panel" id="transferPanel">
-        <h3>📲 Pindah akun ke aplikasi</h3>
-        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Kalau login di aplikasi gagal, buat kode pindah di sini, lalu tempel kode itu di layar Masuk aplikasi. Akun, profil, dan coin kamu ikut pindah.</p>
-        <div class="warn">⚠️ Kode pindah + PIN sama seperti kunci akunmu. Jangan bagikan ke siapa pun. Kode hanya berlaku 30 menit dan sekali pakai di perangkat tujuan.</div>
-        <label>Buat PIN 6 angka</label>
-        <input id="transferPinNew" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="mis. 123456">
-        <label>Ulangi PIN</label>
-        <input id="transferPinNew2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="ketik PIN yang sama">
-        <button class="btn" id="transferMakeBtn" type="button">Buat kode pindah</button>
-        <div class="hidden" id="transferResult">
-          <label>Kode pindah kamu</label>
-          <textarea id="transferCodeOut" class="transfercode" readonly></textarea>
-          <button class="btn ghost" id="transferCopyBtn" type="button">📋 Salin kode pindah</button>
-          <p class="note" id="transferNote" style="text-align:center"></p>
+      <div class="profgroup">
+        <h4>Akun</h4>
+        <div class="profcard">
+          <button class="profrow" type="button" data-profpage="edit"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="pl">Edit profil<small>Nama, foto, kota, bio</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button class="profrow" type="button" data-profpage="phone"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="pl">Nomor HP &amp; jenis kelamin</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button class="profrow" type="button" data-profpage="edit" data-focus="edLang"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></span><span class="pl">Bahasa / Language<small>Bahasa Indonesia / English</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button class="profrow" type="button" data-profpage="transfer"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2.5 21 6.5l-4 4"/><path d="M3 12.5v-1a5 5 0 0 1 5-5h13M7 21.5 3 17.5l4-4"/><path d="M21 11.5v1a5 5 0 0 1-5 5H3"/></svg></span><span class="pl">Pindah akun<small>Kode pindah ke aplikasi</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button class="profrow" type="button" data-profpage="block"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg></span><span class="pl">Pengguna diblokir</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
         </div>
       </div>
-      <div class="panel ownerpanel hidden" id="ownerPanel">
-        <h3>ACC Pembeli Coin</h3>
-        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Khusus pemilik. Buat kode aktivasi untuk pembeli yang sudah transfer.</p>
-        <div class="warn">⚠️ Cek GoPay kamu dulu, pastikan uang pembeli sudah masuk sebelum membuat dan mengirim kode.</div>
-        <label>Username pembeli</label>
-        <input id="accUser" autocomplete="off" autocapitalize="none" placeholder="mis. sari25">
-        <label>Paket coin</label>
-        <select id="accPkg">
-          <option value="100">100 coin — Rp5.000</option>
-          <option value="300" selected>300 coin — Rp12.000</option>
-          <option value="1000">1000 coin — Rp30.000</option>
-        </select>
-        <button class="btn" id="accBtn" type="button">Buat Kode</button>
-        <h3 style="margin-top:20px">💳 Permintaan Pembayaran (PayPal + GoPay)</h3>
-        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Cek PayPal kamu (heriharyadi502@gmail.com) dulu: pastikan ID transaksi dan jumlah dolarnya benar-benar masuk sebelum menekan ACC. Coin pembeli bertambah sesudah ACC.</p>
-        <div id="paypalReqList"><p class="note">Belum ada permintaan PayPal.</p></div>
-        <div class="hidden" id="accResult">
-          <div class="acccode" id="accCode"></div>
-          <button class="btn ghost" id="accCopy" type="button">📋 Salin Kode</button>
-          <p class="note" id="accNote" style="text-align:center"></p>
+      <div class="profgroup">
+        <h4>Coin &amp; Pembayaran</h4>
+        <div class="profcard">
+          <button class="profrow" type="button" data-profpage="coin"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg></span><span class="pl">Coin saya<small>Beli coin &amp; tukar kode</small></span><span class="pv" id="profCoinMenu"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button class="profrow" type="button" data-profpage="tx"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><span class="pl">Riwayat coin</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button class="profrow" type="button" data-profpage="ref"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v8.5h13V12M12 8v12.5M12 8s-4.5.2-4.5-2.3C7.5 3.6 12 3.8 12 8Zm0 0s4.5.2 4.5-2.3C16.5 3.6 12 3.8 12 8Z"/></svg></span><span class="pl">Ajak teman, dapat 50 coin</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button class="profrow" type="button" id="profAdminBtn"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg></span><span class="pl">Chat Admin<small>Beli coin GoPay / PayPal</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
         </div>
       </div>
-      <div class="panel statspanel hidden" id="statsPanel">
-        <div class="statshead">
-          <div>
-            <h3>📊 Statistik Pemilik</h3>
-            <p>Jumlah pengguna TemanDekat62. Khusus pemilik.</p>
-          </div>
-          <button class="statsrefresh" id="statsRefresh" type="button">↻ Perbarui</button>
+      <div class="profgroup">
+        <h4>Aplikasi</h4>
+        <div class="profcard">
+          <button class="profrow" type="button" data-profpage="notif"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9ZM10 20a2.2 2.2 0 0 0 4 0"/></svg></span><span class="pl">Notifikasi pesan</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button class="profrow" type="button" data-profpage="perm"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><span class="pl">Izin mikrofon &amp; kamera<small>Status izin panggilan</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button class="profrow" type="button" data-profpage="update"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3.5v5h-5"/></svg></span><span class="pl">Update aplikasi</span><span class="pv" id="profVerMenu"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+          <a class="profrow" href="temandekat62.apk" download><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg></span><span class="pl">Unduh aplikasi Android<small>Install di HP, lebih cepat dibuka</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></a>
         </div>
-        <div class="statsgrid">
-          <div class="statbox total"><div class="statnum" id="statTotal">0</div><div class="statlabel">Total pengguna terdaftar</div></div>
-          <div class="statbox"><div class="statnum" id="statOnline">0</div><div class="statlabel">🟢 Online sekarang</div></div>
-          <div class="statbox"><div class="statnum" id="statNewToday">0</div><div class="statlabel">🆕 Pengguna baru hari ini</div></div>
-          <div class="statbox"><div class="statnum" id="statVisible">0</div><div class="statlabel">📍 Sedang tampil di Terdekat</div></div>
-          <div class="statbox"><div class="statnum" id="statStatus">0</div><div class="statlabel">⭕ Status aktif 24 jam</div></div>
+      </div>
+      <div class="profgroup hidden" id="profOwnerGroup">
+        <h4>Pemilik</h4>
+        <div class="profcard">
+          <button class="profrow" type="button" data-profpage="acc"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></span><span class="pl">ACC Pembeli Coin<small>Kode aktivasi &amp; permintaan pembayaran</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button class="profrow" type="button" data-profpage="stats"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="pl">Statistik Pemilik</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
         </div>
-        <p class="statsnote">Catatan: pengguna lama baru terhitung setelah mereka login lagi sekali sesudah fitur ini aktif. <span id="statsUpdated"></span></p>
-        <div class="statstitle">Pengguna terbaru</div>
-        <div id="statUserList"><p class="statempty">Memuat daftar pengguna…</p></div>
       </div>
-      <div class="phonebanner hidden" id="phoneBanner">
-        <h3>📱 Lengkapi nomor HP</h3>
-        <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:4px">Akunmu belum punya nomor HP. Tambahkan sekarang, tidak perlu daftar ulang. Nomor ini tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.</p>
-        <label>Negara / Country</label>
-        <select id="bannerCountry" aria-label="Negara / Country"></select>
-        <label>Nomor HP (WhatsApp)</label>
-        <input id="bannerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+62 81234567890">
-        <button class="btn" id="bannerPhoneBtn" type="button">Simpan nomor HP</button>
-      </div>
-      <div class="phonebanner hidden" id="genderBanner">
-        <h3>🪪 Lengkapi jenis kelamin</h3>
-        <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:4px">Pilih jenis kelaminmu supaya logo profilmu tampil benar di pencarian terdekat.</p>
-        <div class="genderpick" id="bannerGender">
-          <label><input type="radio" name="bannerGender" value="m"><span class="gicon" data-gicon="m"></span>Laki-laki</label>
-          <label class="fem"><input type="radio" name="bannerGender" value="f"><span class="gicon" data-gicon="f"></span>Perempuan</label>
+      <div class="profgroup">
+        <div class="profcard">
+          <button class="profrow danger" type="button" id="logoutBtn"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span><span class="pl">Keluar</span></button>
         </div>
-        <button class="btn" id="bannerGenderBtn" type="button">Simpan jenis kelamin</button>
       </div>
-      <div class="banner" style="margin-top:14px">🎁 <b>Promo pengguna baru:</b> kamu dapat <b>200 coin gratis</b> (cukup untuk 40 chat baru). Membuka profil &amp; chat orang baru = 5 coin, chat lanjutan gratis.</div>
-      <div class="panel">
-        <h3>Coin saya: <span id="profCoin">0</span> ¢</h3>
-        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Coin dipakai membuka profil lengkap &amp; memulai chat dengan orang baru.</p>
-        <button class="btn" id="buyBtn" type="button">Beli coin</button>
-        <label>Kode aktivasi dari admin</label>
-        <input id="redeemInput" placeholder="TD62-300-XXXXXX" style="text-transform:uppercase">
-        <button class="btn ghost" id="redeemBtn" type="button">Tukar kode jadi coin</button>
-      </div>
-      <div class="panel" id="refPanel">
-        <h3>🎁 Ajak teman, dapat 50 coin</h3>
-        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Bagikan link ajakanmu. Setiap teman yang <b>mendaftar</b> lewat link ini, kamu otomatis dapat <b>50 coin</b> — tanpa menunggu ACC admin. Temanmu tetap dapat bonus 200 coin pengguna baru.</p>
-        <label>Link ajakanmu</label>
-        <input id="refLink" readonly value="">
-        <button class="btn" id="refCopy" type="button">📋 Salin link ajakan</button>
-        <a class="btn ghost" id="refWa" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px">💬 Bagikan ke WhatsApp</a>
-        <p class="note" id="refStats" style="text-align:center;margin-top:12px">Teman diajak: <b id="refCount">0</b> • Coin dari ajakan: <b id="refTotal">0 ¢</b></p>
-      </div>
-      <div class="panel">
+      <p class="profver">TemanDekat62 <span id="appVersion">v2.0.3</span></p>
+    </div>
+    <div class="profpage hidden" id="profpage-edit">
+      <div class="profpagehead"><button class="profback" type="button" data-profback aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><h3>Edit profil</h3></div>
+<div class="panel">
         <h3>Edit profil</h3>
         <label>Nama tampilan</label><input id="edName">
         <label>Bahasa / Language</label>
@@ -2344,17 +2306,161 @@ header.top .ttl{display:flex;align-items:center;gap:8px;min-width:0}
         <p class="note" id="edPhotoNote">Foto tampil di kartu terdekat, daftar chat, dan header chat.</p>
         <button class="btn" id="saveProf" type="button">Simpan profil</button>
       </div>
-      <div class="panel">
-        <h3>Riwayat coin</h3>
-        <div id="txList"><p style="color:var(--mut);font-size:13.5px">Belum ada transaksi.</p></div>
+    </div>
+    <div class="profpage hidden" id="profpage-phone">
+      <div class="profpagehead"><button class="profback" type="button" data-profback aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><h3>Nomor HP &amp; jenis kelamin</h3></div>
+<div class="phonebanner hidden" id="phoneBanner">
+        <h3>Lengkapi nomor HP</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:4px">Akunmu belum punya nomor HP. Tambahkan sekarang, tidak perlu daftar ulang. Nomor ini tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.</p>
+        <label>Negara / Country</label>
+        <select id="bannerCountry" aria-label="Negara / Country"></select>
+        <label>Nomor HP (WhatsApp)</label>
+        <input id="bannerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+62 81234567890">
+        <button class="btn" id="bannerPhoneBtn" type="button">Simpan nomor HP</button>
       </div>
-      <div class="panel">
+      <div class="phonebanner hidden" id="genderBanner">
+        <h3>Lengkapi jenis kelamin</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:4px">Pilih jenis kelaminmu supaya logo profilmu tampil benar di pencarian terdekat.</p>
+        <div class="genderpick" id="bannerGender">
+          <label><input type="radio" name="bannerGender" value="m"><span class="gicon" data-gicon="m"></span>Laki-laki</label>
+          <label class="fem"><input type="radio" name="bannerGender" value="f"><span class="gicon" data-gicon="f"></span>Perempuan</label>
+        </div>
+        <button class="btn" id="bannerGenderBtn" type="button">Simpan jenis kelamin</button>
+      </div>
+    </div>
+    <div class="profpage hidden" id="profpage-transfer">
+      <div class="profpagehead"><button class="profback" type="button" data-profback aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><h3>Pindah akun</h3></div>
+<div class="panel" id="transferPanel">
+        <h3>Pindah akun ke aplikasi</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Kalau login di aplikasi gagal, buat kode pindah di sini, lalu tempel kode itu di layar Masuk aplikasi. Akun, profil, dan coin kamu ikut pindah.</p>
+        <div class="warn">Kode pindah + PIN sama seperti kunci akunmu. Jangan bagikan ke siapa pun. Kode hanya berlaku 30 menit dan sekali pakai di perangkat tujuan.</div>
+        <label>Buat PIN 6 angka</label>
+        <input id="transferPinNew" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="mis. 123456">
+        <label>Ulangi PIN</label>
+        <input id="transferPinNew2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="6" placeholder="ketik PIN yang sama">
+        <button class="btn" id="transferMakeBtn" type="button">Buat kode pindah</button>
+        <div class="hidden" id="transferResult">
+          <label>Kode pindah kamu</label>
+          <textarea id="transferCodeOut" class="transfercode" readonly></textarea>
+          <button class="btn ghost" id="transferCopyBtn" type="button">Salin kode pindah</button>
+          <p class="note" id="transferNote" style="text-align:center"></p>
+        </div>
+      </div>
+    </div>
+    <div class="profpage hidden" id="profpage-block">
+      <div class="profpagehead"><button class="profback" type="button" data-profback aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><h3>Pengguna diblokir</h3></div>
+<div class="panel">
         <h3>Pengguna diblokir</h3>
         <div id="blockList"><p style="color:var(--mut);font-size:13.5px">Tidak ada.</p></div>
       </div>
-      <a class="apkbtn apkdl" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
-      <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:18px">TemanDekat62 <span id="appVersion">v2.0.2</span></p>
-      <button class="btn ghost" id="logoutBtn" type="button" style="margin-top:16px">Keluar</button>
+    </div>
+    <div class="profpage hidden" id="profpage-coin">
+      <div class="profpagehead"><button class="profback" type="button" data-profback aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><h3>Coin saya</h3></div>
+<div class="banner" style="margin-top:14px"><b>Promo pengguna baru:</b> kamu dapat <b>200 coin gratis</b> (cukup untuk 40 chat baru). Membuka profil &amp; chat orang baru = 5 coin, chat lanjutan gratis.</div>
+      <div class="panel">
+        <h3>Coin saya: <span id="profCoin">0</span> ¢</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Coin dipakai membuka profil lengkap &amp; memulai chat dengan orang baru.</p>
+        <button class="btn" id="buyBtn" type="button">Beli coin</button>
+        <label>Kode aktivasi dari admin</label>
+        <input id="redeemInput" placeholder="TD62-300-XXXXXX" style="text-transform:uppercase">
+        <button class="btn ghost" id="redeemBtn" type="button">Tukar kode jadi coin</button>
+      </div>
+    </div>
+    <div class="profpage hidden" id="profpage-tx">
+      <div class="profpagehead"><button class="profback" type="button" data-profback aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><h3>Riwayat coin</h3></div>
+<div class="panel">
+        <h3>Riwayat coin</h3>
+        <div id="txList"><p style="color:var(--mut);font-size:13.5px">Belum ada transaksi.</p></div>
+      </div>
+    </div>
+    <div class="profpage hidden" id="profpage-ref">
+      <div class="profpagehead"><button class="profback" type="button" data-profback aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><h3>Ajak teman, dapat 50 coin</h3></div>
+<div class="panel" id="refPanel">
+        <h3>Ajak teman, dapat 50 coin</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Bagikan link ajakanmu. Setiap teman yang <b>mendaftar</b> lewat link ini, kamu otomatis dapat <b>50 coin</b> — tanpa menunggu ACC admin. Temanmu tetap dapat bonus 200 coin pengguna baru.</p>
+        <label>Link ajakanmu</label>
+        <input id="refLink" readonly value="">
+        <button class="btn" id="refCopy" type="button">Salin link ajakan</button>
+        <a class="btn ghost" id="refWa" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px">Bagikan ke WhatsApp</a>
+        <p class="note" id="refStats" style="text-align:center;margin-top:12px">Teman diajak: <b id="refCount">0</b> • Coin dari ajakan: <b id="refTotal">0 ¢</b></p>
+      </div>
+    </div>
+    <div class="profpage hidden" id="profpage-notif">
+      <div class="profpagehead"><button class="profback" type="button" data-profback aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><h3>Notifikasi pesan</h3></div>
+<div class="panel" id="notifPanel">
+        <h3>Notifikasi pesan</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aktifkan supaya setiap chat masuk memunculkan pemberitahuan, bunyi, dan getar, walau aplikasi sedang di latar.</p>
+        <button class="btn" id="notifBtn" type="button">Aktifkan notifikasi pesan</button>
+        <p class="note" id="notifStat"></p>
+      </div>
+    </div>
+    <div class="profpage hidden" id="profpage-perm">
+      <div class="profpagehead"><button class="profback" type="button" data-profback aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><h3>Izin mikrofon &amp; kamera</h3></div>
+<div class="panel" id="permPanel">
+        <h3>Izin mikrofon, kamera &amp; notifikasi</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Izin ini diminta <b>otomatis</b> oleh aplikasi. Kamu cukup ketuk <b>Izinkan</b> pada jendela Android yang muncul — tidak perlu masuk Pengaturan HP.</p>
+        <p class="note" id="permStat">Memeriksa izin…</p>
+        <button class="btn" id="permBtn" type="button">Izinkan mikrofon &amp; kamera</button>
+        <p class="note" id="appVerStat"></p>
+      </div>
+    </div>
+    <div class="profpage hidden" id="profpage-update">
+      <div class="profpagehead"><button class="profback" type="button" data-profback aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><h3>Update aplikasi</h3></div>
+<div class="panel" id="updatePanel">
+        <h3>Update aplikasi</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.0.3</p>
+        <button class="btn" id="checkUpdateBtn" type="button">Periksa update</button>
+        <p class="note" id="updateCheckStat"></p>
+      </div>
+    </div>
+    <div class="profpage hidden" id="profpage-acc">
+      <div class="profpagehead"><button class="profback" type="button" data-profback aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><h3>ACC Pembeli Coin</h3></div>
+<div class="panel ownerpanel hidden" id="ownerPanel">
+        <h3>ACC Pembeli Coin</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Khusus pemilik. Buat kode aktivasi untuk pembeli yang sudah transfer.</p>
+        <div class="warn">Cek GoPay kamu dulu, pastikan uang pembeli sudah masuk sebelum membuat dan mengirim kode.</div>
+        <label>Username pembeli</label>
+        <input id="accUser" autocomplete="off" autocapitalize="none" placeholder="mis. sari25">
+        <label>Paket coin</label>
+        <select id="accPkg">
+          <option value="100">100 coin — Rp5.000</option>
+          <option value="300" selected>300 coin — Rp12.000</option>
+          <option value="1000">1000 coin — Rp30.000</option>
+        </select>
+        <button class="btn" id="accBtn" type="button">Buat Kode</button>
+        <h3 style="margin-top:20px">Permintaan Pembayaran (PayPal + GoPay)</h3>
+        <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Cek PayPal kamu (heriharyadi502@gmail.com) dulu: pastikan ID transaksi dan jumlah dolarnya benar-benar masuk sebelum menekan ACC. Coin pembeli bertambah sesudah ACC.</p>
+        <div id="paypalReqList"><p class="note">Belum ada permintaan PayPal.</p></div>
+        <div class="hidden" id="accResult">
+          <div class="acccode" id="accCode"></div>
+          <button class="btn ghost" id="accCopy" type="button">Salin Kode</button>
+          <p class="note" id="accNote" style="text-align:center"></p>
+        </div>
+      </div>
+    </div>
+    <div class="profpage hidden" id="profpage-stats">
+      <div class="profpagehead"><button class="profback" type="button" data-profback aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><h3>Statistik Pemilik</h3></div>
+<div class="panel statspanel hidden" id="statsPanel">
+        <div class="statshead">
+          <div>
+            <h3>Statistik Pemilik</h3>
+            <p>Jumlah pengguna TemanDekat62. Khusus pemilik.</p>
+          </div>
+          <button class="statsrefresh" id="statsRefresh" type="button">↻ Perbarui</button>
+        </div>
+        <div class="statsgrid">
+          <div class="statbox total"><div class="statnum" id="statTotal">0</div><div class="statlabel">Total pengguna terdaftar</div></div>
+          <div class="statbox"><div class="statnum" id="statOnline">0</div><div class="statlabel">Online sekarang</div></div>
+          <div class="statbox"><div class="statnum" id="statNewToday">0</div><div class="statlabel">Pengguna baru hari ini</div></div>
+          <div class="statbox"><div class="statnum" id="statVisible">0</div><div class="statlabel">Sedang tampil di Terdekat</div></div>
+          <div class="statbox"><div class="statnum" id="statStatus">0</div><div class="statlabel">Status aktif 24 jam</div></div>
+        </div>
+        <p class="statsnote">Catatan: pengguna lama baru terhitung setelah mereka login lagi sekali sesudah fitur ini aktif. <span id="statsUpdated"></span></p>
+        <div class="statstitle">Pengguna terbaru</div>
+        <div id="statUserList"><p class="statempty">Memuat daftar pengguna…</p></div>
+      </div>
+    </div>
     </div>
   </main>
   <nav class="bottom">
@@ -4278,7 +4384,15 @@ var I18N=[
 ["Coin masuk setelah pembayaran dikonfirmasi admin, bukan otomatis.","Coins are added after the admin confirms payment, not automatically."],
 ["Update aplikasi","App updates"],
 ["Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.","The app checks for new versions automatically. When an update is available, a notice appears at the top — tap to update; your login session and data stay."],
-["Periksa update","Check for updates"],["Perbarui","Update"]
+["Periksa update","Check for updates"],["Perbarui","Update"],
+["Akun","Account"],["Coin & Pembayaran","Coins & Payments"],["Aplikasi","App"],["Pemilik","Owner"],
+["Nomor HP & jenis kelamin","Mobile number & gender"],["Pindah akun ke aplikasi","Transfer account to the app"],["Pindah akun","Transfer account"],
+["Kode pindah ke aplikasi","Transfer code to the app"],["Chat Admin","Admin chat"],
+["Beli coin GoPay / PayPal","Buy coins with GoPay / PayPal"],["Notifikasi pesan","Message notifications"],
+["Izin mikrofon & kamera","Microphone & camera permissions"],["Status izin panggilan","Call permission status"],
+["Unduh aplikasi Android","Download the Android app"],["Kembali","Back"],
+["Nama, foto, kota, bio","Name, photo, city, bio"],["Beli coin & tukar kode","Buy coins & redeem codes"],
+["Kode aktivasi & permintaan pembayaran","Activation codes & payment requests"],
 ];
 function translateNode(root,toEn){
   var pairs=I18N.slice().sort(function(a,b){return (toEn?b[0].length-a[0].length:b[1].length-a[1].length)});
@@ -4397,6 +4511,8 @@ function initCoins(){
 function renderCoins(){
   $("coinBal").textContent=isOwner()?"∞ pemilik":String(getCoins());
   $("profCoin").textContent=isOwner()?"∞ (pemilik, unlimited)":String(getCoins());
+  var _ph=$("profCoinHead");if(_ph)_ph.textContent=isOwner()?"∞":String(getCoins());
+  var _pm=$("profCoinMenu");if(_pm)_pm.textContent=isOwner()?"∞":(getCoins()+" ¢");
   var sc=$("scrollCoin");if(sc)sc.textContent=isOwner()?"∞ pemilik":(getCoins()+" ¢");
 }
 function renderTx(){
@@ -8145,7 +8261,7 @@ function renderMyProfile(){
   $("myAva").setAttribute("style",avaBg(myProfile));
   if(pendingEditPhoto===null)setPhotoPrev("edPhotoPrev",myProfile.photo||"");
   $("myName").textContent=myProfile.name+(isOwner()?"":"");
-  $("myMeta").textContent="@"+(myAlias()||"pengguna")+(myProfile.age?" • "+myProfile.age+" th":"")+(myProfile.city?" • "+myProfile.city:"")+(myProfile.country?" • "+countryLabel(myProfile):"")+(myPhone?" • 📱 "+myPhone:"");
+  $("myMeta").textContent="@"+(myAlias()||"pengguna")+(myProfile.age?" • "+myProfile.age+" th":"")+(myProfile.city?" • "+myProfile.city:"")+(myProfile.country?" • "+countryLabel(myProfile):"")+(myPhone?" • "+myPhone:"");
   if(!window._profDirty){$("edName").value=myProfile.name||"";$("edCity").value=myProfile.city||"";$("edBio").value=myProfile.bio||"";if(myProfile.country)$("edCountry").value=myProfile.country;}var _el=$("edLang");if(_el)_el.value=LANG;
   if(document.activeElement!==$("edPhone"))$("edPhone").value=myPhone||"";
   $("phoneBanner").classList.toggle("hidden",!!myPhone);
@@ -8155,6 +8271,7 @@ function renderMyProfile(){
   $("ownerBadge").classList.toggle("hidden",!isOwner());
   $("ownerPanel").classList.toggle("hidden",!isOwner());
   $("statsPanel").classList.toggle("hidden",!isOwner());
+  var _og=$("profOwnerGroup");if(_og)_og.classList.toggle("hidden",!isOwner());
   watchDirectory();renderStats();
   renderCoins();renderReferral();if(typeof renderPaypalReqs==="function")renderPaypalReqs();
 }
@@ -8304,6 +8421,28 @@ if($("checkUpdateBtn"))$("checkUpdateBtn").onclick=function(){checkForUpdate(tru
 /* klik banner/tombol tutup ditangani pemeriksa dini di <head>:
    tutup hanya menyembunyikan 10 menit, lalu banner tampil lagi */
 startUpdateChecker();
+
+/* v2.0.3 menu Profil berkelompok: pilihan membuka halamannya */
+function openProfPage(key,focusId){
+  var m=$("profMenu");if(m)m.classList.add("hidden");
+  Array.prototype.forEach.call(document.querySelectorAll(".profpage"),function(p){
+    p.classList.toggle("hidden",p.id!=="profpage-"+key)});
+  var v=$("view-profile");if(v)v.scrollTop=0;window.scrollTo(0,0);
+  if(focusId)setTimeout(function(){var el=$(focusId);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});try{el.focus()}catch(e){}}},250);
+}
+function closeProfPage(){
+  var m=$("profMenu");if(m)m.classList.remove("hidden");
+  Array.prototype.forEach.call(document.querySelectorAll(".profpage"),function(p){p.classList.add("hidden")});
+  window.scrollTo(0,0);
+}
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-profpage]"),function(b){
+    b.onclick=function(){openProfPage(b.getAttribute("data-profpage"),b.getAttribute("data-focus")||"")}});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-profback]"),function(b){
+    b.onclick=closeProfPage});
+  var ab=$("profAdminBtn");if(ab)ab.onclick=function(){openAdminChat()};
+  var pv=$("profVerMenu");if(pv)pv.textContent=window.TD_VERSION||"";
+})();
 $("logoutBtn").onclick=function(){
   visible=false;touchPresence();
   try{localStorage.removeItem("td62_session")}catch(e){}
@@ -9159,7 +9298,7 @@ function bindAdminChatRow(box){
 function openAdminChat(){
   if(isOwner()){
     document.querySelector('nav.bottom button[data-view="profile"]').click();
-    setTimeout(function(){var el=$("ownerPanel");if(el)el.scrollIntoView({behavior:"smooth"})},300);
+    setTimeout(function(){openProfPage("acc")},300);
     toast(t("Kamu adminnya 👑 Permintaan pembayaran ada di panel ACC + chat pembeli.","You are the admin 👑 Payment requests are in the approval panel + buyer chats."));
     return;
   }
@@ -9817,7 +9956,7 @@ Array.prototype.forEach.call(document.querySelectorAll("nav.bottom button"),func
     if(b.getAttribute("data-view")==="chats")renderChats();
     if(b.getAttribute("data-view")==="status"){enableStatusWatch();fetchStatusesNostr(true);renderStatus(true)}
     if(b.getAttribute("data-view")==="calls")renderCalls();
-    if(b.getAttribute("data-view")==="profile"){renderCoins();renderTx();renderBlocked();enableStats()}
+    if(b.getAttribute("data-view")==="profile"){closeProfPage();renderCoins();renderTx();renderBlocked();enableStats()}
   };
 });
 setInterval(function(){if(!me||document.hidden)return;
