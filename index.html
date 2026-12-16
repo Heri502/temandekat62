@@ -28,7 +28,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.0.5";
+window.TD_VERSION="v2.0.6";
 window.TD_APK_LATEST_FALLBACK="1.9.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2052,6 +2052,11 @@ header.top .ttl{display:flex;align-items:center;gap:8px;min-width:0}
 .profback .lic{width:19px;height:19px}
 .profpagehead h3{font-size:17px;font-weight:800;margin:0}
 .profver{text-align:center;color:var(--mut);font-size:13px;margin:20px 0 4px}
+/* v2.0.6 tautan resmi Privasi/Syarat */
+.legallinks{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:700}
+.legallinks a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.authlegal{margin-top:10px;color:#fff}
+.proflegal{margin:6px 0 4px;color:var(--accent)}
 @media(prefers-color-scheme:dark){.profrow.danger .pic{background:#3a1a1a}}
 
 /* v2.0.4 panduan pasang iPhone (Tambahkan ke Layar Utama) */
@@ -2156,7 +2161,8 @@ header.top .ttl{display:flex;align-items:center;gap:8px;min-width:0}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.0.5</span></span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.0.6</span></span></p>
+  <p class="legallinks authlegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -2314,7 +2320,8 @@ header.top .ttl{display:flex;align-items:center;gap:8px;min-width:0}
           <button class="profrow danger" type="button" id="logoutBtn"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span><span class="pl">Keluar</span></button>
         </div>
       </div>
-      <p class="profver">TemanDekat62 <span id="appVersion">v2.0.5</span></p>
+      <p class="profver">TemanDekat62 <span id="appVersion">v2.0.6</span></p>
+      <p class="legallinks proflegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
     </div>
     <div class="profpage hidden" id="profpage-edit">
       <div class="profpagehead"><button class="profback" type="button" data-profback aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><h3>Edit profil</h3></div>
@@ -2446,7 +2453,7 @@ header.top .ttl{display:flex;align-items:center;gap:8px;min-width:0}
 <div class="panel" id="updatePanel">
         <h3>Update aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.0.5</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.0.6</p>
         <button class="btn" id="checkUpdateBtn" type="button">Periksa update</button>
         <p class="note" id="updateCheckStat"></p>
       </div>
@@ -4437,6 +4444,7 @@ var I18N=[
 ["Ketuk \u201cTambah\u201d di kanan atas","Tap \u201cAdd\u201d at the top right"],
 ["Tambahkan ke Layar Utama lewat Safari","Add to Home Screen from Safari"],
 ["Nanti saja","Not now"],
+["Privasi","Privacy"],["Syarat","Terms"],
 ];
 function translateNode(root,toEn){
   var pairs=I18N.slice().sort(function(a,b){return (toEn?b[0].length-a[0].length:b[1].length-a[1].length)});
