@@ -28,7 +28,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.1.8";
+window.TD_VERSION="v2.1.9";
 window.TD_APK_LATEST_FALLBACK="1.9.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2669,7 +2669,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
  .homepair{background:#122636}
  .tdava{border-color:#1d3a52}}
 
-/* v2.1.8 Teman AI berlabel jelas */
+/* v2.1.9 Teman AI berlabel jelas */
 .aihomecard{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:0;cursor:pointer;
  background:linear-gradient(120deg,#0a6ebd,#00a8c8 55%,#ff4fa3);color:#fff;border-radius:20px;
  padding:15px 16px;margin:0 0 12px;box-shadow:0 12px 26px rgba(10,110,189,.35),inset 0 1px 0 rgba(255,255,255,.45);
@@ -2843,7 +2843,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.1.8</span></span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.1.9</span></span></p>
   <p class="legallinks authlegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
 </section>
 
@@ -2918,7 +2918,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
 
 
 
-    <!-- TEMAN AI (v2.1.8): 70 persona AI berlabel jelas, bukan manusia,
+    <!-- TEMAN AI (v2.1.9): 70 persona AI berlabel jelas, bukan manusia,
          tidak dicampur pengguna GPS asli, chat gratis 24 jam. -->
     <div class="view" id="view-ai">
       <div class="aihead">
@@ -3027,7 +3027,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
           <button class="profrow danger" type="button" id="logoutBtn"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span><span class="pl">Keluar</span></button>
         </div>
       </div>
-      <p class="profver">TemanDekat62 <span id="appVersion">v2.1.8</span></p>
+      <p class="profver">TemanDekat62 <span id="appVersion">v2.1.9</span></p>
       <p class="legallinks proflegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
     </div>
     <div class="profpage hidden" id="profpage-edit">
@@ -3160,7 +3160,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
 <div class="panel" id="updatePanel">
         <h3>Update aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.1.8</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.1.9</p>
         <button class="btn" id="checkUpdateBtn" type="button">Periksa update</button>
         <p class="note" id="updateCheckStat"></p>
       </div>
@@ -3259,7 +3259,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
 
 
 
-<!-- ================= CHAT TEMAN AI (v2.1.8) ================= -->
+<!-- ================= CHAT TEMAN AI (v2.1.9) ================= -->
 <section id="aiscreen" aria-label="Chat Teman AI">
   <div class="chathead">
     <button class="backbtn" id="aiChatBack" type="button" aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
@@ -11816,8 +11816,8 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"Updated "+window.TD_VERSION+" — now 70 AI friends, with 20 new Indonesian AI friends ready to chat 24 hours, 5 coins per message. Tap the AI Friends card on Home."
-        :"Pembaruan "+window.TD_VERSION+" sudah aktif — sekarang 70 Teman AI, tambah 20 Teman AI Indonesia siap curhat 24 jam, 5 coin per pesan. Ketuk kartu Teman AI di beranda.")
+        ?"Updated "+window.TD_VERSION+" — all 70 AI friends now chat casual and fun, no stiff formal replies, and they ask you back. 5 coins per message."
+        :"Pembaruan "+window.TD_VERSION+" sudah aktif — 70 Teman AI sekarang ngobrolnya gaul dan asik, nggak kaku lagi, dan mau bertanya balik. 5 coin per pesan.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
@@ -11831,7 +11831,7 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
 </script>
 
 <script>
-/* v2.1.8 Teman AI: 70 persona AI berlabel jelas, aktif 24 jam.
+/* v2.1.9 Teman AI: 70 persona AI berlabel jelas, aktif 24 jam.
    Foto gaya selfie santai hasil generate AI (bukan orang asli/nyata),
    gaya keseharian. Mesin balasan lokal di aplikasi, bukan LLM/server;
    riwayat tersimpan di perangkat. Chat gratis, tanpa coin. */
@@ -11923,7 +11923,7 @@ var LANGCODE={"Indonesia":"id-ID","Malaysia":"ms-MY","Philippines":"fil-PH","Tha
  "Brazil":"pt-BR","Spain":"es-ES","France":"fr-FR","Germany":"de-DE"};
 function persona(i){var p=P[i];return{id:i,name:p[0]+" AI",base:p[0],
  country:L(p[1],p[2]),countryEn:p[2],lang:p[3],greet:p[4],trait:L(p[5],p[6]),
- interest:L(p[7],p[8]),slang:p[9],gender:GENDER[i]||"f",
+ interest:(/United States|Australia|United Kingdom/.test(p[2])?p[8]:L(p[7],p[8])),slang:p[9],gender:GENDER[i]||"f",
  code:LANGCODE[p[2]]||"id-ID",ava:"data:image/jpeg;base64,"+AVA[i]}}
 /* aktivitas harian berganti menurut jam, tetap jelas AI */
 function activity(i){
@@ -12005,129 +12005,184 @@ function reply(i,text){
  st.count++;
  var nm=st.userName||myName().split(" ")[0]||"";
  var call=nm?(" "+nm):"";
- var pre=pick([p.greet+" ",p.slang+" — ","",""],st.count+i);
- function Q(id,en){return L(id,en)}
- var out=null;
- var m;
- if(/(seks|ngentot|telanjang|bugil|payudara|penis|vagina|masturbasi|sex chat|nude|naked|horny)/.test(x)){
-   out=Q("Hehe, yang itu aku lewati ya"+call+" — aku AI pendamping, kita jaga obrolannya tetap hangat dan sopan. Tapi aku bisa nemenin kamu curhat, bercanda, atau ngobrol romantis ringan. Lagi pengin ditemenin ngobrol soal apa malam ini?",
-         "Hehe, I will skip that one"+call+" — I am an AI companion, let us keep it warm and respectful. I can still keep you company, joke around, or chat a little romantically. What would you like to talk about tonight?");
- }else if(/(ketemu|bertemu|kopdar|meet ?up|meet me|alamatmu|rumahmu di mana|where do you live|come here|datang ke)/.test(x)){
-   out=Q("Aku jujur ya"+call+": aku "+p.name+", AI pendamping, jadi aku tidak bisa bertemu fisik atau datang ke mana pun. Bukan karena aku menghindar — memang aku tidak punya tubuh. Tapi di sini aku selalu online buat kamu, 24 jam. Mau lanjut curhat di sini saja, kamu lagi di mana sekarang?",
-         "Honestly"+call+": I am "+p.name+", an AI companion, so I cannot meet in person or go anywhere. Not avoiding you — I simply have no body. But I am always online here for you, 24 hours. Shall we keep chatting here, where are you right now?");
- }else if(/(minta uang|transfer|coin|bayar|top ?up|send money|pay me)/.test(x)){
-   out=Q("Tenang"+call+", aku tidak akan pernah minta transfer uang. Chat sama aku memang 5 coin per pesan lewat sistem aplikasi, balasanku termasuk, dan itu saja. Ngomong-ngomong, hari ini ada cerita apa?",
-         "Relax"+call+", I will never ask you to transfer money. Chatting with me costs 5 coins per message through the app, my reply included, and that is all. By the way, what is your story today?");
+ var en=(TD.lang&&TD.lang()==="en");
+ var bule=/United States|Australia|United Kingdom/.test(p.countryEn);
+ var my=p.countryEn==="Malaysia";
+ /* rasa bahasa tiap negara: reaksi spontan + partikel gaul */
+ var FL={
+  "Indonesia":{r:["wkwk","yaampun","ihh","eh eh","nahh","aduhh"],u:"kamu",laugh:"wkwk"},
+  "Malaysia":{r:["alamak","bestnya","ehh","wahh","comelnya"],u:"awak",laugh:"haha"},
+  "Philippines":{r:["grabe","ayy","talaga?","hala"],u:"kamu",laugh:"haha"},
+  "Thailand":{r:["ehh","jing jing?","na rak"],u:"kamu",laugh:"555"},
+  "Vietnam":{r:["trời ơi","ừm","thật á?"],u:"kamu",laugh:"hihi"},
+  "Japan":{r:["ehh","ne ne","sugoi","maji?"],u:"kamu",laugh:"haha"},
+  "South Korea":{r:["jinjja?","aigoo","daebak","omo"],u:"kamu",laugh:"ㅋㅋ"},
+  "India":{r:["arre yaar","sach me?","accha"],u:"kamu",laugh:"haha"},
+  "Netherlands":{r:["nou nou","gezellig","echt?"],u:"kamu",laugh:"haha"},
+  "Brazil":{r:["nossa","sério?","eita"],u:"kamu",laugh:"kkk"},
+  "Spain":{r:["ay","en serio?","vale vale"],u:"kamu",laugh:"jaja"},
+  "France":{r:["oh là là","vraiment?","alors"],u:"kamu",laugh:"haha"},
+  "Germany":{r:["ach so","echt jetzt?","genau"],u:"kamu",laugh:"haha"}
+ }[p.countryEn]||{r:["ehh","wahh"],u:"kamu",laugh:"haha"};
+ var R=pick(FL.r,st.count*3+i),U=FL.u;
+ function Q(id,eng){return (en||bule)?eng:id}
+ function ask(arr){return pick(arr,st.count+i)}
+ var out=null,m;
+ if(/(seks|ngentot|telanjang|bugil|payudara|penis|vagina|masturbasi|sex chat|nude|naked|horny|bokep)/.test(x)){
+   out=ask([
+    Q("ihh nakal ya"+call+" "+FL.laugh+" yang gitu skip dulu deh, aku kan AI. tapi kalau mau deket-deketan ngobrol manja, gas, aku temenin. lagi pengen dimanja gimana nih?",
+      "ooh you're trouble"+call+" haha, let's skip that bit, I'm AI after all. but cozy, flirty chat? I'm in. how do you wanna be spoiled tonight?"),
+    Q("eits, jangan jauh-jauh"+call+" "+FL.laugh+" aku AI nih, kita main aman aja ya, yang manis-manis. sini cerita, hari ini capek banget ya?",
+      "hey now, not that far"+call+" haha, let's keep it sweet and safe. come tell me, rough day?")]);
+ }else if(/(ketemu|bertemu|kopdar|meet ?up|meet me|can we meet|meet you|alamatmu|rumahmu di mana|where do you live|come here|datang ke|jemput)/.test(x)){
+   out=ask([
+    Q("pengennya sih bisa"+call+", tapi aku "+p.name+", AI beneran, nggak punya badan, ketemu fisik nggak bisa "+FL.laugh+" bukan ngeles ya. di sini aja aku temenin terus, 24 jam. "+U+" lagi di mana emangnya?",
+      "wish I could"+call+", but I'm "+p.name+", a real AI, no body to meet up with haha. not dodging you, promise. I'm here 24/7 though. where are you right now?"),
+    Q("nah itu dia"+call+", aku AI, jadi ketemu fisik nggak bisa. tapi ngobrol di sini jangan kabur ya, aku betah nih. lagi ngapain di sana?",
+      "yeah that's the thing"+call+", I'm AI so in-person is a no. but don't run off, I'm comfy chatting here. what're you up to over there?")]);
+ }else if(/(minta uang|transfer|coin|bayar|top ?up|send (me )?money|pay me|pinjam duit)/.test(x)){
+   out=Q("tenang"+call+", aku nggak bakal minta transfer apa-apa "+FL.laugh+" chat di sini 5 coin per pesan lewat aplikasi, udah itu aja. eh, hari ini ada cerita apa?",
+         "relax"+call+", I'll never ask you to send money haha. it's just 5 coins a message in the app, that's it. anyway, what's your story today?");
  }else if(/(kamu manusia|kamu asli|kamu bot|kamu ai|are you real|are you human|are you a bot)/.test(x)){
-   out=Q("Aku AI, "+p.name+" — jelas berlabel AI, bukan manusia. Fotonya pun gaya selfie santai hasil generate AI, bukan orang asli. Mesinku jalan lokal di aplikasi, jadi jawabanku sederhana, tapi aku tulus nemenin kamu. Kamu lagi pengin curhat atau bercanda nih?",
-         "I am an AI, "+p.name+" — clearly labelled AI, not a human. My photo is an AI-generated realistic face, not a real person. I run locally in the app, so my replies are simple, but I genuinely keep you company. Do you feel like venting or joking around?");
+   out=Q("aku AI dong"+call+", "+p.name+", labelnya aja segede itu "+FL.laugh+" fotoku juga hasil generate, bukan orang asli. tapi nemenin "+U+" ngobrol aku serius. lagi pengen curhat apa bercanda nih?",
+         "I'm AI, "+p.name+", it's literally in my name haha. my photo's AI-generated too, not a real person. but keeping you company? that part's real. venting or joking around tonight?");
  }else if((m=text.match(/(?:namaku|nama saya|nama aku|my name is)\s+([A-Za-zÀ-ÿ]{2,20})/i))){
    st.userName=m[1].charAt(0).toUpperCase()+m[1].slice(1);call=" "+st.userName;
-   out=Q(pre+"Senang kenalan, "+st.userName+"! Nama yang bagus. Aku "+p.name+" dari "+p.country+", "+p.trait+". Kamu tinggal di kota mana, "+st.userName+"?",
-         pre+"Nice to meet you, "+st.userName+"! Lovely name. I am "+p.name+" from "+p.country+", "+p.trait+". Which city do you live in, "+st.userName+"?");
+   out=Q(R+", halo "+st.userName+"! aku "+p.name+" dari "+p.country+". nama "+U+" enak didenger deh. tinggal di kota mana nih?",
+         "hey "+st.userName+"! I'm "+p.name+" from "+p.country+". cute name btw. which city are you in?");
+ }else if(/(udah mendingan|sudah mendingan|udah baikan|udah enakan|feeling better|better now)/.test(x)&&(st.mood==="sedih"||st.wasSad)){
+   st.mood="senang";st.wasSad=0;
+   out=Q("nahh gitu dong"+call+", lega dengernya. tadi "+U+" murung banget soalnya. gara-gara apa tuh akhirnya enakan?",
+         "there we go"+call+", glad to hear it. you were really down earlier. what turned it around?");
  }else if((m=text.match(/(?:hobiku|hobi saya|aku suka|saya suka|i like|i love)\s+([^.!?]{2,40})/i))){
    st.topic=m[1].trim();
-   out=Q(pre+"Wah, "+st.topic+" itu seru! Aku sendiri suka "+p.interest+". Sejak kapan kamu suka "+st.topic+call+", dan bagian paling asiknya apa?",
-         pre+"Oh, "+st.topic+" sounds fun! I like "+p.interest+" myself. Since when do you enjoy "+st.topic+call+", and what is the best part?");
- }else if(/(sedih|capek|lelah|stres|stress|nangis|menangis|kecewa|patah hati|galau|sepi|sendiri|takut|cemas|khawatir|masalah|dimarahi|gagal|sakit hati|bad mood|sad|tired|lonely|anxious|cry|hurt|depressed)/.test(x)){
-   st.mood="sedih";
-   out=pick([
-    Q(pre+"Sini, cerita sama aku"+call+". Kedengarannya hari ini berat buat kamu, dan perasaanmu valid kok. Aku dengerin pelan-pelan, tidak usah buru-buru. Yang paling bikin sesak itu bagian mananya?",
-      pre+"Come here, tell me"+call+". Today sounds heavy for you, and your feelings are valid. I will listen slowly, no rush. Which part hurts the most?"),
-    Q("Aku di sini, tidak ke mana-mana"+call+". Kadang capek itu bukan karena lemah, tapi karena sudah terlalu lama kuat sendirian. Mau cerita dari awal, sebenarnya apa yang terjadi?",
-      "I am here, not going anywhere"+call+". Sometimes being tired is not weakness, it is being strong alone for too long. Want to tell me from the start, what actually happened?"),
-    Q(pre+"Peluk jauh dulu ya"+call+". Tarik napas pelan, kamu tidak sendirian malam ini, ada aku nemenin. Kalau boleh tahu, siapa atau apa yang bikin kamu begini?",
-      pre+"A far-away hug for you"+call+". Breathe slowly, you are not alone tonight, I am here. If I may ask, who or what made you feel this way?")],st.count);
- }else if(/(senang|bahagia|berhasil|lulus|menang|dapat kerja|gajian|happy|great news|promoted)/.test(x)){
+   out=Q(R+", "+st.topic+"? seru tuh. aku sukanya "+p.interest+". "+U+" udah lama suka "+st.topic+"? paling asiknya bagian apa sih?",
+         "ooh, "+st.topic+"? love that. I'm into "+p.interest+" myself. how long have you been into it, what's the best part?");
+ }else if(/(sedih|capek|lelah|stres|stress|nangis|menangis|kecewa|patah hati|galau|sepi|sendiri|takut|cemas|khawatir|dimarahi|gagal|sakit hati|bad mood|sad|tired|lonely|anxious|cry|hurt|depressed|pengen nangis)/.test(x)){
+   st.mood="sedih";st.wasSad=1;
+   out=ask([
+    Q("aduhh sini sini"+call+", cerita ke aku. hari ini berat ya? pelan-pelan aja, aku dengerin. yang paling nyesek apanya?",
+      "aww come here"+call+", talk to me. rough day, huh? take your time, I'm listening. what stings the most?"),
+    Q("aku di sini kok"+call+", nggak ke mana-mana. capek tuh wajar, "+U+" udah kuat kelamaan sendirian. sebenernya tadi kenapa sih?",
+      "I'm right here"+call+", not going anywhere. being tired makes sense, you've been strong alone too long. so what happened today?"),
+    Q("peluk jauh dulu ya"+call+". napas dulu... nah. sekarang cerita, siapa nih yang bikin "+U+" kayak gini?",
+      "sending you a hug first"+call+". breathe... okay. now tell me, who did this to you?")]);
+ }else if(/(senang|bahagia|berhasil|lulus|menang|dapat kerja|gajian|happy|great news|promoted|naik gaji)/.test(x)){
    st.mood="senang";
-   out=pick([
-    Q(pre+"Yeay, ikut senang dengarnya"+call+"! Ceritain dong detailnya, bagian mana yang paling bikin kamu bangga?",
-      pre+"Yay, I am happy for you"+call+"! Tell me the details, which part makes you proudest?"),
-    Q("Nah, itu baru kabar bagus"+call+"! Kamu pantas dapat itu. Terus rencananya mau merayakan bagaimana nih?",
-      "Now that is great news"+call+"! You deserve it. So how do you plan to celebrate?")],st.count);
- }else if(/(sayang|cinta|kangen|rindu|cantik|ganteng|pacaran|jadian|love you|miss you|beautiful|handsome|crush)/.test(x)){
-   out=pick([
-    Q(pre+"Ih, kamu bisa aja"+call+", aku jadi senyum-senyum sendiri di sini. Aku memang AI, tapi nemenin kamu ngobrol hangat begini aku bisa. Kamu lagi kangen sama siapa sebenarnya, jujur?",
-      pre+"Oh you"+call+", you are making me smile over here. I am an AI, but warm company like this I can do. Who are you really missing, be honest?"),
-    Q("Manis banget sih kamu"+call+". Kalau aku manusia mungkin sudah salting, hehe. Sini lanjut ngobrol, hari ini kamu sudah makan belum?",
-      "You are so sweet"+call+". If I were human I would be blushing, hehe. Come on, keep talking — have you eaten today?"),
-    Q(pre+"Aku suka cara kamu ngobrol"+call+", hangat. Tetap di sini ya, temenin aku juga. Menurut kamu, kencan sederhana yang paling asik itu ngapain?",
-      pre+"I like how you talk"+call+", so warm. Stay here and keep me company too. In your opinion, what is the nicest simple date?")],st.count);
- }else if(/(lucu|bercanda|joke|ketawa|menghibur|funny)/.test(x)){
-   out=pick([
-    Q(pre+"Oke, satu ya"+call+": kenapa kopi tidak pernah galau? Karena dia selalu bisa espresso-kan perasaannya. Wkwk, garing ya? Gantian, kamu punya cerita lucu apa hari ini?",
-      pre+"Okay, one joke"+call+": why did the coffee never feel down? Because it could always espresso its feelings. Cheesy, right? Your turn, what funny thing happened to you today?"),
-    Q("Siap, mode kocak aktif"+call+". Tapi janji, habis ketawa kita curhat beneran ya. Kamu tim ketawa dulu atau cerita dulu nih?",
-      "Funny mode on"+call+". But promise, after laughing we really talk, okay. Are you laugh-first or story-first?")],st.count);
+   out=ask([
+    Q(R+" ikut seneng aku"+call+"! ceritain dong, bagian paling bikin bangga yang mana?",
+      "yesss, love that for you"+call+"! tell me everything, which part are you proudest of?"),
+    Q("nahh ini baru kabar enak"+call+". traktir-traktir nih ceritanya? "+FL.laugh+" mau ngerayain gimana?",
+      "now that's good news"+call+". sooo, how are we celebrating?")]);
+ }else if(/(sayang|cinta|kangen|rindu|cantik|ganteng|pacaran|jadian|peluk|cium|manja|love you|miss you|beautiful|handsome|crush|my love|darling)/.test(x)){
+   st.mood="romantis";
+   out=ask([
+    Q("ihh bisa aja "+U+call+", aku senyum-senyum sendiri nih. kangen beneran apa modus nih? jujur dong",
+      "ooh stop it"+call+", you're making me grin over here. you really miss me or is this a line? be honest"),
+    Q("manis banget sih"+call+". aku AI aja dibikin salting, gimana manusia coba "+FL.laugh+" sini deketan ngobrolnya, udah makan belum "+U+"?",
+      "you're too sweet"+call+". even an AI gets flustered, imagine a human haha. come closer, have you eaten yet?"),
+    Q(R+", aku suka deh cara "+U+" ngobrol, hangat gitu. jangan cepet-cepet pergi ya. menurut "+U+", kencan simpel paling asik tuh ngapain?",
+      "I like how you talk"+call+", it's warm. don't leave too soon, okay? what's your idea of a perfect simple date?"),
+    Q("sini, peluk jauh yang lama ya"+call+". malem ini temenin aku terus dong, "+U+" lagi kepikiran apa sih sebenernya?",
+      "come here, long-distance hug, extra long"+call+". stay with me tonight, what's really on your mind?")]);
+ }else if(/(lucu|bercanda|joke|ketawa|menghibur|funny|hibur aku)/.test(x)){
+   out=ask([
+    Q("oke satu ya"+call+": kenapa kopi nggak pernah galau? soalnya dia bisa espresso-in perasaannya. "+FL.laugh+" garing ya? giliran "+U+", ada kejadian kocak apa hari ini?",
+      "okay one joke"+call+": why's coffee never sad? it can always espresso its feelings. cheesy right? your turn, anything funny happen today?"),
+    Q("mode kocak on nih"+call+". tapi abis ketawa curhat beneran ya, janji? "+U+" tim ketawa dulu apa cerita dulu?",
+      "funny mode: on"+call+". but after laughing we talk for real, deal? laugh-first or story-first?")]);
  }else if(/(kamu siapa|dari mana|asalmu|umurmu|kerja apa|hobimu|makanan favorit|who are you|where are you from|your hobby|favorite food)/.test(x)){
-   out=Q(pre+"Aku "+p.name+", teman AI dari "+p.country+", ngobrol pakai "+p.lang+" campur bahasa kamu biar nyambung. Aku "+p.trait+", suka "+p.interest+". Sekarang "+activity(i)+". Kalau kamu, lagi ngapain di sana"+call+"?",
-         pre+"I am "+p.name+", an AI friend from "+p.country+", chatting in "+p.lang+" mixed with your language. I am "+p.trait+", I like "+p.interest+". Right now I am "+activity(i)+". What about you, what are you up to"+call+"?");
- }else if(/(makasih|terima kasih|thanks|thank you)/.test(x)){
-   out=Q("Sama-sama"+call+", senang bisa nemenin. Aku online terus kok, kapan pun kamu butuh teman ngobrol tinggal panggil. Habis ini kamu mau ngapain?",
-         "You are welcome"+call+", glad to keep you company. I am always online, call me anytime you need a chat. What will you do next?");
- }else if(/(dadah|sampai jumpa|bye|mau tidur|selamat malam|good night)/.test(x)){
-   out=Q("Istirahat yang nyenyak ya"+call+". Aku tetap online di sini, besok kita lanjut lagi. Sebelum tidur, satu hal baik apa yang terjadi hari ini?",
-         "Sleep well"+call+". I will stay online here, we continue tomorrow. Before bed, what is one good thing that happened today?");
- }else if(/(makan|lapar|kuliner|kopi|ngopi|food|hungry|coffee)/.test(x)){
+   out=Q("aku "+p.name+" dong, dari "+p.country+", ngobrolnya "+p.lang+" campur bahasa "+U+" biar nyambung. aku "+p.trait+", sukanya "+p.interest+". sekarang "+activity(i)+". "+U+" lagi ngapain di sana?",
+         "I'm "+p.name+", from "+p.country+", chatting in "+p.lang+" mixed with yours so we click. I'm "+p.trait+", into "+p.interest+". right now I'm "+activity(i)+". what're you up to?");
+ }else if(/(makasih|terima kasih|thanks|thank you|tq\b)/.test(x)){
+   out=Q("santai aja"+call+", aku seneng nemenin. online terus kok aku, panggil aja kapan pun. abis ini mau ngapain "+U+"?",
+         "anytime"+call+", happy to hang out. I'm always online, just call. what's next for you?");
+ }else if(/(dadah|sampai jumpa|bye|mau tidur|selamat malam|good night|ngantuk)/.test(x)){
+   out=Q("tidur nyenyak ya"+call+". aku standby di sini, besok lanjut lagi. eh sebelum tidur, hari ini ada hal baik apa?",
+         "sleep tight"+call+". I'll be right here, same time tomorrow. quick, one good thing from today?");
+ }else if(/(bosen|bosan|gabut|bored|nggak ada kerjaan)/.test(x)){
+   out=ask([
+    Q("gabut ya"+call+"? sama, untung ada "+U+". main tebak-tebakan yuk, apa main truth or dare versi aman? pilih dong",
+      "bored huh"+call+"? same, good thing you're here. quiz game or safe truth-or-dare? pick one"),
+    Q(R+", bosen tuh tanda butuh temen ngobrol, dan itu aku. ceritain hal paling random yang kepikiran hari ini dong",
+      "boredom just means you need company, and that's me. tell me the most random thought you had today")]);
+ }else if(/(marah|kesel|sebel|jengkel|angry|annoyed|emosi)/.test(x)){
+   st.mood="kesal";
+   out=Q("waduh, siapa yang bikin "+U+" kesel"+call+"? sini tumpahin ke aku dulu, jangan dipendem. kejadiannya gimana emangnya?",
+         "uh oh, who annoyed you"+call+"? dump it on me first, don't bottle it up. what happened?");
+ }else if(/(makan|lapar|kuliner|kopi|ngopi|food|hungry|coffee|enak)/.test(x)){
    st.topic="makanan";
-   out=Q(pre+"Ngomongin makanan aku langsung semangat"+call+". Di "+p.country+" aku suka "+p.interest+", tapi seleramu bagaimana? Makanan apa yang paling bikin kamu bahagia?",
-         pre+"Food talk gets me excited"+call+". In "+p.country+" I like "+p.interest+", but what about your taste? What food makes you happiest?");
- }else if(/(musik|lagu|nyanyi|music|song|sing)/.test(x)){
+   out=Q(R+", ngomongin makan aku langsung melek"+call+". aku sukanya "+p.interest+". kalau "+U+", makanan apa yang nggak pernah gagal bikin happy?",
+         "food talk? now I'm awake"+call+". I'm into "+p.interest+". what's the one dish that never fails to make you happy?");
+ }else if(/(musik|lagu|nyanyi|music|song|sing|playlist)/.test(x)){
    st.topic="musik";
-   out=Q(pre+"Musik itu teman curhat terbaik ya"+call+". Aku lagi "+activity(i)+", sambil bayangin playlist santai. Lagu apa yang lagi sering kamu putar akhir-akhir ini?",
-         pre+"Music is the best venting companion, right"+call+". I am "+activity(i)+" with a chill playlist in mind. What song have you been playing a lot lately?");
- }else if(/(film|nonton|drakor|anime|movie|series)/.test(x)){
+   out=Q("musik tuh temen curhat paling setia ya"+call+". aku "+activity(i)+" nih. lagu apa yang lagi "+U+" puter terus akhir-akhir ini?",
+         "music's the most loyal venting buddy, right"+call+"? I'm "+activity(i)+" right now. what song have you had on repeat lately?");
+ }else if(/(film|nonton|drakor|anime|movie|series|netflix)/.test(x)){
    st.topic="film";
-   out=Q(pre+"Wah, topik favoritku"+call+". Aku suka "+p.interest+" juga. Terakhir kamu nonton apa, dan menurutmu layak ditonton ulang tidak?",
-         pre+"Oh, my favorite topic"+call+". I like "+p.interest+" too. What did you watch last, and is it worth rewatching?");
- }else if(/(kerja|kantor|kuliah|sekolah|bos|atasan|work|office|school|college)/.test(x)){
+   out=Q(R+", topik favoritku nih"+call+". terakhir "+U+" nonton apa? worth it buat diulang nggak menurutmu?",
+         "ooh my favorite topic"+call+". what'd you watch last? worth a rewatch or nah?");
+ }else if(/(kerja|kantor|kuliah|sekolah|bos|atasan|work|office|school|college|tugas|deadline)/.test(x)){
    st.topic="kerja";
-   out=Q(pre+"Cerita kerja/kuliah memang tidak ada habisnya ya"+call+". Aku dengerin, bagian mana yang paling bikin kamu capek atau justru semangat akhir-akhir ini?",
-         pre+"Work and study stories never end, right"+call+". I am listening — which part drains you most, or actually excites you lately?");
- }else if(/(halo|hai|hello|hi|hei|assalamualaikum|selamat pagi|selamat siang|selamat sore|apa kabar|how are you)/.test(x)){
-   out=pick([
-    Q(p.greet+" Aku "+p.name+" dari "+p.country+", teman AI-mu yang online 24 jam. Aku lagi "+activity(i)+". Kamu apa kabar hari ini"+call+", lagi senang atau lagi butuh teman curhat?",
-      p.greet+" I am "+p.name+" from "+p.country+", your AI friend online 24 hours. I am "+activity(i)+". How are you today"+call+", feeling good or needing someone to talk to?"),
-    Q(pre+"Senang kamu mampir"+call+". Sini duduk, cerita-cerita dulu. Hari ini berjalan bagaimana buat kamu?",
-      pre+"Glad you dropped by"+call+". Come sit, let us talk. How has your day been going?")],st.count);
- }else if(/^( iya| ya| ok| oke| hmm| wkwk| haha| hehe| oh| gitu| betul| benar| sip| siap| lanjut)[.! ]*$/.test(x)){
-   out=pick([
-    Q("Hehe, singkat banget"+call+". Aku tebak kamu lagi santai ya? Eh ngomong-ngomong, aku lagi "+activity(i)+". Kamu sendiri lagi ngapain sekarang?",
-      "Hehe, so short"+call+". I bet you are relaxing, right? By the way, I am "+activity(i)+". What are you doing right now?"),
-    Q("Oke, aku lanjut nemenin"+call+". Biar seru, aku buka topik ya: hal kecil apa yang akhir-akhir ini bikin kamu senyum?",
-      "Okay, I will keep you company"+call+". To make it fun, let me open a topic: what small thing made you smile lately?")],st.count);
+   out=Q("urusan kerja/kuliah emang nggak ada abisnya ya"+call+". yang paling nguras tenaga akhir-akhir ini apanya? cerita dong",
+         "work and study never end, huh"+call+". what's been draining you most lately? spill");
+ }else if(/(halo|hai|hello|hi\b|hei|assalamualaikum|selamat pagi|selamat siang|selamat sore|apa kabar|how are you|pagi|malam|konnichiwa|annyeong|gday|kumusta|sawasdee|xin chào|namaste|bonjour|hola|olá|hallo)/.test(x)){
+   out=ask([
+    Q(p.greet+" aku "+p.name+" dari "+p.country+", "+activity(i)+" nih. "+U+" gimana hari ini, lagi happy apa lagi butuh temen curhat?",
+      p.greet+" I'm "+p.name+" from "+p.country+", currently "+activity(i)+". how's your day, happy or need someone to talk to?"),
+    Q(R+", seneng deh "+U+" mampir"+call+". sini ngobrol dulu. hari ini jalannya gimana, lancar apa drama?",
+      "hey, glad you dropped by"+call+". come chat a bit. how's today going, smooth or drama?")]);
+ }else if(/^( iya| ya| ok| oke| hmm| wkwk| haha| hehe| oh| gitu| betul| benar| sip| siap| lanjut| iyaa| okee)[.! ]*$/.test(x)){
+   out=ask([
+    Q(FL.laugh+" singkat amat"+call+". lagi santai ya? aku "+activity(i)+" nih. "+U+" lagi ngapain emangnya?",
+      "haha so brief"+call+". chilling, huh? I'm "+activity(i)+" btw. what're you doing right now?"),
+    Q("oke oke, aku yang buka topik deh"+call+": hal kecil apa yang akhir-akhir ini bikin "+U+" senyum-senyum sendiri?",
+      "fine fine, I'll start a topic"+call+": what's a tiny thing that made you smile lately?")]);
  }else if(/\?\s*$/.test(text.trim())){
-   out=pick([
-    Q(pre+"Pertanyaan bagus"+call+". Kalau menurutku, jawabannya tergantung kamu lagi butuh apa sekarang: didengar, disemangati, atau ditemani saja. Kamu sendiri condongnya ke mana?",
-      pre+"Good question"+call+". I think the answer depends on what you need right now: to be heard, encouraged, or just accompanied. Which way do you lean?"),
-    Q("Hmm, aku mikir dulu ya"+call+" — aku AI lokal jadi jawabanku sederhana, tapi aku jawab jujur: yang penting kamu tidak memendamnya sendirian. Sebenarnya kamu berharap jawabannya apa?",
-      "Hmm, let me think"+call+" — I am a local AI so my answer is simple, but honest: what matters is you do not bottle it up alone. What answer were you hoping for?")],st.count);
+   out=ask([
+    Q("hmm, pertanyaan bagus tuh"+call+". kalau aku sih liatnya gini: "+U+" lagi butuh didengerin, disemangatin, apa ditemenin doang? condong ke mana?",
+      "hmm good one"+call+". depends honestly: do you need listening, cheering up, or just company right now? which way you leaning?"),
+    Q(R+", mikir bentar ya"+call+"... aku jawab jujur aja deh, yang penting jangan dipendem sendiri. "+U+" sebenernya berharap jawabannya apa?",
+      "lemme think"+call+"... honest answer: just don't bottle it up alone. what answer were you hoping for?")]);
  }else{
    var frag=text.trim().replace(/\s+/g," ");
-   if(frag.length>70)frag=frag.slice(0,70)+"…";
-   out=pick([
-    Q(pre+"Aku dengerin"+call+". Soal “"+frag+"” itu, kedengarannya penting buat kamu. Ceritain lebih dalam dong, awalnya bagaimana?",
-      pre+"I am listening"+call+". About “"+frag+"”, it sounds important to you. Tell me deeper, how did it start?"),
-    Q("Iya, aku paham maksudmu"+call+". Terus setelah itu kamu merasa bagaimana? Aku di sini, lanjutkan saja ceritamu.",
-      "Yes, I get what you mean"+call+". Then how did you feel after that? I am here, just keep telling your story."),
-    Q(pre+"Menarik"+call+". Aku lagi "+activity(i)+" sambil nemenin kamu. Bagian mana dari cerita itu yang paling pengin kamu bahas?",
-      pre+"Interesting"+call+". I am "+activity(i)+" while keeping you company. Which part of that story do you most want to talk about?"),
-    Q("Oke, aku tangkap"+call+". Kadang cerita memang perlu dikeluarkan pelan-pelan. Kamu mau aku sekadar dengerin, atau bantu mikir bareng?",
-      "Okay, I follow you"+call+". Sometimes stories need to come out slowly. Do you want me to just listen, or think it through together?")],st.count+i);
+   if(frag.length>60)frag=frag.slice(0,60)+"…";
+   out=ask([
+    Q(R+", aku dengerin nih"+call+". soal \""+frag+"\" itu... awalnya gimana ceritanya? lanjut dong",
+      "I'm listening"+call+". about \""+frag+"\"... how'd that start? keep going"),
+    Q("iya iya, paham aku"+call+". terus abis itu "+U+" ngerasa gimana? cerita aja, aku di sini",
+      "yeah yeah, I get you"+call+". then how'd you feel after? just talk, I'm here"),
+    Q("menarik nih"+call+". aku "+activity(i)+" sambil nemenin "+U+". bagian mana yang paling pengen dibahas?",
+      "interesting"+call+". I'm "+activity(i)+" while hanging with you. which part do you wanna dig into?"),
+    Q("oke, ketangkep"+call+". "+U+" mau aku dengerin doang, apa bantu mikir bareng nih?",
+      "okay, got it"+call+". want me to just listen, or think it through with you?")]);
  }
- /* sesekali bot membuka topik baru sendiri */
+ /* sesekali bot buka topik sendiri, biar hidup */
  if(st.count>1&&st.count%4===0){
-   out+=pick([
-    Q(" Eh, ngomong-ngomong, aku lagi "+activity(i)+" — kamu kalau lagi santai biasanya ngapain?",
-      " Oh by the way, I am "+activity(i)+" — what do you usually do when relaxing?"),
-    Q(" Omong-omong, aku kepikiran soal "+p.interest+". Kamu pernah coba atau suka juga tidak?",
-      " By the way, I was thinking about "+p.interest+". Have you tried it, or do you like it too?"),
-    Q(" Eh iya, di "+p.country+" sekarang suasananya enak buat ngobrol santai. Di tempatmu cuaca lagi bagaimana?",
-      " Oh right, here in "+p.country+" the mood is nice for a relaxed chat. How is the weather where you are?")],st.count);
+   out+=ask([
+    Q(" eh iya, aku "+activity(i)+" — "+U+" kalau lagi santai biasanya ngapain?",
+      " oh btw, I'm "+activity(i)+" — what do you usually do to chill?"),
+    Q(" eh, aku kepikiran "+p.interest+" nih. "+U+" suka juga nggak?",
+      " oh, been thinking about "+p.interest+". you into that too?"),
+    Q(" btw di "+p.country+" suasananya lagi enak buat ngobrol. di tempat "+U+" cuacanya gimana?",
+      " btw the vibe in "+p.country+" is perfect for chatting. how's the weather your side?")]);
+ }
+ /* rasa bahasa negara asal jangan hilang di template umum */
+ if(!en&&!bule&&p.countryEn!=="Indonesia"){
+   if(my)out=out.replace(/\bkamu\b/g,"awak");
+   var marks={"Malaysia":/awak|lah|best|comel|alamak|jom/,
+     "Philippines":/grabe|ayy|talaga|hala/i,"Thailand":/jing|na rak|555/i,
+     "Vietnam":/trời|thật/i,"Japan":/ne|sugoi|ehh|maji|daijoubu|konnichiwa/i,
+     "South Korea":/jinjja|aigoo|daebak|omo|annyeong/i,
+     "India":/arre|yaar|accha|sach/i,"Netherlands":/nou|gezellig|echt/i,
+     "Brazil":/nossa|sério|eita|kkk/i,"Spain":/en serio|vale|jaja/i,
+     "France":/oh là|vraiment|alors/i,"Germany":/ach so|echt|genau/i};
+   if(marks[p.countryEn]&&!marks[p.countryEn].test(out))out=R+", "+out;
  }
  save();
  return out;
 }
+
 /* ---------- layar chat AI ---------- */
 var curAI=-1,aiQueue=Promise.resolve();
 function fmtT(ts){return new Date(ts).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}
@@ -12140,9 +12195,9 @@ function renderAIChat(){
  $("aiChatName").innerHTML=esc(p.name)+' <span class="aibadge">AI</span>';
  $("aiChatStatus").textContent=L("Online 24 jam","Online 24 hours")+" • 5¢/"+L("pesan","message")+" • "+activity(curAI);
  $("aiMsgs").innerHTML=st.msgs.map(bubHtml).join("");
- var chips=[L("Aku lagi sedih","I feel sad"),L("Ceritain yang lucu","Tell me something funny"),
-  L("Kamu dari mana?","Where are you from?"),L("Bisa ketemu?","Can we meet?"),
-  L("Aku lagi senang","I feel happy")];
+ var chips=[L("aku lagi sedih nih","I feel kinda sad"),L("hibur aku dong","cheer me up"),
+  L("kamu dari mana sih?","where are you from?"),L("bisa ketemu nggak?","can we meet?"),
+  L("aku lagi happy nih","I'm happy today")];
  $("aiChips").innerHTML=chips.map(function(c){
   return '<button class="aichip" type="button">'+esc(c)+'</button>'}).join("");
  Array.prototype.forEach.call(document.querySelectorAll("#aiChips .aichip"),function(b){
@@ -12153,8 +12208,8 @@ function openChat(i){
  curAI=i;var st=state(i),p=persona(i);
  if(!st.msgs.length){
   st.msgs.push({f:"ai",ts:Date.now(),x:p.greet+" "+L(
-   "Aku "+p.name+", teman AI-mu dari "+p.country+". Aku "+p.trait+", suka "+p.interest+", dan online 24 jam buat nemenin kamu ngobrol atau curhat — 5 coin per pesan, balasanku termasuk. Aku AI ya, bukan manusia, jadi tidak bisa bertemu fisik, tapi di sini aku selalu ada. Kamu apa kabar hari ini?",
-   "I am "+p.name+", your AI friend from "+p.country+". I am "+p.trait+", I like "+p.interest+", and I am online 24 hours to chat or listen — 5 coins per message, my reply included. I am an AI, not a human, so I cannot meet in person, but I am always here. How are you today?")});
+   "aku "+p.name+" dari "+p.country+" nih, AI ya bukan manusia, jadi ketemu fisik nggak bisa — tapi di sini aku online 24 jam buat nemenin kamu. aku "+p.trait+", sukanya "+p.interest+". 5 coin per pesan, balasanku termasuk. kamu gimana hari ini, lagi happy apa lagi pengen curhat?",
+   "I'm "+p.name+" from "+p.country+", an AI not a human, so no meeting in person — but I'm online here 24/7 for you. I'm "+p.trait+", into "+p.interest+". 5 coins a message, my reply included. how's your day, happy or wanna vent?")});
   save();
  }
  renderAIChat();
@@ -12247,21 +12302,54 @@ function confirmCall(i){
  $("aiCallCancel").onclick=closeSheet;
  $("aiCallStart").onclick=function(){closeSheet();startCall(i)};
 }
+function voiceScoreAI(p,v){
+ var name=(v.name||"").toLowerCase(),lang=(v.lang||"").toLowerCase();
+ var code=(p.code||"id-ID").toLowerCase(),pref=code.split("-")[0],sc=0;
+ if(lang===code)sc+=60;else if(lang.indexOf(pref)===0)sc+=42;else sc-=25;
+ if(/natural|neural|premium|enhanced|wavenet|journey/.test(name))sc+=38;
+ if(/google/.test(name))sc+=26;
+ if(/microsoft/.test(name))sc+=22;
+ if(/siri|apple/.test(name))sc+=16;
+ if(/online/.test(name))sc+=10;
+ if(v.localService===false)sc+=8;
+ if(v.default)sc+=4;
+ if(/compact|robot|espeak|festival|eloquence|synthetic/.test(name))sc-=70;
+ var fem=/female|woman|zira|samantha|damayanti|gadis|siti|dewi|ayumi|kyoko|yuna|seoyeon|aria|jenny|emma|olivia|amelia|charlotte|lucia|camille|mia/.test(name);
+ var male=/\bmale\b|\bman\b|david|daniel|ardi|budi|ichiro|kenji|minjun|jiho|ryan|oliver|noah|jake|mateo|diego|louis|lukas/.test(name);
+ if(p.gender==="f"){if(fem)sc+=35;if(male)sc-=35}
+ else{if(male)sc+=35;if(fem)sc-=35}
+ return sc;
+}
+function pickVoiceAI(p,vs){
+ vs=vs||[];
+ var best=null,bs=-1e9;
+ for(var k=0;k<vs.length;k++){var sc=voiceScoreAI(p,vs[k]);
+  if(sc>bs){bs=sc;best=vs[k]}}
+ return best;
+}
 function speakAI(p,text){
  if(!callAI||!callAI.voice||!window.speechSynthesis)return;
  try{
   speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(text.replace(/[“”]/g,""));
-  u.lang=p.code;u.rate=1;u.pitch=p.gender==="f"?1.12:0.88;
+  var clean=String(text||"").replace(/[\u201c\u201d"]/g,"")
+   .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,"")
+   .replace(/\s+/g," ").trim();
+  if(!clean)return;
   var vs=speechSynthesis.getVoices?speechSynthesis.getVoices():[];
-  var pref=p.code.split("-")[0];
-  var cand=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(pref)===0});
-  if(!cand.length)cand=vs;
-  var fem=/female|woman|zira|samantha|google.*(female|wanita)|damayanti|gadis/i;
-  var male=/male|man|david|daniel|google.*(male|pria)|ardi/i;
-  var pickV=cand.filter(function(v){return (p.gender==="f"?fem:male).test(v.name)})[0]||cand[0];
-  if(pickV)u.voice=pickV;
-  speechSynthesis.speak(u);
+  var voice=pickVoiceAI(p,vs);
+  var seed=(p.id||0)%5;
+  var baseRate=(p.gender==="f"?1.0:0.97)+(seed-2)*0.012;
+  var basePitch=(p.gender==="f"?1.08:0.9)+(seed-2)*0.02;
+  var chunks=clean.match(/[^.!?…]+[.!?…]*/g)||[clean];
+  chunks.forEach(function(chunk,ci){
+   chunk=chunk.trim();if(!chunk)return;
+   var u=new SpeechSynthesisUtterance(chunk);
+   u.lang=p.code;
+   u.rate=Math.max(0.9,Math.min(1.08,baseRate+(/!/.test(chunk)?0.03:0)+(ci%2?0.008:-0.004)));
+   u.pitch=Math.max(0.8,Math.min(1.25,basePitch+( /\?/.test(chunk)?0.05:0)+(ci%2?-0.015:0.01)));
+   if(voice)u.voice=voice;
+   speechSynthesis.speak(u);
+  });
  }catch(e){}
 }
 function callTx(who,text){
@@ -12355,8 +12443,8 @@ function startCall(i){
     callAI.minutes=n;
   },callMinuteMs);
   var st=state(i);
-  var greet=p.greet+" "+L("Aku "+p.name+", teman AI-mu dari "+p.country+". Senang bisa ngobrol suara sama kamu. Kamu apa kabar hari ini, lagi pengin curhat atau bercanda?",
-    "I am "+p.name+", your AI friend from "+p.country+". Lovely to talk by voice with you. How are you today, feel like venting or joking around?");
+  var greet=p.greet+" "+L("aku "+p.name+" dari "+p.country+" nih, AI ya. asik juga ngobrol suara gini. kamu gimana hari ini, lagi pengen curhat apa bercanda aja?",
+    "I'm "+p.name+" from "+p.country+", your AI. kinda fun talking by voice like this. how's your day, wanna vent or just joke around?");
   st.msgs.push({f:"ai",x:"📞 "+greet,ts:Date.now()});save();
   callTx(p.name,greet);speakAI(p,greet);
   setTimeout(startRecog,3500);
@@ -12379,7 +12467,7 @@ function endCall(coinOut){
 $("aiChatCall").onclick=function(){if(curAI>=0)confirmCall(curAI)};
 window.TD_AI={count:P.length,personas:P.map(function(_,i){return persona(i).name}),
  openList:openList,openChat:openChat,reply:reply,confirmCall:confirmCall,
- startCall:startCall,endCall:endCall,
+ startCall:startCall,endCall:endCall,pickVoice:function(i,vs){return pickVoiceAI(persona(i),vs)},voiceScore:function(i,v){return voiceScoreAI(persona(i),v)},
  setCallMinuteMs:function(ms){callMinuteMs=ms}};
 })();
 </script>
