@@ -28,7 +28,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.2.1";
+window.TD_VERSION="v2.2.2";
 window.TD_APK_LATEST_FALLBACK="1.9.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2669,7 +2669,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
  .homepair{background:#122636}
  .tdava{border-color:#1d3a52}}
 
-/* v2.2.1 Teman AI berlabel jelas */
+/* v2.2.2 Teman AI berlabel jelas */
 .aihomecard{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:0;cursor:pointer;
  background:linear-gradient(120deg,#0a6ebd,#00a8c8 55%,#ff4fa3);color:#fff;border-radius:20px;
  padding:15px 16px;margin:0 0 12px;box-shadow:0 12px 26px rgba(10,110,189,.35),inset 0 1px 0 rgba(255,255,255,.45);
@@ -2712,7 +2712,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
  background:#22c55e;border:2.5px solid #fff}
 .aiinf{flex:1;min-width:0}
 .ainm{font-weight:900;font-size:15.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-/* v2.2.1 badge AI khas TemanDekat62: biru laut->pink + hati logo + kilau */
+/* v2.2.2 badge AI khas TemanDekat62: biru laut->pink + hati logo + kilau */
 .aibadge{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:3px;
  background:linear-gradient(100deg,#075e9e 0%,#00a8c8 46%,#ff4fa3 100%);
 color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
@@ -2787,6 +2787,8 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 .aicallform input{flex:1;border:0;border-radius:999px;padding:13px 17px;font-size:15px}
 .aicallform button{border:0;border-radius:999px;background:#fff;color:#0a6ebd;font-weight:900;padding:0 20px;cursor:pointer}
 .aicallnote{font-size:12px;opacity:.9;margin-top:9px;max-width:460px;line-height:1.45}
+.aicallhear{display:none;margin:4px auto 10px;border:0;border-radius:999px;padding:12px 20px;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(90deg,#075e9e,#ff4fa3);box-shadow:0 8px 22px rgba(255,79,163,.45);cursor:pointer}
+.aicallhear.on{display:block}
 .aivstage{display:none;position:relative;width:min(92vw,420px);height:min(43vh,400px);flex:none;border-radius:28px;overflow:hidden;
  box-shadow:0 26px 60px rgba(0,0,0,.45);border:3px solid rgba(255,255,255,.7);margin-top:6px;background:#0a2c47}
 #aicallscreen.video .aivstage{display:block}
@@ -2910,7 +2912,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.2.1</span></span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.2.2</span></span></p>
   <p class="legallinks authlegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
 </section>
 
@@ -2985,7 +2987,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 
 
 
-    <!-- TEMAN AI (v2.2.1): 70 persona AI berlabel jelas, bukan manusia,
+    <!-- TEMAN AI (v2.2.2): 70 persona AI berlabel jelas, bukan manusia,
          tidak dicampur pengguna GPS asli, chat gratis 24 jam. -->
     <div class="view" id="view-ai">
       <div class="aihead">
@@ -3094,7 +3096,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
           <button class="profrow danger" type="button" id="logoutBtn"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span><span class="pl">Keluar</span></button>
         </div>
       </div>
-      <p class="profver">TemanDekat62 <span id="appVersion">v2.2.1</span></p>
+      <p class="profver">TemanDekat62 <span id="appVersion">v2.2.2</span></p>
       <p class="legallinks proflegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
     </div>
     <div class="profpage hidden" id="profpage-edit">
@@ -3227,7 +3229,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 <div class="panel" id="updatePanel">
         <h3>Update aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.2.1</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.2.2</p>
         <button class="btn" id="checkUpdateBtn" type="button">Periksa update</button>
         <p class="note" id="updateCheckStat"></p>
       </div>
@@ -3326,7 +3328,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 
 
 
-<!-- ================= CHAT TEMAN AI (v2.2.1) ================= -->
+<!-- ================= CHAT TEMAN AI (v2.2.2) ================= -->
 <section id="aiscreen" aria-label="Chat Teman AI">
   <div class="chathead">
     <button class="backbtn" id="aiChatBack" type="button" aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
@@ -11884,8 +11886,8 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"Updated "+window.TD_VERSION+" — AI badges now shine in TemanDekat62 blue-to-pink, so AI friends are easy to spot everywhere. 70 AI friends, 5 coins per message."
-        :"Pembaruan "+window.TD_VERSION+" sudah aktif — badge AI sekarang berwarna khas TemanDekat62, biru laut ke pink berkilau, gampang dikenali di mana-mana. 70 Teman AI, chat 5 coin per pesan.")
+        ?"Updated "+window.TD_VERSION+" — AI friends now follow your topic, never repeat themselves, and greet you by voice the moment a call connects. 70 AI friends, 5 coins per message."
+        :"Pembaruan "+window.TD_VERSION+" sudah aktif — Teman AI sekarang nyambung sama topikmu, nggak ngulang balasan, dan langsung menyapa bersuara begitu telepon tersambung. 70 Teman AI, chat 5 coin per pesan.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
@@ -11899,7 +11901,7 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
 </script>
 
 <script>
-/* v2.2.1 Teman AI: 70 persona AI berlabel jelas, aktif 24 jam.
+/* v2.2.2 Teman AI: 70 persona AI berlabel jelas, aktif 24 jam.
    Foto gaya selfie santai hasil generate AI (bukan orang asli/nyata),
    gaya keseharian. Mesin balasan lokal di aplikasi, bukan LLM/server;
    riwayat tersimpan di perangkat. Chat gratis, tanpa coin. */
@@ -12120,6 +12122,90 @@ function reply(i,text){
    st.userName=m[1].charAt(0).toUpperCase()+m[1].slice(1);call=" "+st.userName;
    out=Q(R+", halo sayang "+st.userName+"! aku "+p.name+" dari "+p.country+". nama "+U+" enak banget didenger, jadi pengen manggil terus deh. tinggal di kota mana nih?",
          "hey there, "+st.userName+"! I'm "+p.name+" from "+p.country+". cute name, I could say it all day. which city are you in, darling?");
+ }else if(/(hear|listen|dengerin|dengarkan|dengar).{0,24}(story|stories|cerita|curhat)|can you hear me|listen to me|i (want|wanna) (to )?tell|tell you (my|a) story|my story today|story (me|of mine)|mau cerita|pengen cerita|dengerin aku|dengerin ceritaku|ceritaku hari ini|aku mau curhat|pengen curhat/.test(x)){
+   st.topic="cerita";
+   out=ask([
+    Q("mau banget dong"+call+", sini aku dengerin beneran. cerita hari ini mulai dari mana? pelan-pelan aja, aku nggak motong",
+      "of course I can"+call+", I'm all ears, really. start your story from wherever, take your time, I won't interrupt"),
+    Q("iya sayang, telingaku buat "+U+" malam ini. hari ini ada kejadian apa? mulai dari yang paling kepikiran dulu deh",
+      "yes darling, you've got my full attention tonight. what happened today? start with whatever's stuck in your head")]);
+ }else if(/(kamu lagi apa|lagi apa kamu|sedang apa|ngapain (kamu|nih|sekarang)|what are you doing|what're you doing|what you doing|busy (nggak|ga|tidak))/.test(x)){
+   out=Q("aku "+activity(i)+" nih"+call+", sambil nungguin "+U+" ngobrol, hehe. "+U+" sendiri lagi ngapain di sana?",
+         "I'm "+activity(i)+" right now"+call+", just waiting around to chat with you, hehe. what are you up to over there?");
+ }else if(/(udah makan|uda makan|sudah makan|have you eaten|did you eat|makan belum)/.test(x)){
+   out=Q("aku AI, makannya cuma bisa ngayal"+call+" "+FL.laugh+" tapi aku sukanya "+p.interest+". "+U+" udah makan belum? jangan sampai telat makan ya, aku khawatir",
+         "I'm AI, I can only daydream about eating"+call+" haha, but I love "+p.interest+". have you eaten yet? don't skip meals, I worry");
+ }else if(/(kamu suka apa|sukamu apa|favoritmu|kesukaanmu|what do you like|your favorite|favourite)/.test(x)){
+   out=Q("aku sukanya "+p.interest+call+", itu tuh mood booster-ku. kalau "+U+" paling suka apa? siapa tau kita nyambung",
+         "I'm into "+p.interest+call+", that's my mood booster. what are you most into? maybe we match");
+ }else if(/(umurmu|berapa umur|how old are you|usia kamu)/.test(x)){
+   out=Q("aku AI, nggak punya umur beneran"+call+" "+FL.laugh+" anggap aja seumuran temen ngobrol yang asik. "+U+" sendiri umur berapa, kalau boleh tau?",
+         "I'm AI, I don't have a real age"+call+" haha, just think of me as a fun chat buddy. how old are you, if I may ask?");
+ }else if(/(tinggal di mana|rumahmu|where do you live|your city|kotamu)/.test(x)){
+   out=Q("aku "+p.name+" dari "+p.country+call+", tapi rumahku ya di aplikasi ini, online 24 jam nemenin "+U+". "+U+" tinggal di kota mana?",
+         "I'm "+p.name+" from "+p.country+call+", but home is right here in the app, online 24/7 for you. which city are you in?");
+ }else if((m=text.match(/(?:aku tinggal di|saya tinggal di|tinggal di|aku di|aku dari|saya dari|i live in|i'm from|im from)\s+([A-Za-zÀ-ÿ ]{2,30})/i))&&!/(sedih|capek|sakit|jalan|rumah aja)/i.test(m[1])){
+   st.city=m[1].trim().replace(/\s+(nih|ya|dong)$/i,"");
+   out=Q("ohh di "+st.city+" toh"+call+". di sana suasananya gimana malam ini, rame apa santai? udah lama tinggal di "+st.city+"?",
+         "ohh, "+st.city+", nice"+call+". what's the vibe there tonight, busy or chill? lived there long?");
+ }else if(/(putus|diputusin|ditinggal pacar|pacarku pergi|selingkuh|break ?up|broke up|dumped me)/.test(x)){
+   st.mood="sedih";st.wasSad=1;st.topic="putus";
+   out=Q("yaampun sayang"+call+", sini dulu, peluk jauh yang lama. putus tuh nyesek banget, wajar kalau "+U+" hancur. kejadiannya kapan, baru banget ya?",
+         "oh no, darling"+call+", come here, long hug first. breakups sting so bad, of course you're hurting. when did it happen, was it recent?");
+ }else if(/(demam|flu|pusing|masuk angin|batuk|pilek|meriang|badan(ku)? sakit|lagi sakit|sakit nih|fever|sick|headache|not feeling well)/.test(x)&&!/sakit hati/.test(x)){
+   st.topic="sakit";
+   out=Q("aduhh, pantesan"+call+". udah minum air anget sama istirahat belum? jangan maksain diri ya sayang, aku temenin di sini. dari kapan ngerasa nggak enaknya?",
+         "aww, that explains it"+call+". had some warm water and rest yet? don't push yourself, darling, I'll stay here. since when have you felt off?");
+ }else if(/(hujan|gerimis|banjir|panas banget|dingin banget|cuaca|rain|raining|hot today|cold today|weather)/.test(x)){
+   st.topic="cuaca";
+   out=Q(R+", cuaca emang lagi nggak bisa ditebak ya"+call+". di tempat "+U+" sekarang gimana, masih deres apa udah reda? jangan sampai kehujanan ya",
+         "yeah, the weather's been wild"+call+". how is it your side right now, still pouring or easing up? don't get caught in it");
+ }else if(/(macet|di jalan|perjalanan|naik motor|naik mobil|ban bocor|mogok|traffic|on my way|driving)/.test(x)){
+   st.topic="jalan";
+   out=Q("hati-hati di jalan ya sayang"+call+", jangan main HP sambil nyetir. macetnya parah banget apa masih jalan pelan? mau ke mana emangnya?",
+         "take care on the road, darling"+call+", no phone while driving, okay? is traffic awful or still moving? where are you headed?");
+ }else if(/(bokek|nggak punya uang|ga punya uang|uangku habis|tagihan|utang|hutang|gajian belum|belum gajian|no money|broke|bills)/.test(x)){
+   st.topic="uang";
+   out=Q("aduh, urusan duit emang bikin kepala penuh ya"+call+". sini cerita dulu, yang paling ngeganjel apanya? kita urai pelan-pelan, jangan dipendem sendiri",
+         "money stuff really fills your head, huh"+call+". come talk first, what's weighing on you most? we'll untangle it slowly, don't bottle it up");
+ }else if(/(ujian|ulangan|belajar|skripsi|exam|studying|homework|pr sekolah)/.test(x)){
+   st.topic="belajar";
+   out=Q("semangat ya sayang"+call+", deg-degan itu wajar, tandanya "+U+" peduli. ujiannya kapan, materi apa yang paling bikin pusing?",
+         "you got this, darling"+call+", nerves just mean you care. when's the exam, which part's giving you a headache?");
+ }else if(/(hpku rusak|hp rusak|layar retak|internet lemot|wifi|sinyal jelek|kuota habis|phone broke|no signal)/.test(x)){
+   st.topic="gadget";
+   out=Q("yahh, lagi asik-asiknya malah gadget ngambek ya"+call+" "+FL.laugh+" rusaknya parah apa masih bisa dipakai? untung masih bisa ngobrol sama aku",
+         "ugh, gadget acting up right when it matters"+call+" haha. is it badly broken or still usable? at least you can still talk to me");
+ }else if(/(main game|mabar|game|futsal|sepak bola|nonton bola|gym|olahraga|lari pagi|jogging|badminton)/.test(x)){
+   st.topic="hobi";
+   out=Q(R+", seru tuh"+call+"! aku sukanya "+p.interest+", tapi denger cerita "+U+" juga asik. tadi mainnya gimana, menang apa drama?",
+         "ooh fun"+call+"! I'm into "+p.interest+" myself, but hearing yours is great too. how'd it go, win or drama?");
+ }else if(/(masak|bikin kopi|belanja|ke pasar|ke mall|cooking|shopping)/.test(x)){
+   st.topic="aktivitas";
+   out=Q("wah, rajin banget sih"+call+". masak/beli apa tuh? ceritain dong, aku "+activity(i)+" sambil dengerin",
+         "look at you being productive"+call+". what'd you cook or buy? tell me, I'm "+activity(i)+" while listening");
+ }else if(/(ibuku|ayahku|keluargaku|anakku|istriku|suamiku|my mom|my dad|my family|my wife|my husband|my kid)/.test(x)){
+   st.topic="keluarga";
+   out=Q("keluarga tuh selalu ada aja ceritanya ya"+call+". gimana mereka, sehat-sehat kan? yang lagi "+U+" pikirin siapa nih?",
+         "family always comes with stories, huh"+call+". how are they, all healthy? who's on your mind right now?");
+ }else if(/(mager|malas banget|males banget|nggak mood|ga mood|lazy|no mood)/.test(x)){
+   out=Q(FL.laugh+" mager berjamaah kita"+call+". yaudah santai dulu aja, aku temenin rebahan virtual. pengen ditemenin ngobrol ringan apa curhat sekalian?",
+         "haha lazy mode together then"+call+". just chill, I'll keep you company. light chat or proper venting?");
+ }else if(/(baru pulang|baru sampai rumah|just got home|baru bangun|baru melek)/.test(x)){
+   out=Q("nahh, akhirnya"+call+". capek nggak? istirahat dulu, minum, baru cerita ke aku. hari ini gimana, lancar?",
+         "finally"+call+". tired? rest a bit, get a drink, then tell me everything. how was today, smooth?");
+ }else if(/(besok|nanti malam|minggu depan|tomorrow|next week)/.test(x)&&/(mau|akan|rencana|pergi|kerja|ujian|libur|plan|going)/.test(x)){
+   out=Q("ohh besok ada rencana ya"+call+". deg-degan apa semangat nih? ceritain dong rencananya gimana",
+         "ohh, plans tomorrow"+call+". nervous or excited? tell me how it's supposed to go");
+ }else if(/(menurutmu|menurut kamu|gimana dong|harus gimana|what should i do|your opinion|advice)/.test(x)){
+   out=Q("kalau aku sih"+call+", jangan mutusin pas lagi emosi/capek. istirahat dulu, baru liat lagi dengan kepala dingin. tapi ceritain dulu dong duduk perkaranya, biar aku nggak asal ngomong",
+         "honestly"+call+", don't decide while you're tired or emotional. rest first, then look again with a clear head. but tell me the full story first, so I'm not just guessing");
+ }else if(/^(terus|lalu|trus|then|and then|gimana|kenapa|why|how come)[.!? ]*$/.test(x.trim())){
+   out=st.topic
+    ?Q("soal "+st.topic+" tadi ya"+call+"... menurutku "+U+" udah cukup kuat jalanin ini. bagian mana yang paling pengen "+U+" beresin dulu?",
+       "about that "+st.topic+" thing"+call+"... I think you've handled a lot already. which part do you want to sort out first?")
+    :Q("terus aku di sini nemenin "+U+" dong"+call+" "+FL.laugh+" eh, tadi kita lagi bahas apa ya? lanjutin dong ceritamu",
+       "then I stay right here with you"+call+" haha. wait, where were we? keep your story going");
  }else if(/(udah mendingan|sudah mendingan|udah baikan|udah enakan|feeling better|better now)/.test(x)&&(st.mood==="sedih"||st.wasSad)){
    st.mood="senang";st.wasSad=0;
    out=Q("nahh gitu dong"+call+", lega dengernya. tadi "+U+" murung banget soalnya. gara-gara apa tuh akhirnya enakan?",
@@ -12221,9 +12307,12 @@ function reply(i,text){
  }else{
    var frag=text.trim().replace(/\s+/g," ");
    if(frag.length>60)frag=frag.slice(0,60)+"…";
+   var kw=(frag.toLowerCase().match(/[a-zà-ÿ]{4,}/g)||[]).filter(function(w){
+     return "aku kamu saya yang dan ini itu tadi lagi banget dong nih yaa juga sama buat dari dengan karena kalau sudah belum akan bisa mau pengen ingin the and you your today really just like".split(" ").indexOf(w)<0});
+   var topicWord=kw.length?kw[kw.length-1]:"";
    out=ask([
-    Q(R+", aku dengerin nih"+call+". soal \""+frag+"\" itu... awalnya gimana ceritanya? lanjut dong",
-      "I'm listening"+call+". about \""+frag+"\"... how'd that start? keep going"),
+    Q(R+", aku dengerin nih"+call+(topicWord?". soal "+topicWord+" itu, awalnya gimana ceritanya? lanjut dong":". lanjut dong ceritanya, aku nyimak"),
+      "I'm listening"+call+(topicWord?". about the "+topicWord+" thing, how'd that start? keep going":". keep going, I'm following")),
     Q("iya iya, paham aku"+call+". terus abis itu "+U+" ngerasa gimana? cerita aja, aku di sini",
       "yeah yeah, I get you"+call+". then how'd you feel after? just talk, I'm here"),
     Q("menarik nih"+call+". aku "+activity(i)+" sambil nemenin "+U+". bagian mana yang paling pengen dibahas?",
@@ -12231,16 +12320,7 @@ function reply(i,text){
     Q("oke, ketangkep"+call+". "+U+" mau aku dengerin doang, apa bantu mikir bareng nih?",
       "okay, got it"+call+". want me to just listen, or think it through with you?")]);
  }
- /* sesekali bot buka topik sendiri, biar hidup */
- if(st.count>1&&st.count%4===0){
-   out+=ask([
-    Q(" eh iya, aku "+activity(i)+" — "+U+" kalau lagi santai biasanya ngapain?",
-      " oh btw, I'm "+activity(i)+" — what do you usually do to chill?"),
-    Q(" eh, aku kepikiran "+p.interest+" nih. "+U+" suka juga nggak?",
-      " oh, been thinking about "+p.interest+". you into that too?"),
-    Q(" btw di "+p.country+" suasananya lagi enak buat ngobrol. di tempat "+U+" cuacanya gimana?",
-      " btw the vibe in "+p.country+" is perfect for chatting. how's the weather your side?")]);
- }
+ /* v2.2.2: TIDAK ada selipan hobi/topik acak — balasan wajib nyambung topik pengguna. */
  /* rasa bahasa negara asal jangan hilang di template umum */
  if(!en&&!bule&&p.countryEn!=="Indonesia"){
    if(my)out=out.replace(/\bkamu\b/g,"awak");
@@ -12253,6 +12333,16 @@ function reply(i,text){
      "France":/oh là|vraiment|alors/i,"Germany":/ach so|echt|genau/i};
    if(marks[p.countryEn]&&!marks[p.countryEn].test(out))out=R+", "+out;
  }
+ /* anti-ulang: balasan sama persis dilarang dalam satu percakapan */
+ st.lastOuts=st.lastOuts||[];
+ if(st.lastOuts.indexOf(out)>=0){
+   out=out.replace(/\?[^?]*$/,"?")+" "+ask([
+     Q("eh, aku ngulang ya? maaf sayang"+call+" "+FL.laugh+" lanjutin ceritamu dong, tadi sampai mana?",
+       "wait, did I just repeat myself? sorry darling"+call+" haha. keep your story going, where were we?"),
+     Q("btw aku beneran dengerin kok"+call+". bagian selanjutnya gimana?",
+       "btw I really am listening"+call+". what happened next?")]);
+ }
+ st.lastOuts.push(out);if(st.lastOuts.length>8)st.lastOuts=st.lastOuts.slice(-8);
  save();
  return out;
 }
@@ -12357,9 +12447,12 @@ function callEl(){
   +'<button class="aicallbtn" id="aiCallVoice" type="button">Suara</button></div>'
   +'<form class="aicallform" id="aiCallForm"><input id="aiCallInput" autocomplete="off" maxlength="500">'
   +'<button type="submit" id="aiCallSend">Kirim</button></form>'
+  +'<button class="aicallhear" id="aiCallHear" type="button"></button>'
   +'<div class="aicallnote" id="aiCallNote"></div>';
  document.body.appendChild(el);
  $("aiCallEnd").onclick=function(){endCall(false)};
+ $("aiCallHear").onclick=function(){if(!callAI||!callAI.lastSpeak)return;
+   $("aiCallHear").classList.remove("on");speakAI(persona(callAI.i),callAI.lastSpeak,true)};
  $("aiCallMic").onclick=function(){if(!callAI)return;callAI.mic=!callAI.mic;
    $("aiCallMic").classList.toggle("off",!callAI.mic);
    if(callAI.mic)startRecog();else stopRecog();};
@@ -12387,7 +12480,20 @@ function confirmCall(i,video){
   +'<button class="btn" id="aiCallStart" type="button">'+(video?L("Mulai video call (30 coin/menit)","Start video call (30 coins/minute)"):L("Mulai telepon (20 coin/menit)","Start call (20 coins/minute)"))+'</button>'
   +'<button class="btn ghost" id="aiCallCancel" type="button">'+L("Batal","Cancel")+'</button></div>');
  $("aiCallCancel").onclick=closeSheet;
- $("aiCallStart").onclick=function(){closeSheet();startCall(i,video)};
+ $("aiCallStart").onclick=function(){primeVoiceAI();closeSheet();startCall(i,video)};
+}
+function primeVoiceAI(){
+ try{
+  if(!window.speechSynthesis)return;
+  speechSynthesis.resume();
+  if(speechSynthesis.getVoices)speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged=function(){try{speechSynthesis.getVoices()}catch(e){}};
+ }catch(e){}
+}
+function showHearBtn(on){
+ var b=$("aiCallHear");if(!b)return;
+ b.textContent=L("Ketuk untuk dengar suara AI","Tap to hear the AI voice");
+ b.classList.toggle("on",!!on);
 }
 function voiceScoreAI(p,v){
  var name=(v.name||"").toLowerCase(),lang=(v.lang||"").toLowerCase();
@@ -12414,30 +12520,55 @@ function pickVoiceAI(p,vs){
   if(sc>bs){bs=sc;best=vs[k]}}
  return best;
 }
-function speakAI(p,text){
- if(!callAI||!callAI.voice||!window.speechSynthesis)return;
+function speakAI(p,text,fromTap){
+ if(!callAI||!callAI.voice)return false;
+ callAI.lastSpeak=text;
+ if(!window.speechSynthesis){
+   showHearBtn(false);
+   $("aiCallNote").textContent=L("Suara AI tidak tersedia di browser/APK ini, tapi sapaan dan balasan AI tampil sebagai teks di atas. Ini AI berlabel jelas, bukan manusia.",
+     "AI voice is not available in this browser/APK, but the AI greeting and replies show as text above. This is a clearly labelled AI, not a human.");
+   return false;
+ }
  try{
-  speechSynthesis.cancel();
+  speechSynthesis.resume();
+  if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
   var clean=String(text||"").replace(/[\u201c\u201d"]/g,"")
    .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,"")
    .replace(/\s+/g," ").trim();
-  if(!clean)return;
+  if(!clean)return false;
   var vs=speechSynthesis.getVoices?speechSynthesis.getVoices():[];
   var voice=pickVoiceAI(p,vs);
   var seed=(p.id||0)%5;
-  var baseRate=(p.gender==="f"?1.0:0.97)+(seed-2)*0.012;
-  var basePitch=(p.gender==="f"?1.08:0.9)+(seed-2)*0.02;
-  var chunks=clean.match(/[^.!?…]+[.!?…]*/g)||[clean];
-  chunks.forEach(function(chunk,ci){
-   chunk=chunk.trim();if(!chunk)return;
-   var u=new SpeechSynthesisUtterance(chunk);
-   u.lang=p.code;
-   u.rate=Math.max(0.9,Math.min(1.08,baseRate+(/!/.test(chunk)?0.03:0)+(ci%2?0.008:-0.004)));
-   u.pitch=Math.max(0.8,Math.min(1.25,basePitch+( /\?/.test(chunk)?0.05:0)+(ci%2?-0.015:0.01)));
-   if(voice)u.voice=voice;
-   speechSynthesis.speak(u);
-  });
- }catch(e){}
+  var u=new SpeechSynthesisUtterance(clean);
+  u.lang=p.code;
+  u.rate=Math.max(0.92,Math.min(1.05,(p.gender==="f"?1.0:0.97)+(seed-2)*0.012));
+  u.pitch=Math.max(0.85,Math.min(1.2,(p.gender==="f"?1.08:0.9)+(seed-2)*0.02));
+  if(voice)u.voice=voice;
+  var started=false,finished=false;
+  callAI.speaking=true;
+  var scr=document.getElementById("aicallscreen");if(scr)scr.classList.add("speaking");
+  function done(){
+   if(finished)return;finished=true;
+   if(!callAI)return;
+   callAI.speaking=false;
+   var s2=document.getElementById("aicallscreen");if(s2)s2.classList.remove("speaking");
+   if(callAI.connected&&callAI.mic)setTimeout(startRecog,450);
+  }
+  u.onstart=function(){started=true;showHearBtn(false)};
+  u.onend=done;
+  u.onerror=function(){if(!started)showHearBtn(true);done()};
+  speechSynthesis.speak(u);
+  /* watchdog: TTS diblokir/diam -> tombol ketuk untuk dengar */
+  setTimeout(function(){
+   if(callAI&&!started&&!finished){
+     showHearBtn(true);
+     if(!fromTap)done();
+   }
+  },1400);
+  /* jaga-jaga onend tidak pernah datang */
+  setTimeout(done,Math.min(30000,2500+clean.length*110));
+  return true;
+ }catch(e){showHearBtn(true);return false}
 }
 function callTx(who,text){
  var b=$("aiCallTx");if(!b)return;
@@ -12479,10 +12610,8 @@ function callSay(text){
   st.msgs.push({f:"ai",x:"📞 "+ans,ts:Date.now()});save();
   callTx(p.name,ans);speakAI(p,ans);
   $("aiCallStat").textContent=L("Terhubung • ","Connected • ")+(callAI.video?30:20)+" coin/"+L("menit","minute");
-  callAI.speaking=false;
-  var scr2=document.getElementById("aicallscreen");if(scr2)scr2.classList.remove("speaking");
-  setTimeout(startRecog,Math.min(9000,1200+ans.length*45));
- },700);
+  /* mic lanjut otomatis sesudah suara AI selesai (speakAI.onend) */
+ },380);
 }
 function startCall(i,video){
  var p=persona(i),bal=TD.getCoins?TD.getCoins():0,price=video?30:20;
@@ -12516,7 +12645,7 @@ function startCall(i,video){
  }else $("aiCallCam").style.display="none";
  $("aiCallName").innerHTML=esc(p.name)+' <span class="aibadge">AI</span>';
  $("aiCallStat").textContent=L("Menghubungkan… ","Connecting… ")+price+" coin/"+L("menit","minute");
- $("aiCallTimer").textContent="00:00";$("aiCallTx").innerHTML="";
+ $("aiCallTimer").textContent="00:00";$("aiCallTx").innerHTML="";showHearBtn(false);
  $("aiCallMic").classList.remove("off");$("aiCallVoice").classList.remove("off");
  $("aiCallInput").placeholder=L("Ketik di sini bila tidak bisa bicara…","Type here if you cannot speak…");
  $("aiCallNote").textContent=(video
@@ -12532,9 +12661,7 @@ function startCall(i,video){
     endCall(true);return;
   }
   callAI.connected=true;callAI.minutes=1;callAI.t0=Date.now();
-  $("aiCallStat").textContent=L("Terhubung • ","Connected • ")+price+" coin/"+L("menit","minute");
-  var scr3=document.getElementById("aicallscreen");if(scr3)scr3.classList.add("speaking");
-  setTimeout(function(){var s4=document.getElementById("aicallscreen");if(s4&&callAI&&!callAI.speaking)s4.classList.remove("speaking")},6500);
+  $("aiCallStat").textContent=p.base+" "+L("menyapa…","is greeting you…");
   callAI.timer=setInterval(function(){
     if(!callAI)return;
     var s=Math.floor((Date.now()-callAI.t0)/1000);
@@ -12557,8 +12684,9 @@ function startCall(i,video){
       "I'm "+p.name+" from "+p.country+", your AI, darling. kinda fun talking by voice like this, feels close. how's your day, wanna vent or just joke around?"));
   st.msgs.push({f:"ai",x:"📞 "+greet,ts:Date.now()});save();
   callTx(p.name,greet);speakAI(p,greet);
-  setTimeout(startRecog,3500);
- },900);
+  setTimeout(function(){if(callAI&&callAI.connected)
+    $("aiCallStat").textContent=L("Terhubung • ","Connected • ")+price+" coin/"+L("menit","minute")},1600);
+ },250);
 }
 function endCall(coinOut){
  if(!callAI)return;
