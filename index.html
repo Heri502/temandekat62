@@ -28,7 +28,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.1.4";
+window.TD_VERSION="v2.1.5";
 window.TD_APK_LATEST_FALLBACK="1.9.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -905,7 +905,7 @@ body.upd-on{padding-top:92px}
 .bub.img .imgcap{padding:5px 6px 0;white-space:pre-wrap;word-break:break-word}
 #imgViewer{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:9999;display:none;align-items:center;justify-content:center}
 #imgViewer.on{display:flex}#imgViewer img{max-width:100vw;max-height:100vh;object-fit:contain}
-#imgViewer .ivclose{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer}
+#imgViewer .ivclose{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer}#imgViewer .ivdl{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));border:0;border-radius:999px;padding:13px 26px;font-weight:800;font-size:15px;background:linear-gradient(135deg,#0a6ebd,#e75480);color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .micbtn{width:48px;height:48px;border-radius:50%;background:#fff;color:#0B5A7A;font-size:21px;flex:none;box-shadow:0 1px 3px rgba(11,20,26,.3);display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
 .micbtn.rec{background:#DC2626;color:#fff;animation:micpulse 1s infinite}
 @keyframes micpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
@@ -2383,7 +2383,7 @@ nav.bottom button.on{background:var(--accent-soft);color:var(--accent)}
 #notifBanner{z-index:10002}
 
 /* ============================================================
-   v2.1.4 — tampilan 3D biru laut + pink (perintah Heri 16 Des 21:06)
+   v2.1.5 — tampilan 3D biru laut + pink (perintah Heri 16 Des 21:06)
    Beranda dan menu lain hidup dua warna, tetap rapi elegan:
    permukaan berlapis, tepi bawah timbul, bayangan dalam halus.
    ============================================================ */
@@ -2642,7 +2642,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
  .mmcard,.btn,.scrolllike,nav.bottom button{transition:none}
 }
 
-/* v2.1.4 avatar contoh: ilustrasi perempuan cantik + laki-laki
+/* v2.1.5 avatar contoh: ilustrasi perempuan cantik + laki-laki
    ganteng, sopan profesional, bukan foto pengguna nyata. */
 .tdpair{display:inline-flex;align-items:center;flex:none}
 .tdava{width:62px;height:62px;border-radius:50%;background-size:cover;
@@ -2749,7 +2749,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.1.4</span></span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.1.5</span></span></p>
   <p class="legallinks authlegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
 </section>
 
@@ -2910,7 +2910,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
           <button class="profrow danger" type="button" id="logoutBtn"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span><span class="pl">Keluar</span></button>
         </div>
       </div>
-      <p class="profver">TemanDekat62 <span id="appVersion">v2.1.4</span></p>
+      <p class="profver">TemanDekat62 <span id="appVersion">v2.1.5</span></p>
       <p class="legallinks proflegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
     </div>
     <div class="profpage hidden" id="profpage-edit">
@@ -3043,7 +3043,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
 <div class="panel" id="updatePanel">
         <h3>Update aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.1.4</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.1.5</p>
         <button class="btn" id="checkUpdateBtn" type="button">Periksa update</button>
         <p class="note" id="updateCheckStat"></p>
       </div>
@@ -6987,7 +6987,7 @@ document.addEventListener("visibilitychange",function(){
 function callNameOf(pub){var p=people[pub];return (p&&p.name)||(chats[pub]&&chats[pub].name)||"Teman"}
 var _diagShow=false;
 function showCallScreen(pub,stat){
-  /* v2.1.4: layar panggilan bersih seperti WhatsApp. Kotak diagnosis
+  /* v2.1.5: layar panggilan bersih seperti WhatsApp. Kotak diagnosis
      TIDAK pernah muncul sendiri saat memanggil/menghubungkan/
      terhubung, berapa lama pun mencoba. Diagnosis hanya tampil
      bila panggilan benar-benar gagal (callFailed/izin) atau
@@ -7046,6 +7046,7 @@ function callIcon(n){
     reply:'<path d="M9 7 4 12l5 5"/><path d="M4 12h9a7 7 0 0 1 7 7v1"/>',
     copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
     edit:'<path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1 1-4L16.5 4.5Z"/><path d="m14.5 6.5 3 3"/>',
+    download:'<path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4.5 20h15"/>',
     trash:'<path d="M4 7h16"/><path d="M9.5 7V5a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 14.5 5v2"/><path d="M6.5 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5L18 7"/><path d="M10 11v6M14 11v6"/>'
   }[n]||"";
   return '<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
@@ -7847,14 +7848,23 @@ $("chatCallVideo").onclick=function(){if(curChat)startCall(curChat,true)};
 $("chatCallVoice").onclick=function(){if(curChat)startCall(curChat,false)};
 
 /* ----- kirim gambar di chat (v1.8.2) ----- */
-function showImgViewer(src){
+var _ivMsg=null;
+function showImgViewer(src,msg){
   var v=$("imgViewer");
   if(!v){
     v=document.createElement("div");v.id="imgViewer";
-    v.innerHTML='<img alt="Gambar besar"><button class="ivclose" type="button" aria-label="Tutup">✕</button>';
+    v.innerHTML='<img alt="Gambar besar"><button class="ivclose" type="button" aria-label="Tutup">✕</button>'+
+      '<button class="ivdl" type="button">⬇ '+t("Unduh gambar","Download image")+'</button>';
     document.body.appendChild(v);
     v.onclick=function(){v.classList.remove("on")};
+    v.querySelector(".ivclose").onclick=function(ev){ev.stopPropagation();v.classList.remove("on")};
+    v.querySelector(".ivdl").onclick=function(ev){
+      ev.stopPropagation();
+      if(_ivMsg)downloadImageMsg(_ivMsg);
+      else downloadImageData(v.querySelector("img").src,Date.now());
+    };
   }
+  _ivMsg=msg||null;
   v.querySelector("img").src=src;
   v.classList.add("on");
 }
@@ -7954,16 +7964,79 @@ function docBlob(m){
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   return new Blob([bytes],{type:m.mime||docInfo(m.ext).mime});
 }
-function downloadDoc(m){
+/* v2.1.5: simpan file ke HP. Di APK WebView unduhan blob: tidak bisa
+   dibuka, jadi lewat jembatan Android saveFile (folder Unduhan).
+   Di browser biasa tetap unduhan blob seperti semula. */
+function saveFileB64(name,mime,b64){
+  name=String(name||"file").replace(/[\\\/:*?"<>|]/g,"_").slice(0,120)||"file";
+  mime=mime||"application/octet-stream";
   try{
-    var url=URL.createObjectURL(docBlob(m));
-    var a=document.createElement("a");a.href=url;a.download=m.name||"dokumen";
+    if(window.TDAndroid&&TDAndroid.saveFile){
+      var r=String(TDAndroid.saveFile(name,mime,b64||"")||"");
+      if(r.indexOf("ok")===0){
+        toast(t("Tersimpan di folder Unduhan: ","Saved to Downloads: ")+name+" ⬇");
+        return true;
+      }
+      if(r)throw new Error(r);
+    }
+  }catch(e){/* jembatan gagal: lanjut jalur browser */}
+  try{
+    var bin=atob(b64||""),bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    var url=URL.createObjectURL(new Blob([bytes],{type:mime}));
+    var a=document.createElement("a");a.href=url;a.download=name;
     document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(url)},4000);
-    toast(t("Mengunduh ","Downloading ")+(m.name||"dokumen")+" ⬇");
-  }catch(e){toast(t("File tidak bisa diunduh di perangkat ini.","This file cannot be downloaded on this device."))}
+    toast(t("Mengunduh ","Downloading ")+name+" ⬇");
+    return true;
+  }catch(e){
+    toast(t("File tidak bisa diunduh di perangkat ini.","This file cannot be downloaded on this device."));
+    return false;
+  }
+}
+function downloadImageData(dataUrl,ts){
+  var m=String(dataUrl||"").match(/^data:([^;,]+);base64,(.*)$/);
+  if(!m){toast(t("Gambar tidak tersimpan di HP ini.","This image is not stored on this phone."));return}
+  var mime=m[1],ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif"}[mime]||"jpg";
+  var d=new Date(ts||Date.now()),pad=function(x){return (x<10?"0":"")+x};
+  var name="temandekat62-gambar-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+
+    "-"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+"."+ext;
+  saveFileB64(name,mime,m[2]);
+}
+function downloadImageMsg(m){downloadImageData(m&&m.img,m&&m.ts)}
+/* v2.1.5: salin teks chat yang benar-benar aktif di web dan APK:
+   jembatan Android dulu, lalu Clipboard API, terakhir execCommand. */
+function copyChatText(text){
+  text=String(text||"");
+  var done=function(){toast(t("Teks tersalin","Text copied"))};
+  var fail=function(){toast(t("Tidak bisa menyalin di perangkat ini.","Copy is not available on this device."))};
+  try{
+    if(window.TDAndroid&&TDAndroid.copyText){
+      if(String(TDAndroid.copyText(text)||"").indexOf("ok")===0){done();return}
+    }
+  }catch(e){}
+  function fallback(){
+    try{
+      var ta=document.createElement("textarea");
+      ta.value=text;ta.setAttribute("readonly","");
+      ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.focus();ta.select();
+      ta.setSelectionRange(0,text.length);
+      var ok=document.execCommand("copy");
+      ta.remove();
+      if(ok)done();else fail();
+    }catch(e){fail()}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  else fallback();
+}
+function downloadDoc(m){
+  if(!m.data){toast(t("File tidak tersimpan di HP ini.","This file is not stored on this phone."));return}
+  saveFileB64(m.name||"dokumen",m.mime||docInfo(m.ext||docExt(m.name)).mime,m.data);
 }
 function openDoc(m){
+  if(window.TDAndroid&&TDAndroid.saveFile){downloadDoc(m);return}
   try{
     var url=URL.createObjectURL(docBlob(m));
     var w=window.open(url,"_blank");
@@ -8122,11 +8195,7 @@ function playVideoMsg(box,m){
 function downloadVideoMsg(m){
   vidB64Of(m).then(function(b64){
     if(!b64){toast(t("Video tidak tersimpan di HP ini.","This video is not stored on this phone."));return}
-    var url=URL.createObjectURL(vidBlobFromB64(b64,m.mime));
-    var a=document.createElement("a");a.href=url;a.download=m.name||"video.mp4";
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(url)},4000);
-    toast(t("Mengunduh ","Downloading ")+(m.name||"video")+" ⬇");
+    saveFileB64(m.name||"video.mp4",m.mime||"video/mp4",b64);
   }).catch(function(){toast(t("Video tidak bisa diunduh di perangkat ini.","This video cannot be downloaded on this device."))});
 }
 function sendVideo(pub,blob,name,mime,b64,caption,dur,poster){
@@ -8638,7 +8707,10 @@ function bindMsgMenu(el,m){
       return '<button class="mmrow'+(cls?" "+cls:"")+'" id="'+id+'" type="button">'+callIcon(icon)+esc(label)+'</button>'};
     openSheet('<div class="msgmenu"><p class="mmquote">'+esc(quote)+'</p>'+
       row("mmReply","reply","Balas")+
-      (isText?row("mmCopy","copy","Salin teks"):"")+
+      ((isText||m.caption)?row("mmCopy","copy",isText?"Salin teks":"Salin keterangan"):"")+
+      (m.type==="img"?row("mmDl","download","Unduh gambar"):"")+
+      (m.type==="doc"&&m.data?row("mmDl","download","Unduh dokumen"):"")+
+      (m.type==="vid"?row("mmDl","download","Unduh video"):"")+
       ((mine&&isText)?row("mmEdit","edit","Edit pesan"):"")+
       row("mmDelMe","trash","Hapus untuk saya")+
       (canAll?row("mmDelAll","trash","Hapus untuk semua","danger"):
@@ -8653,11 +8725,14 @@ function bindMsgMenu(el,m){
       $("msgInput").focus();
     };
     if($("mmCopy"))$("mmCopy").onclick=function(){
-      var done=function(){toast("Teks tersalin")};
-      if(navigator.clipboard&&navigator.clipboard.writeText)
-        navigator.clipboard.writeText(m.text||"").then(done).catch(function(){toast("Tidak bisa menyalin di perangkat ini.")});
-      else toast("Tidak bisa menyalin di perangkat ini.");
+      copyChatText(isText?(m.text||""):(m.caption||""));
       closeSheet();
+    };
+    if($("mmDl"))$("mmDl").onclick=function(){
+      closeSheet();
+      if(m.type==="img")downloadImageMsg(m);
+      else if(m.type==="doc")downloadDoc(m);
+      else if(m.type==="vid")downloadVideoMsg(m);
     };
     if($("mmEdit"))$("mmEdit").onclick=function(){
       var pub=curChat;
@@ -9925,9 +10000,12 @@ function appendMsg(m,scroll){
     d.className+=" img";
     d.innerHTML='<img class="chatimg" alt="Gambar" src="'+m.img+'">'+
       (m.caption?'<div class="imgcap">'+esc(m.caption)+'</div>':"")+
+      '<div class="docacts"><button type="button" data-imgdl="'+esc(m.id)+'">⬇ '+t("Unduh gambar","Download image")+'</button></div>'+
       '<span class="tm">'+new Date(m.ts).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+tickHtml(m)+'</span>';
     var im=d.querySelector(".chatimg");
-    im.onclick=function(){showImgViewer(m.img)};
+    im.onclick=function(){showImgViewer(m.img,m)};
+    var idlb=d.querySelector("[data-imgdl]");
+    if(idlb)idlb.onclick=function(ev){ev.stopPropagation();downloadImageMsg(m)};
     /* v1.9.1: gambar rusak/hitam total tidak tampil sebagai kotak hitam raksasa */
     var imgBroken=function(){
       if(!im.parentNode)return;
@@ -11476,8 +11554,8 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"Updated "+window.TD_VERSION+" — fresh illustrated avatars on the home and welcome screens."
-        :"Pembaruan "+window.TD_VERSION+" sudah aktif — avatar ilustrasi baru tampil di beranda dan layar masuk.")
+        ?"Updated "+window.TD_VERSION+" — download chat images and documents to your phone, and copy chat text."
+        :"Pembaruan "+window.TD_VERSION+" sudah aktif — gambar dan dokumen chat bisa diunduh ke HP, teks chat bisa disalin.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
