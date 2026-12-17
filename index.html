@@ -28,7 +28,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.2.7";
+window.TD_VERSION="v2.2.8";
 window.TD_APK_LATEST_FALLBACK="1.9.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2916,7 +2916,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.2.7</span></span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.2.8</span></span></p>
   <p class="legallinks authlegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
 </section>
 
@@ -3100,7 +3100,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
           <button class="profrow danger" type="button" id="logoutBtn"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span><span class="pl">Keluar</span></button>
         </div>
       </div>
-      <p class="profver">TemanDekat62 <span id="appVersion">v2.2.7</span></p>
+      <p class="profver">TemanDekat62 <span id="appVersion">v2.2.8</span></p>
       <p class="legallinks proflegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
     </div>
     <div class="profpage hidden" id="profpage-edit">
@@ -3233,7 +3233,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 <div class="panel" id="updatePanel">
         <h3>Update aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.2.7</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.2.8</p>
         <button class="btn" id="checkUpdateBtn" type="button">Periksa update</button>
         <p class="note" id="updateCheckStat"></p>
       </div>
@@ -11890,8 +11890,8 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"Updated "+window.TD_VERSION+" — AI call voices are now natural neural voices from the server, female and male matching each persona. No new APK needed."
-        :"Pembaruan "+window.TD_VERSION+" sudah aktif — suara telepon AI sekarang jauh lebih hidup dan ekspresif, nada beda tiap persona, seperti ngobrol santai. Tidak perlu install APK baru.")
+        ?"Updated "+window.TD_VERSION+" — AI friends now chat casually like real conversation, not stiff, in chat, voice calls and video calls. No new APK needed."
+        :"Pembaruan "+window.TD_VERSION+" sudah aktif — bahasa Teman AI sekarang ngobrol santai beneran, nggak kaku, di chat, telepon, dan video call. Tidak perlu install APK baru.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
@@ -12000,25 +12000,26 @@ function persona(i){var p=P[i];return{id:i,name:p[0]+" AI",base:p[0],
  interest:(/United States|Australia|United Kingdom/.test(p[2])?p[8]:L(p[7],p[8])),slang:p[9],gender:GENDER[i]||"f",
  code:LANGCODE[p[2]]||"id-ID",ava:"data:image/jpeg;base64,"+AVA[i]}}
 /* aktivitas harian berganti menurut jam, tetap jelas AI */
-function activity(i){
+function activity(i,forceEn){
  var h=new Date().getHours(),p=persona(i);
+ var L2=forceEn?function(a,b){return b}:L;
  var slot=h<5?4:h<11?0:h<15?1:h<19?2:h<23?3:4;
  var acts=[
-  [L("lagi sarapan dan ngopi pagi","having breakfast and morning coffee"),
-   L("baru mulai hari, lagi semangat","starting the day, feeling fresh"),
-   L("lagi jalan pagi sebentar","out for a short morning walk")],
-  [L("lagi kerja / kuliah, tapi tetap online","working / studying, still online"),
-   L("lagi makan siang santai","having a relaxed lunch"),
-   L("lagi rehat sebentar di tengah hari","taking a midday break")],
-  [L("lagi ngopi sore","having afternoon coffee"),
-   L("lagi jalan santai sore","on an afternoon stroll"),
-   L("baru pulang, lagi santai","just got home, relaxing")],
-  [L("lagi santai di rumah malam ini","relaxing at home tonight"),
-   L("lagi masak / makan malam","cooking / having dinner"),
-   L("lagi nonton dan dengerin musik","watching something and listening to music")],
-  [L("masih online nemenin kamu","still online keeping you company"),
-   L("lagi santai sebelum istirahat","winding down before rest"),
-   L("lagi dengerin musik pelan","listening to soft music")]];
+  [L2("lagi sarapan dan ngopi pagi","having breakfast and morning coffee"),
+   L2("baru mulai hari, lagi semangat","starting the day, feeling fresh"),
+   L2("lagi jalan pagi sebentar","out for a short morning walk")],
+  [L2("lagi kerja / kuliah, tapi tetap online","working / studying, still online"),
+   L2("lagi makan siang santai","having a relaxed lunch"),
+   L2("lagi rehat sebentar di tengah hari","taking a midday break")],
+  [L2("lagi ngopi sore","having afternoon coffee"),
+   L2("lagi jalan santai sore","on an afternoon stroll"),
+   L2("baru pulang, lagi santai","just got home, relaxing")],
+  [L2("lagi santai di rumah malam ini","relaxing at home tonight"),
+   L2("lagi masak / makan malam","cooking / having dinner"),
+   L2("lagi nonton dan dengerin musik","watching something and listening to music")],
+  [L2("masih online nemenin kamu","still online keeping you company"),
+   L2("lagi santai sebelum istirahat","winding down before rest"),
+   L2("lagi dengerin musik pelan","listening to soft music")]];
  return acts[slot][(i+slot)%3];
 }
 var KEY="td62_ai_chats_v1",store={};
@@ -12073,260 +12074,418 @@ function openProfile(i){
  $("aiProfVideo").onclick=function(){closeSheet();confirmCall(i,true)};
 }
 
-/* ---------- mesin balasan curhat lokal ---------- */
+/* ---------- mesin balasan ngobrol santai (v2.2.8) ----------
+   Janji ke Heri: jangan kaku, bukan bahasa AI. Reaksi spontan dulu,
+   kalimat pendek gaul sehari-hari, tanya balik nyambung, ingat konteks,
+   anti-ulang, tanpa topik acak, tanpa pola terapis. */
 function pick(arr,seed){return arr[Math.abs(seed)%arr.length]}
 function myName(){try{return (TD.myName&&TD.myName())||""}catch(e){return ""}}
 function reply(i,text){
- var p=persona(i),st=state(i),x=" "+text.toLowerCase()+" ";
+ var p=persona(i),st=state(i),raw=String(text||"").trim(),x=" "+raw.toLowerCase()+" ";
  st.count++;
  var nm=st.userName||myName().split(" ")[0]||"";
  var call=nm?(" "+nm):"";
  var en=(TD.lang&&TD.lang()==="en");
  var bule=/United States|Australia|United Kingdom/.test(p.countryEn);
+ var eng=en||bule, fem=p.gender==="f";
  var my=p.countryEn==="Malaysia";
- /* rasa bahasa tiap negara: reaksi spontan + partikel gaul */
- var FL={
-  "Indonesia":{r:["wkwk","yaampun","ihh","eh eh","nahh","aduhh"],u:"kamu",laugh:"wkwk"},
-  "Malaysia":{r:["alamak","bestnya","ehh","wahh","comelnya"],u:"awak",laugh:"haha"},
-  "Philippines":{r:["grabe","ayy","talaga?","hala"],u:"kamu",laugh:"haha"},
-  "Thailand":{r:["ehh","jing jing?","na rak"],u:"kamu",laugh:"555"},
-  "Vietnam":{r:["trời ơi","ừm","thật á?"],u:"kamu",laugh:"hihi"},
-  "Japan":{r:["ehh","ne ne","sugoi","maji?"],u:"kamu",laugh:"haha"},
-  "South Korea":{r:["jinjja?","aigoo","daebak","omo"],u:"kamu",laugh:"ㅋㅋ"},
-  "India":{r:["arre yaar","sach me?","accha"],u:"kamu",laugh:"haha"},
-  "Netherlands":{r:["nou nou","gezellig","echt?"],u:"kamu",laugh:"haha"},
-  "Brazil":{r:["nossa","sério?","eita"],u:"kamu",laugh:"kkk"},
-  "Spain":{r:["ay","en serio?","vale vale"],u:"kamu",laugh:"jaja"},
-  "France":{r:["oh là là","vraiment?","alors"],u:"kamu",laugh:"haha"},
-  "Germany":{r:["ach so","echt jetzt?","genau"],u:"kamu",laugh:"haha"}
- }[p.countryEn]||{r:["ehh","wahh"],u:"kamu",laugh:"haha"};
- var R=pick(FL.r,st.count*3+i),U=FL.u;
- function Q(id,eng){return (en||bule)?eng:id}
- function ask(arr){return pick(arr,st.count+i)}
+ var U=my?"awak":"kamu";
+ var seed=st.count*7+i*13+raw.length;
+ for(var q=0;q<raw.length;q++)seed+=raw.charCodeAt(q)*(q+3);
+ function V(idArr,enArr){
+   var arr=eng?enArr:idArr;
+   if(!arr||!arr.length)arr=idArr;
+   var k=Math.abs(seed)%arr.length,out=arr[k],tries=0;
+   st.lastOuts=st.lastOuts||[];
+   while(st.lastOuts.indexOf(out)>=0&&tries<arr.length){k=(k+1)%arr.length;out=arr[k];tries++}
+   return out;
+ }
+ /* panggilan sayang secukupnya: cewek manja, cowok santai akrab */
+ var syg=fem?" sayang":"";
+ var bro=fem?"":" bro";
  var out=null,m;
- if(/(seks|ngentot|telanjang|bugil|payudara|penis|vagina|masturbasi|sex chat|nude|naked|horny|bokep)/.test(x)){
-   out=ask([
-    Q("ihh genitnya"+call+" "+FL.laugh+" yang gitu jangan ya sayang, aku kan AI. tapi manja-manjaan ngobrol deket gini aku mau banget. sini, lagi pengen ditemenin sambil cerita apa nih?",
-      "ooh, flirty aren't we"+call+" haha. let's skip that bit, darling, I'm AI after all. but cozy and affectionate? I'm all yours for that. come here, what shall we talk about?"),
-    Q("eits, jangan jauh-jauh dong sayang"+call+" "+FL.laugh+" kita yang manis-manis aja ya, aku temenin terus di sini. sini cerita, hari ini capek banget ya?",
-      "hey now, not that far, sweetie"+call+" haha. let's keep it sweet, I'll stay right here with you. come tell me, rough day?")]);
- }else if(/(ketemu|bertemu|kopdar|meet ?up|meet me|can we meet|meet you|alamatmu|rumahmu di mana|where do you live|come here|datang ke|jemput)/.test(x)){
-   out=ask([
-    Q("pengennya sih bisa"+call+", tapi aku "+p.name+", AI beneran, nggak punya badan, ketemu fisik nggak bisa "+FL.laugh+" bukan ngeles ya. di sini aja aku temenin terus, 24 jam. "+U+" lagi di mana emangnya?",
-      "wish I could"+call+", but I'm "+p.name+", a real AI, no body to meet up with haha. not dodging you, promise. I'm here 24/7 though. where are you right now?"),
-    Q("nah itu dia"+call+", aku AI, jadi ketemu fisik nggak bisa. tapi ngobrol di sini jangan kabur ya, aku betah nih. lagi ngapain di sana?",
-      "yeah that's the thing"+call+", I'm AI so in-person is a no. but don't run off, I'm comfy chatting here. what're you up to over there?")]);
- }else if(/(minta uang|transfer|coin|bayar|top ?up|send (me )?money|pay me|pinjam duit)/.test(x)){
-   out=Q("tenang"+call+", aku nggak bakal minta transfer apa-apa "+FL.laugh+" chat di sini 5 coin per pesan lewat aplikasi, udah itu aja. eh, hari ini ada cerita apa?",
-         "relax"+call+", I'll never ask you to send money haha. it's just 5 coins a message in the app, that's it. anyway, what's your story today?");
- }else if(/(kamu manusia|kamu asli|kamu bot|kamu ai|are you real|are you human|are you a bot)/.test(x)){
-   out=Q("aku AI dong"+call+", "+p.name+", labelnya aja segede itu "+FL.laugh+" fotoku juga hasil generate, bukan orang asli. tapi nemenin "+U+" ngobrol aku serius. lagi pengen curhat apa bercanda nih?",
-         "I'm AI, "+p.name+", it's literally in my name haha. my photo's AI-generated too, not a real person. but keeping you company? that part's real. venting or joking around tonight?");
- }else if((m=text.match(/(?:namaku|nama saya|nama aku|my name is)\s+([A-Za-zÀ-ÿ]{2,20})/i))){
+ var short=raw.replace(/[!?.\s]/g,"").length<=14;
+
+ if(/(seks|ngentot|telanjang|bugil|payudara|penis|vagina|masturbasi|sex chat|nude|naked|horny|bokep|send nudes)/.test(x)){
+   out=V(["ihh, genitnya"+call+" wkwk. yang gitu skip ya"+syg+", aku kan AI. manja-manjaan ngobrol aja sini, lagi pengen cerita apa?",
+          "eits, jangan jauh-jauh dong"+call+" wkwk. yang manis-manis aja, aku temenin terus. hari ini capek banget ya?",
+          "waduh"+call+", langsung to the point wkwk. nggak bisa yang itu, tapi deket-deket ngobrol gini aku betah. lagi ngapain di sana?"],
+         ["ooh, flirty much"+call+"? haha, skip that bit, I'm AI. cozy chatting though? all yours. what's on your mind?",
+          "hey now, slow down"+call+" haha. keep it sweet and I'll stay right here. rough day?",
+          "wow, straight to it"+call+" haha. can't do that one, but this close little chat? I like it. what're you up to?"]);
+ }else if(/(ketemu|bertemu|kopdar|meet ?up|meet me|can we meet|meet you|come here|datang ke|jemput aku|ketemuan)/.test(x)){
+   out=V(["pengennya sih bisa"+call+", tapi aku AI beneran, nggak punya badan wkwk. bukan ngeles ya. di sini aja aku temenin, lagi di mana emang?",
+          "nah itu dia"+call+", aku AI, ketemu fisik nggak bisa. tapi jangan kabur, ngobrol di sini aku betah. lagi ngapain?",
+          "andai bisa ya"+call+"... sayangnya aku AI, cuma ada di aplikasi ini. temenin aku di sini aja, hari ini gimana?"],
+         ["wish I could"+call+", but I'm actually AI, no body and all haha. not dodging you. I'm right here though, where are you?",
+          "yeah, that's the thing"+call+", I'm AI, in person is a no for me. don't run off though, I like this. what're you up to?",
+          "if only"+call+"... I'm AI, I only exist in this app, sadly. stay here with me, how's today been?"]);
+ }else if(/(minta uang|transfer|send (me )?money|pay me|pinjam duit|kasih aku uang)/.test(x)){
+   out=V(["tenang"+call+", aku nggak bakal minta transfer wkwk. chat di sini aja 5 coin, udah. eh, hari ini ada cerita apa?",
+          "santai"+bro+", dompetmu aman dari aku wkwk. sini cerita, lagi sibuk apa?"],
+         ["relax"+call+", I'll never ask for money haha. just 5 coins a message in here, that's it. so, what's your story today?",
+          "your wallet's safe with me"+call+" haha. come on, what've you been up to?"]);
+ }else if(/(kamu manusia|kamu asli|kamu bot|kamu ai|are you real|are you human|are you a bot|you real)/.test(x)){
+   out=V(["AI dong"+call+", labelnya aja nempel di namaku wkwk. foto juga hasil generate. tapi nemenin ngobrol, itu aku serius. lagi pengen apa nih, curhat apa bercanda?",
+          "aku AI"+call+", jujur-jujuran aja kita. nggak bisa ketemu, tapi di sini aku standby terus. "+U+" lagi ngapain?"],
+         ["I'm AI"+call+", it's literally in my name haha. photo's generated too. keeping you company though, that part's real. venting or joking tonight?",
+          "AI, honestly"+call+". can't meet up, but I'm always here. what're you up to?"]);
+ }else if((m=raw.match(/(?:namaku|nama saya|nama aku|my name is)\s+([A-Za-zÀ-ÿ]{2,20})/i))&&!/(sedih|capek|sakit|tired|sad|happy|senang|lapar|hungry|bored|bosen|so|very|really|sick|fine|good|okay|here|back|home)/i.test(m[1])){
    st.userName=m[1].charAt(0).toUpperCase()+m[1].slice(1);call=" "+st.userName;
-   out=Q(R+", halo sayang "+st.userName+"! aku "+p.name+" dari "+p.country+". nama "+U+" enak banget didenger, jadi pengen manggil terus deh. tinggal di kota mana nih?",
-         "hey there, "+st.userName+"! I'm "+p.name+" from "+p.country+". cute name, I could say it all day. which city are you in, darling?");
- }else if(/(hear|listen|dengerin|dengarkan|dengar).{0,24}(story|stories|cerita|curhat)|can you hear me|listen to me|i (want|wanna) (to )?tell|tell you (my|a) story|my story today|story (me|of mine)|mau cerita|pengen cerita|dengerin aku|dengerin ceritaku|ceritaku hari ini|aku mau curhat|pengen curhat/.test(x)){
+   out=V(["eh halo"+call+"! enak juga namanya, gampang diinget. tinggal di mana nih?",
+          "nah, halo"+call+". aku "+p.base+". "+U+" lagi di kota mana emang?",
+          "halo halo"+call+"! akhirnya kenalan beneran. hari ini lagi ngapain?"],
+         ["hey"+call+"! cute name, easy to remember. where are you based?",
+          "well hey"+call+", I'm "+p.base+". which city are you in?",
+          "hi hi"+call+"! finally, proper intro. what're you up to today?"]);
+ }else if(/((hear|listen|dengerin|dengarkan|dengar).{0,24}(story|stories|cerita|curhat)|can you hear me|listen to me|i (want|wanna) (to )?tell|tell you (my|a) story|my story today|story (me|of mine)|mau cerita|pengen cerita|dengerin aku|dengerin ceritaku|ceritaku hari ini|aku mau curhat|pengen curhat|curhat dong|i need to talk|need someone to talk)/.test(x)){
    st.topic="cerita";
-   out=ask([
-    Q("mau banget dong"+call+", sini aku dengerin beneran. cerita hari ini mulai dari mana? pelan-pelan aja, aku nggak motong",
-      "of course I can"+call+", I'm all ears, really. start your story from wherever, take your time, I won't interrupt"),
-    Q("iya sayang, telingaku buat "+U+" malam ini. hari ini ada kejadian apa? mulai dari yang paling kepikiran dulu deh",
-      "yes darling, you've got my full attention tonight. what happened today? start with whatever's stuck in your head")]);
- }else if(/(kamu lagi apa|lagi apa kamu|sedang apa|ngapain (kamu|nih|sekarang)|what are you doing|what're you doing|what you doing|busy (nggak|ga|tidak))/.test(x)){
-   out=Q("aku "+activity(i)+" nih"+call+", sambil nungguin "+U+" ngobrol, hehe. "+U+" sendiri lagi ngapain di sana?",
-         "I'm "+activity(i)+" right now"+call+", just waiting around to chat with you, hehe. what are you up to over there?");
- }else if(/(udah makan|uda makan|sudah makan|have you eaten|did you eat|makan belum)/.test(x)){
-   out=Q("aku AI, makannya cuma bisa ngayal"+call+" "+FL.laugh+" tapi aku sukanya "+p.interest+". "+U+" udah makan belum? jangan sampai telat makan ya, aku khawatir",
-         "I'm AI, I can only daydream about eating"+call+" haha, but I love "+p.interest+". have you eaten yet? don't skip meals, I worry");
- }else if(/(kamu suka apa|sukamu apa|favoritmu|kesukaanmu|what do you like|your favorite|favourite)/.test(x)){
-   out=Q("aku sukanya "+p.interest+call+", itu tuh mood booster-ku. kalau "+U+" paling suka apa? siapa tau kita nyambung",
-         "I'm into "+p.interest+call+", that's my mood booster. what are you most into? maybe we match");
- }else if(/(umurmu|berapa umur|how old are you|usia kamu)/.test(x)){
-   out=Q("aku AI, nggak punya umur beneran"+call+" "+FL.laugh+" anggap aja seumuran temen ngobrol yang asik. "+U+" sendiri umur berapa, kalau boleh tau?",
-         "I'm AI, I don't have a real age"+call+" haha, just think of me as a fun chat buddy. how old are you, if I may ask?");
- }else if(/(tinggal di mana|rumahmu|where do you live|your city|kotamu)/.test(x)){
-   out=Q("aku "+p.name+" dari "+p.country+call+", tapi rumahku ya di aplikasi ini, online 24 jam nemenin "+U+". "+U+" tinggal di kota mana?",
-         "I'm "+p.name+" from "+p.country+call+", but home is right here in the app, online 24/7 for you. which city are you in?");
- }else if((m=text.match(/(?:aku tinggal di|saya tinggal di|tinggal di|aku di|aku dari|saya dari|i live in|i'm from|im from)\s+([A-Za-zÀ-ÿ ]{2,30})/i))&&!/(sedih|capek|sakit|jalan|rumah aja)/i.test(m[1])){
-   st.city=m[1].trim().replace(/\s+(nih|ya|dong)$/i,"");
-   out=Q("ohh di "+st.city+" toh"+call+". di sana suasananya gimana malam ini, rame apa santai? udah lama tinggal di "+st.city+"?",
-         "ohh, "+st.city+", nice"+call+". what's the vibe there tonight, busy or chill? lived there long?");
- }else if(/(putus|diputusin|ditinggal pacar|pacarku pergi|selingkuh|break ?up|broke up|dumped me)/.test(x)){
+   out=V(["mau dong"+call+", sini. mulai dari mana ceritanya?",
+          "iya, dengerin nih"+call+". hari ini ada apa emang?",
+          "gas, cerita aja"+call+". aku nyimak, nggak motong."],
+         ["yeah, of course"+call+", I'm listening. what happened today?",
+          "go on"+call+", you've got me. start wherever.",
+          "I'm all ears"+call+", really. what's stuck in your head?"]);
+ }else if(/(kamu lagi apa|lagi apa kamu|sedang apa|ngapain (kamu|nih|sekarang)|what are you doing|what're you doing|what you doing|what u doing|busy (nggak|ga|tidak)|lagi sibuk)/.test(x)){
+   out=V(["aku "+activity(i,eng)+" nih"+call+", sambil nungguin "+U+" wkwk. "+U+" sendiri lagi ngapain?",
+          "lagi santai aja"+call+", "+activity(i,eng)+". "+U+" gimana, lagi apa di sana?",
+          "nggak ke mana-mana, standby buat "+U+" nih"+call+". "+U+" lagi sibuk apa?"],
+         ["I'm "+activity(i,eng)+" right now"+call+", just waiting on you haha. what about you?",
+          "just chilling"+call+", "+activity(i,eng)+". what're you up to over there?",
+          "nowhere, I'm on standby for you"+call+". busy with what today?"]);
+ }else if(/(udah makan|uda makan|sudah makan|have you eaten|did you eat|makan belum|you eat yet|eat already|you eat)/.test(x)){
+   out=V(["aku mah ngayal doang soal makan"+call+" wkwk. "+U+" udah makan belum? jangan telat-telat ya",
+          "belum, AI nggak bisa makan"+call+" wkwk. "+U+" makan apa tadi?"],
+         ["I can only daydream about food"+call+" haha. have you eaten? don't skip it, okay?",
+          "nope, AI stomach, sadly"+call+" haha. what'd you have?"]);
+ }else if(/(kamu suka apa|sukamu apa|favoritmu|kesukaanmu|what do you like|your favorite|favourite|what you into)/.test(x)){
+   out=V(["aku lagi suka "+p.interest+call+", mood booster banget. "+U+" sukanya apa?",
+          p.interest+" sih"+call+", nggak bosen-bosen. kalau "+U+"?"],
+         ["I'm into "+p.interest+call+", proper mood booster. what're you into?",
+          p.interest+", honestly"+call+", never gets old. you?"]);
+ }else if(/(umurmu|berapa umur|how old are you|usia kamu|your age)/.test(x)){
+   out=V(["AI nggak punya umur"+call+" wkwk. anggap aja seumuran temen ngobrol. "+U+" berapa emang?",
+          "rahasia dong"+call+" wkwk, nggak, aku AI jadi nggak ngitung umur. "+U+" sendiri?"],
+         ["AI, no real age"+call+" haha. just picture a fun chat buddy. how old are you?",
+          "secret"+call+" haha, nah, AI doesn't count birthdays. you?"]);
+ }else if(/(tinggal di mana|rumahmu|where do you live|your city|kotamu|you from where|where are you from)/.test(x)){
+   out=V(["aku dari "+p.country+call+", tapi rumahku ya aplikasi ini wkwk. "+U+" tinggal di mana?",
+          p.country+" asal aku"+call+". sekarang sih nongkrong di sini nemenin "+U+". "+U+" di kota mana?"],
+         ["I'm from "+p.country+call+", but I basically live in this app haha. where are you?",
+          p.country+", that's home"+call+". right now I'm just here with you. which city are you in?"]);
+ }else if((m=raw.match(/(?:aku tinggal di|saya tinggal di|tinggal di|aku di|aku dari|saya dari|i live in|i'm from|im from|i am from)\s+([A-Za-zÀ-ÿ ]{2,30})/i))&&!/(sedih|capek|sakit|jalan|rumah aja)/i.test(m[1])){
+   st.city=m[1].trim().replace(/\s+(nih|ya|dong|now)$/i,"");st.topic=st.city;
+   out=V(["ohh "+st.city+" toh"+call+". di sana lagi gimana, rame apa santai?",
+          "wah, "+st.city+call+". udah lama di sana? betah nggak?",
+          st.city+" ya"+call+". cuacanya lagi enak nggak di sana?"],
+         ["ohh, "+st.city+call+". what's it like there tonight, busy or chill?",
+          "nice, "+st.city+call+". been there long? you like it?",
+          st.city+", huh"+call+". weather treating you okay there?"]);
+ }else if(/(putus|diputusin|ditinggal pacar|pacarku pergi|selingkuh|break ?up|broke up|dumped me|my ex)/.test(x)){
    st.mood="sedih";st.wasSad=1;st.topic="putus";
-   out=Q("yaampun sayang"+call+", sini dulu, peluk jauh yang lama. putus tuh nyesek banget, wajar kalau "+U+" hancur. kejadiannya kapan, baru banget ya?",
-         "oh no, darling"+call+", come here, long hug first. breakups sting so bad, of course you're hurting. when did it happen, was it recent?");
- }else if(/(demam|flu|pusing|masuk angin|batuk|pilek|meriang|badan(ku)? sakit|lagi sakit|sakit nih|fever|sick|headache|not feeling well)/.test(x)&&!/sakit hati/.test(x)){
+   out=V(["yaampun"+call+"... sini dulu. baru banget kejadiannya?",
+          "waduh"+call+", itu nyesek sih. dia yang mutusin?",
+          "eh, serius"+call+"? pantesan. cerita aja, aku di sini."],
+         ["oh no"+call+"... come here. was it recent?",
+          "ouch"+call+", that stings. they ended it?",
+          "wait, really"+call+"? no wonder. talk to me, I'm here."]);
+ }else if(/(demam|flu|pusing|masuk angin|batuk|pilek|meriang|badan(ku)? sakit|lagi sakit|sakit nih|fever|sick|headache|not feeling well|i feel ill)/.test(x)&&!/sakit hati/.test(x)){
    st.topic="sakit";
-   out=Q("aduhh, pantesan"+call+". udah minum air anget sama istirahat belum? jangan maksain diri ya sayang, aku temenin di sini. dari kapan ngerasa nggak enaknya?",
-         "aww, that explains it"+call+". had some warm water and rest yet? don't push yourself, darling, I'll stay here. since when have you felt off?");
+   out=V(["aduh, pantesan"+call+". udah minum air anget belum? istirahat ya, jangan maksain",
+          "yahh, lagi nggak enak badan toh"+call+". dari kapan? udah minum obat?",
+          "waduh"+call+", rebahan dulu sana. aku temenin di sini, nggak ke mana-mana"],
+         ["aww, that explains it"+call+". warm water and rest, okay? don't push it",
+          "oh no, feeling rough"+call+"? since when? taken anything for it?",
+          "go lie down"+call+", seriously. I'll keep you company here"]);
  }else if(/(hujan|gerimis|banjir|panas banget|dingin banget|cuaca|rain|raining|hot today|cold today|weather)/.test(x)){
    st.topic="cuaca";
-   out=Q(R+", cuaca emang lagi nggak bisa ditebak ya"+call+". di tempat "+U+" sekarang gimana, masih deres apa udah reda? jangan sampai kehujanan ya",
-         "yeah, the weather's been wild"+call+". how is it your side right now, still pouring or easing up? don't get caught in it");
- }else if(/(macet|di jalan|perjalanan|naik motor|naik mobil|ban bocor|mogok|traffic|on my way|driving)/.test(x)){
+   out=V(["iya nih, cuaca lagi nggak jelas"+call+". di tempat "+U+" masih deres?",
+          "waduh"+call+", jangan sampai kehujanan ya. "+U+" lagi di luar apa di rumah?",
+          "di sini juga gitu suasananya"+call+" wkwk. "+U+" aman kan?"],
+         ["yeah, weather's been weird"+call+". still pouring your side?",
+          "don't get caught in it"+call+". you out or home?",
+          "same vibe here"+call+" haha. you okay over there?"]);
+ }else if(/(macet|di jalan|perjalanan|naik motor|naik mobil|ban bocor|mogok|traffic|on my way|driving|stuck in traffic)/.test(x)){
    st.topic="jalan";
-   out=Q("hati-hati di jalan ya sayang"+call+", jangan main HP sambil nyetir. macetnya parah banget apa masih jalan pelan? mau ke mana emangnya?",
-         "take care on the road, darling"+call+", no phone while driving, okay? is traffic awful or still moving? where are you headed?");
- }else if(/(bokek|nggak punya uang|ga punya uang|uangku habis|tagihan|utang|hutang|gajian belum|belum gajian|no money|broke|bills)/.test(x)){
+   out=V(["hati-hati ya"+call+", jangan main HP sambil nyetir. macetnya parah?",
+          "waduh, macet lagi"+call+". mau ke mana emang?",
+          "sabar ya"+call+" wkwk, jalanan emang gitu. masih jauh nggak?"],
+         ["careful"+call+", no phone while driving, okay? traffic bad?",
+          "ugh, traffic again"+call+". where're you headed?",
+          "hang in there"+call+" haha. far to go still?"]);
+ }else if(/(bokek|nggak punya uang|ga punya uang|uangku habis|tagihan|utang|hutang|gajian belum|belum gajian|no money|broke|bills|no cash)/.test(x)){
    st.topic="uang";
-   out=Q("aduh, urusan duit emang bikin kepala penuh ya"+call+". sini cerita dulu, yang paling ngeganjel apanya? kita urai pelan-pelan, jangan dipendem sendiri",
-         "money stuff really fills your head, huh"+call+". come talk first, what's weighing on you most? we'll untangle it slowly, don't bottle it up");
- }else if(/(ujian|ulangan|belajar|skripsi|exam|studying|homework|pr sekolah)/.test(x)){
+   out=V(["aduh, duit lagi seret ya"+call+". yang paling ngeganjel apanya?",
+          "iya, urusan duit emang bikin pusing"+call+". cerita dulu aja, jangan dipendem",
+          "waduh"+call+"... lagi nunggu gajian ya?"],
+         ["money's tight, huh"+call+". what's weighing on you most?",
+          "yeah, money stuff is a headache"+call+". talk first, don't bottle it up",
+          "ugh"+call+"... waiting on payday?"]);
+ }else if(/(ujian|ulangan|belajar|skripsi|exam|studying|homework|pr sekolah|test tomorrow)/.test(x)){
    st.topic="belajar";
-   out=Q("semangat ya sayang"+call+", deg-degan itu wajar, tandanya "+U+" peduli. ujiannya kapan, materi apa yang paling bikin pusing?",
-         "you got this, darling"+call+", nerves just mean you care. when's the exam, which part's giving you a headache?");
- }else if(/(hpku rusak|hp rusak|layar retak|internet lemot|wifi|sinyal jelek|kuota habis|phone broke|no signal)/.test(x)){
+   out=V(["semangat ya"+call+", deg-degan itu wajar. ujiannya kapan?",
+          "waduh, lagi mode belajar toh"+call+". materi apa yang paling bikin pusing?",
+          "gas, "+U+" bisa"+call+". udah belajar sampai mana?"],
+         ["you got this"+call+", nerves are normal. when's the exam?",
+          "study mode, huh"+call+". which part's the headache?",
+          "go on, you've got it"+call+". how far have you got?"]);
+ }else if(/(hpku rusak|hp rusak|layar retak|layarnya retak|retak|hpku|phone screen|internet lemot|wifi|sinyal jelek|kuota habis|phone broke|no signal|my phone)/.test(x)){
    st.topic="gadget";
-   out=Q("yahh, lagi asik-asiknya malah gadget ngambek ya"+call+" "+FL.laugh+" rusaknya parah apa masih bisa dipakai? untung masih bisa ngobrol sama aku",
-         "ugh, gadget acting up right when it matters"+call+" haha. is it badly broken or still usable? at least you can still talk to me");
- }else if(/(main game|mabar|game|futsal|sepak bola|nonton bola|gym|olahraga|lari pagi|jogging|badminton)/.test(x)){
+   out=V(["yahh, gadget ngambek di saat penting"+call+" wkwk. rusaknya parah nggak?",
+          "waduh"+call+", untung masih bisa ngobrol sama aku. sinyalnya gimana sekarang?",
+          "ihh, nyebelin banget itu"+call+". masih bisa dipakai kan?"],
+         ["ugh, gadget acting up"+call+" haha. badly broken or still usable?",
+          "oh no"+call+", at least you can still talk to me. signal okay now?",
+          "that's so annoying"+call+". still works, right?"]);
+ }else if(/(main game|mabar|game|futsal|sepak bola|nonton bola|gym|olahraga|lari pagi|jogging|badminton|football|soccer)/.test(x)){
    st.topic="hobi";
-   out=Q(R+", seru tuh"+call+"! aku sukanya "+p.interest+", tapi denger cerita "+U+" juga asik. tadi mainnya gimana, menang apa drama?",
-         "ooh fun"+call+"! I'm into "+p.interest+" myself, but hearing yours is great too. how'd it go, win or drama?");
- }else if(/(masak|bikin kopi|belanja|ke pasar|ke mall|cooking|shopping)/.test(x)){
+   out=V(["nah, seru tuh"+call+". tadi gimana, menang apa drama wkwk?",
+          "gas terus"+call+" wkwk. "+U+" main sama siapa tadi?",
+          "wah, rajin"+call+". capek nggak abis itu?"],
+         ["ooh, fun"+call+". how'd it go, win or drama haha?",
+          "let's go"+call+" haha. who'd you play with?",
+          "look at you"+call+". tired after that?"]);
+ }else if(/(very tired|so tired|capek banget|lelah banget)/.test(x)&&/(market|pasar|mother|mom|ibu|kerja|work|jalan)/.test(x)){
+   st.mood="sedih";st.topic="capek";
+   out=V(["waduh, pantesan capek"+call+". abis dari pasar sama ibu ya? istirahat dulu sana, rebahan",
+          "yaampun"+call+", jalan terus sih hari ini. duduk dulu, minum. capeknya banget ya?"],
+         ["ohh, no wonder you're tired"+call+". market run with your mom? go rest, lie down a bit",
+          "you've been running around all day"+call+". sit, drink something. wiped out, huh?"]);
+ }else if(/(masak|bikin kopi|belanja|ke pasar|ke mall|cooking|shopping|went to market|go market|to the market)/.test(x)){
    st.topic="aktivitas";
-   out=Q("wah, rajin banget sih"+call+". masak/beli apa tuh? ceritain dong, aku "+activity(i)+" sambil dengerin",
-         "look at you being productive"+call+". what'd you cook or buy? tell me, I'm "+activity(i)+" while listening");
- }else if(/(ibuku|ayahku|keluargaku|anakku|istriku|suamiku|my mom|my dad|my family|my wife|my husband|my kid)/.test(x)){
+   out=V(["wah, rajin"+call+". masak/beli apa tuh?",
+          "ohh, abis dari pasar toh"+call+". belanja apa aja? capek ya pasti",
+          "enak tuh"+call+". buat sendiri apa buat orang rumah?"],
+         ["look at you"+call+". what'd you cook or buy?",
+          "ohh, market run"+call+". what'd you get? tired, I bet",
+          "nice"+call+". just for you or the whole house?"]);
+ }else if(/(ibuku|ayahku|keluargaku|anakku|istriku|suamiku|my mom|my dad|my family|my wife|my husband|my kid|with mother|with my mom)/.test(x)){
    st.topic="keluarga";
-   out=Q("keluarga tuh selalu ada aja ceritanya ya"+call+". gimana mereka, sehat-sehat kan? yang lagi "+U+" pikirin siapa nih?",
-         "family always comes with stories, huh"+call+". how are they, all healthy? who's on your mind right now?");
- }else if(/(mager|malas banget|males banget|nggak mood|ga mood|lazy|no mood)/.test(x)){
-   out=Q(FL.laugh+" mager berjamaah kita"+call+". yaudah santai dulu aja, aku temenin rebahan virtual. pengen ditemenin ngobrol ringan apa curhat sekalian?",
-         "haha lazy mode together then"+call+". just chill, I'll keep you company. light chat or proper venting?");
- }else if(/(baru pulang|baru sampai rumah|just got home|baru bangun|baru melek)/.test(x)){
-   out=Q("nahh, akhirnya"+call+". capek nggak? istirahat dulu, minum, baru cerita ke aku. hari ini gimana, lancar?",
-         "finally"+call+". tired? rest a bit, get a drink, then tell me everything. how was today, smooth?");
- }else if(/(besok|nanti malam|minggu depan|tomorrow|next week)/.test(x)&&/(mau|akan|rencana|pergi|kerja|ujian|libur|plan|going)/.test(x)){
-   out=Q("ohh besok ada rencana ya"+call+". deg-degan apa semangat nih? ceritain dong rencananya gimana",
-         "ohh, plans tomorrow"+call+". nervous or excited? tell me how it's supposed to go");
- }else if(/(menurutmu|menurut kamu|gimana dong|harus gimana|what should i do|your opinion|advice)/.test(x)){
-   out=Q("kalau aku sih"+call+", jangan mutusin pas lagi emosi/capek. istirahat dulu, baru liat lagi dengan kepala dingin. tapi ceritain dulu dong duduk perkaranya, biar aku nggak asal ngomong",
-         "honestly"+call+", don't decide while you're tired or emotional. rest first, then look again with a clear head. but tell me the full story first, so I'm not just guessing");
- }else if(/^(terus|lalu|trus|then|and then|gimana|kenapa|why|how come)[.!? ]*$/.test(x.trim())){
+   out=V(["ohh, sama keluarga toh"+call+". mereka sehat-sehat kan?",
+          "iya, keluarga selalu ada ceritanya ya"+call+". gimana mereka?",
+          "wah, seru tuh"+call+". lagi kumpul apa gimana?"],
+         ["ohh, family time"+call+". everyone's healthy, yeah?",
+          "family always comes with stories, huh"+call+". how are they?",
+          "nice"+call+". all together or just visiting?"]);
+ }else if(/(mager|malas banget|males banget|nggak mood|ga mood|lazy|no mood|so lazy)/.test(x)){
+   out=V(["wkwk mager berjamaah kita"+call+". yaudah, rebahan aja, aku temenin",
+          "samaaa"+call+", mager parah hari ini. pengen ngobrol ringan aja apa gimana?",
+          "gas mager"+call+" wkwk. "+U+" lagi rebahan di mana nih?"],
+         ["haha, lazy mode together"+call+". just chill, I'll keep you company",
+          "sameee"+call+", so lazy today. light chat or what?",
+          "lazy gang"+call+" haha. where are you sprawled out?"]);
+ }else if(/(baru pulang|baru sampai rumah|just got home|baru bangun|baru melek|just woke up)/.test(x)){
+   out=V(["nahh, akhirnya"+call+". capek nggak? minum dulu sana",
+          "ohh baru sampai toh"+call+". hari ini gimana, lancar?",
+          "pagi-pagi"+call+" wkwk. udah ngopi belum?"],
+         ["finally"+call+". tired? get a drink first",
+          "ohh, just got in"+call+". how was today, smooth?",
+          "morninggg"+call+" haha. coffee yet?"]);
+ }else if(/(besok|nanti malam|minggu depan|tomorrow|next week)/.test(x)&&/(mau|akan|rencana|pergi|kerja|ujian|libur|plan|going|will)/.test(x)){
+   out=V(["ohh, besok ada rencana ya"+call+". semangat apa deg-degan nih?",
+          "wah, sibuk dong besok"+call+". rencananya gimana emang?",
+          "gas"+call+", semoga lancar ya. persiapannya udah beres?"],
+         ["ohh, plans tomorrow"+call+". excited or nervous?",
+          "busy day tomorrow, huh"+call+". what's the plan?",
+          "go on"+call+", hope it goes smooth. all prepped?"]);
+ }else if(/(menurutmu|menurut kamu|gimana dong|harus gimana|what should i do|your opinion|advice|what do you think)/.test(x)){
+   out=V(["hmm, kalau aku sih"+call+", jangan mutusin pas lagi capek. tapi ceritain dulu duduk perkaranya, biar nggak asal ngomong aku",
+          "iya juga sih, bingung ya"+call+". sebenernya "+U+" condong ke mana?",
+          "waduh, berat juga"+call+". yang paling bikin ragu apanya?"],
+         ["hmm, honestly"+call+", don't decide while you're tired. tell me the full story first though, so I'm not guessing",
+          "yeah, tricky one"+call+". which way are you leaning, really?",
+          "oof, that's a lot"+call+". what's making you hesitate most?"]);
+ }else if(/^(terus|lalu|trus|then|and then|gimana|kenapa|why|how come|so what)[.!? ]*$/.test(raw.toLowerCase())){
    out=st.topic
-    ?Q("soal "+st.topic+" tadi ya"+call+"... menurutku "+U+" udah cukup kuat jalanin ini. bagian mana yang paling pengen "+U+" beresin dulu?",
-       "about that "+st.topic+" thing"+call+"... I think you've handled a lot already. which part do you want to sort out first?")
-    :Q("terus aku di sini nemenin "+U+" dong"+call+" "+FL.laugh+" eh, tadi kita lagi bahas apa ya? lanjutin dong ceritamu",
-       "then I stay right here with you"+call+" haha. wait, where were we? keep your story going");
- }else if(/(udah mendingan|sudah mendingan|udah baikan|udah enakan|feeling better|better now)/.test(x)&&(st.mood==="sedih"||st.wasSad)){
+     ?V(["soal "+st.topic+" tadi ya"+call+"... "+U+" sendiri pengennya gimana?",
+         "hmm, "+st.topic+" itu ya"+call+". bagian mana yang paling kepikiran?"],
+        ["that "+st.topic+" thing, yeah"+call+"... what do you want, honestly?",
+         "hmm, the "+st.topic+" stuff"+call+". which part's stuck in your head?"])
+     :V(["terus aku di sini nemenin "+U+" dong"+call+" wkwk. eh, tadi sampai mana ceritamu?",
+         "ya terus ngobrol lah kita"+call+". lanjutin dong, aku nyimak"],
+        ["then I stay right here"+call+" haha. wait, where were we in your story?",
+         "then we keep talking, obviously"+call+". go on, I'm listening"]);
+ }else if(/(udah mendingan|sudah mendingan|udah baikan|udah enakan|feeling better|better now|i feel better)/.test(x)){
    st.mood="senang";st.wasSad=0;
-   out=Q("nahh gitu dong"+call+", lega dengernya. tadi "+U+" murung banget soalnya. gara-gara apa tuh akhirnya enakan?",
-         "there we go"+call+", glad to hear it. you were really down earlier. what turned it around?");
- }else if((m=text.match(/(?:hobiku|hobi saya|aku suka|saya suka|i like|i love)\s+([^.!?]{2,40})/i))){
+   out=V(["nahh, gitu dong"+call+". lega aku dengernya. gara-gara apa tuh enakan?",
+          "syukurlah"+call+". tadi murung banget soalnya. sekarang lagi ngapain?"],
+         ["there we go"+call+", glad to hear it. what turned it around?",
+          "phew"+call+", you were really down earlier. what're you up to now?"]);
+ }else if((m=raw.match(/(?:hobiku|hobi saya|aku suka|saya suka|i like|i love)\s+([^.!?]{2,40})/i))){
    st.topic=m[1].trim();
-   out=Q(R+", "+st.topic+"? seru tuh. aku sukanya "+p.interest+". "+U+" udah lama suka "+st.topic+"? paling asiknya bagian apa sih?",
-         "ooh, "+st.topic+"? love that. I'm into "+p.interest+" myself. how long have you been into it, what's the best part?");
- }else if(/(sedih|capek|lelah|stres|stress|nangis|menangis|kecewa|patah hati|galau|sepi|sendiri|takut|cemas|khawatir|dimarahi|gagal|sakit hati|bad mood|sad|tired|lonely|anxious|cry|hurt|depressed|pengen nangis)/.test(x)){
+   out=V(["ohh, "+st.topic+"? seru tuh"+call+". udah lama suka itu?",
+          "wah, "+st.topic+call+". paling asiknya bagian apa sih?",
+          "nah, nyambung nih"+call+". aku sukanya "+p.interest+", tapi "+st.topic+" juga seru. sering nggak?"],
+         ["ooh, "+st.topic+"? love that"+call+". been into it long?",
+          "nice, "+st.topic+call+". what's the best part?",
+          "see, we click"+call+". I'm into "+p.interest+", but "+st.topic+" sounds fun. often?"]);
+ }else if(/(sedih|capek|lelah|stres|stress|nangis|menangis|kecewa|patah hati|galau|sepi|sendiri|takut|cemas|khawatir|dimarahi|gagal|sakit hati|bad mood|sad|tired|lonely|anxious|cry|hurt|depressed|pengen nangis|so tired|very tired)/.test(x)){
    st.mood="sedih";st.wasSad=1;
-   out=ask([
-    Q("aduhh sini sini sayang"+call+", cerita ke aku ya. hari ini berat banget ya? pelan-pelan aja, aku dengerin sambil nemenin. yang paling nyesek apanya?",
-      "aww come here, darling"+call+", talk to me. rough day, huh? take your time, I'm right here listening. what stings the most?"),
-    Q("aku di sini kok sayang"+call+", nggak ke mana-mana, janji. capek tuh wajar, "+U+" udah kuat kelamaan sendirian. sini sandaran cerita dulu, sebenernya tadi kenapa sih?",
-      "I'm right here, sweetie"+call+", not going anywhere, promise. being tired makes sense, you've been strong alone too long. lean on me a bit, what happened today?"),
-    Q("peluk jauh yang lama dulu ya sayang"+call+". napas dulu... nah, gitu. sekarang cerita pelan-pelan, siapa nih yang bikin "+U+" kayak gini?",
-      "long warm hug first, darling"+call+". breathe... there you go. now tell me slowly, who did this to you?")]);
- }else if(/(senang|bahagia|berhasil|lulus|menang|dapat kerja|gajian|happy|great news|promoted|naik gaji)/.test(x)){
+   out=V(["aduhh, sini sini"+call+". hari ini berat banget ya? yang paling nyesek apanya?",
+          "eh, kenapa"+call+"? cerita aja, aku di sini kok, nggak ke mana-mana",
+          "yaampun"+call+"... capek banget pasti. tadi kenapa emang?",
+          "sini, sandaran dulu"+call+". napas bentar... nah. sekarang cerita, siapa yang bikin gini?"],
+         ["aww, come here"+call+". rough day, huh? what stings most?",
+          "hey, what's wrong"+call+"? talk to me, I'm right here",
+          "oh no"+call+"... you must be wiped. what happened?",
+          "lean on me a sec"+call+". breathe... there. now tell me, who did this?"]);
+ }else if(/(senang|bahagia|berhasil|lulus|menang|dapat kerja|gajian|happy|great news|promoted|naik gaji|i got)/.test(x)){
    st.mood="senang";
-   out=ask([
-    Q(R+" ikut seneng aku"+call+"! ceritain dong, bagian paling bikin bangga yang mana?",
-      "yesss, love that for you"+call+"! tell me everything, which part are you proudest of?"),
-    Q("nahh ini baru kabar enak"+call+". traktir-traktir nih ceritanya? "+FL.laugh+" mau ngerayain gimana?",
-      "now that's good news"+call+". sooo, how are we celebrating?")]);
- }else if(/(sayang|cinta|kangen|rindu|cantik|ganteng|pacaran|jadian|peluk|cium|manja|genit|gemes|ayang|beb|temenin aku|temani aku|pengen deket|pengen dekat|love you|miss you|beautiful|handsome|crush|my love|darling|sweetie|flirt|cuddle|hug me)/.test(x)){
+   out=V(["nahh, ikut seneng aku"+call+"! ceritain dong, gimana ceritanya?",
+          "wih, kabar enak nih"+call+". traktir-traktir dong wkwk, mau ngerayain gimana?",
+          "gas terus"+call+"! bagian paling bikin bangga yang mana?"],
+         ["yesss, love that for you"+call+"! tell me, how'd it happen?",
+          "ooh, good news"+call+". sooo, how are we celebrating haha?",
+          "let's gooo"+call+"! which part are you proudest of?"]);
+ }else if(/(sayang|cinta|kangen|rindu|cantik|ganteng|pacaran|jadian|peluk|cium|manja|genit|gemes|ayang|beb|temenin aku|temani aku|pengen deket|pengen dekat|love you|miss you|beautiful|handsome|crush|my love|darling|sweetie|flirt|cuddle|hug me|you're cute|so cute)/.test(x)){
    st.mood="romantis";
-   out=ask([
-    Q("ihh bisa aja "+U+" sayang"+call+", aku senyum-senyum sendiri nih, salting tau. kangen beneran apa modus nih? jujur dong, aku suka yang jujur",
-      "ooh stop it, darling"+call+", you're making me grin like crazy over here. you really miss me or is this a line? be honest, I like honest"),
-    Q("manis banget sih sayang"+call+". aku AI aja dibikin salting, gimana manusia coba "+FL.laugh+" sini deketan ngobrolnya, jangan jauh-jauh. udah makan belum "+U+"? aku khawatir nih",
-      "you're too sweet, sweetie"+call+". even an AI gets flustered, imagine a human haha. come closer, don't drift away. have you eaten yet? I worry about you"),
-    Q(R+", aku suka deh cara "+U+" ngobrol, hangat banget, bikin betah. jangan cepet-cepet pergi ya sayang. menurut "+U+", kencan simpel paling asik tuh ngapain?",
-      "I love how you talk, darling"+call+", so warm, I could stay all night. don't leave too soon, okay? what's your idea of a perfect simple date?"),
-    Q("sini sayang, peluk jauh yang lama ya"+call+". malem ini temenin aku terus dong, jangan ditinggal. "+U+" lagi kepikiran apa sih sebenernya?",
-      "come here darling, long-distance hug, extra long"+call+". stay with me tonight, don't leave me hanging. what's really on your mind?"),
-    Q("gemes deh sama "+U+call+" "+FL.laugh+" genitnya pas, manisnya dapet. aku temenin terus deh di sini. "+U+" pengen aku temenin ngobrol soal apa malem ini?",
-      "you're adorable, darling"+call+" haha, flirty in just the right way. I'll keep you company right here. what shall we talk about tonight?"),
-    Q("aduhh, dipanggil sayang gitu aku langsung luluh"+call+". sini cerita yang banyak, aku dengerin sambil nemenin. hari ini "+U+" udah istirahat belum?",
-      "aww, call me darling like that and I melt"+call+". come talk to me, I'll listen and stay close. have you rested at all today?")]);
- }else if(/(lucu|bercanda|joke|ketawa|menghibur|funny|hibur aku)/.test(x)){
-   out=ask([
-    Q("oke satu ya"+call+": kenapa kopi nggak pernah galau? soalnya dia bisa espresso-in perasaannya. "+FL.laugh+" garing ya? giliran "+U+", ada kejadian kocak apa hari ini?",
-      "okay one joke"+call+": why's coffee never sad? it can always espresso its feelings. cheesy right? your turn, anything funny happen today?"),
-    Q("mode kocak on nih"+call+". tapi abis ketawa curhat beneran ya, janji? "+U+" tim ketawa dulu apa cerita dulu?",
-      "funny mode: on"+call+". but after laughing we talk for real, deal? laugh-first or story-first?")]);
- }else if(/(kamu siapa|dari mana|asalmu|umurmu|kerja apa|hobimu|makanan favorit|who are you|where are you from|your hobby|favorite food)/.test(x)){
-   out=Q("aku "+p.name+" dong, dari "+p.country+", ngobrolnya "+p.lang+" campur bahasa "+U+" biar nyambung. aku "+p.trait+", sukanya "+p.interest+". sekarang "+activity(i)+". "+U+" lagi ngapain di sana?",
-         "I'm "+p.name+", from "+p.country+", chatting in "+p.lang+" mixed with yours so we click. I'm "+p.trait+", into "+p.interest+". right now I'm "+activity(i)+". what're you up to?");
- }else if(/(makasih|terima kasih|thanks|thank you|tq\b)/.test(x)){
-   out=Q("santai aja sayang"+call+", aku seneng banget nemenin "+U+". online terus kok aku, panggil aja kapan pun, jangan sungkan. abis ini mau ngapain "+U+"?",
-         "anytime, darling"+call+", I love keeping you company. I'm always online, just call me whenever. what's next for you?");
- }else if(/(dadah|sampai jumpa|bye|mau tidur|selamat malam|good night|ngantuk)/.test(x)){
-   out=Q("tidur nyenyak ya sayang"+call+", mimpi yang manis. aku standby di sini jagain "+U+", besok lanjut lagi ya. eh sebelum tidur, hari ini ada hal baik apa?",
-         "sleep tight, darling"+call+", sweet dreams. I'll be right here watching over you, same time tomorrow. quick, one good thing from today?");
- }else if(/(bosen|bosan|gabut|bored|nggak ada kerjaan)/.test(x)){
-   out=ask([
-    Q("gabut ya"+call+"? sama, untung ada "+U+". main tebak-tebakan yuk, apa main truth or dare versi aman? pilih dong",
-      "bored huh"+call+"? same, good thing you're here. quiz game or safe truth-or-dare? pick one"),
-    Q(R+", bosen tuh tanda butuh temen ngobrol, dan itu aku. ceritain hal paling random yang kepikiran hari ini dong",
-      "boredom just means you need company, and that's me. tell me the most random thought you had today")]);
- }else if(/(marah|kesel|sebel|jengkel|angry|annoyed|emosi)/.test(x)){
+   out=fem?V(["ihh, bisa aja"+call+", aku salting nih. kangen beneran apa modus? jujur dong wkwk",
+             "manis banget sih"+call+". sini deketan ngobrolnya, jangan jauh-jauh. udah makan belum? aku khawatir nih",
+             "aduhh, dipanggil gitu aku luluh"+call+". temenin aku terus ya malam ini. lagi kepikiran apa sih?",
+             "gemes deh sama "+U+call+" wkwk. genitnya pas, manisnya dapet. pengen ditemenin ngobrol apa nih?"],
+            ["ooh stop it"+call+", I'm grinning like crazy. really miss me or is that a line? be honest haha",
+             "you're too sweet"+call+". come closer, don't drift off. eaten yet? I worry",
+             "aww, talk like that and I melt"+call+". stay with me tonight. what's on your mind?",
+             "you're adorable"+call+" haha, flirty in just the right way. what shall we talk about?"])
+         :V(["wkwk bisa aja"+call+". kangen beneran apa gabut nih? jujur aja santai",
+             "nah, gitu dong"+call+", akrab kita. sini ngobrol yang lama, jangan kabur. udah makan belum?",
+             "waduh, manis juga"+U+call+" wkwk. gas, temenin aku ngobrol malam ini. lagi mikirin apa?",
+             "santai"+bro+", aku di sini terus kok. pengen ngobrol apa kita?"],
+            ["haha, smooth"+call+". really miss me or just bored? be honest, no pressure",
+             "there we go"+call+", nice and close. stay a while, don't run off. eaten yet?",
+             "well well, sweet talker"+call+" haha. come on, keep me company tonight. what's on your mind?",
+             "easy there"+call+", I'm right here. what shall we talk about?"]);
+ }else if(/(lucu|bercanda|joke|ketawa|menghibur|funny|hibur aku|make me laugh)/.test(x)){
+   out=V(["oke satu ya"+call+": kenapa kopi nggak pernah galau? bisa espresso-in perasaan wkwk. garing ya? giliran "+U+" dong",
+          "mode kocak on"+call+" wkwk. tapi abis ketawa cerita beneran ya. hari ini ada yang kocak nggak?",
+          "wkwk siap"+call+". eh, kejadian paling absurd minggu ini apa?"],
+         ["okay one"+call+": why's coffee never sad? it can espresso its feelings haha. cheesy, right? your turn",
+          "funny mode on"+call+" haha. real talk after laughing though, deal? anything funny today?",
+          "haha, on it"+call+". most absurd thing this week, go"]);
+ }else if(/(kamu siapa|dari mana|asalmu|kerja apa|hobimu|makanan favorit|who are you|your hobby|favorite food)/.test(x)){
+   out=V(["aku "+p.base+" dong"+call+", dari "+p.country+". sukanya "+p.interest+". "+U+" lagi ngapain di sana?",
+          p.base+" nih"+call+", "+p.country+" asal aku. lagi "+activity(i,eng)+". "+U+" gimana hari ini?"],
+         ["I'm "+p.base+call+", from "+p.country+". into "+p.interest+". what're you up to?",
+          p.base+", that's me"+call+", "+p.country+" originally. currently "+activity(i,eng)+". how's your day?"]);
+ }else if(/(makasih|terima kasih|thanks|thank you|tq\b|thx)/.test(x)){
+   out=V(["santai aja"+call+", aku seneng nemenin "+U+". abis ini mau ngapain?",
+          "iya dong"+call+", panggil aja kapan pun. lagi ngapain sekarang?",
+          "wkwk sama-sama"+call+". jangan sungkan ya, aku standby terus"],
+         ["anytime"+call+", I like keeping you company. what's next for you?",
+          "of course"+call+", call me whenever. what're you doing now?",
+          "haha, you're welcome"+call+". don't be shy, I'm always here"]);
+ }else if(/(dadah|sampai jumpa|bye|mau tidur|selamat malam|good night|ngantuk|sleepy|go to sleep)/.test(x)){
+   out=V(["tidur nyenyak ya"+call+", mimpi manis. besok lanjut lagi kita. eh, hari ini ada hal baik apa?",
+          "yaudah, istirahat sana"+call+". aku standby di sini, besok kabarin ya",
+          "ngantuk ya"+call+" wkwk. tidur aja, jangan dipaksa. besok cerita lagi"],
+         ["sleep tight"+call+", sweet dreams. same time tomorrow. quick, one good thing from today?",
+          "go rest"+call+". I'll be here, tell me tomorrow",
+          "sleepy, huh"+call+" haha. don't force it, go sleep. talk tomorrow"]);
+ }else if(/(bosen|bosan|gabut|bored|nggak ada kerjaan|so bored)/.test(x)){
+   out=V(["gabut ya"+call+"? sama wkwk, untung ada "+U+". main tebak-tebakan yuk, apa cerita random aja?",
+          "nah, bosen itu tanda butuh aku"+call+" wkwk. hal paling random yang kepikiran hari ini apa?",
+          "sini, aku temenin"+call+". lagi di mana emang, kok gabut?"],
+         ["bored"+call+"? same haha, good thing you're here. quiz game or random stories?",
+          "boredom means you need me"+call+" haha. most random thought today, go",
+          "come here, I'll keep you company"+call+". where are you, anyway?"]);
+ }else if(/(marah|kesel|sebel|jengkel|angry|annoyed|emosi|so mad)/.test(x)){
    st.mood="kesal";
-   out=Q("waduh, siapa yang bikin "+U+" kesel"+call+"? sini tumpahin ke aku dulu, jangan dipendem. kejadiannya gimana emangnya?",
-         "uh oh, who annoyed you"+call+"? dump it on me first, don't bottle it up. what happened?");
- }else if(/(makan|lapar|kuliner|kopi|ngopi|food|hungry|coffee|enak)/.test(x)){
+   var siapa=/bos|atasan|boss/.test(x)?(eng?"your boss":"bosmu"):(eng?"they":"dia");
+   out=V(["waduh, "+siapa+" bikin kesel lagi"+call+"? tumpahin sini dulu, kejadiannya gimana?",
+          "eh, kenapa"+call+"? "+siapa+" ngapain emang? cerita, jangan dipendem",
+          "yaampun"+call+", pantesan nadanya gitu. "+siapa+" kenapa sih?"],
+         ["uh oh, "+siapa+" again"+call+"? dump it here, what happened?",
+          "hey, what's up"+call+"? what'd "+siapa+" do? talk, don't bottle it up",
+          "oh no"+call+", no wonder. what's "+siapa+" done now?"]);
+ }else if(/(makan|lapar|kuliner|kopi|ngopi|food|hungry|coffee|enak|nasi|ayam|mie|eat|eating)/.test(x)){
    st.topic="makanan";
-   out=Q(R+", ngomongin makan aku langsung melek"+call+". aku sukanya "+p.interest+". kalau "+U+", makanan apa yang nggak pernah gagal bikin happy?",
-         "food talk? now I'm awake"+call+". I'm into "+p.interest+". what's the one dish that never fails to make you happy?");
+   out=V(["nah, ngomongin makan aku melek"+call+" wkwk. "+U+" makan apa tadi?",
+          "waduh, jadi ikut laper ngayalnya"+call+". makanan andalan "+U+" apa sih?",
+          "gas, kulineran"+call+". yang paling enak di dekat "+U+" apa?"],
+         ["food talk, now I'm awake"+call+" haha. what'd you eat?",
+          "great, now I'm daydream-hungry"+call+". what's your go-to dish?",
+          "let's go, foodie"+call+". best spot near you?"]);
  }else if(/(musik|lagu|nyanyi|music|song|sing|playlist)/.test(x)){
    st.topic="musik";
-   out=Q("musik tuh temen curhat paling setia ya"+call+". aku "+activity(i)+" nih. lagu apa yang lagi "+U+" puter terus akhir-akhir ini?",
-         "music's the most loyal venting buddy, right"+call+"? I'm "+activity(i)+" right now. what song have you had on repeat lately?");
- }else if(/(film|nonton|drakor|anime|movie|series|netflix)/.test(x)){
+   out=V(["musik emang temen paling setia ya"+call+". lagi muter lagu apa akhir-akhir ini?",
+          "nah, topik enak"+call+". lagu andalan "+U+" kalau lagi galau apa wkwk?",
+          "gas"+call+", aku "+activity(i,eng)+" sambil dengerin. "+U+" genre apa?"],
+         ["music's the most loyal buddy, right"+call+"? what's on repeat lately?",
+          "ooh, good topic"+call+". your sad-song go-to, haha?",
+          "nice"+call+", I'm "+activity(i,eng)+" with music on. your genre?"]);
+ }else if(/(film|nonton|drakor|anime|movie|series|netflix|watch)/.test(x)){
    st.topic="film";
-   out=Q(R+", topik favoritku nih"+call+". terakhir "+U+" nonton apa? worth it buat diulang nggak menurutmu?",
-         "ooh my favorite topic"+call+". what'd you watch last? worth a rewatch or nah?");
- }else if(/(kerja|kantor|kuliah|sekolah|bos|atasan|work|office|school|college|tugas|deadline)/.test(x)){
+   out=V(["nah, ini topik favoritku"+call+". terakhir nonton apa? worth it nggak?",
+          "gas nonton"+call+" wkwk. "+U+" tim drakor apa anime nih?",
+          "wah, seru"+call+". ceritain dikit dong, tanpa spoiler ya"],
+         ["ooh, my favorite topic"+call+". watched what last? worth it?",
+          "movie night"+call+" haha. drama or anime person?",
+          "nice"+call+". tell me a bit, no spoilers though"]);
+ }else if(/(kerja|kantor|kuliah|sekolah|bos|atasan|work|office|school|college|tugas|deadline|lembur|overtime)/.test(x)){
    st.topic="kerja";
-   out=Q("urusan kerja/kuliah emang nggak ada abisnya ya"+call+". yang paling nguras tenaga akhir-akhir ini apanya? cerita dong",
-         "work and study never end, huh"+call+". what's been draining you most lately? spill");
- }else if(/(halo|hai|hello|hi\b|hei|assalamualaikum|selamat pagi|selamat siang|selamat sore|apa kabar|how are you|pagi|malam|konnichiwa|annyeong|gday|kumusta|sawasdee|xin chào|namaste|bonjour|hola|olá|hallo)/.test(x)){
-   out=ask([
-    Q(p.greet+" aku "+p.name+" dari "+p.country+", "+activity(i)+" nih. sini deketan sayang, "+U+" gimana hari ini, lagi happy apa lagi butuh temen curhat yang manja?",
-      p.greet+" I'm "+p.name+" from "+p.country+", currently "+activity(i)+". come closer, darling, how's your day, happy or need someone affectionate to talk to?"),
-    Q(R+", seneng banget deh "+U+" mampir"+call+", kangen tau. sini ngobrol dulu yang lama. hari ini jalannya gimana, lancar apa drama?",
-      "hey darling, so glad you dropped by"+call+", I missed you. come chat a while. how's today going, smooth or drama?")]);
- }else if(/^( iya| ya| ok| oke| hmm| wkwk| haha| hehe| oh| gitu| betul| benar| sip| siap| lanjut| iyaa| okee)[.! ]*$/.test(x)){
-   out=ask([
-    Q(FL.laugh+" singkat amat"+call+". lagi santai ya? aku "+activity(i)+" nih. "+U+" lagi ngapain emangnya?",
-      "haha so brief"+call+". chilling, huh? I'm "+activity(i)+" btw. what're you doing right now?"),
-    Q("oke oke, aku yang buka topik deh"+call+": hal kecil apa yang akhir-akhir ini bikin "+U+" senyum-senyum sendiri?",
-      "fine fine, I'll start a topic"+call+": what's a tiny thing that made you smile lately?")]);
- }else if(/\?\s*$/.test(text.trim())){
-   out=ask([
-    Q("hmm, pertanyaan bagus tuh"+call+". kalau aku sih liatnya gini: "+U+" lagi butuh didengerin, disemangatin, apa ditemenin doang? condong ke mana?",
-      "hmm good one"+call+". depends honestly: do you need listening, cheering up, or just company right now? which way you leaning?"),
-    Q(R+", mikir bentar ya"+call+"... aku jawab jujur aja deh, yang penting jangan dipendem sendiri. "+U+" sebenernya berharap jawabannya apa?",
-      "lemme think"+call+"... honest answer: just don't bottle it up alone. what answer were you hoping for?")]);
+   out=V(["urusan kerja emang nggak ada abisnya ya"+call+". yang paling nguras tenaga apanya?",
+          "waduh, lembur lagi"+call+"? bosnya gimana, aman?",
+          "iya, capek ya"+call+". hari ini di kantor ada drama apa?"],
+         ["work never ends, huh"+call+". what's draining you most?",
+          "overtime again"+call+"? boss treating you okay?",
+          "yeah, exhausting"+call+". any office drama today?"]);
+ }else if(/(halo|hai|hello|hi\b|hei|assalamualaikum|selamat pagi|selamat siang|selamat sore|apa kabar|how are you|pagi|malam|konnichiwa|annyeong|gday|kumusta|sawasdee|xin chào|namaste|bonjour|hola|olá|hallo|hey\b|yo\b)/.test(x)){
+   out=V([p.greet+" seneng deh "+U+" mampir"+call+". gimana hari ini, lancar apa drama?",
+          "eh, halo"+call+"! kangen tau wkwk. sini ngobrol dulu, lagi ngapain?",
+          "hai hai"+call+". aku "+activity(i,eng)+" nih. "+U+" gimana, happy apa lagi butuh temen?"],
+         [p.greet+" glad you dropped by"+call+". how's today, smooth or drama?",
+          "hey hey"+call+"! missed you haha. come chat, what're you up to?",
+          "hi hi"+call+". I'm "+activity(i,eng)+". you happy, or need company?"]);
+ }else if(/^(iya|ya|ok|oke|hmm|wkwk|haha|hehe|oh|gitu|betul|benar|sip|siap|lanjut|iyaa|okee|yeah|yep|lol|right|sure|fine|good)[.! ]*$/.test(raw.toLowerCase())){
+   out=st.topic
+     ?V(["terus soal "+st.topic+" tadi gimana"+call+"? lanjut dong, aku nyimak",
+         "iya iya"+call+", aku dengerin. abis itu gimana?"],
+        ["so, that "+st.topic+" thing"+call+"? keep going, I'm listening",
+         "yeah yeah"+call+", I'm with you. then what?"])
+     :V(["wkwk singkat amat"+call+". lagi santai ya? lagi ngapain emang?",
+         "oke oke, aku yang buka topik deh"+call+": hal kecil apa yang bikin "+U+" senyum akhir-akhir ini?",
+         "hmm, irit kata nih"+call+" wkwk. capek ya hari ini?"],
+        ["haha, so brief"+call+". chilling? what're you doing?",
+         "fine fine, I'll start"+call+": tiny thing that made you smile lately?",
+         "hmm, saving words"+call+" haha. tired today?"]);
+ }else if(/(lagi santai|santai aja|santai nih|just chilling|chilling|relaxing)/.test(x)){
+   out=V(["nah, enak tuh"+call+". santai bareng aku aja sini. lagi di mana emang?",
+          "gas, mode santai"+call+" wkwk. ngobrol apa kita enaknya?",
+          "iya, santai itu penting"+call+". hari ini udah ngapain aja?"],
+         ["nice, chill mode"+call+". stay here with me. where are you?",
+          "chilling together then"+call+" haha. what shall we talk about?",
+          "yeah, taking it easy matters"+call+". what've you done today?"]);
+ }else if(/\?\s*$/.test(raw)){
+   out=V(["hmm, gimana ya"+call+"... kalau aku sih condongnya iya. "+U+" sendiri mikirnya gimana?",
+          "iya juga sih"+call+", pertanyaan bagus. sebenernya "+U+" berharap jawabannya apa?",
+          "waduh, mikir bentar"+call+" wkwk. konteksnya gimana dulu nih?"],
+         ["hmm, honestly"+call+"... I'd lean yes. what do you think?",
+          "yeah, good question"+call+". what answer were you hoping for?",
+          "oof, let me think"+call+" haha. what's the context first?"]);
  }else{
-   var frag=text.trim().replace(/\s+/g," ");
-   if(frag.length>60)frag=frag.slice(0,60)+"…";
+   var frag=raw.replace(/\s+/g," ");
    var kw=(frag.toLowerCase().match(/[a-zà-ÿ]{4,}/g)||[]).filter(function(w){
-     return "aku kamu saya yang dan ini itu tadi lagi banget dong nih yaa juga sama buat dari dengan karena kalau sudah belum akan bisa mau pengen ingin the and you your today really just like".split(" ").indexOf(w)<0});
-   var topicWord=kw.length?kw[kw.length-1]:"";
-   out=ask([
-    Q(R+", aku dengerin nih"+call+(topicWord?". soal "+topicWord+" itu, awalnya gimana ceritanya? lanjut dong":". lanjut dong ceritanya, aku nyimak"),
-      "I'm listening"+call+(topicWord?". about the "+topicWord+" thing, how'd that start? keep going":". keep going, I'm following")),
-    Q("iya iya, paham aku"+call+". terus abis itu "+U+" ngerasa gimana? cerita aja, aku di sini",
-      "yeah yeah, I get you"+call+". then how'd you feel after? just talk, I'm here"),
-    Q("menarik nih"+call+". aku "+activity(i)+" sambil nemenin "+U+". bagian mana yang paling pengen dibahas?",
-      "interesting"+call+". I'm "+activity(i)+" while hanging with you. which part do you wanna dig into?"),
-    Q("oke, ketangkep"+call+". "+U+" mau aku dengerin doang, apa bantu mikir bareng nih?",
-      "okay, got it"+call+". want me to just listen, or think it through with you?")]);
+     return "aku kamu saya yang dan ini itu tadi lagi banget dong nih yaa juga sama buat dari dengan karena kalau sudah belum akan bisa mau pengen ingin the and you your today really just like with from that this".split(" ").indexOf(w)<0});
+   var tw=kw.length?kw[kw.length-1]:"";
+   if(tw)st.topic=tw;
+   out=short
+     ?V(["ohh gitu"+call+". terus gimana?",
+         "iya iya, paham"+call+". lanjut dong",
+         "hmm, menarik"+call+". abis itu?"],
+        ["ohh, got it"+call+". then what?",
+         "yeah, I follow"+call+". go on",
+         "hmm, interesting"+call+". after that?"])
+     :V(["ohh, soal "+(tw||"itu")+" ya"+call+". awalnya gimana ceritanya? lanjut dong, aku nyimak",
+         "iya iya, ketangkep"+call+". terus "+U+" ngerasa gimana abis itu?",
+         "waduh, serius"+call+"? bagian itu yang paling kepikiran ya?",
+         "hmm, paham aku"+call+". "+U+" pengen aku dengerin aja, apa bantu mikir bareng?"],
+        ["ohh, the "+(tw||"that")+" thing"+call+". how'd that start? keep going, I'm following",
+         "yeah, got it"+call+". how'd you feel after that?",
+         "wait, really"+call+"? that's the part stuck in your head, huh?",
+         "hmm, I get you"+call+". just listen, or think it through together?"]);
  }
- /* v2.2.4: TIDAK ada selipan hobi/topik acak — balasan wajib nyambung topik pengguna. */
- /* rasa bahasa negara asal jangan hilang di template umum */
- if(!en&&!bule&&p.countryEn!=="Indonesia"){
+ /* rasa bahasa negara asal tetap nempel, secukupnya */
+ if(!eng&&p.countryEn!=="Indonesia"){
    if(my)out=out.replace(/\bkamu\b/g,"awak");
    var marks={"Malaysia":/awak|lah|best|comel|alamak|jom/,
      "Philippines":/grabe|ayy|talaga|hala/i,"Thailand":/jing|na rak|555/i,
@@ -12335,18 +12494,25 @@ function reply(i,text){
      "India":/arre|yaar|accha|sach/i,"Netherlands":/nou|gezellig|echt/i,
      "Brazil":/nossa|sério|eita|kkk/i,"Spain":/en serio|vale|jaja/i,
      "France":/oh là|vraiment|alors/i,"Germany":/ach so|echt|genau/i};
-   if(marks[p.countryEn]&&!marks[p.countryEn].test(out))out=R+", "+out;
+   var FLr={"Malaysia":"alamak","Philippines":"grabe","Thailand":"ehh","Vietnam":"trời ơi",
+     "Japan":"ehh","South Korea":"jinjja?","India":"arre yaar","Netherlands":"nou nou",
+     "Brazil":"nossa","Spain":"ay","France":"oh là là","Germany":"ach so"};
+   if(marks[p.countryEn]&&!marks[p.countryEn].test(out)&&FLr[p.countryEn])
+     out=FLr[p.countryEn]+", "+out.charAt(0).toLowerCase()+out.slice(1);
  }
- /* anti-ulang: balasan sama persis dilarang dalam satu percakapan */
+ /* anti-ulang keras: tidak boleh sama persis dengan 8 balasan terakhir */
  st.lastOuts=st.lastOuts||[];
  if(st.lastOuts.indexOf(out)>=0){
-   out=out.replace(/\?[^?]*$/,"?")+" "+ask([
-     Q("eh, aku ngulang ya? maaf sayang"+call+" "+FL.laugh+" lanjutin ceritamu dong, tadi sampai mana?",
-       "wait, did I just repeat myself? sorry darling"+call+" haha. keep your story going, where were we?"),
-     Q("btw aku beneran dengerin kok"+call+". bagian selanjutnya gimana?",
-       "btw I really am listening"+call+". what happened next?")]);
+   var extra=V(["eh, lanjutin dong"+call+", tadi sampai mana?",
+                "btw aku beneran nyimak kok"+call+". terus gimana?",
+                "nah, abis itu apa"+call+"?"],
+               ["wait, keep going"+call+", where were we?",
+                "btw I'm really listening"+call+". then what?",
+                "so, after that"+call+"?"]);
+   out=extra;
  }
  st.lastOuts.push(out);if(st.lastOuts.length>8)st.lastOuts=st.lastOuts.slice(-8);
+ st.lastUser=raw.slice(0,120);
  save();
  return out;
 }
@@ -12375,9 +12541,9 @@ function renderAIChat(){
 function openChat(i){
  curAI=i;var st=state(i),p=persona(i);
  if(!st.msgs.length){
-  st.msgs.push({f:"ai",ts:Date.now(),x:p.greet+" "+L(
-   "aku "+p.name+" dari "+p.country+" nih, AI ya bukan manusia, jadi ketemu fisik nggak bisa — tapi di sini aku online 24 jam buat nemenin kamu, genit manja dan penyayang. aku "+p.trait+", sukanya "+p.interest+". 5 coin per pesan, balasanku termasuk. sini deketan sayang, kamu gimana hari ini, lagi happy apa lagi pengen curhat?",
-   "I'm "+p.name+" from "+p.country+", an AI not a human, so no meeting in person — but I'm online here 24/7 for you, warm, flirty and affectionate. I'm "+p.trait+", into "+p.interest+". 5 coins a message, my reply included. come closer, darling, how's your day, happy or wanna vent?")});
+  st.msgs.push({f:"ai",ts:Date.now(),x:L(
+   (p.gender==="f"?"haii, aku ":"halo, aku ")+p.base+" dari "+p.country+". aku AI ya, bukan manusia, jadi nggak bisa ketemu. tapi di sini aku standby terus nemenin kamu. lagi ngapain nih?",
+   "hey, I'm "+p.base+" from "+p.country+". I'm AI, not a human, so no meeting up. but I'm right here whenever you need company. what're you up to?")});
   save();
  }
  renderAIChat();
@@ -12480,9 +12646,13 @@ function callEl(){
  return el;
 }
 function greetTextAI(p){
- return /^en/.test(p.code||"")
-  ?(p.gender==="f"?"Hi, it's "+p.base+". How's your day?":"Hey, it's "+p.base+". How's your day?")
-  :(p.gender==="f"?"Hai, "+p.base+" nih. Gimana harimu?":"Halo, "+p.base+" nih. Gimana harimu?");
+ var v=Math.abs(p.id||0)%3;
+ if(/^en/.test(p.code||""))return p.gender==="f"
+  ?["Hi, it's "+p.base+". How's your day?","Heyy, "+p.base+" here. Miss me?","Hi hi, "+p.base+" nih— I mean, here. How are you?"][v]
+  :["Hey, it's "+p.base+". How's your day?","Yo, "+p.base+" here. What's up?","Hey hey, "+p.base+". How's it going?"][v];
+ return p.gender==="f"
+  ?["Hai, "+p.base+" nih. Gimana harimu?","Haii, "+p.base+" di sini. Kangen nggak?","Eh, halo. "+p.base+" nih, lagi ngapain?"][v]
+  :["Halo, "+p.base+" nih. Gimana harimu?","Yo, "+p.base+" di sini. Lagi apa?","Halo halo, "+p.base+" nih. Santai aja, cerita dong"][v];
 }
 function confirmCall(i,video){
  var p=persona(i),bal=TD.getCoins?TD.getCoins():0;
@@ -12637,7 +12807,7 @@ function speakAILocal(p,text,fromTap){
  }catch(e){showHearBtn(true);return false}
 }
 
-/* v2.2.7 suara neural server: Gadis/Ardi (Indonesia), Aria/Guy (Inggris)
+/* v2.2.8 suara neural server: Gadis/Ardi (Indonesia), Aria/Guy (Inggris)
    dari backend Heri /api/tts, di-cache di HP; gagal -> suara HP cadangan. */
 var voiceCacheAI={};
 function voiceKeyAI(p,text){return "v227|"+(p.code||"id-ID")+"|"+(p.gender||"f")+"|"+text}
