@@ -28,7 +28,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.2.3";
+window.TD_VERSION="v2.2.4";
 window.TD_APK_LATEST_FALLBACK="1.9.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2669,7 +2669,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
  .homepair{background:#122636}
  .tdava{border-color:#1d3a52}}
 
-/* v2.2.3 Teman AI berlabel jelas */
+/* v2.2.4 Teman AI berlabel jelas */
 .aihomecard{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:0;cursor:pointer;
  background:linear-gradient(120deg,#0a6ebd,#00a8c8 55%,#ff4fa3);color:#fff;border-radius:20px;
  padding:15px 16px;margin:0 0 12px;box-shadow:0 12px 26px rgba(10,110,189,.35),inset 0 1px 0 rgba(255,255,255,.45);
@@ -2712,7 +2712,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
  background:#22c55e;border:2.5px solid #fff}
 .aiinf{flex:1;min-width:0}
 .ainm{font-weight:900;font-size:15.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-/* v2.2.3 badge AI khas TemanDekat62: biru laut->pink + hati logo + kilau */
+/* v2.2.4 badge AI khas TemanDekat62: biru laut->pink + hati logo + kilau */
 .aibadge{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:3px;
  background:linear-gradient(100deg,#075e9e 0%,#00a8c8 46%,#ff4fa3 100%);
 color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
@@ -2776,17 +2776,22 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 .aicallname{font-size:26px;font-weight:900;margin:16px 0 4px}
 .aicallstat{font-size:15px;opacity:.95;min-height:22px}
 .aicalltimer{font-size:20px;font-weight:900;letter-spacing:1px;margin-top:4px}
-.aicalltx{flex:1;width:100%;max-width:460px;overflow-y:auto;margin:16px 0;padding:12px 14px;border-radius:18px;
+.aicallspacer{flex:1}
+.aicalltx{display:none;width:100%;max-width:460px;max-height:34vh;overflow-y:auto;margin:10px 0;padding:12px 14px;border-radius:18px;
  background:rgba(255,255,255,.14);font-size:14.5px;line-height:1.55;text-align:left}
+#aicallscreen.showtx .aicalltx{display:block}
+#aicallscreen.video .aicalltx{max-height:24vh}
 .aicallbtns{display:flex;gap:16px;align-items:center;justify-content:center;margin:6px 0 14px}
 .aicallbtn{width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;
  font-size:11px;font-weight:900;cursor:pointer}
 .aicallbtn.off{background:#fff;color:#c2187a}
 .aicallbtn.end{background:#e11d48;width:68px;height:68px;font-size:12px}
-.aicallform{display:flex;gap:9px;width:100%;max-width:460px}
+.aicallform{display:none;gap:9px;width:100%;max-width:460px;margin-bottom:10px}
+#aicallscreen.showtype .aicallform{display:flex}
 .aicallform input{flex:1;border:0;border-radius:999px;padding:13px 17px;font-size:15px}
 .aicallform button{border:0;border-radius:999px;background:#fff;color:#0a6ebd;font-weight:900;padding:0 20px;cursor:pointer}
-.aicallnote{font-size:12px;opacity:.9;margin-top:9px;max-width:460px;line-height:1.45}
+.aicallnote{display:none;font-size:12px;opacity:.92;margin-top:2px;max-width:460px;line-height:1.4}
+.aicallnote.on{display:block}
 .aicallhear{display:none;margin:4px auto 10px;border:0;border-radius:999px;padding:12px 20px;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(90deg,#075e9e,#ff4fa3);box-shadow:0 8px 22px rgba(255,79,163,.45);cursor:pointer}
 .aicallhear.on{display:block}
 .aivstage{display:none;position:relative;width:min(92vw,420px);height:min(43vh,400px);flex:none;border-radius:28px;overflow:hidden;
@@ -2794,7 +2799,6 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 #aicallscreen.video .aivstage{display:block}
 #aicallscreen.video .aicallava{display:none}
 #aicallscreen.video{padding-top:16px}
-#aicallscreen.video .aicalltx{max-height:150px;min-height:74px;margin:10px 0}
 .aivbg{position:absolute;inset:-6%;background:inherit;filter:blur(22px) saturate(1.25);opacity:.85;
  animation:aivPar 11s ease-in-out infinite alternate!important}
 .aivimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;
@@ -2912,7 +2916,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.2.3</span></span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.2.4</span></span></p>
   <p class="legallinks authlegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
 </section>
 
@@ -2987,7 +2991,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 
 
 
-    <!-- TEMAN AI (v2.2.3): 70 persona AI berlabel jelas, bukan manusia,
+    <!-- TEMAN AI (v2.2.4): 70 persona AI berlabel jelas, bukan manusia,
          tidak dicampur pengguna GPS asli, chat gratis 24 jam. -->
     <div class="view" id="view-ai">
       <div class="aihead">
@@ -3096,7 +3100,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
           <button class="profrow danger" type="button" id="logoutBtn"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span><span class="pl">Keluar</span></button>
         </div>
       </div>
-      <p class="profver">TemanDekat62 <span id="appVersion">v2.2.3</span></p>
+      <p class="profver">TemanDekat62 <span id="appVersion">v2.2.4</span></p>
       <p class="legallinks proflegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
     </div>
     <div class="profpage hidden" id="profpage-edit">
@@ -3229,7 +3233,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 <div class="panel" id="updatePanel">
         <h3>Update aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.2.3</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.2.4</p>
         <button class="btn" id="checkUpdateBtn" type="button">Periksa update</button>
         <p class="note" id="updateCheckStat"></p>
       </div>
@@ -3328,7 +3332,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 
 
 
-<!-- ================= CHAT TEMAN AI (v2.2.3) ================= -->
+<!-- ================= CHAT TEMAN AI (v2.2.4) ================= -->
 <section id="aiscreen" aria-label="Chat Teman AI">
   <div class="chathead">
     <button class="backbtn" id="aiChatBack" type="button" aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
@@ -11886,8 +11890,8 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"Updated "+window.TD_VERSION+" — AI call voice now uses your phone\u2019s real speech engine in the new APK 2.0.0. Install the new APK from the banner so the AI greets you out loud. 70 AI friends, 5 coins per message."
-        :"Pembaruan "+window.TD_VERSION+" sudah aktif — suara telepon AI sekarang pakai mesin suara asli HP di APK baru 2.0.0. Install APK barunya dari banner supaya AI langsung menyapa bersuara. 70 Teman AI, chat 5 coin per pesan.")
+        ?"Updated "+window.TD_VERSION+" — cleaner AI call screen, natural short greeting, best voice matching the persona, and real Android speech recognition in APK 2.0.1. Install the new APK from the banner to chat by voice both ways."
+        :"Pembaruan "+window.TD_VERSION+" sudah aktif — layar telepon AI bersih, sapaan pendek natural, suara terbaik sesuai persona, dan pengenalan suara asli Android di APK 2.0.1. Install APK barunya dari banner supaya bisa ngobrol suara dua arah.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
@@ -11901,7 +11905,7 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
 </script>
 
 <script>
-/* v2.2.3 Teman AI: 70 persona AI berlabel jelas, aktif 24 jam.
+/* v2.2.4 Teman AI: 70 persona AI berlabel jelas, aktif 24 jam.
    Foto gaya selfie santai hasil generate AI (bukan orang asli/nyata),
    gaya keseharian. Mesin balasan lokal di aplikasi, bukan LLM/server;
    riwayat tersimpan di perangkat. Chat gratis, tanpa coin. */
@@ -12320,7 +12324,7 @@ function reply(i,text){
     Q("oke, ketangkep"+call+". "+U+" mau aku dengerin doang, apa bantu mikir bareng nih?",
       "okay, got it"+call+". want me to just listen, or think it through with you?")]);
  }
- /* v2.2.3: TIDAK ada selipan hobi/topik acak — balasan wajib nyambung topik pengguna. */
+ /* v2.2.4: TIDAK ada selipan hobi/topik acak — balasan wajib nyambung topik pengguna. */
  /* rasa bahasa negara asal jangan hilang di template umum */
  if(!en&&!bule&&p.countryEn!=="Indonesia"){
    if(my)out=out.replace(/\bkamu\b/g,"awak");
@@ -12439,12 +12443,15 @@ function callEl(){
   +'<div class="aicallname" id="aiCallName"></div>'
   +'<div class="aicallstat" id="aiCallStat"></div>'
   +'<div class="aicalltimer" id="aiCallTimer">00:00</div>'
+  +'<div class="aicallspacer"></div>'
   +'<div class="aicalltx" id="aiCallTx"></div>'
   +'<div class="aicallbtns">'
   +'<button class="aicallbtn" id="aiCallMic" type="button">Mic</button>'
   +'<button class="aicallbtn" id="aiCallCam" type="button" style="display:none">Kamera</button>'
   +'<button class="aicallbtn end" id="aiCallEnd" type="button">Tutup</button>'
-  +'<button class="aicallbtn" id="aiCallVoice" type="button">Suara</button></div>'
+  +'<button class="aicallbtn" id="aiCallVoice" type="button">Suara</button>'
+  +'<button class="aicallbtn" id="aiCallTxBtn" type="button">Teks</button>'
+  +'<button class="aicallbtn" id="aiCallTypeBtn" type="button">Ketik</button></div>'
   +'<form class="aicallform" id="aiCallForm"><input id="aiCallInput" autocomplete="off" maxlength="500">'
   +'<button type="submit" id="aiCallSend">Kirim</button></form>'
   +'<button class="aicallhear" id="aiCallHear" type="button"></button>'
@@ -12465,6 +12472,11 @@ function callEl(){
    if(!callAI.voice){if(window.TDAndroid&&TDAndroid.stopSpeak)try{TDAndroid.stopSpeak()}catch(e){}if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}}};
  $("aiCallForm").addEventListener("submit",function(ev){ev.preventDefault();
    var v=$("aiCallInput").value;$("aiCallInput").value="";callSay(v);});
+ $("aiCallTxBtn").onclick=function(){el.classList.toggle("showtx");
+   $("aiCallTxBtn").classList.toggle("off",el.classList.contains("showtx"))};
+ $("aiCallTypeBtn").onclick=function(){el.classList.toggle("showtype");
+   $("aiCallTypeBtn").classList.toggle("off",el.classList.contains("showtype"));
+   if(el.classList.contains("showtype"))setTimeout(function(){$("aiCallInput").focus()},80)};
  return el;
 }
 function confirmCall(i,video){
@@ -12483,6 +12495,10 @@ function confirmCall(i,video){
  $("aiCallStart").onclick=function(){primeVoiceAI();closeSheet();startCall(i,video)};
 }
 function nativeTTS(){return !!(window.TDAndroid&&typeof TDAndroid.speak==="function")}
+function nativeGenderTTS(){try{return nativeTTS()&&String(TDAndroid.version&&TDAndroid.version()||"")>="2.0.1"}catch(e){return false}}
+function nativeListen(){return !!(window.TDAndroid&&typeof TDAndroid.startListen==="function")}
+function callNoteSmall(tx){var n=$("aiCallNote");if(!n)return;
+ if(tx){n.textContent=tx;n.classList.add("on")}else{n.textContent="";n.classList.remove("on")}}
 function primeVoiceAI(){
  try{if(nativeTTS()&&TDAndroid.warmTTS)TDAndroid.warmTTS()}catch(e){}
  try{
@@ -12511,8 +12527,8 @@ function voiceScoreAI(p,v){
  if(/compact|robot|espeak|festival|eloquence|synthetic/.test(name))sc-=70;
  var fem=/female|woman|zira|samantha|damayanti|gadis|siti|dewi|ayumi|kyoko|yuna|seoyeon|aria|jenny|emma|olivia|amelia|charlotte|lucia|camille|mia/.test(name);
  var male=/\bmale\b|\bman\b|david|daniel|ardi|budi|ichiro|kenji|minjun|jiho|ryan|oliver|noah|jake|mateo|diego|louis|lukas/.test(name);
- if(p.gender==="f"){if(fem)sc+=35;if(male)sc-=35}
- else{if(male)sc+=35;if(fem)sc-=35}
+ if(p.gender==="f"){if(fem)sc+=85;if(male)sc-=130}
+ else{if(male)sc+=85;if(fem)sc-=130}
  return sc;
 }
 function pickVoiceAI(p,vs){
@@ -12530,13 +12546,19 @@ function speakAI(p,text,fromTap){
   .replace(/\s+/g," ").trim();
  if(!cleanN)return false;
  var seedN=(p.id||0)%5;
- var rateN=Math.max(0.92,Math.min(1.05,(p.gender==="f"?1.0:0.97)+(seedN-2)*0.012));
- var pitchN=Math.max(0.85,Math.min(1.2,(p.gender==="f"?1.08:0.9)+(seedN-2)*0.02));
- /* v2.2.3: APK 2.0.0 TextToSpeech asli Android dulu — speechSynthesis
-    WebView diam di HP asli Heri. Browser tetap jalur cadangan. */
+ /* v2.2.4: nada natural per gender, kalimat pendek, rate santai. */
+ var rateN=p.gender==="f"?Math.max(0.94,Math.min(0.98,0.96+(seedN-2)*0.008))
+   :Math.max(0.95,Math.min(1.0,0.975+(seedN-2)*0.008));
+ var pitchN=p.gender==="f"?Math.max(1.08,Math.min(1.15,1.11+(seedN-2)*0.015))
+   :Math.max(0.92,Math.min(0.98,0.95+(seedN-2)*0.012));
+ /* APK TextToSpeech asli Android dulu, gender persona dikirim (2.0.1+)
+    supaya suara perempuan/laki-laki sesuai persona, kualitas tertinggi. */
  if(nativeTTS()){
   try{
-   var res=String(TDAndroid.speak(cleanN,p.code||"id-ID",pitchN,rateN)||"");
+   stopRecog();
+   var res=String((nativeGenderTTS()
+     ?TDAndroid.speak(cleanN,p.code||"id-ID",pitchN,rateN,p.gender||"")
+     :TDAndroid.speak(cleanN,p.code||"id-ID",pitchN,rateN))||"");
    if(res==="ok"||res==="queued"){
     callAI.speaking=true;callAI.ttsStarted=false;
     var scrN=document.getElementById("aicallscreen");if(scrN)scrN.classList.add("speaking");
@@ -12562,8 +12584,8 @@ function speakAI(p,text,fromTap){
  }
  if(!window.speechSynthesis){
    showHearBtn(false);
-   $("aiCallNote").textContent=L("Suara AI tidak tersedia di browser/APK ini, tapi sapaan dan balasan AI tampil sebagai teks di atas. Ini AI berlabel jelas, bukan manusia.",
-     "AI voice is not available in this browser/APK, but the AI greeting and replies show as text above. This is a clearly labelled AI, not a human.");
+   callNoteSmall(L("Suara AI tidak tersedia di HP ini. Ketuk Teks untuk membaca.",
+     "AI voice is not available on this phone. Tap Text to read."));
    return false;
  }
  try{
@@ -12578,8 +12600,9 @@ function speakAI(p,text,fromTap){
   var seed=(p.id||0)%5;
   var u=new SpeechSynthesisUtterance(clean);
   u.lang=p.code;
-  u.rate=Math.max(0.92,Math.min(1.05,(p.gender==="f"?1.0:0.97)+(seed-2)*0.012));
-  u.pitch=Math.max(0.85,Math.min(1.2,(p.gender==="f"?1.08:0.9)+(seed-2)*0.02));
+  u.rate=p.gender==="f"?0.96:0.975;
+  u.pitch=p.gender==="f"?Math.max(1.08,Math.min(1.15,1.11+(seed-2)*0.015))
+    :Math.max(0.92,Math.min(0.98,0.95+(seed-2)*0.012));
   if(voice)u.voice=voice;
   var started=false,finished=false;
   callAI.speaking=true;
@@ -12612,6 +12635,16 @@ window.TDOnTTSDone=function(){if(callAI&&callAI.ttsDone)callAI.ttsDone()};
 window.TDOnTTSError=function(){if(callAI&&!callAI.ttsStarted)showHearBtn(true);
  if(callAI&&callAI.ttsDone)callAI.ttsDone()};
 window.TDOnTTSReady=function(){};
+window.TDOnTTSVoice=function(info){
+ /* jujur bila HP tidak punya suara gender persona: nada tetap disesuaikan */
+ if(!callAI||callAI.voiceNoteShown)return;
+ var parts=String(info||"").split("|");
+ if(parts[1]==="nomatch"&&(parts[2]==="f"||parts[2]==="m")){
+  callAI.voiceNoteShown=true;
+  callNoteSmall(parts[2]==="f"
+   ?L("HP ini belum punya suara perempuan, nada disesuaikan sebisanya.","This phone has no female voice yet, pitch adjusted as close as possible.")
+   :L("HP ini belum punya suara laki-laki, nada disesuaikan sebisanya.","This phone has no male voice yet, pitch adjusted as close as possible."));
+ }};
 function callTx(who,text){
  var b=$("aiCallTx");if(!b)return;
  var d=document.createElement("div");
@@ -12620,12 +12653,32 @@ function callTx(who,text){
 }
 function recogCtor(){return window.SpeechRecognition||window.webkitSpeechRecognition||null}
 function startRecog(){
- if(!callAI||!callAI.mic||!callAI.connected)return;
- var C=recogCtor();if(!C)return;
+ if(!callAI||!callAI.mic||!callAI.connected||callAI.speaking)return;
+ var p=persona(callAI.i);
+ /* v2.2.4: pengenalan suara asli Android dulu (APK 2.0.1), bahasa persona. */
+ if(nativeListen()){
+  try{
+   var res=String(TDAndroid.startListen(p.code||"id-ID")||"");
+   if(res==="ok"){callAI.nativeListening=true;
+     $("aiCallStat").textContent=L("Mendengarkan… bicara saja","Listening… just talk");
+     return}
+   if(res==="asking"){callAI.nativeListening=false;
+     callNoteSmall(L("Izinkan mikrofon supaya bisa ngobrol suara.","Allow the microphone to talk by voice."));
+     setTimeout(startRecog,2500);return}
+   if(res.indexOf("unavailable")>=0){
+     callNoteSmall(L("Pengenalan suara tidak tersedia di HP ini. Ketuk Ketik untuk ngobrol.",
+       "Speech recognition is not available on this phone. Tap Type to chat."));
+     return}
+  }catch(e){}
+ }
+ var C=recogCtor();if(!C){
+   callNoteSmall(L("Pengenalan suara tidak tersedia di HP ini. Ketuk Ketik untuk ngobrol.",
+     "Speech recognition is not available on this phone. Tap Type to chat."));
+   return}
  try{
   stopRecog();
   var r=new C();callAI.rec=r;
-  r.lang=(TD.lang&&TD.lang()==="en")?"en-US":"id-ID";
+  r.lang=p.code||"id-ID";
   r.interimResults=false;r.continuous=false;
   r.onresult=function(ev){
     var tx="";for(var k=0;k<ev.results.length;k++)tx+=ev.results[k][0].transcript;
@@ -12635,9 +12688,35 @@ function startRecog(){
     setTimeout(startRecog,600)};
   r.onerror=function(){};
   r.start();
+  $("aiCallStat").textContent=L("Mendengarkan… bicara saja","Listening… just talk");
  }catch(e){}
 }
-function stopRecog(){if(callAI&&callAI.rec){try{callAI.rec.onend=null;callAI.rec.stop()}catch(e){}callAI.rec=null}}
+window.TDOnListenReady=function(){if(callAI)callAI.nativeListening=true};
+window.TDOnListenPartial=function(tx){
+ if(callAI&&callAI.connected&&!callAI.speaking&&String(tx||"").trim())
+  $("aiCallStat").textContent="\u201c"+String(tx).trim().slice(0,60)+"\u201d"};
+window.TDOnListenFinal=function(tx){
+ if(!callAI||!callAI.connected||callAI.speaking)return;
+ callAI.nativeListening=false;
+ tx=String(tx||"").trim();
+ if(tx)callSay(tx);else setTimeout(startRecog,500)};
+window.TDOnListenError=function(code){
+ if(!callAI||!callAI.connected)return;
+ callAI.nativeListening=false;
+ code=String(code||"");
+ /* 6 timeout, 7 tidak ada suara cocok: dengar lagi, santai saja */
+ if((code==="6"||code==="7")&&callAI.mic&&!callAI.speaking){
+   setTimeout(startRecog,700);return}
+ if(code==="9"){callNoteSmall(L("Izinkan mikrofon supaya bisa ngobrol suara.",
+   "Allow the microphone to talk by voice."));return}
+ if(code==="start"||code==="unavailable"){
+   callNoteSmall(L("Pengenalan suara tidak tersedia di HP ini. Ketuk Ketik untuk ngobrol.",
+     "Speech recognition is not available on this phone. Tap Type to chat."));return}
+ if(callAI.mic&&!callAI.speaking)setTimeout(startRecog,1200)};
+function stopRecog(){
+ if(window.TDAndroid&&TDAndroid.stopListen)try{TDAndroid.stopListen()}catch(e){}
+ if(callAI){callAI.nativeListening=false;
+  if(callAI.rec){try{callAI.rec.onend=null;callAI.rec.stop()}catch(e){}callAI.rec=null}}}
 function callSay(text){
  text=String(text||"").trim();if(!text||!callAI||!callAI.connected)return;
  var i=callAI.i,p=persona(i),st=state(i);
@@ -12681,25 +12760,20 @@ function startCall(i,video){
     if(!callAI||!callAI.video){st.getTracks().forEach(function(t){t.stop()});return}
     callAI.stream=st;sv.srcObject=st;
    }).catch(function(){sv.classList.add("off");
-    $("aiCallNote").textContent=L("Kamera tidak bisa dibuka, video call AI tetap jalan tanpa kameramu. Wajah AI animasi foto bergerak, bukan manusia asli.",
-     "Camera could not open, the AI video call still runs without your camera. The AI face is an animated photo, not a real human.");});
+    callNoteSmall(L("Kamera tidak bisa dibuka, video call tetap jalan.",
+     "Camera could not open, the video call still runs."));});
   }else sv.classList.add("off");
  }else $("aiCallCam").style.display="none";
  $("aiCallName").innerHTML=esc(p.name)+' <span class="aibadge">AI</span>';
  $("aiCallStat").textContent=L("Menghubungkan… ","Connecting… ")+price+" coin/"+L("menit","minute");
  $("aiCallTimer").textContent="00:00";$("aiCallTx").innerHTML="";showHearBtn(false);
+ el.classList.remove("showtx");el.classList.remove("showtype");
+ $("aiCallTxBtn").classList.remove("off");$("aiCallTypeBtn").classList.remove("off");
  $("aiCallMic").classList.remove("off");$("aiCallVoice").classList.remove("off");
- $("aiCallInput").placeholder=L("Ketik di sini bila tidak bisa bicara…","Type here if you cannot speak…");
- $("aiCallNote").textContent=((window.TDAndroid&&!nativeTTS())
-   ?L("APK kamu masih versi lama, suara telepon AI bisa diam. Install APK baru 2.0.0 dari banner update supaya AI langsung menyapa bersuara. ",
-      "Your APK is still the old version, the AI call voice may stay silent. Install the new APK 2.0.0 from the update banner so the AI greets you out loud. "):"")
-  +(video
-   ?L("Wajah AI animasi foto yang bergerak hidup, bukan manusia video asli dan bibir tidak lip-sync persis. ","The AI face is a living animated photo, not a real video human, lips do not lip-sync exactly. "):"")
-  +(recogCtor()
-   ?L("Bicara saja, AI mendengarkan. Bila suara tidak tertangkap, ketik di kolom bawah. Ini AI berlabel jelas, bukan manusia.",
-      "Just speak, the AI listens. If your voice is not captured, type below. This is a clearly labelled AI, not a human.")
-   :L("Pengenalan suara tidak tersedia di browser/APK ini — ketik saja di kolom bawah, AI tetap menjawab dengan suara. Ini AI berlabel jelas, bukan manusia.",
-      "Speech recognition is not available in this browser/APK — just type below, the AI still answers by voice. This is a clearly labelled AI, not a human."));
+ $("aiCallInput").placeholder=L("Ketik pesan…","Type a message…");
+ callNoteSmall((window.TDAndroid&&!nativeListen())
+   ?L("Install APK baru 2.0.1 dari banner supaya bisa ngobrol suara dua arah.",
+      "Install the new APK 2.0.1 from the banner to talk by voice both ways."):"");
  setTimeout(function(){
   if(!callAI||callAI.i!==i)return;
   if(!spendCoin(video?"ai_video_minute":"ai_call_minute",price,L(video?"Video call AI ":"Telepon suara AI ",video?"AI video call ":"AI voice call ")+p.name+" "+L("menit 1","minute 1"),"ai:"+p.base)){
@@ -12722,11 +12796,10 @@ function startCall(i,video){
     callAI.minutes=n;
   },callMinuteMs);
   var st=state(i);
-  var greet=p.greet+" "+(video
-   ?L("aku "+p.name+" dari "+p.country+" nih, AI ya sayang. seneng deh bisa video call, wajahku animasi foto yang bergerak ya, bukan manusia asli. kamu gimana hari ini, lagi pengen curhat manja apa bercanda aja?",
-      "I'm "+p.name+" from "+p.country+", your AI, darling. so happy to video call, my face is an animated photo, not a real human. how's your day, wanna vent or just joke around?")
-   :L("aku "+p.name+" dari "+p.country+" nih, AI ya sayang. asik juga ngobrol suara gini, berasa deket. kamu gimana hari ini, lagi pengen curhat manja apa bercanda aja?",
-      "I'm "+p.name+" from "+p.country+", your AI, darling. kinda fun talking by voice like this, feels close. how's your day, wanna vent or just joke around?"));
+  /* v2.2.4: sapaan pendek natural seperti telepon sungguhan. */
+  var greet=/^en/.test(p.code||"")
+   ?(p.gender==="f"?"Hi, it's "+p.base+". How's your day?":"Hey, it's "+p.base+". How's your day?")
+   :(p.gender==="f"?"Hai, "+p.base+" nih. Gimana harimu?":"Halo, "+p.base+" nih. Gimana harimu?");
   st.msgs.push({f:"ai",x:"📞 "+greet,ts:Date.now()});save();
   callTx(p.name,greet);speakAI(p,greet);
   setTimeout(function(){if(callAI&&callAI.connected)
