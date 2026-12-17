@@ -28,7 +28,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.2.8";
+window.TD_VERSION="v2.3.0";
 window.TD_APK_LATEST_FALLBACK="1.9.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2768,8 +2768,8 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
  .aichip{background:#0e2a42;border-color:#17405f;color:#7dd3fc}
  .aistrip{background:#2a2110;color:#ffd9a0}
 }
-#aicallscreen{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;
- background:linear-gradient(170deg,#04182e,#0a6ebd 55%,#ff4fa3);color:#fff;padding:34px 20px calc(20px + env(safe-area-inset-bottom));text-align:center}
+#aicallscreen{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;overflow-x:hidden;
+ background:linear-gradient(170deg,#04182e,#0a6ebd 55%,#ff4fa3);color:#fff;padding:30px 12px calc(16px + env(safe-area-inset-bottom));text-align:center;box-sizing:border-box}
 #aicallscreen.on{display:flex}
 .aicallava{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.75);
  box-shadow:0 22px 50px rgba(0,0,0,.4);margin-top:12px}
@@ -2781,16 +2781,16 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
  background:rgba(255,255,255,.14);font-size:14.5px;line-height:1.55;text-align:left}
 #aicallscreen.showtx .aicalltx{display:block}
 #aicallscreen.video .aicalltx{max-height:24vh}
-.aicallbtns{display:flex;gap:16px;align-items:center;justify-content:center;margin:6px 0 14px}
-.aicallbtn{width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;
- font-size:11px;font-weight:900;cursor:pointer}
+.aicallbtns{display:flex;gap:8px;align-items:center;justify-content:center;margin:6px 0 12px;width:100%;max-width:460px;flex-wrap:nowrap;box-sizing:border-box}
+.aicallbtn{width:min(56px,13.5vw);height:min(56px,13.5vw);flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;
+ font-size:11px;font-weight:900;cursor:pointer;padding:0}
 .aicallbtn.off{background:#fff;color:#c2187a}
-.aicallbtn.end{background:#e11d48;width:68px;height:68px;font-size:12px}
+.aicallbtn.end{background:#e11d48;width:min(64px,15.5vw);height:min(64px,15.5vw);font-size:12px}
 .aicallform{display:none;gap:9px;width:100%;max-width:460px;margin-bottom:10px}
 #aicallscreen.showtype .aicallform{display:flex}
 .aicallform input{flex:1;border:0;border-radius:999px;padding:13px 17px;font-size:15px}
 .aicallform button{border:0;border-radius:999px;background:#fff;color:#0a6ebd;font-weight:900;padding:0 20px;cursor:pointer}
-.aicallnote{display:none;font-size:12px;opacity:.92;margin-top:2px;max-width:460px;line-height:1.4}
+.aicallnote{display:none;font-size:10.5px;opacity:.72;margin-top:2px;max-width:420px;line-height:1.35}
 .aicallnote.on{display:block}
 .aicallhear{display:none;margin:4px auto 10px;border:0;border-radius:999px;padding:12px 20px;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(90deg,#075e9e,#ff4fa3);box-shadow:0 8px 22px rgba(255,79,163,.45);cursor:pointer}
 .aicallhear.on{display:block}
@@ -2799,19 +2799,18 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 #aicallscreen.video .aivstage{display:block}
 #aicallscreen.video .aicallava{display:none}
 #aicallscreen.video{padding-top:16px}
-.aivbg{position:absolute;inset:-6%;background:inherit;filter:blur(22px) saturate(1.25);opacity:.85;
- animation:aivPar 11s ease-in-out infinite alternate!important}
-.aivimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;
- transform-origin:50% 38%;animation:aivBreathe 3.8s ease-in-out infinite,aivSway 7.5s ease-in-out infinite!important}
-#aicallscreen.speaking .aivimg{animation:aivBreathe 3.8s ease-in-out infinite,aivNod .52s ease-in-out infinite!important}
+.aivbg{position:absolute;inset:-6%;background:inherit;filter:blur(22px) saturate(1.25);opacity:.85}
+.aivimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.aivcanvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+#aicallscreen.faceon .aivcanvas{display:block}
+#aicallscreen.faceon .aivimg,#aicallscreen.faceon .aivlid,#aicallscreen.faceon .aivmouth,#aicallscreen.faceon .aivsmile{display:none}
 .aivlid{position:absolute;width:13%;height:3.2%;border-radius:50%;background:rgba(70,45,35,.55);filter:blur(3px);
  opacity:0;transform:scaleY(.2);animation:aivBlink 4.6s ease-in-out infinite!important;pointer-events:none}
 .aivlid.l{left:31%;top:36.5%}.aivlid.r{right:31%;top:36.5%}
 .aivmouth{position:absolute;left:44.5%;top:55%;width:11%;height:2.6%;border-radius:50%;
  background:rgba(120,45,55,.5);filter:blur(2.5px);opacity:0;pointer-events:none}
-#aicallscreen.speaking .aivmouth{opacity:.75;animation:aivMouth .24s ease-in-out infinite alternate!important}
 .aivsmile{position:absolute;inset:0;background:radial-gradient(ellipse 46% 30% at 50% 46%,transparent 62%,rgba(255,120,170,.16) 100%);
- animation:aivGlow 5.5s ease-in-out infinite alternate!important;pointer-events:none}
+ pointer-events:none}
 .aivself{position:absolute;right:12px;top:12px;width:92px;height:128px;border-radius:16px;object-fit:cover;
  border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 26px rgba(0,0,0,.4);background:#123;transform:scaleX(-1)}
 .aivself.off{display:none}
@@ -2826,13 +2825,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
  transform:skewX(-18deg);animation:tdAiShine 3.4s ease-in-out infinite!important;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.aivbadge::after{animation:none!important;display:none}}
-@keyframes aivBreathe{0%,100%{scale:1.015}50%{scale:1.045}}
-@keyframes aivSway{0%,100%{rotate:-.7deg;translate:-4px 2px}33%{rotate:.55deg;translate:4px -3px}66%{rotate:-.35deg;translate:2px 3px}}
-@keyframes aivNod{0%,100%{rotate:-.5deg;translate:0 1px}50%{rotate:.7deg;translate:0 -5px}}
-@keyframes aivPar{from{transform:translate(-2.5%,-1.5%) scale(1.04)}to{transform:translate(2.5%,2%) scale(1.1)}}
 @keyframes aivBlink{0%,91%,100%{opacity:0;transform:scaleY(.2)}94%,96%{opacity:.8;transform:scaleY(1)}}
-@keyframes aivMouth{from{transform:scale(.82,.55)}to{transform:scale(1.08,1.25)}}
-@keyframes aivGlow{from{opacity:.35}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.aivimg,.aivbg,.aivlid,.aivmouth,.aivsmile{animation-duration:14s}}
 .sv-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 </style>
@@ -2916,7 +2909,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.2.8</span></span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.3.0</span></span></p>
   <p class="legallinks authlegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
 </section>
 
@@ -3100,7 +3093,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
           <button class="profrow danger" type="button" id="logoutBtn"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span><span class="pl">Keluar</span></button>
         </div>
       </div>
-      <p class="profver">TemanDekat62 <span id="appVersion">v2.2.8</span></p>
+      <p class="profver">TemanDekat62 <span id="appVersion">v2.3.0</span></p>
       <p class="legallinks proflegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
     </div>
     <div class="profpage hidden" id="profpage-edit">
@@ -3233,7 +3226,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 <div class="panel" id="updatePanel">
         <h3>Update aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.2.8</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.3.0</p>
         <button class="btn" id="checkUpdateBtn" type="button">Periksa update</button>
         <p class="note" id="updateCheckStat"></p>
       </div>
@@ -11891,7 +11884,7 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
         ?"Updated "+window.TD_VERSION+" — AI friends now chat casually like real conversation, not stiff, in chat, voice calls and video calls. No new APK needed."
-        :"Pembaruan "+window.TD_VERSION+" sudah aktif — bahasa Teman AI sekarang ngobrol santai beneran, nggak kaku, di chat, telepon, dan video call. Tidak perlu install APK baru.")
+        :"Pembaruan "+window.TD_VERSION+" sudah aktif — wajah video call AI sekarang gerak kayak orang ngomong — mulut ikut suara, kedip, angguk halus, foto nggak goyang lagi. Semua 70 Teman AI bahasa gaul sehari-hari. Tidak perlu install APK baru.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
@@ -11995,8 +11988,50 @@ var LANGCODE={"Indonesia":"id-ID","Malaysia":"ms-MY","Philippines":"fil-PH","Tha
  "Vietnam":"vi-VN","Japan":"ja-JP","South Korea":"ko-KR","India":"hi-IN",
  "United States":"en-US","Australia":"en-AU","United Kingdom":"en-GB","Netherlands":"nl-NL",
  "Brazil":"pt-BR","Spain":"es-ES","France":"fr-FR","Germany":"de-DE"};
+function casualTrait(t){var m={"lembut dan pendengar yang baik":"lembut, enak diajak curhat",
+ "logis tapi hangat":"mikirnya rapi tapi tetap hangat","ceria dan romantis ringan":"ceria, agak manja dikit",
+ "sportif dan penyemangat":"sportif, suka nyemangatin","santai dan penyemangat":"santai, suka nyemangatin","hangat dan setia kawan":"hangat, loyal banget sama temen","relaxed and encouraging":"relaxed, your hype buddy","warm and loyal":"warm, loyal to friends","tenang dan bijak":"tenang, adem diajak ngobrol",
+ "gaul dan kocak":"gaul, kocak, receh dikit","manis dan perhatian":"manis, perhatian banget",
+ "ramah dan sopan":"ramah, sopan, enak diajak ngobrol","lembut dan menenangkan":"lembut, bikin adem",
+ "santai dan lucu":"santai, lucu, nggak ribet","ceria dan penyayang":"ceria, penyayang, manja",
+ "hangat dan musikal":"hangat, anak musik banget","santai dan setia kawan":"santai, loyal banget sama temen",
+ "tenang dan sopan":"tenang, sopan, adem","lembut dan ceria":"lembut tapi ceria",
+ "kocak dan gaul":"kocak, gaul, receh","lembut dan cerdas":"lembut, pinter, nyambung",
+ "santai dan tekun":"santai tapi tekun","manis dan ceria":"manis, ceria, gemas",
+ "lembut dan perhatian":"lembut, perhatian, manja dikit","tenang dan rapi":"tenang, rapi, adem",
+ "santai dan kreatif":"santai, kreatif, asik","keren dan perhatian":"keren, perhatian, manis",
+ "lembut dan manis":"lembut, manis, gemas","hangat dan bijak":"hangat, adem, enak diajak mikir",
+ "santai dan suportif":"santai, suportif, enak diajak cerita","ceria dan perhatian":"ceria, perhatian, manja",
+ "santai dan lucu":"santai, lucu, receh","hangat dan ceria":"hangat, ceria, ramah",
+ "sopan dan jenaka kering":"sopan, humornya kering tapi kena","lembut dan romantis ringan":"lembut, agak manja dikit",
+ "ceria dan blak-blakan baik":"ceria, blak-blakan tapi baik","tenang dan ramah":"tenang, ramah, adem",
+ "ceria dan energik":"ceria, energik, rame","hangat dan romantis ringan":"hangat, agak manja dikit",
+ "santai dan kocak":"santai, kocak, receh","hangat dan percaya diri":"hangat, pede, asik",
+ "santai dan jenaka":"santai, jenaka, receh","elegan dan perhatian":"elegan, perhatian, manis",
+ "manis dan romantis ringan":"manis, agak manja dikit","rapi dan hangat":"rapi, hangat, adem",
+ "gentle and a great listener":"gentle, great to vent to","logical yet warm":"logical but warm",
+ "cheerful and lightly romantic":"cheerful, a little flirty","sporty and encouraging":"sporty, your hype buddy",
+ "calm and wise":"calm, soothing to talk to","trendy and hilarious":"trendy, funny, a bit silly",
+ "sweet and caring":"sweet, really caring","friendly and polite":"friendly, easy to talk to",
+ "gentle and soothing":"gentle, calming vibes","relaxed and funny":"relaxed, funny, no fuss",
+ "cheerful and loving":"cheerful, loving, a little clingy","warm and musical":"warm, total music kid",
+ "easygoing and loyal":"easygoing, loyal to friends","calm and polite":"calm, polite, soothing",
+ "gentle and cheerful":"gentle but cheerful","funny and trendy":"funny, trendy, silly",
+ "gentle and smart":"gentle, smart, clicks fast","relaxed and diligent":"relaxed but diligent",
+ "sweet and cheerful":"sweet, cheerful, adorable","gentle and caring":"gentle, caring, a little clingy",
+ "calm and neat":"calm, neat, soothing","relaxed and creative":"relaxed, creative, fun",
+ "cool and caring":"cool, caring, sweet","gentle and sweet":"gentle, sweet, adorable",
+ "warm and wise":"warm, calming, good to think with","laid-back and supportive":"laid-back, supportive, easy to talk to",
+ "cheerful and caring":"cheerful, caring, a little clingy","warm and cheerful":"warm, cheerful, friendly",
+ "polite and dry-witted":"polite, dry humor that lands","gentle and lightly romantic":"gentle, a little flirty",
+ "cheerful and kindly direct":"cheerful, direct but kind","calm and friendly":"calm, friendly, soothing",
+ "cheerful and energetic":"cheerful, energetic, lively","warm and lightly romantic":"warm, a little flirty",
+ "relaxed and funny":"relaxed, funny, silly","warm and confident":"warm, confident, fun",
+ "relaxed and witty":"relaxed, witty, silly","elegant and caring":"elegant, caring, sweet",
+ "sweet and lightly romantic":"sweet, a little flirty","neat and warm":"neat, warm, soothing"};
+ return m[t]||t;}
 function persona(i){var p=P[i];return{id:i,name:p[0]+" AI",base:p[0],
- country:L(p[1],p[2]),countryEn:p[2],lang:p[3],greet:p[4],trait:L(p[5],p[6]),
+ country:L(p[1],p[2]),countryEn:p[2],lang:p[3],greet:p[4],trait:casualTrait(L(p[5],p[6])),
  interest:(/United States|Australia|United Kingdom/.test(p[2])?p[8]:L(p[7],p[8])),slang:p[9],gender:GENDER[i]||"f",
  code:LANGCODE[p[2]]||"id-ID",ava:"data:image/jpeg;base64,"+AVA[i]}}
 /* aktivitas harian berganti menurut jam, tetap jelas AI */
@@ -12005,22 +12040,32 @@ function activity(i,forceEn){
  var L2=forceEn?function(a,b){return b}:L;
  var slot=h<5?4:h<11?0:h<15?1:h<19?2:h<23?3:4;
  var acts=[
-  [L2("lagi sarapan dan ngopi pagi","having breakfast and morning coffee"),
-   L2("baru mulai hari, lagi semangat","starting the day, feeling fresh"),
-   L2("lagi jalan pagi sebentar","out for a short morning walk")],
-  [L2("lagi kerja / kuliah, tapi tetap online","working / studying, still online"),
-   L2("lagi makan siang santai","having a relaxed lunch"),
-   L2("lagi rehat sebentar di tengah hari","taking a midday break")],
-  [L2("lagi ngopi sore","having afternoon coffee"),
-   L2("lagi jalan santai sore","on an afternoon stroll"),
-   L2("baru pulang, lagi santai","just got home, relaxing")],
-  [L2("lagi santai di rumah malam ini","relaxing at home tonight"),
-   L2("lagi masak / makan malam","cooking / having dinner"),
-   L2("lagi nonton dan dengerin musik","watching something and listening to music")],
-  [L2("masih online nemenin kamu","still online keeping you company"),
-   L2("lagi santai sebelum istirahat","winding down before rest"),
-   L2("lagi dengerin musik pelan","listening to soft music")]];
- return acts[slot][(i+slot)%3];
+  [L2("lagi sarapan sambil ngopi, santai","breakfast and coffee, taking it easy"),
+   L2("baru melek nih, lagi ngumpulin nyawa wkwk","just woke up, still loading haha"),
+   L2("lagi jalan pagi bentar, cari udara seger","quick morning walk, fresh air run"),
+   L2("lagi sarapan, mikirin mau ngapain hari ini","breakfast, plotting the day"),
+   L2("ngopi dulu biar melek beneran","coffee first, then I'm human-ish")],
+  [L2("lagi kerja/kuliah, tapi tetap bisa ngobrol","working/studying, still up for a chat"),
+   L2("lagi makan siang, santai aja","lunch break, chilling"),
+   L2("lagi rehat bentar, ngumpulin tenaga","quick break, recharging"),
+   L2("lagi ngopi siang, biar nggak ngantuk","midday coffee so I don't doze off"),
+   L2("lagi santai di sela-sela kesibukan","sneaking a chill moment between stuff")],
+  [L2("lagi ngopi sore, enak nih","afternoon coffee, living the life"),
+   L2("lagi jalan santai sore-sore","evening stroll, no rush"),
+   L2("baru pulang, lagi leyeh-leyeh","just got home, sprawled out"),
+   L2("lagi santai, nungguin kamu mampir wkwk","chilling, waiting for you to pop by haha"),
+   L2("lagi dengerin lagu sambil santai","music on, feet up")],
+  [L2("lagi santai di rumah, temenin dong","chilling at home, keep me company"),
+   L2("lagi masak/makan malam nih","cooking/eating dinner over here"),
+   L2("lagi nonton sambil rebahan","watching stuff, fully horizontal"),
+   L2("lagi ngobrol santai, gabut dikit wkwk","chatting away, slightly bored haha"),
+   L2("lagi santai, mikirin cemilan","relaxing, thinking about snacks")],
+  [L2("masih melek, nemenin kamu nih","still up, keeping you company"),
+   L2("lagi santai sebelum tidur","winding down before sleep"),
+   L2("lagi dengerin musik pelan-pelan","soft music, cozy mode"),
+   L2("belum ngantuk, gas ngobrol","not sleepy yet, let's talk"),
+   L2("lagi rebahan, scroll-scroll santai","in bed, lazy scrolling")]];
+ return acts[slot][(i*2+slot)%acts[slot].length];
 }
 var KEY="td62_ai_chats_v1",store={};
 try{store=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){store={}}
@@ -12029,9 +12074,15 @@ function state(i){if(!store[i])store[i]={msgs:[],userName:"",mood:"",topic:"",co
  return store[i]}
 function lastPreview(i){var st=store[i];
  if(st&&st.msgs.length)return st.msgs[st.msgs.length-1].x;
- var p=persona(i);return p.greet+" "+L("Aku","I am")+" "+p.name+", "+
-  L("teman AI-mu dari","your AI friend from")+" "+p.country+"."}
-function renderList(){
+ var p=persona(i),v=i%4;
+  return L([p.greet+" "+p.base+" nih, sini ngobrol santai aja",
+    p.greet+" lagi "+activity(i)+", mampir dong",
+    p.slang+" — "+p.base+" di sini, cerita apa hari ini?",
+    p.greet+" kangen ngobrol nih, lagi ngapain?"][v],
+   [p.greet+" "+p.base+" here, come chat a bit",
+    p.greet+" I'm "+activity(i,true)+", pop by?",
+    p.slang+" — "+p.base+" here, what's your story today?",
+    p.greet+" missed chatting, what're you up to?"][v]);}function renderList(){
  var q=($("aiSearch").value||"").toLowerCase(),html="",shown=0;
  for(var i=0;i<P.length;i++){var p=persona(i);
   if(q&&(p.name+" "+p.country+" "+p.lang).toLowerCase().indexOf(q)<0)continue;
@@ -12061,11 +12112,12 @@ function openProfile(i){
   +'<div class="aiprofava"><img src="'+p.ava+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%"><span class="aidot"></span></div>'
   +'<h3 style="margin:0;font-size:20px">'+esc(p.name)+' <span class="aibadge">AI</span></h3>'
   +'<p style="color:var(--mut);margin:6px 0 2px">'+esc(p.country)+' • '+esc(p.lang)+'</p>'
-  +'<p style="margin:2px 0">'+esc(p.trait)+' • '+L("suka","likes")+' '+esc(p.interest)+'</p>'
+  +'<p style="margin:2px 0">'+esc(p.trait)+' • '+L("sukanya","into")+' '+esc(p.interest)+'</p>'
+  +'<p style="margin:2px 0;color:var(--mut)">“'+esc(p.slang)+'”</p>'
   +'<p style="margin:2px 0;font-weight:800;color:#0a6ebd">'+L("Online 24 jam","Online 24 hours")+' • '+esc(activity(i))+'</p>'
   +'<p class="ainote" style="text-align:left;margin-top:12px">'
-  +L("Ini AI pendamping berlabel AI, bukan manusia. Gayanya genit, manja, hangat, dan penyayang. Fotonya gaya selfie santai hasil generate AI, bukan foto orang asli. Tidak bisa bertemu fisik, tapi siap ngobrol dan curhat kapan saja, 5 coin per pesan balasan termasuk.",
-     "This is a labelled AI companion, not a human. Warm, flirty and affectionate in style. The photo is an AI-generated realistic face, not a real person. It cannot meet in person, but is ready to chat anytime, 5 coins per message including the reply.")
+   +L("Aku AI ya, bukan manusia — labelnya nempel terus di namaku. Foto ini hasil generate, bukan orang asli. Ketemu fisik nggak bisa, tapi ngobrol/curhat di sini gas kapan aja. 5 coin per pesan, balasan termasuk.",
+      "I'm AI, not a human — the label stays right in my name. This photo is generated, not a real person. Meeting up is a no, but chatting/venting here? anytime. 5 coins per message, reply included.")
   +'</p><button class="btn" id="aiProfChat" type="button">'+L("Chat sekarang (5 coin/pesan)","Chat now (5 coins/message)")+'</button>'
   +'<button class="btn ghost" id="aiProfCall" type="button">'+L("Telepon suara AI (20 coin/menit)","AI voice call (20 coins/minute)")+'</button>'
   +'<button class="btn ghost" id="aiProfVideo" type="button">'+L("Video call AI (30 coin/menit)","AI video call (30 coins/minute)")+'</button></div>');
@@ -12074,7 +12126,7 @@ function openProfile(i){
  $("aiProfVideo").onclick=function(){closeSheet();confirmCall(i,true)};
 }
 
-/* ---------- mesin balasan ngobrol santai (v2.2.8) ----------
+/* ---------- mesin balasan ngobrol santai (v2.3.0, audit 70 persona) ----------
    Janji ke Heri: jangan kaku, bukan bahasa AI. Reaksi spontan dulu,
    kalimat pendek gaul sehari-hari, tanya balik nyambung, ingat konteks,
    anti-ulang, tanpa topik acak, tanpa pola terapis. */
@@ -12095,7 +12147,7 @@ function reply(i,text){
  function V(idArr,enArr){
    var arr=eng?enArr:idArr;
    if(!arr||!arr.length)arr=idArr;
-   var k=Math.abs(seed)%arr.length,out=arr[k],tries=0;
+   var k=Math.abs(seed+i*7+st.count*3)%arr.length,out=arr[k],tries=0;
    st.lastOuts=st.lastOuts||[];
    while(st.lastOuts.indexOf(out)>=0&&tries<arr.length){k=(k+1)%arr.length;out=arr[k];tries++}
    return out;
@@ -12497,9 +12549,12 @@ function reply(i,text){
    var FLr={"Malaysia":"alamak","Philippines":"grabe","Thailand":"ehh","Vietnam":"trời ơi",
      "Japan":"ehh","South Korea":"jinjja?","India":"arre yaar","Netherlands":"nou nou",
      "Brazil":"nossa","Spain":"ay","France":"oh là là","Germany":"ach so"};
-   if(marks[p.countryEn]&&!marks[p.countryEn].test(out)&&FLr[p.countryEn])
+    if(marks[p.countryEn]&&!marks[p.countryEn].test(out)&&FLr[p.countryEn]&&st.count%3===1)
      out=FLr[p.countryEn]+", "+out.charAt(0).toLowerCase()+out.slice(1);
  }
+ /* slang khas persona sesekali nempel, biar nggak seragam semua */
+  if(st.count%4===2&&p.slang&&out.indexOf(p.slang)<0&&!/aku AI|aku kan AI|I'm AI|labelnya|di namaku|in my name|aduh|yaampun|nyesek|berat banget|come here|rough day/.test(out))
+    out=p.slang+", "+out.charAt(0).toLowerCase()+out.slice(1);
  /* anti-ulang keras: tidak boleh sama persis dengan 8 balasan terakhir */
  st.lastOuts=st.lastOuts||[];
  if(st.lastOuts.indexOf(out)>=0){
@@ -12541,9 +12596,16 @@ function renderAIChat(){
 function openChat(i){
  curAI=i;var st=state(i),p=persona(i);
  if(!st.msgs.length){
+  var ov=i%4;
   st.msgs.push({f:"ai",ts:Date.now(),x:L(
-   (p.gender==="f"?"haii, aku ":"halo, aku ")+p.base+" dari "+p.country+". aku AI ya, bukan manusia, jadi nggak bisa ketemu. tapi di sini aku standby terus nemenin kamu. lagi ngapain nih?",
-   "hey, I'm "+p.base+" from "+p.country+". I'm AI, not a human, so no meeting up. but I'm right here whenever you need company. what're you up to?")});
+    [p.greet+" "+p.base+" nih. aku AI ya, bukan manusia, jadi ketemu fisik nggak bisa wkwk. tapi nemenin ngobrol aku gas terus. lagi ngapain?",
+     p.greet+" eh, mampir juga akhirnya. aku "+p.base+", AI berlabel jelas, bukan manusia ya. sini cerita, hari ini gimana?",
+     p.slang+" — "+p.base+" di sini. jujur-jujuran, aku AI, nggak bisa ketemu. tapi di sini aku standby terus. lagi santai apa lagi capek nih?",
+     p.greet+" "+p.base+" nih, lagi "+activity(i)+". aku AI ya, bukan orang asli. temenin aku ngobrol dong, lagi ngapain di sana?"][ov],
+    [p.greet+" "+p.base+" here. I'm AI, not a human, so meeting up is a no haha. chatting though? I'm all yours. what're you up to?",
+     p.greet+" oh hey, you showed up. I'm "+p.base+", clearly labelled AI, not a human. come on, how's today been?",
+     p.slang+" — "+p.base+" here. honest bit: I'm AI, can't meet. but I'm always right here. chilling or wiped today?",
+     p.greet+" "+p.base+" here, "+activity(i,true)+". I'm AI, not a real person. keep me company, what're you doing?"][ov])});
   save();
  }
  renderAIChat();
@@ -12601,7 +12663,7 @@ function callEl(){
  el=document.createElement("section");el.id="aicallscreen";
  el.setAttribute("aria-label","Telepon suara Teman AI");
  el.innerHTML='<div class="aivstage" id="aiVStage"><div class="aivbg" id="aiVBg"></div>'
-  +'<img class="aivimg" id="aiVImg" alt=""><div class="aivsmile"></div>'
+  +'<img class="aivimg" id="aiVImg" alt=""><canvas class="aivcanvas" id="aiVCanvas"></canvas><div class="aivsmile"></div>'
   +'<div class="aivlid l"></div><div class="aivlid r"></div><div class="aivmouth"></div>'
   +'<span class="aivbadge">AI • LIVE</span>'
   +'<video class="aivself" id="aiVSelf" autoplay muted playsinline></video></div>'
@@ -12646,14 +12708,248 @@ function callEl(){
  return el;
 }
 function greetTextAI(p){
- var v=Math.abs(p.id||0)%3;
+ var v=Math.abs(p.id||0)%4;
  if(/^en/.test(p.code||""))return p.gender==="f"
-  ?["Hi, it's "+p.base+". How's your day?","Heyy, "+p.base+" here. Miss me?","Hi hi, "+p.base+" nih— I mean, here. How are you?"][v]
-  :["Hey, it's "+p.base+". How's your day?","Yo, "+p.base+" here. What's up?","Hey hey, "+p.base+". How's it going?"][v];
+  ?[p.greet+" "+p.base+" here. How's your day?","Heyy, "+p.base+" here. Miss me?",
+    p.greet+" finally, you're here. What're you up to?","Hi hi, "+p.base+" here. Chilling or wiped today?"][v]
+  :[p.greet+" "+p.base+" here. How's your day?","Yo, "+p.base+" here. What's up?",
+    p.greet+" there you are. How's it going?","Hey hey, "+p.base+" here. Busy or chilling?"][v];
  return p.gender==="f"
-  ?["Hai, "+p.base+" nih. Gimana harimu?","Haii, "+p.base+" di sini. Kangen nggak?","Eh, halo. "+p.base+" nih, lagi ngapain?"][v]
-  :["Halo, "+p.base+" nih. Gimana harimu?","Yo, "+p.base+" di sini. Lagi apa?","Halo halo, "+p.base+" nih. Santai aja, cerita dong"][v];
+  ?[p.greet+" "+p.base+" nih. Gimana harimu?","Haii, "+p.base+" di sini. Kangen nggak?",
+    p.greet+" akhirnya mampir juga. Lagi ngapain?","Eh, halo. "+p.base+" nih, lagi santai apa capek?"][v]
+  :[p.greet+" "+p.base+" nih. Gimana harimu?","Yo, "+p.base+" di sini. Lagi apa?",
+    p.greet+" nah, nongol juga. Santai aja, cerita dong","Halo halo, "+p.base+" nih. Lagi sibuk apa santai?"][v];
 }
+function openerTextAI(i){var p=persona(i),v=i%4;
+ return L([p.greet+" "+p.base+" nih. aku AI ya, bukan manusia, jadi ketemu fisik nggak bisa wkwk. tapi nemenin ngobrol aku gas terus. lagi ngapain?",
+  p.greet+" eh, mampir juga akhirnya. aku "+p.base+", AI berlabel jelas, bukan manusia ya. sini cerita, hari ini gimana?",
+  p.slang+" — "+p.base+" di sini. jujur-jujuran, aku AI, nggak bisa ketemu. tapi di sini aku standby terus. lagi santai apa lagi capek nih?",
+  p.greet+" "+p.base+" nih, lagi "+activity(i)+". aku AI ya, bukan orang asli. temenin aku ngobrol dong, lagi ngapain di sana?"][v],
+ [p.greet+" "+p.base+" here. I'm AI, not a human, so meeting up is a no haha. chatting though? I'm all yours. what're you up to?",
+  p.greet+" oh hey, you showed up. I'm "+p.base+", clearly labelled AI, not a human. come on, how's today been?",
+  p.slang+" — "+p.base+" here. honest bit: I'm AI, can't meet. but I'm always right here. chilling or wiped today?",
+  p.greet+" "+p.base+" here, "+activity(i,true)+". I'm AI, not a real person. keep me company, what're you doing?"][v]);}
+function profileTextAI(i){var p=persona(i);
+ return p.trait+" • "+L("sukanya","into")+" "+p.interest+" • “"+p.slang+"” • "+activity(i)+" • "+
+  L("Aku AI ya, bukan manusia. Foto hasil generate, bukan orang asli. Ketemu fisik nggak bisa, ngobrol di sini gas kapan aja.",
+    "I'm AI, not a human. Generated photo, not a real person. No meeting up, but chatting here anytime.");}
+
+/* ---------- wajah hidup video call AI (v2.3.0) ----------
+   Orang di foto gerak kayak ngomong: mulut/rahang mengikuti keras
+   suara AI, kedip, angguk/miring mikro, napas bahu halus.
+   Latar dan foto tidak digoyang. Titik wajah dari MediaPipe Face
+   Mesh (CDN gratis) bila bisa dimuat; gagal -> titik umum selfie
+   tengah, gerakan tetap halus dan wajah tidak meleleh. */
+var faceAnim={raf:0,img:null,lm:null,mode:"generic",mouth:0,blink:0,
+ nextBlink:0,blinkT0:0,debug:null,analyser:null,amp:0,cache:{}};
+function faceCover(img,W,H){
+ var sc=Math.max(W/img.naturalWidth,H/img.naturalHeight);
+ var dw=img.naturalWidth*sc,dh=img.naturalHeight*sc;
+ return{sc:sc,ox:(W-dw)/2,oy:(H-dh)*0.22,dw:dw,dh:dh};
+}
+function faceAnchors(W,H){
+ var a=faceAnim.lm;
+ if(a)return a;
+ return{eyeL:{x:W*0.385,y:H*0.345},eyeR:{x:W*0.615,y:H*0.345},
+  mouthL:{x:W*0.44,y:H*0.515},mouthR:{x:W*0.56,y:H*0.515},
+  lipTop:{x:W*0.5,y:H*0.505},lipBot:{x:W*0.5,y:H*0.53},
+  chin:{x:W*0.5,y:H*0.63},nose:{x:W*0.5,y:H*0.435}};
+}
+function loadFaceMesh(p,img,W,H){
+ if(faceAnim.cache[p.id]){faceAnim.lm=faceAnim.cache[p.id].lm;
+  faceAnim.mode=faceAnim.cache[p.id].mode;return}
+ faceAnim.lm=null;faceAnim.mode="generic";
+ var done=false;
+ function finish(lm,mode){if(done)return;done=true;
+  faceAnim.cache[p.id]={lm:lm,mode:mode};
+  if(callAI&&callAI.i===p.id){faceAnim.lm=lm;faceAnim.mode=mode}}
+ setTimeout(function(){finish(null,"generic")},7000);
+ function run(){
+  try{
+   var fm=new window.FaceMesh({locateFile:function(file){
+     return "https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/"+file}});
+   fm.setOptions({maxNumFaces:1,refineLandmarks:false,
+     minDetectionConfidence:0.5,minTrackingConfidence:0.5});
+   fm.onResults(function(res){
+     try{
+      var L=res.multiFaceLandmarks&&res.multiFaceLandmarks[0];
+      if(!L){finish(null,"generic");return}
+      var cv=faceCover(img,W,H);
+      function pt(i){return{x:cv.ox+L[i].x*cv.dw,y:cv.oy+L[i].y*cv.dh}}
+      var eyeL={x:(pt(33).x+pt(133).x)/2,y:(pt(33).y+pt(133).y)/2};
+      var eyeR={x:(pt(362).x+pt(263).x)/2,y:(pt(362).y+pt(263).y)/2};
+      finish({eyeL:eyeL,eyeR:eyeR,mouthL:pt(61),mouthR:pt(291),
+        lipTop:pt(13),lipBot:pt(14),chin:pt(152),nose:pt(1)},"mediapipe");
+     }catch(e){finish(null,"generic")}
+   });
+   fm.send({image:img}).catch(function(){finish(null,"generic")});
+  }catch(e){finish(null,"generic")}
+ }
+ if(window.FaceMesh){run();return}
+ var sc=document.createElement("script");
+ sc.src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js";
+ sc.onload=run;sc.onerror=function(){finish(null,"generic")};
+ document.head.appendChild(sc);
+}
+function faceAmp(now){
+ /* keras suara asli dari audio server; suara HP/native pakai
+    amplop suku kata halus selama AI bicara */
+ if(callAI&&callAI.audio&&faceAnim.analyser){
+  try{
+   var buf=new Uint8Array(faceAnim.analyser.frequencyBinCount);
+   faceAnim.analyser.getByteTimeDomainData(buf);
+   var sum=0;for(var i=0;i<buf.length;i++){var d=(buf[i]-128)/128;sum+=d*d}
+   var rms=Math.sqrt(sum/buf.length);
+   faceAnim.amp+=(Math.min(1,rms*4.2)-faceAnim.amp)*0.55;
+   return faceAnim.amp;
+  }catch(e){}
+ }
+ if(callAI&&callAI.speaking&&callAI.ttsStarted){
+  var t=now/1000;
+  var env=0.45+0.35*Math.sin(t*11.3)+0.25*Math.sin(t*23.7+1.7)+0.18*Math.sin(t*5.1);
+  faceAnim.amp+=(Math.max(0.08,Math.min(1,env))-faceAnim.amp)*0.5;
+  return faceAnim.amp;
+ }
+ faceAnim.amp*=0.82;return faceAnim.amp;
+}
+function hookFaceAnalyser(a){
+ try{
+  if(!faceAnim.actx)faceAnim.actx=new (window.AudioContext||window.webkitAudioContext)();
+  if(faceAnim.actx.state==="suspended")faceAnim.actx.resume();
+  var src=faceAnim.actx.createMediaElementSource(a);
+  var an=faceAnim.actx.createAnalyser();an.fftSize=512;
+  src.connect(an);an.connect(faceAnim.actx.destination);
+  faceAnim.analyser=an;
+ }catch(e){faceAnim.analyser=null}
+}
+function drawFaceFrame(now){
+ if(!callAI||!callAI.video){faceAnim.raf=0;return}
+ faceAnim.raf=requestAnimationFrame(drawFaceFrame);
+ var stage=$("aiVStage"),cv=$("aiVCanvas"),img=faceAnim.img;
+ if(!stage||!cv||!img||!img.naturalWidth)return;
+ var W=stage.clientWidth,H=stage.clientHeight;
+ if(!W||!H)return;
+ var dpr=Math.min(2,window.devicePixelRatio||1);
+ if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ var ctx=cv.getContext("2d");
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ var cover=faceCover(img,W,H),A=faceAnchors(W,H);
+ var dbg=faceAnim.debug;
+ var mouth=dbg?dbg.mouth:faceAmp(now);
+ faceAnim.mouth+=(mouth-faceAnim.mouth)*0.65;
+ var m=Math.max(0,Math.min(1,faceAnim.mouth));
+ /* kedip alami */
+ if(dbg){faceAnim.blink=dbg.blink}
+ else{
+  if(!faceAnim.nextBlink)faceAnim.nextBlink=now+1800+Math.random()*2600;
+  if(now>=faceAnim.nextBlink&&!faceAnim.blinkT0)faceAnim.blinkT0=now;
+  if(faceAnim.blinkT0){
+   var bt=(now-faceAnim.blinkT0)/190;
+   if(bt>=1){faceAnim.blink=0;faceAnim.blinkT0=0;
+     faceAnim.nextBlink=now+2300+Math.random()*2900}
+   else faceAnim.blink=Math.sin(bt*Math.PI);
+  }else faceAnim.blink=0;
+ }
+ var blink=faceAnim.blink;
+ var t=now/1000;
+ var speaking=callAI.speaking&&callAI.ttsStarted;
+ /* angguk/miring mikro + napas bahu, latar tetap */
+ var tilt=0.006*Math.sin(t*0.55)+(speaking?0.008*Math.sin(t*2.6):0);
+ var nod=(speaking?1.6*Math.sin(t*3.1):0.7*Math.sin(t*0.8));
+ var breath=1.4*Math.sin(t*1.35);
+ var neck={x:W*0.5,y:H*0.82};
+ var mouthC={x:(A.mouthL.x+A.mouthR.x)/2,y:(A.lipTop.y+A.lipBot.y)/2};
+ var jaw=m*Math.min(16,H*0.045);
+ function warp(x,y){
+  /* kepala miring/angguk mikro mengelilingi leher */
+  var dx=x-neck.x,dy=y-neck.y;
+  var headW=Math.max(0,Math.min(1,(neck.y-y)/(H*0.55)));
+  var ang=tilt*headW;
+  var rx=neck.x+dx*Math.cos(ang)-dy*Math.sin(ang);
+  var ry=neck.y+dx*Math.sin(ang)+dy*Math.cos(ang)+nod*headW;
+  /* rahang bawah turun mengikuti suara, bibir atas hampir diam */
+  var md=Math.hypot(x-mouthC.x,(y-mouthC.y)*1.5);
+  var jawW=Math.exp(-(md*md)/(2*Math.pow(W*0.16,2)));
+  var below=Math.max(0,Math.min(1,(y-A.lipTop.y)/(H*0.14)));
+  ry+=jaw*jawW*below;
+  rx+=(x-mouthC.x)*0.05*m*jawW;
+  /* pipi naik sedikit saat bicara */
+  ry-=m*1.6*Math.exp(-(Math.pow(Math.abs(x-mouthC.x)-W*0.17,2)+Math.pow(y-mouthC.y,2))/(2*Math.pow(W*0.09,2)));
+  /* kedip: kelopak menutup ke garis mata */
+  [A.eyeL,A.eyeR].forEach(function(e){
+   var ed=Math.hypot(x-e.x,(y-e.y)*2.2);
+   var ew=Math.exp(-(ed*ed)/(2*Math.pow(W*0.075,2)));
+   ry+=(e.y-y)*0.55*blink*ew;
+  });
+  /* napas bahu halus di bagian bawah */
+  var shW=Math.max(0,Math.min(1,(y-H*0.72)/(H*0.28)));
+  ry+=breath*shW;
+  return{x:rx,y:ry};
+ }
+ /* mesh segitiga: tiap sel digambar affine dari foto asli */
+ var cols=14,rows=16,pts=[];
+ for(var r=0;r<=rows;r++){pts.push([]);
+  for(var c=0;c<=cols;c++){
+   var gx=c/cols*W,gy=r/rows*H;
+   pts[r].push({s:{x:gx,y:gy},d:warp(gx,gy)});
+  }}
+ ctx.clearRect(0,0,W,H);
+ function tri(p1,p2,p3){
+  var sx1=(p1.s.x-cover.ox)/cover.sc,sy1=(p1.s.y-cover.oy)/cover.sc;
+  var sx2=(p2.s.x-cover.ox)/cover.sc,sy2=(p2.s.y-cover.oy)/cover.sc;
+  var sx3=(p3.s.x-cover.ox)/cover.sc,sy3=(p3.s.y-cover.oy)/cover.sc;
+  var den=(sx1-sx3)*(sy2-sy3)-(sx2-sx3)*(sy1-sy3);
+  if(!den)return;
+  var a=((p1.d.x-p3.d.x)*(sy2-sy3)-(p2.d.x-p3.d.x)*(sy1-sy3))/den;
+  var cc=((sx1-sx3)*(p2.d.x-p3.d.x)-(sx2-sx3)*(p1.d.x-p3.d.x))/den;
+  var b=((p1.d.y-p3.d.y)*(sy2-sy3)-(p2.d.y-p3.d.y)*(sy1-sy3))/den;
+  var dd=((sx1-sx3)*(p2.d.y-p3.d.y)-(sx2-sx3)*(p1.d.y-p3.d.y))/den;
+  var e=p3.d.x-a*sx3-cc*sy3,ff=p3.d.y-b*sx3-dd*sy3;
+  var cx=(p1.d.x+p2.d.x+p3.d.x)/3,cy=(p1.d.y+p2.d.y+p3.d.y)/3;
+  function ex(p){return{x:cx+(p.d.x-cx)*1.035,y:cy+(p.d.y-cy)*1.035}}
+  var e1=ex(p1),e2=ex(p2),e3=ex(p3);
+  ctx.save();
+  ctx.beginPath();ctx.moveTo(e1.x,e1.y);ctx.lineTo(e2.x,e2.y);
+  ctx.lineTo(e3.x,e3.y);ctx.closePath();ctx.clip();
+  ctx.transform(a,b,cc,dd,e,ff);
+  ctx.drawImage(img,0,0);
+  ctx.restore();
+ }
+ for(var r2=0;r2<rows;r2++)for(var c2=0;c2<cols;c2++){
+  tri(pts[r2][c2],pts[r2][c2+1],pts[r2+1][c2]);
+  tri(pts[r2][c2+1],pts[r2+1][c2+1],pts[r2+1][c2]);
+ }
+ /* rongga mulut gelap halus saat terbuka, mengikuti bibir */
+ if(m>0.12){
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(mouthC.x,mouthC.y+jaw*0.24,
+    Math.abs(A.mouthR.x-A.mouthL.x)*0.23,
+    1.2+jaw*0.26,0,0,Math.PI*2);
+  ctx.fillStyle="rgba(74,24,32,"+(0.10+0.32*m)+")";
+  ctx.filter="blur(1.6px)";ctx.fill();ctx.restore();
+ }
+}
+function startFaceAnim(p){
+ var img=new Image();
+ img.onload=function(){
+  faceAnim.img=img;
+  var scr=document.getElementById("aicallscreen");
+  if(scr)scr.classList.add("faceon");
+  var stage=$("aiVStage");
+  loadFaceMesh(p,img,stage?stage.clientWidth:360,stage?stage.clientHeight:360);
+  if(!faceAnim.raf)faceAnim.raf=requestAnimationFrame(drawFaceFrame);
+ };
+ img.onerror=function(){faceAnim.img=null};
+ img.src=p.ava;
+}
+function stopFaceAnim(){
+ if(faceAnim.raf)cancelAnimationFrame(faceAnim.raf);
+ faceAnim.raf=0;faceAnim.img=null;faceAnim.analyser=null;faceAnim.debug=null;
+ var scr=document.getElementById("aicallscreen");
+ if(scr)scr.classList.remove("faceon");
+}
+
 function confirmCall(i,video){
  var p=persona(i),bal=TD.getCoins?TD.getCoins():0;
  prefetchVoiceAI(p,greetTextAI(p));
@@ -12661,9 +12957,9 @@ function confirmCall(i,video){
  openSheet('<div style="text-align:center"><div class="aiprofava"><img src="'+p.ava+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%"><span class="aidot"></span></div>'
   +'<h3 style="margin:0">'+esc(p.name)+' <span class="aibadge">AI</span></h3>'
   +'<p>'+(video
-    ?L("Video call AI <b>30 coin per menit</b>, terpotong saat tersambung dan tiap menit berikutnya. Saldo kamu: <b>"+balTx+" coin</b>. Wajah AI animasi foto yang bergerak hidup, bukan manusia video asli dan bibirnya tidak lip-sync persis. Kameramu tampil kecil di pojok; AI menjawab dengan suara, kamu bisa bicara atau ketik.",
+    ?L("Video call AI <b>30 coin per menit</b>, terpotong saat tersambung dan tiap menit berikutnya. Saldo kamu: <b>"+balTx+" coin</b>. Wajahnya animasi foto yang bergerak hidup, bukan manusia video asli, bibirnya nggak lip-sync persis ya. Kameramu tampil kecil di pojok. Ngobrolnya pakai suara, bisa juga ketik kalau lagi nggak bisa bicara.",
        "AI video call <b>30 coins per minute</b>, charged when connected and each following minute. Your balance: <b>"+balTx+" coins</b>. The AI face is a living animated photo, not a real video human, and lips do not lip-sync exactly. Your camera shows small in the corner; the AI answers by voice, you can speak or type.")
-    :L("Telepon suara AI <b>20 coin per menit</b>, terpotong saat tersambung dan tiap menit berikutnya. Saldo kamu: <b>"+balTx+" coin</b>. AI akan menyapa dan menjawab dengan suara; kamu bisa bicara atau ketik.",
+    :L("Telepon suara AI <b>20 coin per menit</b>, terpotong saat tersambung dan tiap menit berikutnya. Saldo kamu: <b>"+balTx+" coin</b>. Nanti dia langsung nyapa pakai suara, ngobrol santai aja. Bisa bicara langsung, bisa juga ketik.",
        "AI voice call <b>20 coins per minute</b>, charged when connected and each following minute. Your balance: <b>"+balTx+" coins</b>. The AI greets and answers by voice; you can speak or type."))+'</p>'
   +'<button class="btn" id="aiCallStart" type="button">'+(video?L("Mulai video call (30 coin/menit)","Start video call (30 coins/minute)"):L("Mulai telepon (20 coin/menit)","Start call (20 coins/minute)"))+'</button>'
   +'<button class="btn ghost" id="aiCallCancel" type="button">'+L("Batal","Cancel")+'</button></div>');
@@ -12807,7 +13103,7 @@ function speakAILocal(p,text,fromTap){
  }catch(e){showHearBtn(true);return false}
 }
 
-/* v2.2.8 suara neural server: Gadis/Ardi (Indonesia), Aria/Guy (Inggris)
+/* v2.3.0 suara neural server: Gadis/Ardi (Indonesia), Aria/Guy (Inggris)
    dari backend Heri /api/tts, di-cache di HP; gagal -> suara HP cadangan. */
 var voiceCacheAI={};
 function voiceKeyAI(p,text){return "v227|"+(p.code||"id-ID")+"|"+(p.gender||"f")+"|"+text}
@@ -12854,7 +13150,7 @@ function speakAI(p,text,fromTap){
  }
  fetchVoiceAI(p,clean).then(function(v){
   if(callAI!==myCall||!callAI.voice){finish();return}
-  var a=new Audio(v.url);callAI.audio=a;
+  var a=new Audio(v.url);callAI.audio=a;hookFaceAnalyser(a);
   /* cadangan Google suaranya perempuan: persona laki-laki diturunkan nadanya */
   if(v.src==="google"&&p.gender==="m"){a.playbackRate=0.86;try{a.preservesPitch=false}catch(e){}}
   a.onplaying=function(){callAI.ttsStarted=true;showHearBtn(false)};
@@ -12994,7 +13290,7 @@ function startCall(i,video){
    t0:0,timer:null,minute:null,minutes:0};
  el.classList.toggle("video",!!video);el.classList.remove("speaking");
  $("aiCallAva").src=p.ava;
- if(video){$("aiVImg").src=p.ava;$("aiVBg").style.backgroundImage="url("+p.ava+")";
+ if(video){$("aiVImg").src=p.ava;$("aiVBg").style.backgroundImage="url("+p.ava+")";startFaceAnim(p);
   $("aiVBg").style.backgroundSize="cover";$("aiVBg").style.backgroundPosition="center";
   $("aiCallCam").style.display="";$("aiCallCam").classList.remove("off");
   var sv=$("aiVSelf");sv.classList.remove("off");
@@ -13014,9 +13310,9 @@ function startCall(i,video){
  $("aiCallTxBtn").classList.remove("off");$("aiCallTypeBtn").classList.remove("off");
  $("aiCallMic").classList.remove("off");$("aiCallVoice").classList.remove("off");
  $("aiCallInput").placeholder=L("Ketik pesan…","Type a message…");
- callNoteSmall((window.TDAndroid&&!nativeListen())
-   ?L("Install APK baru 2.0.1 dari banner supaya bisa ngobrol suara dua arah.",
-      "Install the new APK 2.0.1 from the banner to talk by voice both ways."):"");
+ callNoteSmall((!video&&window.TDAndroid&&!nativeListen())
+   ?L("APK lama: install 2.0.1 dari banner biar bisa ngobrol suara.",
+      "Old APK: install 2.0.1 from the banner to talk by voice."):"");
  setTimeout(function(){
   if(!callAI||callAI.i!==i)return;
   if(!spendCoin(video?"ai_video_minute":"ai_call_minute",price,L(video?"Video call AI ":"Telepon suara AI ",video?"AI video call ":"AI voice call ")+p.name+" "+L("menit 1","minute 1"),"ai:"+p.base)){
@@ -13051,7 +13347,7 @@ function endCall(coinOut){
  if(!callAI)return;
  var dur=callAI.t0?Math.floor((Date.now()-callAI.t0)/1000):0;
  clearInterval(callAI.timer);clearInterval(callAI.minute);
- stopRecog();stopVoiceAI();
+ stopRecog();stopVoiceAI();stopFaceAnim();
  if(window.TDAndroid&&TDAndroid.stopSpeak)try{TDAndroid.stopSpeak()}catch(e){}
  if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}
  if(callAI.stream)callAI.stream.getTracks().forEach(function(t){t.stop()});
@@ -13066,7 +13362,7 @@ function endCall(coinOut){
 }
 $("aiChatCall").onclick=function(){if(curAI>=0)confirmCall(curAI)};
 $("aiChatVideo").onclick=function(){if(curAI>=0)confirmCall(curAI,true)};
-window.TD_AI={count:P.length,personas:P.map(function(_,i){return persona(i).name}),
+window.TD_AI={count:P.length,personas:P.map(function(_,i){return persona(i).name}),persona:persona,activity:activity,greetText:function(i){return greetTextAI(persona(i))},openerText:openerTextAI,profileText:profileTextAI,preview:lastPreview,faceState:function(){return{mode:faceAnim.mode,mouth:faceAnim.mouth,blink:faceAnim.blink,running:!!faceAnim.raf}},faceDebug:function(mouth,blink){faceAnim.debug=(mouth===null?null:{mouth:mouth,blink:blink||0})},
  openList:openList,openChat:openChat,reply:reply,confirmCall:confirmCall,
  startCall:startCall,confirmVideo:function(i){confirmCall(i,true)},startVideo:function(i){startCall(i,true)},endCall:endCall,pickVoice:function(i,vs){return pickVoiceAI(persona(i),vs)},voiceScore:function(i,v){return voiceScoreAI(persona(i),v)},
  setCallMinuteMs:function(ms){callMinuteMs=ms}};
