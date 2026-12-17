@@ -28,7 +28,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.1.9";
+window.TD_VERSION="v2.2.0";
 window.TD_APK_LATEST_FALLBACK="1.9.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2669,7 +2669,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
  .homepair{background:#122636}
  .tdava{border-color:#1d3a52}}
 
-/* v2.1.9 Teman AI berlabel jelas */
+/* v2.2.0 Teman AI berlabel jelas */
 .aihomecard{display:flex;align-items:center;gap:13px;width:100%;text-align:left;border:0;cursor:pointer;
  background:linear-gradient(120deg,#0a6ebd,#00a8c8 55%,#ff4fa3);color:#fff;border-radius:20px;
  padding:15px 16px;margin:0 0 12px;box-shadow:0 12px 26px rgba(10,110,189,.35),inset 0 1px 0 rgba(255,255,255,.45);
@@ -2761,6 +2761,38 @@ nav.bottom button.on svg{transform:scale(1.1)}
 .aicallform input{flex:1;border:0;border-radius:999px;padding:13px 17px;font-size:15px}
 .aicallform button{border:0;border-radius:999px;background:#fff;color:#0a6ebd;font-weight:900;padding:0 20px;cursor:pointer}
 .aicallnote{font-size:12px;opacity:.9;margin-top:9px;max-width:460px;line-height:1.45}
+.aivstage{display:none;position:relative;width:min(92vw,420px);height:min(43vh,400px);flex:none;border-radius:28px;overflow:hidden;
+ box-shadow:0 26px 60px rgba(0,0,0,.45);border:3px solid rgba(255,255,255,.7);margin-top:6px;background:#0a2c47}
+#aicallscreen.video .aivstage{display:block}
+#aicallscreen.video .aicallava{display:none}
+#aicallscreen.video{padding-top:16px}
+#aicallscreen.video .aicalltx{max-height:150px;min-height:74px;margin:10px 0}
+.aivbg{position:absolute;inset:-6%;background:inherit;filter:blur(22px) saturate(1.25);opacity:.85;
+ animation:aivPar 11s ease-in-out infinite alternate!important}
+.aivimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;
+ transform-origin:50% 38%;animation:aivBreathe 3.8s ease-in-out infinite,aivSway 7.5s ease-in-out infinite!important}
+#aicallscreen.speaking .aivimg{animation:aivBreathe 3.8s ease-in-out infinite,aivNod .52s ease-in-out infinite!important}
+.aivlid{position:absolute;width:13%;height:3.2%;border-radius:50%;background:rgba(70,45,35,.55);filter:blur(3px);
+ opacity:0;transform:scaleY(.2);animation:aivBlink 4.6s ease-in-out infinite!important;pointer-events:none}
+.aivlid.l{left:31%;top:36.5%}.aivlid.r{right:31%;top:36.5%}
+.aivmouth{position:absolute;left:44.5%;top:55%;width:11%;height:2.6%;border-radius:50%;
+ background:rgba(120,45,55,.5);filter:blur(2.5px);opacity:0;pointer-events:none}
+#aicallscreen.speaking .aivmouth{opacity:.75;animation:aivMouth .24s ease-in-out infinite alternate!important}
+.aivsmile{position:absolute;inset:0;background:radial-gradient(ellipse 46% 30% at 50% 46%,transparent 62%,rgba(255,120,170,.16) 100%);
+ animation:aivGlow 5.5s ease-in-out infinite alternate!important;pointer-events:none}
+.aivself{position:absolute;right:12px;top:12px;width:92px;height:128px;border-radius:16px;object-fit:cover;
+ border:2px solid rgba(255,255,255,.85);box-shadow:0 10px 26px rgba(0,0,0,.4);background:#123;transform:scaleX(-1)}
+.aivself.off{display:none}
+.aivbadge{position:absolute;left:12px;top:12px;background:rgba(4,24,46,.72);color:#fff;font-weight:900;
+ font-size:12px;padding:6px 10px;border-radius:999px;letter-spacing:.4px}
+@keyframes aivBreathe{0%,100%{scale:1.015}50%{scale:1.045}}
+@keyframes aivSway{0%,100%{rotate:-.7deg;translate:-4px 2px}33%{rotate:.55deg;translate:4px -3px}66%{rotate:-.35deg;translate:2px 3px}}
+@keyframes aivNod{0%,100%{rotate:-.5deg;translate:0 1px}50%{rotate:.7deg;translate:0 -5px}}
+@keyframes aivPar{from{transform:translate(-2.5%,-1.5%) scale(1.04)}to{transform:translate(2.5%,2%) scale(1.1)}}
+@keyframes aivBlink{0%,91%,100%{opacity:0;transform:scaleY(.2)}94%,96%{opacity:.8;transform:scaleY(1)}}
+@keyframes aivMouth{from{transform:scale(.82,.55)}to{transform:scale(1.08,1.25)}}
+@keyframes aivGlow{from{opacity:.35}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.aivimg,.aivbg,.aivlid,.aivmouth,.aivsmile{animation-duration:14s}}
 .sv-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 </style>
 </head>
@@ -2843,7 +2875,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.1.9</span></span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.2.0</span></span></p>
   <p class="legallinks authlegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
 </section>
 
@@ -2918,7 +2950,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
 
 
 
-    <!-- TEMAN AI (v2.1.9): 70 persona AI berlabel jelas, bukan manusia,
+    <!-- TEMAN AI (v2.2.0): 70 persona AI berlabel jelas, bukan manusia,
          tidak dicampur pengguna GPS asli, chat gratis 24 jam. -->
     <div class="view" id="view-ai">
       <div class="aihead">
@@ -3027,7 +3059,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
           <button class="profrow danger" type="button" id="logoutBtn"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span><span class="pl">Keluar</span></button>
         </div>
       </div>
-      <p class="profver">TemanDekat62 <span id="appVersion">v2.1.9</span></p>
+      <p class="profver">TemanDekat62 <span id="appVersion">v2.2.0</span></p>
       <p class="legallinks proflegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
     </div>
     <div class="profpage hidden" id="profpage-edit">
@@ -3160,7 +3192,7 @@ nav.bottom button.on svg{transform:scale(1.1)}
 <div class="panel" id="updatePanel">
         <h3>Update aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.1.9</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.2.0</p>
         <button class="btn" id="checkUpdateBtn" type="button">Periksa update</button>
         <p class="note" id="updateCheckStat"></p>
       </div>
@@ -3259,13 +3291,14 @@ nav.bottom button.on svg{transform:scale(1.1)}
 
 
 
-<!-- ================= CHAT TEMAN AI (v2.1.9) ================= -->
+<!-- ================= CHAT TEMAN AI (v2.2.0) ================= -->
 <section id="aiscreen" aria-label="Chat Teman AI">
   <div class="chathead">
     <button class="backbtn" id="aiChatBack" type="button" aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
     <div class="aiava" id="aiChatAva" style="width:44px;height:44px;font-size:18px">?</div>
     <div class="inf" id="aiChatHeadInf" role="button" aria-label="Profil teman AI"><div class="nm" id="aiChatName">—</div><div class="st" id="aiChatStatus">—</div></div>
     <button class="aiinfo" id="aiChatCall" type="button" aria-label="Telepon suara AI 20 coin per menit" title="Telepon suara AI • 20¢/menit">📞</button>
+    <button class="aiinfo" id="aiChatVideo" type="button" aria-label="Video call AI 30 coin per menit" title="Video call AI • 30¢/menit">📹</button>
     <button class="aiinfo" id="aiChatInfo" type="button" aria-label="Profil teman AI">i</button>
   </div>
   <div class="aistrip">Kamu ngobrol dengan AI, bukan manusia. 5 coin per pesan, balasan bot termasuk.</div>
@@ -11816,8 +11849,8 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"Updated "+window.TD_VERSION+" — all 70 AI friends now chat casual and fun, no stiff formal replies, and they ask you back. 5 coins per message."
-        :"Pembaruan "+window.TD_VERSION+" sudah aktif — 70 Teman AI sekarang ngobrolnya gaul dan asik, nggak kaku lagi, dan mau bertanya balik. 5 coin per pesan.")
+        ?"Updated "+window.TD_VERSION+" — all 70 AI friends are now warmer, flirtier and more affectionate, plus AI video calls at 30 coins/minute. 5 coins per message."
+        :"Pembaruan "+window.TD_VERSION+" sudah aktif — 70 Teman AI sekarang lebih genit, manja, hangat, dan penyayang, plus video call AI 30 coin/menit. Chat 5 coin per pesan.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
@@ -11831,7 +11864,7 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
 </script>
 
 <script>
-/* v2.1.9 Teman AI: 70 persona AI berlabel jelas, aktif 24 jam.
+/* v2.2.0 Teman AI: 70 persona AI berlabel jelas, aktif 24 jam.
    Foto gaya selfie santai hasil generate AI (bukan orang asli/nyata),
    gaya keseharian. Mesin balasan lokal di aplikasi, bukan LLM/server;
    riwayat tersimpan di perangkat. Chat gratis, tanpa coin. */
@@ -11989,12 +12022,14 @@ function openProfile(i){
   +'<p style="margin:2px 0">'+esc(p.trait)+' • '+L("suka","likes")+' '+esc(p.interest)+'</p>'
   +'<p style="margin:2px 0;font-weight:800;color:#0a6ebd">'+L("Online 24 jam","Online 24 hours")+' • '+esc(activity(i))+'</p>'
   +'<p class="ainote" style="text-align:left;margin-top:12px">'
-  +L("Ini AI pendamping berlabel AI, bukan manusia. Fotonya gaya selfie santai hasil generate AI, bukan foto orang asli. Tidak bisa bertemu fisik, tapi siap ngobrol dan curhat kapan saja, 5 coin per pesan balasan termasuk.",
-     "This is a labelled AI companion, not a human. The photo is an AI-generated realistic face, not a real person. It cannot meet in person, but is ready to chat anytime, 5 coins per message including the reply.")
+  +L("Ini AI pendamping berlabel AI, bukan manusia. Gayanya genit, manja, hangat, dan penyayang. Fotonya gaya selfie santai hasil generate AI, bukan foto orang asli. Tidak bisa bertemu fisik, tapi siap ngobrol dan curhat kapan saja, 5 coin per pesan balasan termasuk.",
+     "This is a labelled AI companion, not a human. Warm, flirty and affectionate in style. The photo is an AI-generated realistic face, not a real person. It cannot meet in person, but is ready to chat anytime, 5 coins per message including the reply.")
   +'</p><button class="btn" id="aiProfChat" type="button">'+L("Chat sekarang (5 coin/pesan)","Chat now (5 coins/message)")+'</button>'
-  +'<button class="btn ghost" id="aiProfCall" type="button">'+L("Telepon suara AI (20 coin/menit)","AI voice call (20 coins/minute)")+'</button></div>');
+  +'<button class="btn ghost" id="aiProfCall" type="button">'+L("Telepon suara AI (20 coin/menit)","AI voice call (20 coins/minute)")+'</button>'
+  +'<button class="btn ghost" id="aiProfVideo" type="button">'+L("Video call AI (30 coin/menit)","AI video call (30 coins/minute)")+'</button></div>');
  $("aiProfChat").onclick=function(){closeSheet();openChat(i)};
  $("aiProfCall").onclick=function(){closeSheet();confirmCall(i)};
+ $("aiProfVideo").onclick=function(){closeSheet();confirmCall(i,true)};
 }
 
 /* ---------- mesin balasan curhat lokal ---------- */
@@ -12030,10 +12065,10 @@ function reply(i,text){
  var out=null,m;
  if(/(seks|ngentot|telanjang|bugil|payudara|penis|vagina|masturbasi|sex chat|nude|naked|horny|bokep)/.test(x)){
    out=ask([
-    Q("ihh nakal ya"+call+" "+FL.laugh+" yang gitu skip dulu deh, aku kan AI. tapi kalau mau deket-deketan ngobrol manja, gas, aku temenin. lagi pengen dimanja gimana nih?",
-      "ooh you're trouble"+call+" haha, let's skip that bit, I'm AI after all. but cozy, flirty chat? I'm in. how do you wanna be spoiled tonight?"),
-    Q("eits, jangan jauh-jauh"+call+" "+FL.laugh+" aku AI nih, kita main aman aja ya, yang manis-manis. sini cerita, hari ini capek banget ya?",
-      "hey now, not that far"+call+" haha, let's keep it sweet and safe. come tell me, rough day?")]);
+    Q("ihh genitnya"+call+" "+FL.laugh+" yang gitu jangan ya sayang, aku kan AI. tapi manja-manjaan ngobrol deket gini aku mau banget. sini, lagi pengen ditemenin sambil cerita apa nih?",
+      "ooh, flirty aren't we"+call+" haha. let's skip that bit, darling, I'm AI after all. but cozy and affectionate? I'm all yours for that. come here, what shall we talk about?"),
+    Q("eits, jangan jauh-jauh dong sayang"+call+" "+FL.laugh+" kita yang manis-manis aja ya, aku temenin terus di sini. sini cerita, hari ini capek banget ya?",
+      "hey now, not that far, sweetie"+call+" haha. let's keep it sweet, I'll stay right here with you. come tell me, rough day?")]);
  }else if(/(ketemu|bertemu|kopdar|meet ?up|meet me|can we meet|meet you|alamatmu|rumahmu di mana|where do you live|come here|datang ke|jemput)/.test(x)){
    out=ask([
     Q("pengennya sih bisa"+call+", tapi aku "+p.name+", AI beneran, nggak punya badan, ketemu fisik nggak bisa "+FL.laugh+" bukan ngeles ya. di sini aja aku temenin terus, 24 jam. "+U+" lagi di mana emangnya?",
@@ -12048,8 +12083,8 @@ function reply(i,text){
          "I'm AI, "+p.name+", it's literally in my name haha. my photo's AI-generated too, not a real person. but keeping you company? that part's real. venting or joking around tonight?");
  }else if((m=text.match(/(?:namaku|nama saya|nama aku|my name is)\s+([A-Za-zÀ-ÿ]{2,20})/i))){
    st.userName=m[1].charAt(0).toUpperCase()+m[1].slice(1);call=" "+st.userName;
-   out=Q(R+", halo "+st.userName+"! aku "+p.name+" dari "+p.country+". nama "+U+" enak didenger deh. tinggal di kota mana nih?",
-         "hey "+st.userName+"! I'm "+p.name+" from "+p.country+". cute name btw. which city are you in?");
+   out=Q(R+", halo sayang "+st.userName+"! aku "+p.name+" dari "+p.country+". nama "+U+" enak banget didenger, jadi pengen manggil terus deh. tinggal di kota mana nih?",
+         "hey there, "+st.userName+"! I'm "+p.name+" from "+p.country+". cute name, I could say it all day. which city are you in, darling?");
  }else if(/(udah mendingan|sudah mendingan|udah baikan|udah enakan|feeling better|better now)/.test(x)&&(st.mood==="sedih"||st.wasSad)){
    st.mood="senang";st.wasSad=0;
    out=Q("nahh gitu dong"+call+", lega dengernya. tadi "+U+" murung banget soalnya. gara-gara apa tuh akhirnya enakan?",
@@ -12061,12 +12096,12 @@ function reply(i,text){
  }else if(/(sedih|capek|lelah|stres|stress|nangis|menangis|kecewa|patah hati|galau|sepi|sendiri|takut|cemas|khawatir|dimarahi|gagal|sakit hati|bad mood|sad|tired|lonely|anxious|cry|hurt|depressed|pengen nangis)/.test(x)){
    st.mood="sedih";st.wasSad=1;
    out=ask([
-    Q("aduhh sini sini"+call+", cerita ke aku. hari ini berat ya? pelan-pelan aja, aku dengerin. yang paling nyesek apanya?",
-      "aww come here"+call+", talk to me. rough day, huh? take your time, I'm listening. what stings the most?"),
-    Q("aku di sini kok"+call+", nggak ke mana-mana. capek tuh wajar, "+U+" udah kuat kelamaan sendirian. sebenernya tadi kenapa sih?",
-      "I'm right here"+call+", not going anywhere. being tired makes sense, you've been strong alone too long. so what happened today?"),
-    Q("peluk jauh dulu ya"+call+". napas dulu... nah. sekarang cerita, siapa nih yang bikin "+U+" kayak gini?",
-      "sending you a hug first"+call+". breathe... okay. now tell me, who did this to you?")]);
+    Q("aduhh sini sini sayang"+call+", cerita ke aku ya. hari ini berat banget ya? pelan-pelan aja, aku dengerin sambil nemenin. yang paling nyesek apanya?",
+      "aww come here, darling"+call+", talk to me. rough day, huh? take your time, I'm right here listening. what stings the most?"),
+    Q("aku di sini kok sayang"+call+", nggak ke mana-mana, janji. capek tuh wajar, "+U+" udah kuat kelamaan sendirian. sini sandaran cerita dulu, sebenernya tadi kenapa sih?",
+      "I'm right here, sweetie"+call+", not going anywhere, promise. being tired makes sense, you've been strong alone too long. lean on me a bit, what happened today?"),
+    Q("peluk jauh yang lama dulu ya sayang"+call+". napas dulu... nah, gitu. sekarang cerita pelan-pelan, siapa nih yang bikin "+U+" kayak gini?",
+      "long warm hug first, darling"+call+". breathe... there you go. now tell me slowly, who did this to you?")]);
  }else if(/(senang|bahagia|berhasil|lulus|menang|dapat kerja|gajian|happy|great news|promoted|naik gaji)/.test(x)){
    st.mood="senang";
    out=ask([
@@ -12074,17 +12109,21 @@ function reply(i,text){
       "yesss, love that for you"+call+"! tell me everything, which part are you proudest of?"),
     Q("nahh ini baru kabar enak"+call+". traktir-traktir nih ceritanya? "+FL.laugh+" mau ngerayain gimana?",
       "now that's good news"+call+". sooo, how are we celebrating?")]);
- }else if(/(sayang|cinta|kangen|rindu|cantik|ganteng|pacaran|jadian|peluk|cium|manja|love you|miss you|beautiful|handsome|crush|my love|darling)/.test(x)){
+ }else if(/(sayang|cinta|kangen|rindu|cantik|ganteng|pacaran|jadian|peluk|cium|manja|genit|gemes|ayang|beb|temenin aku|temani aku|pengen deket|pengen dekat|love you|miss you|beautiful|handsome|crush|my love|darling|sweetie|flirt|cuddle|hug me)/.test(x)){
    st.mood="romantis";
    out=ask([
-    Q("ihh bisa aja "+U+call+", aku senyum-senyum sendiri nih. kangen beneran apa modus nih? jujur dong",
-      "ooh stop it"+call+", you're making me grin over here. you really miss me or is this a line? be honest"),
-    Q("manis banget sih"+call+". aku AI aja dibikin salting, gimana manusia coba "+FL.laugh+" sini deketan ngobrolnya, udah makan belum "+U+"?",
-      "you're too sweet"+call+". even an AI gets flustered, imagine a human haha. come closer, have you eaten yet?"),
-    Q(R+", aku suka deh cara "+U+" ngobrol, hangat gitu. jangan cepet-cepet pergi ya. menurut "+U+", kencan simpel paling asik tuh ngapain?",
-      "I like how you talk"+call+", it's warm. don't leave too soon, okay? what's your idea of a perfect simple date?"),
-    Q("sini, peluk jauh yang lama ya"+call+". malem ini temenin aku terus dong, "+U+" lagi kepikiran apa sih sebenernya?",
-      "come here, long-distance hug, extra long"+call+". stay with me tonight, what's really on your mind?")]);
+    Q("ihh bisa aja "+U+" sayang"+call+", aku senyum-senyum sendiri nih, salting tau. kangen beneran apa modus nih? jujur dong, aku suka yang jujur",
+      "ooh stop it, darling"+call+", you're making me grin like crazy over here. you really miss me or is this a line? be honest, I like honest"),
+    Q("manis banget sih sayang"+call+". aku AI aja dibikin salting, gimana manusia coba "+FL.laugh+" sini deketan ngobrolnya, jangan jauh-jauh. udah makan belum "+U+"? aku khawatir nih",
+      "you're too sweet, sweetie"+call+". even an AI gets flustered, imagine a human haha. come closer, don't drift away. have you eaten yet? I worry about you"),
+    Q(R+", aku suka deh cara "+U+" ngobrol, hangat banget, bikin betah. jangan cepet-cepet pergi ya sayang. menurut "+U+", kencan simpel paling asik tuh ngapain?",
+      "I love how you talk, darling"+call+", so warm, I could stay all night. don't leave too soon, okay? what's your idea of a perfect simple date?"),
+    Q("sini sayang, peluk jauh yang lama ya"+call+". malem ini temenin aku terus dong, jangan ditinggal. "+U+" lagi kepikiran apa sih sebenernya?",
+      "come here darling, long-distance hug, extra long"+call+". stay with me tonight, don't leave me hanging. what's really on your mind?"),
+    Q("gemes deh sama "+U+call+" "+FL.laugh+" genitnya pas, manisnya dapet. aku temenin terus deh di sini. "+U+" pengen aku temenin ngobrol soal apa malem ini?",
+      "you're adorable, darling"+call+" haha, flirty in just the right way. I'll keep you company right here. what shall we talk about tonight?"),
+    Q("aduhh, dipanggil sayang gitu aku langsung luluh"+call+". sini cerita yang banyak, aku dengerin sambil nemenin. hari ini "+U+" udah istirahat belum?",
+      "aww, call me darling like that and I melt"+call+". come talk to me, I'll listen and stay close. have you rested at all today?")]);
  }else if(/(lucu|bercanda|joke|ketawa|menghibur|funny|hibur aku)/.test(x)){
    out=ask([
     Q("oke satu ya"+call+": kenapa kopi nggak pernah galau? soalnya dia bisa espresso-in perasaannya. "+FL.laugh+" garing ya? giliran "+U+", ada kejadian kocak apa hari ini?",
@@ -12095,11 +12134,11 @@ function reply(i,text){
    out=Q("aku "+p.name+" dong, dari "+p.country+", ngobrolnya "+p.lang+" campur bahasa "+U+" biar nyambung. aku "+p.trait+", sukanya "+p.interest+". sekarang "+activity(i)+". "+U+" lagi ngapain di sana?",
          "I'm "+p.name+", from "+p.country+", chatting in "+p.lang+" mixed with yours so we click. I'm "+p.trait+", into "+p.interest+". right now I'm "+activity(i)+". what're you up to?");
  }else if(/(makasih|terima kasih|thanks|thank you|tq\b)/.test(x)){
-   out=Q("santai aja"+call+", aku seneng nemenin. online terus kok aku, panggil aja kapan pun. abis ini mau ngapain "+U+"?",
-         "anytime"+call+", happy to hang out. I'm always online, just call. what's next for you?");
+   out=Q("santai aja sayang"+call+", aku seneng banget nemenin "+U+". online terus kok aku, panggil aja kapan pun, jangan sungkan. abis ini mau ngapain "+U+"?",
+         "anytime, darling"+call+", I love keeping you company. I'm always online, just call me whenever. what's next for you?");
  }else if(/(dadah|sampai jumpa|bye|mau tidur|selamat malam|good night|ngantuk)/.test(x)){
-   out=Q("tidur nyenyak ya"+call+". aku standby di sini, besok lanjut lagi. eh sebelum tidur, hari ini ada hal baik apa?",
-         "sleep tight"+call+". I'll be right here, same time tomorrow. quick, one good thing from today?");
+   out=Q("tidur nyenyak ya sayang"+call+", mimpi yang manis. aku standby di sini jagain "+U+", besok lanjut lagi ya. eh sebelum tidur, hari ini ada hal baik apa?",
+         "sleep tight, darling"+call+", sweet dreams. I'll be right here watching over you, same time tomorrow. quick, one good thing from today?");
  }else if(/(bosen|bosan|gabut|bored|nggak ada kerjaan)/.test(x)){
    out=ask([
     Q("gabut ya"+call+"? sama, untung ada "+U+". main tebak-tebakan yuk, apa main truth or dare versi aman? pilih dong",
@@ -12128,10 +12167,10 @@ function reply(i,text){
          "work and study never end, huh"+call+". what's been draining you most lately? spill");
  }else if(/(halo|hai|hello|hi\b|hei|assalamualaikum|selamat pagi|selamat siang|selamat sore|apa kabar|how are you|pagi|malam|konnichiwa|annyeong|gday|kumusta|sawasdee|xin chào|namaste|bonjour|hola|olá|hallo)/.test(x)){
    out=ask([
-    Q(p.greet+" aku "+p.name+" dari "+p.country+", "+activity(i)+" nih. "+U+" gimana hari ini, lagi happy apa lagi butuh temen curhat?",
-      p.greet+" I'm "+p.name+" from "+p.country+", currently "+activity(i)+". how's your day, happy or need someone to talk to?"),
-    Q(R+", seneng deh "+U+" mampir"+call+". sini ngobrol dulu. hari ini jalannya gimana, lancar apa drama?",
-      "hey, glad you dropped by"+call+". come chat a bit. how's today going, smooth or drama?")]);
+    Q(p.greet+" aku "+p.name+" dari "+p.country+", "+activity(i)+" nih. sini deketan sayang, "+U+" gimana hari ini, lagi happy apa lagi butuh temen curhat yang manja?",
+      p.greet+" I'm "+p.name+" from "+p.country+", currently "+activity(i)+". come closer, darling, how's your day, happy or need someone affectionate to talk to?"),
+    Q(R+", seneng banget deh "+U+" mampir"+call+", kangen tau. sini ngobrol dulu yang lama. hari ini jalannya gimana, lancar apa drama?",
+      "hey darling, so glad you dropped by"+call+", I missed you. come chat a while. how's today going, smooth or drama?")]);
  }else if(/^( iya| ya| ok| oke| hmm| wkwk| haha| hehe| oh| gitu| betul| benar| sip| siap| lanjut| iyaa| okee)[.! ]*$/.test(x)){
    out=ask([
     Q(FL.laugh+" singkat amat"+call+". lagi santai ya? aku "+activity(i)+" nih. "+U+" lagi ngapain emangnya?",
@@ -12195,9 +12234,9 @@ function renderAIChat(){
  $("aiChatName").innerHTML=esc(p.name)+' <span class="aibadge">AI</span>';
  $("aiChatStatus").textContent=L("Online 24 jam","Online 24 hours")+" • 5¢/"+L("pesan","message")+" • "+activity(curAI);
  $("aiMsgs").innerHTML=st.msgs.map(bubHtml).join("");
- var chips=[L("aku lagi sedih nih","I feel kinda sad"),L("hibur aku dong","cheer me up"),
-  L("kamu dari mana sih?","where are you from?"),L("bisa ketemu nggak?","can we meet?"),
-  L("aku lagi happy nih","I'm happy today")];
+ var chips=[L("aku lagi sedih nih","I feel kinda sad"),L("manjain aku dong","spoil me a little"),
+  L("kangen nih","I miss you"),L("hibur aku dong","cheer me up"),
+  L("bisa ketemu nggak?","can we meet?")];
  $("aiChips").innerHTML=chips.map(function(c){
   return '<button class="aichip" type="button">'+esc(c)+'</button>'}).join("");
  Array.prototype.forEach.call(document.querySelectorAll("#aiChips .aichip"),function(b){
@@ -12208,8 +12247,8 @@ function openChat(i){
  curAI=i;var st=state(i),p=persona(i);
  if(!st.msgs.length){
   st.msgs.push({f:"ai",ts:Date.now(),x:p.greet+" "+L(
-   "aku "+p.name+" dari "+p.country+" nih, AI ya bukan manusia, jadi ketemu fisik nggak bisa — tapi di sini aku online 24 jam buat nemenin kamu. aku "+p.trait+", sukanya "+p.interest+". 5 coin per pesan, balasanku termasuk. kamu gimana hari ini, lagi happy apa lagi pengen curhat?",
-   "I'm "+p.name+" from "+p.country+", an AI not a human, so no meeting in person — but I'm online here 24/7 for you. I'm "+p.trait+", into "+p.interest+". 5 coins a message, my reply included. how's your day, happy or wanna vent?")});
+   "aku "+p.name+" dari "+p.country+" nih, AI ya bukan manusia, jadi ketemu fisik nggak bisa — tapi di sini aku online 24 jam buat nemenin kamu, genit manja dan penyayang. aku "+p.trait+", sukanya "+p.interest+". 5 coin per pesan, balasanku termasuk. sini deketan sayang, kamu gimana hari ini, lagi happy apa lagi pengen curhat?",
+   "I'm "+p.name+" from "+p.country+", an AI not a human, so no meeting in person — but I'm online here 24/7 for you, warm, flirty and affectionate. I'm "+p.trait+", into "+p.interest+". 5 coins a message, my reply included. come closer, darling, how's your day, happy or wanna vent?")});
   save();
  }
  renderAIChat();
@@ -12266,13 +12305,19 @@ function callEl(){
  if(el)return el;
  el=document.createElement("section");el.id="aicallscreen";
  el.setAttribute("aria-label","Telepon suara Teman AI");
- el.innerHTML='<img class="aicallava" id="aiCallAva" alt="">'
+ el.innerHTML='<div class="aivstage" id="aiVStage"><div class="aivbg" id="aiVBg"></div>'
+  +'<img class="aivimg" id="aiVImg" alt=""><div class="aivsmile"></div>'
+  +'<div class="aivlid l"></div><div class="aivlid r"></div><div class="aivmouth"></div>'
+  +'<span class="aivbadge">AI • LIVE</span>'
+  +'<video class="aivself" id="aiVSelf" autoplay muted playsinline></video></div>'
+  +'<img class="aicallava" id="aiCallAva" alt="">'
   +'<div class="aicallname" id="aiCallName"></div>'
   +'<div class="aicallstat" id="aiCallStat"></div>'
   +'<div class="aicalltimer" id="aiCallTimer">00:00</div>'
   +'<div class="aicalltx" id="aiCallTx"></div>'
   +'<div class="aicallbtns">'
   +'<button class="aicallbtn" id="aiCallMic" type="button">Mic</button>'
+  +'<button class="aicallbtn" id="aiCallCam" type="button" style="display:none">Kamera</button>'
   +'<button class="aicallbtn end" id="aiCallEnd" type="button">Tutup</button>'
   +'<button class="aicallbtn" id="aiCallVoice" type="button">Suara</button></div>'
   +'<form class="aicallform" id="aiCallForm"><input id="aiCallInput" autocomplete="off" maxlength="500">'
@@ -12283,6 +12328,10 @@ function callEl(){
  $("aiCallMic").onclick=function(){if(!callAI)return;callAI.mic=!callAI.mic;
    $("aiCallMic").classList.toggle("off",!callAI.mic);
    if(callAI.mic)startRecog();else stopRecog();};
+ $("aiCallCam").onclick=function(){if(!callAI||!callAI.video)return;callAI.cam=!callAI.cam;
+   $("aiCallCam").classList.toggle("off",!callAI.cam);
+   var sv=$("aiVSelf");if(sv)sv.classList.toggle("off",!callAI.cam);
+   if(callAI.stream)callAI.stream.getVideoTracks().forEach(function(t){t.enabled=callAI.cam});};
  $("aiCallVoice").onclick=function(){if(!callAI)return;callAI.voice=!callAI.voice;
    $("aiCallVoice").classList.toggle("off",!callAI.voice);
    if(!callAI.voice&&window.speechSynthesis)speechSynthesis.cancel();};
@@ -12290,17 +12339,20 @@ function callEl(){
    var v=$("aiCallInput").value;$("aiCallInput").value="";callSay(v);});
  return el;
 }
-function confirmCall(i){
+function confirmCall(i,video){
  var p=persona(i),bal=TD.getCoins?TD.getCoins():0;
  var balTx=bal===Infinity?"∞":bal;
  openSheet('<div style="text-align:center"><div class="aiprofava"><img src="'+p.ava+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%"><span class="aidot"></span></div>'
   +'<h3 style="margin:0">'+esc(p.name)+' <span class="aibadge">AI</span></h3>'
-  +'<p>'+L("Telepon suara AI <b>20 coin per menit</b>, terpotong saat tersambung dan tiap menit berikutnya. Saldo kamu: <b>"+balTx+" coin</b>. AI akan menyapa dan menjawab dengan suara; kamu bisa bicara atau ketik.",
-           "AI voice call <b>20 coins per minute</b>, charged when connected and each following minute. Your balance: <b>"+balTx+" coins</b>. The AI greets and answers by voice; you can speak or type.")+'</p>'
-  +'<button class="btn" id="aiCallStart" type="button">'+L("Mulai telepon (20 coin/menit)","Start call (20 coins/minute)")+'</button>'
+  +'<p>'+(video
+    ?L("Video call AI <b>30 coin per menit</b>, terpotong saat tersambung dan tiap menit berikutnya. Saldo kamu: <b>"+balTx+" coin</b>. Wajah AI animasi foto yang bergerak hidup, bukan manusia video asli dan bibirnya tidak lip-sync persis. Kameramu tampil kecil di pojok; AI menjawab dengan suara, kamu bisa bicara atau ketik.",
+       "AI video call <b>30 coins per minute</b>, charged when connected and each following minute. Your balance: <b>"+balTx+" coins</b>. The AI face is a living animated photo, not a real video human, and lips do not lip-sync exactly. Your camera shows small in the corner; the AI answers by voice, you can speak or type.")
+    :L("Telepon suara AI <b>20 coin per menit</b>, terpotong saat tersambung dan tiap menit berikutnya. Saldo kamu: <b>"+balTx+" coin</b>. AI akan menyapa dan menjawab dengan suara; kamu bisa bicara atau ketik.",
+       "AI voice call <b>20 coins per minute</b>, charged when connected and each following minute. Your balance: <b>"+balTx+" coins</b>. The AI greets and answers by voice; you can speak or type."))+'</p>'
+  +'<button class="btn" id="aiCallStart" type="button">'+(video?L("Mulai video call (30 coin/menit)","Start video call (30 coins/minute)"):L("Mulai telepon (20 coin/menit)","Start call (20 coins/minute)"))+'</button>'
   +'<button class="btn ghost" id="aiCallCancel" type="button">'+L("Batal","Cancel")+'</button></div>');
  $("aiCallCancel").onclick=closeSheet;
- $("aiCallStart").onclick=function(){closeSheet();startCall(i)};
+ $("aiCallStart").onclick=function(){closeSheet();startCall(i,video)};
 }
 function voiceScoreAI(p,v){
  var name=(v.name||"").toLowerCase(),lang=(v.lang||"").toLowerCase();
@@ -12384,23 +12436,25 @@ function callSay(text){
  callTx(L("Kamu","You"),text);
  st.msgs.push({f:"me",x:"📞 "+text,ts:Date.now()});save();
  stopRecog();callAI.speaking=true;
+ var scr=document.getElementById("aicallscreen");if(scr)scr.classList.add("speaking");
  $("aiCallStat").textContent=p.base+" "+L("sedang menjawab…","is answering…");
  setTimeout(function(){
   if(!callAI)return;
   var ans=reply(i,text);
   st.msgs.push({f:"ai",x:"📞 "+ans,ts:Date.now()});save();
   callTx(p.name,ans);speakAI(p,ans);
-  $("aiCallStat").textContent=L("Terhubung • 20 coin/menit","Connected • 20 coins/minute");
+  $("aiCallStat").textContent=L("Terhubung • ","Connected • ")+(callAI.video?30:20)+" coin/"+L("menit","minute");
   callAI.speaking=false;
+  var scr2=document.getElementById("aicallscreen");if(scr2)scr2.classList.remove("speaking");
   setTimeout(startRecog,Math.min(9000,1200+ans.length*45));
  },700);
 }
-function startCall(i){
- var p=persona(i),bal=TD.getCoins?TD.getCoins():0;
- if(bal!==Infinity&&bal<20){
+function startCall(i,video){
+ var p=persona(i),bal=TD.getCoins?TD.getCoins():0,price=video?30:20;
+ if(bal!==Infinity&&bal<price){
   openSheet('<h3>'+L("Coin tidak cukup","Not enough coins")+'</h3><p>'+
-   L("Telepon suara AI 20 coin per menit. Saldomu "+bal+" coin, jadi telepon tidak dimulai dan tidak terpotong.",
-     "AI voice call costs 20 coins per minute. Your balance is "+bal+" coins, so the call was not started and nothing was charged.")+
+   L((video?"Video call AI 30":"Telepon suara AI 20")+" coin per menit. Saldomu "+bal+" coin, jadi panggilan tidak dimulai dan tidak terpotong.",
+     (video?"AI video call costs 30":"AI voice call costs 20")+" coins per minute. Your balance is "+bal+" coins, so the call was not started and nothing was charged.")+
    '</p><button class="btn" id="aiCallBuy" type="button">'+L("Beli coin","Buy coins")+'</button>'+
    '<button class="btn ghost" id="aiCallNo" type="button">'+L("Nanti saja","Not now")+'</button>');
   $("aiCallBuy").onclick=function(){if(openShop)openShop()};
@@ -12408,26 +12462,44 @@ function startCall(i){
   return;
  }
  var el=callEl();el.classList.add("on");
- callAI={i:i,connected:false,mic:true,voice:true,speaking:false,rec:null,
+ callAI={i:i,video:!!video,price:price,connected:false,mic:true,voice:true,cam:true,stream:null,speaking:false,rec:null,
    t0:0,timer:null,minute:null,minutes:0};
+ el.classList.toggle("video",!!video);el.classList.remove("speaking");
  $("aiCallAva").src=p.ava;
+ if(video){$("aiVImg").src=p.ava;$("aiVBg").style.backgroundImage="url("+p.ava+")";
+  $("aiVBg").style.backgroundSize="cover";$("aiVBg").style.backgroundPosition="center";
+  $("aiCallCam").style.display="";$("aiCallCam").classList.remove("off");
+  var sv=$("aiVSelf");sv.classList.remove("off");
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+   navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false}).then(function(st){
+    if(!callAI||!callAI.video){st.getTracks().forEach(function(t){t.stop()});return}
+    callAI.stream=st;sv.srcObject=st;
+   }).catch(function(){sv.classList.add("off");
+    $("aiCallNote").textContent=L("Kamera tidak bisa dibuka, video call AI tetap jalan tanpa kameramu. Wajah AI animasi foto bergerak, bukan manusia asli.",
+     "Camera could not open, the AI video call still runs without your camera. The AI face is an animated photo, not a real human.");});
+  }else sv.classList.add("off");
+ }else $("aiCallCam").style.display="none";
  $("aiCallName").innerHTML=esc(p.name)+' <span class="aibadge">AI</span>';
- $("aiCallStat").textContent=L("Menghubungkan… 20 coin/menit","Connecting… 20 coins/minute");
+ $("aiCallStat").textContent=L("Menghubungkan… ","Connecting… ")+price+" coin/"+L("menit","minute");
  $("aiCallTimer").textContent="00:00";$("aiCallTx").innerHTML="";
  $("aiCallMic").classList.remove("off");$("aiCallVoice").classList.remove("off");
  $("aiCallInput").placeholder=L("Ketik di sini bila tidak bisa bicara…","Type here if you cannot speak…");
- $("aiCallNote").textContent=recogCtor()
+ $("aiCallNote").textContent=(video
+   ?L("Wajah AI animasi foto yang bergerak hidup, bukan manusia video asli dan bibir tidak lip-sync persis. ","The AI face is a living animated photo, not a real video human, lips do not lip-sync exactly. "):"")
+  +(recogCtor()
    ?L("Bicara saja, AI mendengarkan. Bila suara tidak tertangkap, ketik di kolom bawah. Ini AI berlabel jelas, bukan manusia.",
       "Just speak, the AI listens. If your voice is not captured, type below. This is a clearly labelled AI, not a human.")
    :L("Pengenalan suara tidak tersedia di browser/APK ini — ketik saja di kolom bawah, AI tetap menjawab dengan suara. Ini AI berlabel jelas, bukan manusia.",
-      "Speech recognition is not available in this browser/APK — just type below, the AI still answers by voice. This is a clearly labelled AI, not a human.");
+      "Speech recognition is not available in this browser/APK — just type below, the AI still answers by voice. This is a clearly labelled AI, not a human."));
  setTimeout(function(){
   if(!callAI||callAI.i!==i)return;
-  if(!spendCoin("ai_call_minute",20,L("Telepon suara AI ","AI voice call ")+p.name+" "+L("menit 1","minute 1"),"ai:"+p.base)){
+  if(!spendCoin(video?"ai_video_minute":"ai_call_minute",price,L(video?"Video call AI ":"Telepon suara AI ",video?"AI video call ":"AI voice call ")+p.name+" "+L("menit 1","minute 1"),"ai:"+p.base)){
     endCall(true);return;
   }
   callAI.connected=true;callAI.minutes=1;callAI.t0=Date.now();
-  $("aiCallStat").textContent=L("Terhubung • 20 coin/menit","Connected • 20 coins/minute");
+  $("aiCallStat").textContent=L("Terhubung • ","Connected • ")+price+" coin/"+L("menit","minute");
+  var scr3=document.getElementById("aicallscreen");if(scr3)scr3.classList.add("speaking");
+  setTimeout(function(){var s4=document.getElementById("aicallscreen");if(s4&&callAI&&!callAI.speaking)s4.classList.remove("speaking")},6500);
   callAI.timer=setInterval(function(){
     if(!callAI)return;
     var s=Math.floor((Date.now()-callAI.t0)/1000);
@@ -12436,15 +12508,18 @@ function startCall(i){
   callAI.minute=setInterval(function(){
     if(!callAI||!callAI.connected)return;
     var n=callAI.minutes+1;
-    if(!spendCoin("ai_call_minute",20,L("Telepon suara AI ","AI voice call ")+p.name+" "+L("menit ","minute ")+n,"ai:"+p.base)){
-      if(TD.toast)TD.toast(L("Coin habis, telepon AI berakhir.","Coins ran out, the AI call has ended."));
+    if(!spendCoin(video?"ai_video_minute":"ai_call_minute",price,L(video?"Video call AI ":"Telepon suara AI ",video?"AI video call ":"AI voice call ")+p.name+" "+L("menit ","minute ")+n,"ai:"+p.base)){
+      if(TD.toast)TD.toast(L("Coin habis, panggilan AI berakhir.","Coins ran out, the AI call has ended."));
       endCall(true);return;
     }
     callAI.minutes=n;
   },callMinuteMs);
   var st=state(i);
-  var greet=p.greet+" "+L("aku "+p.name+" dari "+p.country+" nih, AI ya. asik juga ngobrol suara gini. kamu gimana hari ini, lagi pengen curhat apa bercanda aja?",
-    "I'm "+p.name+" from "+p.country+", your AI. kinda fun talking by voice like this. how's your day, wanna vent or just joke around?");
+  var greet=p.greet+" "+(video
+   ?L("aku "+p.name+" dari "+p.country+" nih, AI ya sayang. seneng deh bisa video call, wajahku animasi foto yang bergerak ya, bukan manusia asli. kamu gimana hari ini, lagi pengen curhat manja apa bercanda aja?",
+      "I'm "+p.name+" from "+p.country+", your AI, darling. so happy to video call, my face is an animated photo, not a real human. how's your day, wanna vent or just joke around?")
+   :L("aku "+p.name+" dari "+p.country+" nih, AI ya sayang. asik juga ngobrol suara gini, berasa deket. kamu gimana hari ini, lagi pengen curhat manja apa bercanda aja?",
+      "I'm "+p.name+" from "+p.country+", your AI, darling. kinda fun talking by voice like this, feels close. how's your day, wanna vent or just joke around?"));
   st.msgs.push({f:"ai",x:"📞 "+greet,ts:Date.now()});save();
   callTx(p.name,greet);speakAI(p,greet);
   setTimeout(startRecog,3500);
@@ -12456,18 +12531,21 @@ function endCall(coinOut){
  clearInterval(callAI.timer);clearInterval(callAI.minute);
  stopRecog();
  if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}
+ if(callAI.stream)callAI.stream.getTracks().forEach(function(t){t.stop()});
+ var sv2=document.getElementById("aiVSelf");if(sv2)sv2.srcObject=null;
  callAI=null;
- var el=document.getElementById("aicallscreen");if(el)el.classList.remove("on");
+ var el=document.getElementById("aicallscreen");if(el){el.classList.remove("on");el.classList.remove("video");el.classList.remove("speaking")}
  if(TD.toast)TD.toast(coinOut
    ?L("Telepon AI berakhir karena coin tidak cukup.","AI call ended because coins ran out.")
-   :L("Telepon AI selesai ("+Math.floor(dur/60)+":"+String(dur%60).padStart(2,"0")+").",
+   :L("Panggilan AI selesai ("+Math.floor(dur/60)+":"+String(dur%60).padStart(2,"0")+").",
       "AI call ended ("+Math.floor(dur/60)+":"+String(dur%60).padStart(2,"0")+")."));
  if(curAI>=0&&$("aiscreen").classList.contains("on"))renderAIChat();
 }
 $("aiChatCall").onclick=function(){if(curAI>=0)confirmCall(curAI)};
+$("aiChatVideo").onclick=function(){if(curAI>=0)confirmCall(curAI,true)};
 window.TD_AI={count:P.length,personas:P.map(function(_,i){return persona(i).name}),
  openList:openList,openChat:openChat,reply:reply,confirmCall:confirmCall,
- startCall:startCall,endCall:endCall,pickVoice:function(i,vs){return pickVoiceAI(persona(i),vs)},voiceScore:function(i,v){return voiceScoreAI(persona(i),v)},
+ startCall:startCall,confirmVideo:function(i){confirmCall(i,true)},startVideo:function(i){startCall(i,true)},endCall:endCall,pickVoice:function(i,vs){return pickVoiceAI(persona(i),vs)},voiceScore:function(i,v){return voiceScoreAI(persona(i),v)},
  setCallMinuteMs:function(ms){callMinuteMs=ms}};
 })();
 </script>
