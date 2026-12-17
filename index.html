@@ -28,7 +28,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.2.6";
+window.TD_VERSION="v2.2.7";
 window.TD_APK_LATEST_FALLBACK="1.9.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2916,7 +2916,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.2.6</span></span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.2.7</span></span></p>
   <p class="legallinks authlegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
 </section>
 
@@ -3100,7 +3100,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
           <button class="profrow danger" type="button" id="logoutBtn"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span><span class="pl">Keluar</span></button>
         </div>
       </div>
-      <p class="profver">TemanDekat62 <span id="appVersion">v2.2.6</span></p>
+      <p class="profver">TemanDekat62 <span id="appVersion">v2.2.7</span></p>
       <p class="legallinks proflegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
     </div>
     <div class="profpage hidden" id="profpage-edit">
@@ -3233,7 +3233,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 <div class="panel" id="updatePanel">
         <h3>Update aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.2.6</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.2.7</p>
         <button class="btn" id="checkUpdateBtn" type="button">Periksa update</button>
         <p class="note" id="updateCheckStat"></p>
       </div>
@@ -11891,7 +11891,7 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
         ?"Updated "+window.TD_VERSION+" — AI call voices are now natural neural voices from the server, female and male matching each persona. No new APK needed."
-        :"Pembaruan "+window.TD_VERSION+" sudah aktif — suara telepon AI sekarang suara neural natural dari server, perempuan dan laki-laki sesuai persona, tidak lagi robot. Tidak perlu install APK baru.")
+        :"Pembaruan "+window.TD_VERSION+" sudah aktif — suara telepon AI sekarang jauh lebih hidup dan ekspresif, nada beda tiap persona, seperti ngobrol santai. Tidak perlu install APK baru.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
@@ -12637,10 +12637,10 @@ function speakAILocal(p,text,fromTap){
  }catch(e){showHearBtn(true);return false}
 }
 
-/* v2.2.6 suara neural server: Gadis/Ardi (Indonesia), Aria/Guy (Inggris)
+/* v2.2.7 suara neural server: Gadis/Ardi (Indonesia), Aria/Guy (Inggris)
    dari backend Heri /api/tts, di-cache di HP; gagal -> suara HP cadangan. */
 var voiceCacheAI={};
-function voiceKeyAI(p,text){return "v226|"+(p.code||"id-ID")+"|"+(p.gender||"f")+"|"+text}
+function voiceKeyAI(p,text){return "v227|"+(p.code||"id-ID")+"|"+(p.gender||"f")+"|"+text}
 function fetchVoiceAI(p,text){
  var key=voiceKeyAI(p,text);
  if(voiceCacheAI[key])return voiceCacheAI[key];
@@ -12648,7 +12648,7 @@ function fetchVoiceAI(p,text){
  var timer=ctrl?setTimeout(function(){try{ctrl.abort()}catch(e){}},7000):null;
  var pr=fetch("https://temandekat62.temandekat62.workers.dev/api/tts",{method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({text:text,lang:p.code||"id-ID",gender:p.gender||"f"}),
+   body:JSON.stringify({text:text,lang:p.code||"id-ID",gender:p.gender||"f",seed:p.id||0}),
    signal:ctrl?ctrl.signal:undefined})
   .then(function(r){
     if(timer)clearTimeout(timer);
