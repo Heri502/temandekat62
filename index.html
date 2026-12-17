@@ -33,11 +33,11 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.3.7";
-window.TD_APK_LATEST_FALLBACK="1.9.7";
+window.TD_VERSION="v2.3.8";
+window.TD_APK_LATEST_FALLBACK="2.0.4";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
-         version:"",ok:false,failedReload:false,dismissMs:60*1000};
+         version:"",ok:false,failedReload:false,dismissMs:24*60*60*1000};
   function parseVer(v){var m=String(v||"").match(/(\d+)\.(\d+)(?:\.(\d+))?/);
     return m?[+m[1],+m[2],+(m[3]||0)]:null}
   function cmpVer(a,b){var x=parseVer(a),y=parseVer(b);if(!x||!y)return 0;
@@ -60,9 +60,15 @@ window.TD_APK_LATEST_FALLBACK="1.9.7";
     }
     return b;
   }
+  function stillNew(){
+    if(S.kind==="web")return cmpVer(S.version,curWeb())>0;
+    if(S.kind==="apk"){var inst=installedApk();
+      return !inst||cmpVer(S.version,inst)>0}
+    return false}
   function render(){
     var b=barEl();if(!b)return;
-    if(!S.kind||dismissed()){
+    if(!S.kind||!stillNew()||dismissed()){
+      if(S.kind&&!stillNew()){S.kind="";S.version=""}
       b.classList.add("hidden");
       if(document.body)document.body.classList.remove("upd-on");
       return;
@@ -113,7 +119,14 @@ window.TD_APK_LATEST_FALLBACK="1.9.7";
         (!inst||cmpVer(S.serverApk,inst)>0);
       if(webNew){S.kind="web";S.version=S.serverWeb}
       else if(apkNew){S.kind="apk";S.version=S.serverApk}
-      else{S.kind="";S.version=""}
+      else{S.kind="";S.version="";
+        try{
+          if(S.serverWeb){localStorage.setItem("td62_upd_done_web_"+S.serverWeb,"1");
+            localStorage.removeItem("td62_upd_dismiss_until_web_"+S.serverWeb)}
+          if(inst&&S.serverApk&&cmpVer(inst,S.serverApk)>=0){
+            localStorage.setItem("td62_upd_done_apk_"+S.serverApk,"1");
+            localStorage.removeItem("td62_upd_dismiss_until_apk_"+S.serverApk)}
+        }catch(e){}}
       /* muat ulang sebelumnya belum membawa versi baru? */
       var attempt="";
       try{attempt=sessionStorage.getItem("td62_upd_attempt")||""}catch(e){}
@@ -12004,20 +12017,20 @@ window.TDHandleBack=function(){try{return tdBackStep()}catch(e){return false}};
 (function(){
   function show(){
     try{
-      var seen=localStorage.getItem("td62_seen_version")||"";
+      var seen=localStorage.getItem("td62_whatsnew_seen_version")||localStorage.getItem("td62_seen_version")||"";
       if(seen===window.TD_VERSION)return;
       var lama=!!seen;
       if(!lama){for(var i=0;i<localStorage.length;i++){
         var k=localStorage.key(i)||"";
         if(k.indexOf("td62")===0&&k!=="td62_lang"&&
            k.indexOf("td62_upd_")!==0){lama=true;break}}}
-      localStorage.setItem("td62_seen_version",window.TD_VERSION);
+      localStorage.setItem("td62_seen_version",window.TD_VERSION);localStorage.setItem("td62_whatsnew_seen_version",window.TD_VERSION);
       if(!lama||!document.body)return;
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"Updated "+window.TD_VERSION+" — official TemanDekat62 cute flame doll mascot holding a GPS heart pin, animated on the sign-in screen, plus stronger security and abuse reports to the Admin server. 18+ only."
-        :"Pembaruan "+window.TD_VERSION+" sudah aktif — logo resmi baru boneka api lucu TemanDekat62 memegang pin GPS hati, bergerak di layar masuk, keamanan diperkuat, laporan penyalahgunaan sampai ke server Admin. Khusus 18+.")
+        ?"Updated "+window.TD_VERSION+" — update notices now disappear permanently once your device is on the latest version. 18+ only."
+        :"Pembaruan "+window.TD_VERSION+" sudah aktif — pemberitahuan update sekarang hilang permanen sesudah perangkatmu versi terbaru, tidak mengganggu lagi. Khusus 18+.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
