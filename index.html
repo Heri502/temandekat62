@@ -28,7 +28,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.3.3";
+window.TD_VERSION="v2.3.4";
 window.TD_APK_LATEST_FALLBACK="1.9.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -12007,8 +12007,8 @@ window.TDHandleBack=function(){try{return tdBackStep()}catch(e){return false}};
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"Updated "+window.TD_VERSION+" — your AI friends now remember you and have feelings that change naturally: they miss you, worry about you, get a little jealous, and chat in relaxed everyday language. Memory is private to your account and can be deleted anytime from their profile."
-        :"Pembaruan "+window.TD_VERSION+" sudah aktif — Teman AI sekarang mengingat kamu dan punya perasaan yang berubah wajar: bisa kangen, khawatir, cemburu dikit, ngobrol bahasa gaul sehari-hari. Ingatan privat khusus akunmu dan bisa dihapus kapan aja dari profilnya.")
+        ?"Updated "+window.TD_VERSION+" — your 70 AI friends now greet you with expressive, human-like voices in their own language, each with their own tone, breaths and little laughs. They still remember you and have feelings that change naturally."
+        :"Pembaruan "+window.TD_VERSION+" sudah aktif — 70 Teman AI sekarang menyapa pakai suara ekspresif kayak manusia, tiap persona beda nada, ada jeda napas dan ketawa kecilnya, bule ngomong bahasa negaranya sendiri. Ingatan dan perasaannya tetap jalan.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
@@ -12245,7 +12245,12 @@ function openProfile(i){
   +'</p><p class="ainote" style="text-align:left">'
    +L("Dia mengingat obrolanmu (nama, kota, cerita penting) khusus untuk akunmu, dan perasaannya berubah wajar kayak kangen atau khawatir. Ingatan bisa kamu hapus kapan aja.",
       "They remember your chats (name, city, important stories) privately for your account, and their feelings change naturally, like missing you or worrying. You can delete the memory anytime.")
-  +'</p><button class="btn" id="aiProfChat" type="button">'+L("Chat sekarang (5 coin/pesan)","Chat now (5 coins/message)")+'</button>'
+  +'</p>'
+  +(/^(id|ms)-/.test(p.code||"")?'<p class="ainote" style="text-align:left">'
+   +L("Suara sapaanku: Pocket TTS Indonesian oleh anak10thn, CC-BY-4.0 (huggingface.co/anak10thn/pocket-tts-indonesian), diubah nadanya per persona.",
+      "My greeting voice: Pocket TTS Indonesian by anak10thn, CC-BY-4.0 (huggingface.co/anak10thn/pocket-tts-indonesian), pitch-shifted per persona.")
+   +'</p>':"")
+  +'<button class="btn" id="aiProfChat" type="button">'+L("Chat sekarang (5 coin/pesan)","Chat now (5 coins/message)")+'</button>'
   +'<button class="btn ghost" id="aiProfCall" type="button">'+L("Telepon suara AI (20 coin/menit)","AI voice call (20 coins/minute)")+'</button>'
   +'<button class="btn ghost" id="aiProfVideo" type="button">'+L("Video call AI (30 coin/menit)","AI video call (30 coins/minute)")+'</button>'
   +'<button class="btn ghost" id="aiProfForget" type="button">'+L("Hapus ingatan AI ini","Delete this AI's memory")+'</button></div>');
@@ -12904,17 +12909,90 @@ function callEl(){
  return el;
 }
 function greetTextAI(p){
- var v=Math.abs(p.id||0)%4;
- if(/^en/.test(p.code||""))return p.gender==="f"
-  ?[p.greet+" "+p.base+" here. How's your day?","Heyy, "+p.base+" here. Miss me?",
-    p.greet+" finally, you're here. What're you up to?","Hi hi, "+p.base+" here. Chilling or wiped today?"][v]
-  :[p.greet+" "+p.base+" here. How's your day?","Yo, "+p.base+" here. What's up?",
-    p.greet+" there you are. How's it going?","Hey hey, "+p.base+" here. Busy or chilling?"][v];
- return p.gender==="f"
-  ?[p.greet+" "+p.base+" nih. Gimana harimu?","Haii, "+p.base+" di sini. Kangen nggak?",
-    p.greet+" akhirnya mampir juga. Lagi ngapain?","Eh, halo. "+p.base+" nih, lagi santai apa capek?"][v]
-  :[p.greet+" "+p.base+" nih. Gimana harimu?","Yo, "+p.base+" di sini. Lagi apa?",
-    p.greet+" nah, nongol juga. Santai aja, cerita dong","Halo halo, "+p.base+" nih. Lagi sibuk apa santai?"][v];
+ /* v2.3.4: sapaan bahasa negara persona sendiri, teks persis sama
+    dengan audio pra-generate audio/ai/<id>-sapa.mp3 */
+ var v=Math.abs(p.id||0)%4,b=p.base,g=p.greet,f=p.gender==="f",
+  code=(p.code||"id-ID").split("-")[0];
+ var th=f?"ค่ะ":"ครับ";
+ var T={
+ ms:f?[g+" "+b+" ni. Apa khabar awak hari ni?","Haii, "+b+" di sini. Rindu tak sembang dengan saya?",
+   g+" Akhirnya awak datang juga. Tengah buat apa tu?","Eh, hai. "+b+" ni, tengah santai ke penat?"]
+  :[g+" "+b+" ni. Apa khabar hari ni?","Yo, "+b+" di sini. Tengah buat apa?",
+   g+" Haa, muncul juga. Santai je, cerita lah","Hai hai. "+b+" ni, sibuk ke tengah santai?"],
+ fil:f?["Kumusta! Ako si "+b+". Kamusta ang araw mo?","Hi hi, si "+b+" ito. Na-miss mo ba ako?",
+   "Kumusta! Sa wakas nandito ka na. Ano'ng ginagawa mo?","Hello! Si "+b+" ito. Nagre-relax ka ba o pagod na?"]
+  :["Kumusta! Ako si "+b+". Kamusta ang araw mo?","Yo, si "+b+" ito. Ano'ng balita?",
+   "Kumusta, pare! Sa wakas nandito ka. Kuwento ka naman","Hello hello! Si "+b+" ito. Busy ka ba o chill lang?"],
+ th:["สวัสดี"+th+" "+b+" "+th+" วันนี้เป็นยังไงบ้าง"+th,
+   "หวัดดี"+th+" "+b+" เอง"+th+" คิดถึงกันไหม"+th,
+   "สวัสดี"+th+" ในที่สุดก็มา กำลังทำอะไรอยู่"+th,
+   "อ้าว สวัสดี"+th+" "+b+" "+th+" กำลังพักผ่อนหรือเหนื่อยอยู่"+th],
+ vi:["Xin chào! Mình là "+b+". Hôm nay bạn thế nào?","Chào bạn, "+b+" đây. Có nhớ mình không?",
+   "Xin chào! Cuối cùng bạn cũng ghé. Bạn đang làm gì vậy?","Ơ, chào bạn. "+b+" đây, đang thư giãn hay mệt rồi?"],
+ ja:f?["こんにちは、"+b+"だよ。今日はどうだった？","やっほー、"+b+"だよ。会いたかった？",
+   "こんにちは！やっと来てくれたね。今なにしてるの？","あ、こんにちは。"+b+"だよ、のんびりしてる？それとも疲れてる？"]
+  :["こんにちは、"+b+"だよ。今日はどうだった？","よっ、"+b+"だよ。最近どう？",
+   "こんにちは！やっと来たね。ゆっくり話そうよ","お、こんにちは。"+b+"だよ、忙しい？それとも暇？"],
+ ko:f?["안녕! 나 "+b+"야. 오늘 하루 어땠어?","하이하이, "+b+"야. 나 보고 싶었어?",
+   "안녕! 드디어 왔네. 지금 뭐 하고 있어?","어, 안녕. 나 "+b+"야, 쉬는 중이야 피곤해?"]
+  :["안녕! 나 "+b+"야. 오늘 하루 어땠어?","요, "+b+"야. 요즘 어때?",
+   "안녕! 드디어 왔네. 편하게 얘기해 봐","오, 안녕. 나 "+b+"야, 바빠 아니면 여유 있어?"],
+ hi:["नमस्ते! मैं "+b+" हूँ। आज का दिन कैसा रहा?","हाय! मैं "+b+" हूँ। मुझे याद किया क्या?",
+   "नमस्ते! आखिर आ ही गए। क्या कर रहे हो?","अरे, नमस्ते। मैं "+b+" हूँ, आराम कर रहे हो या थक गए हो?"],
+ nl:[g+" Ik ben "+b+". Hoe was je dag?","Hoi hoi, "+b+" hier. Heb je me gemist?",
+   g+" Eindelijk ben je er. Wat ben je aan het doen?","Hé, hallo. "+b+" hier, lekker aan het relaxen of moe?"],
+ pt:f?[g+" Eu sou a "+b+". Como foi seu dia?","Oi oi, aqui é a "+b+". Sentiu minha falta?",
+   g+" Finalmente você chegou. O que você está fazendo?","Ei, olá. Aqui é a "+b+", relaxando ou cansado?"]
+  :[g+" Eu sou o "+b+". Como foi seu dia?","E aí, aqui é o "+b+". Quais são as novidades?",
+   g+" Finalmente você chegou. Me conta aí","Opa, olá. Aqui é o "+b+", ocupado ou de boa?"],
+ es:f?[g+" Soy "+b+". ¿Cómo estuvo tu día?","Hola hola, soy "+b+". ¿Me extrañaste?",
+   g+" Por fin llegaste. ¿Qué estás haciendo?","Ey, hola. Soy "+b+", ¿relajado o cansado?"]
+  :[g+" Soy "+b+". ¿Cómo estuvo tu día?","Qué onda, soy "+b+". ¿Qué cuentas?",
+   g+" Por fin llegaste. Cuéntame algo","Hola hola. Soy "+b+", ¿ocupado o tranquilo?"],
+ fr:[g+" C'est "+b+". Comment s'est passée ta journée ?","Coucou, c'est "+b+". Je t'ai manqué ?",
+   g+" Enfin te voilà. Tu fais quoi ?","Eh, salut. C'est "+b+", tu te détends ou tu es fatigué ?"],
+ de:[g+" Ich bin "+b+". Wie war dein Tag?","Hi hi, hier ist "+b+". Hast du mich vermisst?",
+   g+" Endlich bist du da. Was machst du gerade?","Hey, hallo. Hier ist "+b+", entspannst du dich oder bist du müde?"]
+ };
+ if(T[code])return T[code][v];
+ if(code==="en")return f
+  ?[g+" "+b+" here. How's your day?","Heyy, "+b+" here. Miss me?",
+    g+" finally, you're here. What're you up to?","Hi hi, "+b+" here. Chilling or wiped today?"][v]
+  :[g+" "+b+" here. How's your day?","Yo, "+b+" here. What's up?",
+    g+" there you are. How's it going?","Hey hey, "+b+" here. Busy or chilling?"][v];
+ return f
+  ?[g+" "+b+" nih. Gimana harimu?","Haii, "+b+" di sini. Kangen nggak?",
+    g+" akhirnya mampir juga. Lagi ngapain?","Eh, halo. "+b+" nih, lagi santai apa capek?"][v]
+  :[g+" "+b+" nih. Gimana harimu?","Yo, "+b+" di sini. Lagi apa?",
+    g+" nah, nongol juga. Santai aja, cerita dong","Halo halo, "+b+" nih. Lagi sibuk apa santai?"][v];
+}
+function phraseTextAI(p){
+ /* frasa dengar umum, audio pra-generate audio/ai/<id>-dengar.mp3 */
+ var v=Math.abs(p.id||0)%2,f=p.gender==="f",code=(p.code||"id-ID").split("-")[0];
+ var th=f?"ค่ะ":"ครับ";
+ var T={
+  id:["Hmm, aku dengerin kok. Terus gimana?","Iya, cerita aja. Aku di sini kok."],
+  ms:["Hmm, saya dengar ni. Lepas tu macam mana?","Ya, cerita je. Saya ada di sini."],
+  fil:["Hmm, nakikinig ako. Tapos ano'ng nangyari?","Sige, kuwento ka lang. Nandito lang ako."],
+  th:["อืม ฟังอยู่"+th+" แล้วเป็นยังไงต่อ"+th,"เล่ามาเลย"+th+" อยู่ตรงนี้แหละ"+th],
+  vi:["Ừm, mình đang nghe nè. Rồi sao nữa?","Cứ kể đi. Mình ở đây mà."],
+  ja:["うん、聞いてるよ。それでどうなったの？","話して大丈夫だよ。ここにいるから。"],
+  ko:["음, 듣고 있어. 그래서 어떻게 됐어?","얘기해도 돼. 나 여기 있어."],
+  hi:[f?"हम्म, मैं सुन रही हूँ। फिर क्या हुआ?":"हम्म, मैं सुन रहा हूँ। फिर क्या हुआ?","बताओ ना। मैं यहीं हूँ।"],
+  en:["Mmm, I'm listening. Then what happened?","Yeah, tell me. I'm right here."],
+  nl:["Hmm, ik luister hoor. En toen?","Vertel maar. Ik ben er."],
+  pt:["Hmm, estou ouvindo. E aí, o que aconteceu?","Pode contar. Estou aqui."],
+  es:["Mmm, te escucho. ¿Y luego qué pasó?","Cuéntame. Aquí estoy."],
+  fr:["Mmm, je t'écoute. Et ensuite, il s'est passé quoi ?","Raconte-moi. Je suis là."],
+  de:["Mhm, ich höre zu. Und dann, was ist passiert?","Erzähl ruhig. Ich bin da."]
+ };
+ return (T[code]||T.id)[v];
+}
+function voiceFileAI(p,text){
+ var clean=String(text||"").replace(/\s+/g," ").trim();
+ if(clean===greetTextAI(p))return "audio/ai/"+p.id+"-sapa.mp3?v=234";
+ if(clean===phraseTextAI(p))return "audio/ai/"+p.id+"-dengar.mp3?v=234";
+ return "";
 }
 function openerTextAI(i){var p=persona(i),v=i%4;
  return L([p.greet+" "+p.base+" nih. aku AI ya, bukan manusia, jadi ketemu fisik nggak bisa wkwk. tapi nemenin ngobrol aku gas terus. lagi ngapain?",
@@ -12928,7 +13006,9 @@ function openerTextAI(i){var p=persona(i),v=i%4;
 function profileTextAI(i){var p=persona(i);
  return p.trait+" • "+L("sukanya","into")+" "+p.interest+" • “"+p.slang+"” • "+activity(i)+" • "+
   L("Aku AI ya, bukan manusia. Foto hasil generate, bukan orang asli. Ketemu fisik nggak bisa, ngobrol di sini gas kapan aja.",
-    "I'm AI, not a human. Generated photo, not a real person. No meeting up, but chatting here anytime.");}
+    "I'm AI, not a human. Generated photo, not a real person. No meeting up, but chatting here anytime.")
+  +(/^(id|ms)-/.test(p.code||"")?L(" Suara sapaanku: Pocket TTS Indonesian oleh anak10thn, CC-BY-4.0 (huggingface.co/anak10thn/pocket-tts-indonesian), diubah nadanya per persona.",
+    " My greeting voice: Pocket TTS Indonesian by anak10thn, CC-BY-4.0 (huggingface.co/anak10thn/pocket-tts-indonesian), pitch-shifted per persona."):"");}
 
 /* ---------- wajah hidup video call AI (v2.3.2) ----------
    Orang di foto gerak kayak ngomong: mulut/rahang mengikuti keras
@@ -13302,7 +13382,7 @@ function speakAILocal(p,text,fromTap){
 /* v2.3.2 suara neural server: Gadis/Ardi (Indonesia), Aria/Guy (Inggris)
    dari backend Heri /api/tts, di-cache di HP; gagal -> suara HP cadangan. */
 var voiceCacheAI={};
-function voiceKeyAI(p,text){return "v233|"+(p.code||"id-ID")+"|"+(p.gender||"f")+"|"+emotionOfFeelings(state(p.id).brainFeelings)+"|"+text}
+function voiceKeyAI(p,text){return "v234|"+(p.code||"id-ID")+"|"+(p.gender||"f")+"|"+emotionOfFeelings(state(p.id).brainFeelings)+"|"+text}
 function fetchVoiceAI(p,text){
  var key=voiceKeyAI(p,text);
  if(voiceCacheAI[key])return voiceCacheAI[key];
@@ -13322,7 +13402,7 @@ function fetchVoiceAI(p,text){
  voiceCacheAI[key]=pr;
  return pr;
 }
-function prefetchVoiceAI(p,text){try{fetchVoiceAI(p,text).catch(function(){})}catch(e){}}
+function prefetchVoiceAI(p,text){try{var lf=voiceFileAI(p,text);if(lf){var a=new Audio(lf);a.preload="auto";a.load()}else fetchVoiceAI(p,text).catch(function(){})}catch(e){}}
 function stopVoiceAI(){
  if(callAI&&callAI.audio){try{callAI.audio.pause()}catch(e){}callAI.audio=null}
 }
@@ -13344,7 +13424,8 @@ function speakAI(p,text,fromTap){
   var s2=document.getElementById("aicallscreen");if(s2)s2.classList.remove("speaking");
   if(callAI.connected&&callAI.mic)setTimeout(startRecog,450);
  }
- fetchVoiceAI(p,clean).then(function(v){
+ var localFile=voiceFileAI(p,clean);
+ (localFile?Promise.resolve({url:localFile,src:"lokal"}):fetchVoiceAI(p,clean)).then(function(v){
   if(callAI!==myCall||!callAI.voice){finish();return}
   var a=new Audio(v.url);callAI.audio=a;hookFaceAnalyser(a);
   /* cadangan Google suaranya perempuan: persona laki-laki diturunkan nadanya */
@@ -13460,7 +13541,8 @@ function callSay(text){
  stopRecog();callAI.speaking=true;
  var scr=document.getElementById("aicallscreen");if(scr)scr.classList.add("speaking");
  $("aiCallStat").textContent=p.base+" "+L("sedang menjawab…","is answering…");
- brainReply(i,text).then(function(out){
+ var greetOnly=/^(halo|hai+|hello|hi+|hei|hey|kumusta|konnichiwa|annyeong|namaste|bonjour|hola|ol[aá]|sawasdee|xin ch[aà]o|ch[aà]o|hallo|hoi)[!. ]*$/i.test(text);
+ (greetOnly?Promise.resolve({ans:phraseTextAI(p)}):brainReply(i,text)).then(function(out){
   if(!callAI)return;
   var ans=out.ans;
   st.msgs.push({f:"ai",x:"📞 "+ans,ts:Date.now()});save();
@@ -13558,7 +13640,7 @@ function endCall(coinOut){
 }
 $("aiChatCall").onclick=function(){if(curAI>=0)confirmCall(curAI)};
 $("aiChatVideo").onclick=function(){if(curAI>=0)confirmCall(curAI,true)};
-window.TD_AI={count:P.length,personas:P.map(function(_,i){return persona(i).name}),persona:persona,activity:activity,greetText:function(i){return greetTextAI(persona(i))},openerText:openerTextAI,profileText:profileTextAI,preview:lastPreview,faceState:function(){return{mode:faceAnim.mode,mouth:faceAnim.mouth,blink:faceAnim.blink,running:!!faceAnim.raf}},faceDebug:function(mouth,blink){faceAnim.debug=(mouth===null?null:{mouth:mouth,blink:blink||0})},
+window.TD_AI={count:P.length,personas:P.map(function(_,i){return persona(i).name}),persona:persona,activity:activity,greetText:function(i){return greetTextAI(persona(i))},phraseText:function(i){return phraseTextAI(persona(i))},voiceFile:function(i,t){return voiceFileAI(persona(i),t)},openerText:openerTextAI,profileText:profileTextAI,preview:lastPreview,faceState:function(){return{mode:faceAnim.mode,mouth:faceAnim.mouth,blink:faceAnim.blink,running:!!faceAnim.raf}},faceDebug:function(mouth,blink){faceAnim.debug=(mouth===null?null:{mouth:mouth,blink:blink||0})},
  openList:openList,openChat:openChat,reply:reply,brainReply:brainReply,forgetAI:forgetAI,feelingStatus:feelingStatus,confirmCall:confirmCall,
  startCall:startCall,confirmVideo:function(i){confirmCall(i,true)},startVideo:function(i){startCall(i,true)},endCall:endCall,pickVoice:function(i,vs){return pickVoiceAI(persona(i),vs)},voiceScore:function(i,v){return voiceScoreAI(persona(i),v)},
  setCallMinuteMs:function(ms){callMinuteMs=ms}};
