@@ -28,7 +28,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.3.1";
+window.TD_VERSION="v2.3.3";
 window.TD_APK_LATEST_FALLBACK="1.9.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2833,6 +2833,34 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 @keyframes aivBlink{0%,91%,100%{opacity:0;transform:scaleY(.2)}94%,96%{opacity:.8;transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.aivimg,.aivbg,.aivlid,.aivmouth,.aivsmile{animation-duration:14s}}
 .sv-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+
+/* ===== v2.3.2 back WhatsApp + ikon kecil + gambar chat kecil + judul utuh ===== */
+header.top{gap:4px;padding:9px 10px}
+header.top .ttl{font-size:16.5px;gap:7px;min-width:0}
+header.top .pinbadge.tdlogo{width:34px;height:34px}
+header.top .ttltx{white-space:nowrap;flex:none}
+header.top .hicon{width:32px;height:32px}
+header.top .hicon svg{width:19px;height:19px}
+header.top .coinpill{padding:5px 8px;font-size:11.5px;white-space:nowrap}
+.chathead{gap:5px;padding:8px 8px}
+.chathead .ava{width:38px;height:38px}
+.chathead .backbtn{width:30px;height:34px}
+.chathead .backbtn .lic{width:20px;height:20px}
+.headbtn{width:34px;height:34px}
+.headbtn .lic{width:19px;height:19px}
+.headbtn.vc{padding:0 7px;gap:2px}
+.headbtn .vctag{font-size:9.5px}
+.chathead .menubtn{width:26px}
+.chathead .menubtn .lic{width:18px;height:18px}
+.aiinfo{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center}
+.aiinfo .lic{width:18px;height:18px}
+.callrow{padding:10px 12px;gap:11px}
+.callrow .ava{width:46px;height:46px;font-size:17px}
+.callrow .act{width:36px;height:36px}
+.callrow .act .lic{width:18px;height:18px}
+.bub.img .chatimg{width:min(168px,52vw);max-height:176px;object-fit:cover}
+.bub.vid{max-width:min(200px,58vw)!important}
+.bub video{max-height:200px}
 </style>
 </head>
 <body>
@@ -2914,7 +2942,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
   </div>
   <a class="apkbtn apkdl" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android<small>Install di HP, lebih cepat dibuka • 450 KB</small></a>
   <p id="connStat" style="text-align:center;color:var(--mut);font-size:13px;margin:10px 0 0">⏳ Menghubungkan ke server…</p>
-  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.3.1</span></span></p>
+  <p class="authfoot">Daftar pakai username + nomor HP. Nomor HP tidak ditampilkan ke pengguna lain dan belum terverifikasi SMS.<br>Lokasimu hanya dibagikan kalau kamu menyalakannya, dan diburamkan ±1 km.<br><span style="opacity:.85;font-weight:800">TemanDekat62 <span id="authVersion">v2.3.2</span></span></p>
   <p class="legallinks authlegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
 </section>
 
@@ -3103,7 +3131,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
           <button class="profrow danger" type="button" id="logoutBtn"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg></span><span class="pl">Keluar</span></button>
         </div>
       </div>
-      <p class="profver">TemanDekat62 <span id="appVersion">v2.3.1</span></p>
+      <p class="profver">TemanDekat62 <span id="appVersion">v2.3.2</span></p>
       <p class="legallinks proflegal"><a href="privasi.html">Privasi</a><span aria-hidden="true">•</span><a href="syarat.html">Syarat</a></p>
     </div>
     <div class="profpage hidden" id="profpage-edit">
@@ -3242,7 +3270,7 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 <div class="panel" id="updatePanel">
         <h3>Update aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Aplikasi memeriksa versi baru secara otomatis. Kalau ada update, pemberitahuan muncul di bagian atas aplikasi — ketuk untuk memperbarui, sesi login dan datamu tidak hilang.</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.3.1</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.3.2</p>
         <button class="btn" id="checkUpdateBtn" type="button">Periksa update</button>
         <p class="note" id="updateCheckStat"></p>
       </div>
@@ -3347,8 +3375,8 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
     <button class="backbtn" id="aiChatBack" type="button" aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
     <div class="aiava" id="aiChatAva" style="width:44px;height:44px;font-size:18px">?</div>
     <div class="inf" id="aiChatHeadInf" role="button" aria-label="Profil teman AI"><div class="nm" id="aiChatName">—</div><div class="st" id="aiChatStatus">—</div></div>
-    <button class="aiinfo" id="aiChatCall" type="button" aria-label="Telepon suara AI 20 coin per menit" title="Telepon suara AI • 20¢/menit">📞</button>
-    <button class="aiinfo" id="aiChatVideo" type="button" aria-label="Video call AI 30 coin per menit" title="Video call AI • 30¢/menit">📹</button>
+    <button class="aiinfo" id="aiChatCall" type="button" aria-label="Telepon suara AI 20 coin per menit" title="Telepon suara AI • 20¢/menit"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg></button>
+    <button class="aiinfo" id="aiChatVideo" type="button" aria-label="Video call AI 30 coin per menit" title="Video call AI • 30¢/menit"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></button>
     <button class="aiinfo" id="aiChatInfo" type="button" aria-label="Profil teman AI">i</button>
   </div>
   <div class="aistrip">Kamu ngobrol dengan AI, bukan manusia. 5 coin per pesan, balasan bot termasuk.</div>
@@ -7973,7 +8001,7 @@ function renderCalls(){
     return '<div class="callrow"><div class="ava" style="'+avaBg(p||{name:name})+'">'+avaTxt(p||{name:name})+'</div>'+
       '<div class="inf"><div class="nm'+(miss?" miss":"")+'">'+esc(name)+(g.n>1?" ("+g.n+")":"")+'</div>'+
       '<div class="sub"><span class="arr '+cls+'">'+arr+'</span><span>'+when+(outLabel?" • "+outLabel:"")+'</span></div></div>'+
-      '<button class="act" type="button" data-call="'+esc(g.pub)+'" data-video="'+(g.video?"1":"")+'" aria-label="Telepon balik '+(g.video?"video":"suara")+'">'+(g.video?"📹":"📞")+'</button></div>';
+      '<button class="act" type="button" data-call="'+esc(g.pub)+'" data-video="'+(g.video?"1":"")+'" aria-label="Telepon balik '+(g.video?"video":"suara")+'">'+(g.video?'<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>':'<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>')+'</button></div>';
   }).join("");
   Array.prototype.forEach.call(box.querySelectorAll("[data-call]"),function(b){
     b.onclick=function(){startCall(b.getAttribute("data-call"),b.getAttribute("data-video")==="1")};
@@ -11797,7 +11825,41 @@ try{
   }
 }catch(e){}
 
-window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,current:(scrollCurrent()||{}).pub||null,liked:scrollLiked(),friends:scrollFriends(),pending:scrollPendingIn()}},call:function(){return _call},callDiag:callDiag,coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,groups:function(){return myGroups},curGroup:function(){return curGroup},referral:function(){return{link:refLinkOf(myAlias()),stats:refStatsLoad(),pending:pendingRef()}},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats,$:$,openSheet:openSheet,closeSheet:closeSheet,spendCoin:spendCoin,getCoins:getCoins,setCoins:setCoins,isOwner:isOwner,openShop:openShop,toast:toast,lang:function(){return LANG},myName:function(){return (myProfile&&myProfile.name)||""}};
+window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,current:(scrollCurrent()||{}).pub||null,liked:scrollLiked(),friends:scrollFriends(),pending:scrollPendingIn()}},call:function(){return _call},callDiag:callDiag,coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,groups:function(){return myGroups},curGroup:function(){return curGroup},referral:function(){return{link:refLinkOf(myAlias()),stats:refStatsLoad(),pending:pendingRef()}},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats,$:$,openSheet:openSheet,closeSheet:closeSheet,spendCoin:spendCoin,getCoins:getCoins,setCoins:setCoins,isOwner:isOwner,openShop:openShop,toast:toast,lang:function(){return LANG},myName:function(){return (myProfile&&myProfile.name)||""},apiFetch:apiFetch,srvOn:function(){return _srvOn&&!!_srvToken}};
+/* ---------- v2.3.2 tombol Back bertahap seperti WhatsApp ----------
+   Akar keluhan Heri 18 Des 00:06: web tidak punya entri history,
+   jadi Back HP langsung keluar aplikasi. Sekarang satu entri
+   penahan selalu ada; Back menutup lapisan teratas dulu. */
+function tdBackStep(){
+  var el;
+  el=$("imgViewer");if(el&&el.classList.contains("on")){el.classList.remove("on");return true}
+  el=$("permGuide");if(el&&el.classList.contains("on")){hideBrowserPermGuide();return true}
+  el=$("statusViewer");if(el&&el.classList.contains("on")){closeStatusViewer();return true}
+  el=$("modal");if(el&&el.classList.contains("on")){closeSheet();return true}
+  el=$("aicallscreen");if(el&&el.classList.contains("on")){var eb=$("aiCallEnd");if(eb)eb.click();else el.classList.remove("on");return true}
+  el=$("callscreen");if(el&&el.classList.contains("on")){return true} /* panggilan jalan: Back tidak keluar/putus */
+  el=$("aiscreen");if(el&&el.classList.contains("on")){el.classList.remove("on");return true}
+  el=$("chatscreen");if(el&&el.classList.contains("on")){
+    el.classList.remove("on");curChat=null;goView("chats");renderChats();return true}
+  el=$("groupscreen");if(el&&el.classList.contains("on")){closeGroup();return true}
+  var pp=document.querySelector(".profpage:not(.hidden)");
+  if(pp){closeProfPage();return true}
+  el=$("searchBar");if(el&&!el.classList.contains("hidden")){
+    el.classList.add("hidden");$("searchInput").value="";applySearch("");return true}
+  var v=document.querySelector(".view.on");
+  if(v&&v.id!=="view-near"){goView("near");return true}
+  return false; /* beranda: Back boleh keluar */
+}
+window.TDHandleBack=function(){try{return tdBackStep()}catch(e){return false}};
+(function(){
+  try{
+    if(!history.state||!history.state.td62)history.pushState({td62:1},"");
+    window.addEventListener("popstate",function(){
+      if(tdBackStep())history.pushState({td62:1},"");
+    });
+  }catch(e){}
+})();
+
 })();
 </script>
 <script>if(navigator.userAgent.indexOf("TemanDekat62App")>-1){document.querySelectorAll(".apkdl").forEach(function(el){el.style.display="none"})}</script>
@@ -11945,8 +12007,8 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"Updated "+window.TD_VERSION+" — new users now get 500 FREE coins! Chat, photos, voice notes and voice calls between users are free. Full coin guide is on Home, Profile and the coin shop. No new APK needed."
-        :"Pembaruan "+window.TD_VERSION+" sudah aktif — pengguna baru sekarang dapat GRATIS 500 coin! Chat, gambar, VN, dan telepon suara antar pengguna gratis. Penjelasan coin lengkap ada di beranda, Profil, dan toko coin. Tidak perlu install APK baru.")
+        ?"Updated "+window.TD_VERSION+" — your AI friends now remember you and have feelings that change naturally: they miss you, worry about you, get a little jealous, and chat in relaxed everyday language. Memory is private to your account and can be deleted anytime from their profile."
+        :"Pembaruan "+window.TD_VERSION+" sudah aktif — Teman AI sekarang mengingat kamu dan punya perasaan yang berubah wajar: bisa kangen, khawatir, cemburu dikit, ngobrol bahasa gaul sehari-hari. Ingatan privat khusus akunmu dan bisa dihapus kapan aja dari profilnya.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
@@ -11962,8 +12024,8 @@ window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,
 <script>
 /* v2.2.4 Teman AI: 70 persona AI berlabel jelas, aktif 24 jam.
    Foto gaya selfie santai hasil generate AI (bukan orang asli/nyata),
-   gaya keseharian. Mesin balasan lokal di aplikasi, bukan LLM/server;
-   riwayat tersimpan di perangkat. Chat gratis, tanpa coin. */
+   gaya keseharian. Otak LLM gratis Workers AI di backend Heri dengan
+   ingatan+perasaan per akun; gagal -> mesin lokal. */
 (function(){
 "use strict";
 var TD=window.__td62||{};
@@ -12180,15 +12242,20 @@ function openProfile(i){
   +'<p class="ainote" style="text-align:left;margin-top:12px">'
    +L("Aku AI ya, bukan manusia — labelnya nempel terus di namaku. Foto ini hasil generate, bukan orang asli. Ketemu fisik nggak bisa, tapi ngobrol/curhat di sini gas kapan aja. 5 coin per pesan, balasan termasuk.",
       "I'm AI, not a human — the label stays right in my name. This photo is generated, not a real person. Meeting up is a no, but chatting/venting here? anytime. 5 coins per message, reply included.")
+  +'</p><p class="ainote" style="text-align:left">'
+   +L("Dia mengingat obrolanmu (nama, kota, cerita penting) khusus untuk akunmu, dan perasaannya berubah wajar kayak kangen atau khawatir. Ingatan bisa kamu hapus kapan aja.",
+      "They remember your chats (name, city, important stories) privately for your account, and their feelings change naturally, like missing you or worrying. You can delete the memory anytime.")
   +'</p><button class="btn" id="aiProfChat" type="button">'+L("Chat sekarang (5 coin/pesan)","Chat now (5 coins/message)")+'</button>'
   +'<button class="btn ghost" id="aiProfCall" type="button">'+L("Telepon suara AI (20 coin/menit)","AI voice call (20 coins/minute)")+'</button>'
-  +'<button class="btn ghost" id="aiProfVideo" type="button">'+L("Video call AI (30 coin/menit)","AI video call (30 coins/minute)")+'</button></div>');
+  +'<button class="btn ghost" id="aiProfVideo" type="button">'+L("Video call AI (30 coin/menit)","AI video call (30 coins/minute)")+'</button>'
+  +'<button class="btn ghost" id="aiProfForget" type="button">'+L("Hapus ingatan AI ini","Delete this AI's memory")+'</button></div>');
  $("aiProfChat").onclick=function(){closeSheet();openChat(i)};
  $("aiProfCall").onclick=function(){closeSheet();confirmCall(i)};
  $("aiProfVideo").onclick=function(){closeSheet();confirmCall(i,true)};
+ $("aiProfForget").onclick=function(){forgetAI(i)};
 }
 
-/* ---------- mesin balasan ngobrol santai (v2.3.1, audit 70 persona) ----------
+/* ---------- mesin balasan ngobrol santai (v2.3.2, audit 70 persona) ----------
    Janji ke Heri: jangan kaku, bukan bahasa AI. Reaksi spontan dulu,
    kalimat pendek gaul sehari-hari, tanya balik nyambung, ingat konteks,
    anti-ulang, tanpa topik acak, tanpa pola terapis. */
@@ -12634,6 +12701,71 @@ function reply(i,text){
  return out;
 }
 
+
+/* ---------- otak AI server + ingatan + perasaan (v2.3.3) ----------
+   Balasan utama dari LLM gratis Workers AI di backend Heri, dengan
+   ingatan jangka panjang + perasaan per akun x persona. Server/quota
+   gagal -> mesin lokal lama, chat/telepon tidak pernah bisu. */
+function emotionOfFeelings(f){
+ if(!f)return "";
+ if(f.worry>.45||f.mood==="khawatir")return "empathetic";
+ if(f.affection>.55||f.mood==="sayang"||f.mood==="kangen")return "affectionate";
+ if(f.mood==="senang")return "cheerful";
+ return "chat";
+}
+function brainReply(i,text){
+ var p=persona(i),st=state(i);
+ var local=function(){return Promise.resolve({ans:reply(i,text),source:"local"})};
+ if(!TD.apiFetch||!TD.srvOn||!TD.srvOn())return local();
+ var hist=st.msgs.slice(-12).map(function(m){
+   return {f:m.f,x:String(m.x||"").replace(/^[📞📹]\s*/,"")}});
+ return TD.apiFetch("/api/ai/chat",{method:"POST",body:{
+   persona_id:i,text:text,lang:(TD.lang&&TD.lang()==="en")?"en":"id",
+   persona:{name:p.name,base:p.base,country:p.countryEn,lang:p.lang,
+     trait:p.trait,interest:p.interest,slang:p.slang,gender:p.gender,code:p.code},
+   history:hist}},12000).then(function(r){
+   if(r&&r.ok&&r.data&&r.data.reply){
+     st.brainFeelings=r.data.feelings||st.brainFeelings;
+     st.brainFacts=r.data.facts||st.brainFacts;
+     if(r.data.facts&&r.data.facts.name)st.userName=r.data.facts.name;
+     if(r.data.facts&&r.data.facts.city)st.city=r.data.facts.city;
+     save();
+     return {ans:r.data.reply,source:r.data.source||"workers-ai",
+             feelings:r.data.feelings,facts:r.data.facts};
+   }
+   /* kuota/server gagal: mesin lokal, lalu simpan balasannya ke ingatan */
+   return local().then(function(out){
+     try{TD.apiFetch("/api/ai/remember",{method:"POST",
+       body:{persona_id:i,reply:out.ans}},5000)}catch(e){}
+     return out;
+   });
+ }).catch(function(){return local()});
+}
+function forgetAI(i){
+ var p=persona(i),st=state(i);
+ st.msgs=[];st.userName="";st.city="";st.mood="";st.topic="";st.count=0;
+ st.lastOuts=[];st.brainFacts=null;st.brainFeelings=null;save();
+ var done=function(){
+   closeSheet();renderList();
+   if(TD.toast)TD.toast(L("Ingatan "+p.name+" tentang kamu sudah dihapus.",
+     p.name+"'s memory of you has been deleted."));};
+ if(TD.apiFetch&&TD.srvOn&&TD.srvOn()){
+   TD.apiFetch("/api/ai/memory?persona_id="+i,{method:"DELETE"},7000)
+     .then(done).catch(done);
+ }else done();
+}
+function feelingStatus(i){
+ var st=state(i),f=st.brainFeelings;
+ if(!f)return activity(i);
+ if(f.miss>.55)return L("lagi kangen kamu nih","missing you right now");
+ if(f.worry>.35)return L("lagi khawatir sama kamu","worried about you");
+ if(f.jealousy>.4)return L("agak cemburu dikit wkwk","a little jealous haha");
+ if(f.mood==="sayang")return L("lagi sayang-sayangnya","feeling extra fond of you");
+ if(f.mood==="senang")return L("lagi senang nih","feeling cheerful");
+ if(f.energy<.3)return L("agak lelah, tapi tetap nemenin","a bit tired, still here for you");
+ return activity(i);
+}
+
 /* ---------- layar chat AI ---------- */
 var curAI=-1,aiQueue=Promise.resolve();
 function fmtT(ts){return new Date(ts).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}
@@ -12644,7 +12776,7 @@ function renderAIChat(){
  var p=persona(curAI),st=state(curAI);
  $("aiChatAva").innerHTML='<img src="'+p.ava+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%"><span class="aidot"></span>';
  $("aiChatName").innerHTML=esc(p.name)+' <span class="aibadge">AI</span>';
- $("aiChatStatus").textContent=L("Online 24 jam","Online 24 hours")+" • 5¢/"+L("pesan","message")+" • "+activity(curAI);
+ $("aiChatStatus").textContent=L("Online 24 jam","Online 24 hours")+" • 5¢/"+L("pesan","message")+" • "+feelingStatus(curAI);
  $("aiMsgs").innerHTML=st.msgs.map(bubHtml).join("");
  var chips=[L("aku lagi sedih nih","I feel kinda sad"),L("manjain aku dong","spoil me a little"),
   L("kangen nih","I miss you"),L("hibur aku dong","cheer me up"),
@@ -12694,15 +12826,17 @@ function sendAI(text){
   var box=$("aiMsgs"),tp=document.createElement("div");
   tp.className="aibub them typing";tp.textContent="•••";box.appendChild(tp);scrollAI();
   $("aiChatStatus").textContent=persona(i).base+" "+L("sedang mengetik…","is typing…");
-  var wait=650+Math.min(900,text.length*12);
-  setTimeout(function(){
-   var ans=reply(i,text);
-   st.msgs.push({f:"ai",x:ans,ts:Date.now()});
-   if(st.msgs.length>200)st.msgs=st.msgs.slice(-200);
-   save();
-   if(curAI===i&&$("aiscreen").classList.contains("on"))renderAIChat();
-   done();
-  },wait);
+  var wait=450+Math.min(700,text.length*10),t0=Date.now();
+  brainReply(i,text).then(function(out){
+   var left=Math.max(0,wait-(Date.now()-t0));
+   setTimeout(function(){
+    st.msgs.push({f:"ai",x:out.ans,ts:Date.now()});
+    if(st.msgs.length>200)st.msgs=st.msgs.slice(-200);
+    save();
+    if(curAI===i&&$("aiscreen").classList.contains("on"))renderAIChat();
+    done();
+   },left);
+  });
  })});
 }
 $("aiHomeCard").onclick=openList;
@@ -12796,7 +12930,7 @@ function profileTextAI(i){var p=persona(i);
   L("Aku AI ya, bukan manusia. Foto hasil generate, bukan orang asli. Ketemu fisik nggak bisa, ngobrol di sini gas kapan aja.",
     "I'm AI, not a human. Generated photo, not a real person. No meeting up, but chatting here anytime.");}
 
-/* ---------- wajah hidup video call AI (v2.3.1) ----------
+/* ---------- wajah hidup video call AI (v2.3.2) ----------
    Orang di foto gerak kayak ngomong: mulut/rahang mengikuti keras
    suara AI, kedip, angguk/miring mikro, napas bahu halus.
    Latar dan foto tidak digoyang. Titik wajah dari MediaPipe Face
@@ -13165,10 +13299,10 @@ function speakAILocal(p,text,fromTap){
  }catch(e){showHearBtn(true);return false}
 }
 
-/* v2.3.1 suara neural server: Gadis/Ardi (Indonesia), Aria/Guy (Inggris)
+/* v2.3.2 suara neural server: Gadis/Ardi (Indonesia), Aria/Guy (Inggris)
    dari backend Heri /api/tts, di-cache di HP; gagal -> suara HP cadangan. */
 var voiceCacheAI={};
-function voiceKeyAI(p,text){return "v227|"+(p.code||"id-ID")+"|"+(p.gender||"f")+"|"+text}
+function voiceKeyAI(p,text){return "v233|"+(p.code||"id-ID")+"|"+(p.gender||"f")+"|"+emotionOfFeelings(state(p.id).brainFeelings)+"|"+text}
 function fetchVoiceAI(p,text){
  var key=voiceKeyAI(p,text);
  if(voiceCacheAI[key])return voiceCacheAI[key];
@@ -13176,7 +13310,7 @@ function fetchVoiceAI(p,text){
  var timer=ctrl?setTimeout(function(){try{ctrl.abort()}catch(e){}},7000):null;
  var pr=fetch("https://temandekat62.temandekat62.workers.dev/api/tts",{method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({text:text,lang:p.code||"id-ID",gender:p.gender||"f",seed:p.id||0}),
+   body:JSON.stringify({text:text,lang:p.code||"id-ID",gender:p.gender||"f",seed:p.id||0,emotion:emotionOfFeelings(state(p.id).brainFeelings)}),
    signal:ctrl?ctrl.signal:undefined})
   .then(function(r){
     if(timer)clearTimeout(timer);
@@ -13326,14 +13460,14 @@ function callSay(text){
  stopRecog();callAI.speaking=true;
  var scr=document.getElementById("aicallscreen");if(scr)scr.classList.add("speaking");
  $("aiCallStat").textContent=p.base+" "+L("sedang menjawab…","is answering…");
- setTimeout(function(){
+ brainReply(i,text).then(function(out){
   if(!callAI)return;
-  var ans=reply(i,text);
+  var ans=out.ans;
   st.msgs.push({f:"ai",x:"📞 "+ans,ts:Date.now()});save();
   callTx(p.name,ans);speakAI(p,ans);
   $("aiCallStat").textContent=L("Terhubung • ","Connected • ")+(callAI.video?30:20)+" coin/"+L("menit","minute");
   /* mic lanjut otomatis sesudah suara AI selesai (speakAI.onend) */
- },380);
+ });
 }
 function startCall(i,video){
  var p=persona(i),bal=TD.getCoins?TD.getCoins():0,price=video?30:20;
@@ -13425,7 +13559,7 @@ function endCall(coinOut){
 $("aiChatCall").onclick=function(){if(curAI>=0)confirmCall(curAI)};
 $("aiChatVideo").onclick=function(){if(curAI>=0)confirmCall(curAI,true)};
 window.TD_AI={count:P.length,personas:P.map(function(_,i){return persona(i).name}),persona:persona,activity:activity,greetText:function(i){return greetTextAI(persona(i))},openerText:openerTextAI,profileText:profileTextAI,preview:lastPreview,faceState:function(){return{mode:faceAnim.mode,mouth:faceAnim.mouth,blink:faceAnim.blink,running:!!faceAnim.raf}},faceDebug:function(mouth,blink){faceAnim.debug=(mouth===null?null:{mouth:mouth,blink:blink||0})},
- openList:openList,openChat:openChat,reply:reply,confirmCall:confirmCall,
+ openList:openList,openChat:openChat,reply:reply,brainReply:brainReply,forgetAI:forgetAI,feelingStatus:feelingStatus,confirmCall:confirmCall,
  startCall:startCall,confirmVideo:function(i){confirmCall(i,true)},startVideo:function(i){startCall(i,true)},endCall:endCall,pickVoice:function(i,vs){return pickVoiceAI(persona(i),vs)},voiceScore:function(i,v){return voiceScoreAI(persona(i),v)},
  setCallMinuteMs:function(ms){callMinuteMs=ms}};
 })();
