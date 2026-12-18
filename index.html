@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.3.8";
+window.TD_VERSION="v2.3.9";
 window.TD_APK_LATEST_FALLBACK="2.0.4";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -3396,6 +3396,7 @@ header.top .coinpill{padding:5px 8px;font-size:11.5px;white-space:nowrap}
     <button class="aiinfo" id="aiChatCall" type="button" aria-label="Telepon suara AI 20 coin per menit" title="Telepon suara AI • 20¢/menit"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg></button>
     <button class="aiinfo" id="aiChatVideo" type="button" aria-label="Video call AI 30 coin per menit" title="Video call AI • 30¢/menit"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></button>
     <button class="aiinfo" id="aiChatInfo" type="button" aria-label="Profil teman AI">i</button>
+    <button class="aiinfo" id="aiChatMenu" type="button" aria-label="Menu chat AI"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg></button>
   </div>
   <div class="aistrip">Kamu ngobrol dengan AI, bukan manusia. 5 coin per pesan, balasan bot termasuk.</div>
   <div id="aiMsgs"></div>
@@ -12029,8 +12030,8 @@ window.TDHandleBack=function(){try{return tdBackStep()}catch(e){return false}};
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"Updated "+window.TD_VERSION+" — update notices now disappear permanently once your device is on the latest version. 18+ only."
-        :"Pembaruan "+window.TD_VERSION+" sudah aktif — pemberitahuan update sekarang hilang permanen sesudah perangkatmu versi terbaru, tidak mengganggu lagi. Khusus 18+.")
+        ?"Updated "+window.TD_VERSION+" — AI chat messages can now be deleted: long-press a message, or clear the whole AI chat history from the menu. 18+ only."
+        :"Pembaruan "+window.TD_VERSION+" sudah aktif — pesan chat Teman AI sekarang bisa dihapus: tekan lama pesannya, atau hapus semua riwayat dari menu titik tiga. Khusus 18+.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
@@ -12275,11 +12276,13 @@ function openProfile(i){
   +'<button class="btn" id="aiProfChat" type="button">'+L("Chat sekarang (5 coin/pesan)","Chat now (5 coins/message)")+'</button>'
   +'<button class="btn ghost" id="aiProfCall" type="button">'+L("Telepon suara AI (20 coin/menit)","AI voice call (20 coins/minute)")+'</button>'
   +'<button class="btn ghost" id="aiProfVideo" type="button">'+L("Video call AI (30 coin/menit)","AI video call (30 coins/minute)")+'</button>'
+  +'<button class="btn ghost" id="aiProfClear" type="button">'+L("Hapus semua riwayat chat","Delete all chat history")+'</button>'
   +'<button class="btn ghost" id="aiProfForget" type="button">'+L("Hapus ingatan AI ini","Delete this AI's memory")+'</button></div>');
  $("aiProfChat").onclick=function(){closeSheet();openChat(i)};
  $("aiProfCall").onclick=function(){closeSheet();confirmCall(i)};
  $("aiProfVideo").onclick=function(){closeSheet();confirmCall(i,true)};
  $("aiProfForget").onclick=function(){forgetAI(i)};
+ $("aiProfClear").onclick=function(){clearAIHistory(i)};
 }
 
 /* ---------- mesin balasan ngobrol santai (v2.3.2, audit 70 persona) ----------
@@ -12796,8 +12799,66 @@ function feelingStatus(i){
 /* ---------- layar chat AI ---------- */
 var curAI=-1,aiQueue=Promise.resolve();
 function fmtT(ts){return new Date(ts).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}
-function bubHtml(m){return '<div class="aibub '+(m.f==="me"?"me":"them")+'">'+esc(m.x)
+function bubHtml(m,idx){return '<div class="aibub '+(m.f==="me"?"me":"them")+'" data-aimsg="'+idx+'">'+esc(m.x)
  +'<span class="aitime">'+fmtT(m.ts)+'</span></div>'}
+function deleteAIMsg(i,idx){
+ var st=state(i);
+ if(idx<0||idx>=st.msgs.length)return;
+ st.msgs.splice(idx,1);save();
+ if(curAI===i&&$("aiscreen").classList.contains("on"))renderAIChat();
+ renderList();
+ if(TD.toast)TD.toast(L("Pesan dihapus.","Message deleted."));
+}
+function clearAIHistory(i){
+ var p=persona(i),st=state(i);
+ openSheet('<div class="msgmenu"><p class="mmquote">'
+  +L("Hapus semua riwayat chat dengan "+esc(p.name)+"?","Delete all chat history with "+esc(p.name)+"?")+'</p>'
+  +'<p class="mmnote">'+L("Riwayat di HP ini hilang. Ingatan AI tentang kamu tetap ada; hapus terpisah lewat tombol Hapus ingatan AI ini di profilnya.",
+    "History on this phone is removed. The AI memory of you stays; delete it separately with the Delete this AI's memory button on their profile.")+'</p>'
+  +'<button class="mmrow danger" id="aiClearYes" type="button">'+L("Ya, hapus semua riwayat","Yes, delete all history")+'</button>'
+  +'<button class="mmrow" id="aiClearNo" type="button">'+L("Batal","Cancel")+'</button></div>');
+ $("aiClearNo").onclick=closeSheet;
+ $("aiClearYes").onclick=function(){
+  st.msgs=[];save();closeSheet();renderList();
+  if(curAI===i&&$("aiscreen").classList.contains("on"))renderAIChat();
+  if(TD.toast)TD.toast(L("Semua riwayat chat "+p.name+" dihapus.","All chat history with "+p.name+" deleted."));
+ };
+}
+function aiChatMenu(i){
+ var p=persona(i);
+ openSheet('<div class="msgmenu"><p class="mmquote">'+esc(p.name)+' AI</p>'
+  +'<button class="mmrow" id="aiMenuProfile" type="button">'+L("Profil Teman AI","AI friend profile")+'</button>'
+  +'<button class="mmrow danger" id="aiMenuClear" type="button">'+L("Hapus semua riwayat chat","Delete all chat history")+'</button>'
+  +'<button class="mmrow" id="aiMenuClose" type="button">'+L("Batal","Cancel")+'</button></div>');
+ $("aiMenuClose").onclick=closeSheet;
+ $("aiMenuProfile").onclick=function(){openProfile(i)};
+ $("aiMenuClear").onclick=function(){clearAIHistory(i)};
+}
+function bindAIMsgMenu(el,i,idx){
+ var timer=null;
+ function open(ev){
+  if(ev)ev.preventDefault();
+  var st=state(i),m=st.msgs[idx];if(!m)return;
+  openSheet('<div class="msgmenu"><p class="mmquote">'+esc(String(m.x).slice(0,120))+'</p>'
+   +'<button class="mmrow" id="aiMmCopy" type="button">'+L("Salin teks","Copy text")+'</button>'
+   +'<button class="mmrow danger" id="aiMmDel" type="button">'+L("Hapus pesan ini","Delete this message")+'</button>'
+   +'<button class="mmrow" id="aiMmClose" type="button">'+L("Batal","Cancel")+'</button></div>');
+  $("aiMmClose").onclick=closeSheet;
+  $("aiMmCopy").onclick=function(){
+   closeSheet();
+   if(typeof copyChatText==="function")copyChatText(m.x);
+   else if(navigator.clipboard)navigator.clipboard.writeText(m.x);
+  };
+  $("aiMmDel").onclick=function(){closeSheet();deleteAIMsg(i,idx)};
+ }
+ el.addEventListener("contextmenu",open);
+ el.addEventListener("pointerdown",function(){
+  clearTimeout(timer);timer=setTimeout(function(){open(null)},550);
+ });
+ ["pointerup","pointerleave","pointercancel"].forEach(function(t){
+  el.addEventListener(t,function(){clearTimeout(timer)});
+ });
+}
 function scrollAI(){var b=$("aiMsgs");b.scrollTop=b.scrollHeight}
 function renderAIChat(){
  var p=persona(curAI),st=state(curAI);
@@ -12805,6 +12866,8 @@ function renderAIChat(){
  $("aiChatName").innerHTML=esc(p.name)+' <span class="aibadge">AI</span>';
  $("aiChatStatus").textContent=L("Online 24 jam","Online 24 hours")+" • 5¢/"+L("pesan","message")+" • "+feelingStatus(curAI);
  $("aiMsgs").innerHTML=st.msgs.map(bubHtml).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("#aiMsgs [data-aimsg]"),function(el){
+  bindAIMsgMenu(el,curAI,+el.getAttribute("data-aimsg"));});
  var chips=[L("aku lagi sedih nih","I feel kinda sad"),L("manjain aku dong","spoil me a little"),
   L("kangen nih","I miss you"),L("hibur aku dong","cheer me up"),
   L("bisa ketemu nggak?","can we meet?")];
@@ -12874,6 +12937,7 @@ $("aiBack").onclick=function(){
 $("aiSearch").addEventListener("input",renderList);
 $("aiChatBack").onclick=function(){$("aiscreen").classList.remove("on");renderList()};
 $("aiChatInfo").onclick=function(){if(curAI>=0)openProfile(curAI)};
+$("aiChatMenu").onclick=function(){if(curAI>=0)aiChatMenu(curAI)};
 $("aiChatHeadInf").onclick=function(){if(curAI>=0)openProfile(curAI)};
 $("aiComposer").addEventListener("submit",function(ev){
  ev.preventDefault();var v=$("aiMsgInput").value;$("aiMsgInput").value="";sendAI(v);
