@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.5.6";
+window.TD_VERSION="v2.5.7";
 window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -3546,6 +3546,16 @@ nav.bottom button.on{color:#ff8ac2!important;background:rgba(236,72,153,.18)}
 .ttm-radar small,.ttm-radarmeta{max-width:64%}
 @media (max-width:380px){.ttm-grid .ttm-card b{font-size:20px}.ttm-art{width:102px;height:102px}.ttm-radar .ttm-art{width:142px;height:142px}.ttm-grid .ttm-card{min-height:206px;padding:16px}}
 </style>
+<style>/* v2.5.7 loading lokasi kecil tidak memblokir */
+#frogLoading{position:fixed;inset:auto 16px 96px auto;z-index:60;display:none;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+#frogLoading.on{display:block}
+.frogbox{background:rgba(20,10,40,.94)!important;border:1px solid rgba(255,255,255,.25)!important;border-radius:999px;padding:10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:flex;align-items:center;gap:8px}
+.frogbox .pinload{width:22px;height:22px;margin:0;color:#ff7ab8}
+.frogbox .pinload .pinlic{width:20px;height:20px}
+.frogbox b{display:inline;font-size:13px;color:#fff!important;margin:0}
+.frogbox small{display:none}
+.frogdots{display:none}
+</style>
 </head>
 <body>
 <div id="updateBar" class="hidden" role="alert"><span id="updateBarTx">🔄 Versi baru tersedia</span><button id="updateBarBtn" type="button">Perbarui</button><button id="updateBarClose" type="button" aria-label="Tutup pemberitahuan update">✕</button></div>
@@ -3631,7 +3641,7 @@ nav.bottom button.on{color:#ff8ac2!important;background:rgba(236,72,153,.18)}
 </section>
 
 <!-- ================= APP ================= -->
-<div id="frogLoading" role="status" aria-label="Mencari teman terdekat"><div class="frogbox"><div class="pinload"><svg class="lic pinlic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span class="pinring"></span></div><b>Mencari teman terdekat…</b><small>Memeriksa lokasi di sekitarmu</small><span class="frogdots"><i></i><i></i><i></i></span></div></div>
+<div id="frogLoading" role="status" aria-label="Mencari teman terdekat"><div class="frogbox"><div class="pinload"><svg class="lic pinlic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span class="pinring"></span></div><b>Membaca lokasi…</b><small></small><span class="frogdots"><i></i><i></i><i></i></span></div></div>
 
 <section id="app">
   <div id="notifBanner" role="button" aria-label="Pesan baru"><div class="nava" id="notifAva">?</div><div class="ninf"><div class="nnm" id="notifName">Pesan baru</div><div class="ntx" id="notifText"></div></div><div class="nbell">🔔</div></div>
@@ -10290,10 +10300,8 @@ function onLoggedIn(alias,freshProfile){
   loadChatsLocal();loadUnlockedLocal();
   setTimeout(srvOnLogin,900);
   watchMembers();watchChats();watchUnlocked();loadMyStatuses();watchStatus(me.pub);renderStatus(true);
-  getLocalLocation(false);
   clearInterval(heartbeat);
   heartbeat=setInterval(function(){if(document.hidden)return;
-    if(visible&&(!myLoc||Date.now()-myLocAt>5*60*1000))getLocalLocation(false,false);
     touchPresence();renderLocInfo();},60000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden){touchPresence();renderNotifBtn()}});
   window.addEventListener("beforeunload",function(){touchPresence()});
@@ -10323,7 +10331,6 @@ function afterProfile(){
   $("visSw").classList.toggle("on",visible);
   renderMyProfile();renderStatus();touchPresence(true);
   setTimeout(function(){srvProfileUp(true)},1500);
-  if(visible)getLocalLocation(true);
 }
 function renderMyProfile(){
   if(!myProfile)return;
