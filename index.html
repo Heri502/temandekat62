@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.5.4";
+window.TD_VERSION="v2.5.5";
 window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -3411,6 +3411,129 @@ header.top{gap:6px;padding:9px 10px!important}
  #nearList .nearinf .nm{font-size:15px!important}
 }
 </style>
+
+<style>
+/* v2.5.5 Jelajah daftar pendownload + Scroll kartu, tanpa panel GPS */
+.ttm-ondot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:5px;vertical-align:1px}
+#onlineChip.on{background:linear-gradient(120deg,#15803d,#22c55e)!important;color:#fff!important}
+#nearList .nearright{width:104px}
+#nearList .nearact{flex-wrap:wrap}
+#nearList .followbtn{flex:1 1 100%;padding:8px 6px;font-size:13px;font-weight:800;border-radius:999px;
+ border:1px solid rgba(244,164,190,.55);background:rgba(244,164,190,.12);color:#f9c6d8;cursor:pointer}
+#nearList .followbtn.on{background:rgba(255,255,255,.08);border-color:var(--ttm-line);color:var(--ttm-mut)}
+#nearList .followbtn:disabled{opacity:.55}
+.ttm-locopt{width:100%;padding:11px 14px;border-radius:999px;border:1px dashed var(--ttm-line);
+ background:none;color:var(--ttm-mut);font-size:12.5px;font-weight:700;cursor:pointer}
+@media(max-width:380px){#nearList .nearright{width:92px}}
+#genderChips{gap:7px}
+#genderChips .chip{padding:8px 12px;font-size:13px}
+#nearList .ttm-monchip,#nearList .ttm-monbadge{white-space:nowrap;font-size:10.5px;padding:3px 9px;margin-top:6px;display:inline-block}
+@media(max-width:380px){#genderChips{gap:5px}#genderChips .chip{padding:7px 9px;font-size:11.5px}}
+#genderChips .chip{flex:1 1 auto;text-align:center;justify-content:center}
+#view-near #genderChips{overflow:visible}
+#view-near #genderChips .chip{flex:1 1 0;min-width:0;white-space:nowrap}
+
+@media(max-width:380px){#genderChips .chip{padding:7px 4px;font-size:11px}#genderChips .gicon{display:none}}
+
+
+</style>
+<style>
+/* v2.5.5 warna cerah berani premium: ungu terang, cyan, pink cerah (logo silver tetap) */
+:root{--ttm-bg:#0a0620;--ttm-bg2:#120a33;--ttm-card:#171038;--ttm-card2:#1e1450;
+--ttm-line:rgba(167,139,250,.30);--ttm-mut:#b9b3e8;--ttm-peri:#a5b4fc;
+--ttm-pink:#ff8ac2;--ttm-pink2:#ff4fa3;--ttm-rose:#ec4899;
+--bg:#0a0620;--card:#171038;--mut:#b9b3e8;--line:rgba(167,139,250,.30);
+--accent:#a78bfa;--accent-soft:#241457;--grad:linear-gradient(135deg,#7c3aed,#ec4899)}
+body{background:radial-gradient(620px 420px at 95% -80px,rgba(236,72,153,.34),transparent 62%),
+ radial-gradient(680px 520px at -20% 16%,rgba(124,58,237,.40),transparent 62%),
+ radial-gradient(560px 460px at 110% 62%,rgba(6,182,212,.22),transparent 62%),
+ linear-gradient(180deg,#150b3d,#0a0620 360px)!important}
+header.top{background:rgba(16,8,48,.88)!important;border-bottom:1px solid rgba(167,139,250,.22)!important}
+.pinbadge.tdlogo{border:1.5px solid rgba(226,232,240,.75)!important;
+ box-shadow:0 0 0 2px rgba(124,58,237,.45),0 10px 24px rgba(124,58,237,.45)}
+.ttltx small{color:#c4b5fd!important}
+.coinpill{background:rgba(236,72,153,.18)!important;color:#ffa8cf!important;
+ border:1px solid rgba(255,122,192,.65)!important}
+.ttm-search{background:rgba(30,20,80,.78);border:1px solid rgba(167,139,250,.42);
+ box-shadow:0 10px 26px rgba(124,58,237,.28)}
+.ttm-search .ttm-filter{background:linear-gradient(140deg,#ff4fa3,#a855f7);
+ box-shadow:0 8px 20px rgba(236,72,153,.5)}
+.ttm-seeall{color:#ff8ac2}
+.ttm-onava{background:conic-gradient(from 210deg,#ff4fa3,#a855f7,#22d3ee,#ff4fa3);
+ box-shadow:0 8px 20px rgba(168,85,247,.45)}
+.ttm-onava .in{border-color:#150b3d}
+.ttm-card{border:1px solid rgba(255,255,255,.22);border-radius:28px;
+ box-shadow:0 20px 40px rgba(10,4,40,.5),inset 0 1px 0 rgba(255,255,255,.28)}
+.ttm-card small{color:rgba(255,255,255,.92)}
+.ttm-ico{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.20);
+ border:1px solid rgba(255,255,255,.38);color:#fff;backdrop-filter:blur(4px)}
+.ttm-grid .ttm-card{min-height:196px;padding:19px}
+.ttm-grid .ttm-card b{font-size:22px}
+.ttm-meta{background:rgba(10,4,40,.38);border:1px solid rgba(255,255,255,.34);color:#fff}
+.ttm-radar{min-height:224px;background:
+ radial-gradient(360px 260px at 92% 18%,rgba(255,79,163,.65),transparent 62%),
+ radial-gradient(420px 320px at 6% 0%,rgba(34,211,238,.45),transparent 65%),
+ linear-gradient(135deg,#2563eb,#7c3aed 55%,#db2777)}
+.ttm-radar:before{border-color:rgba(255,255,255,.42)}
+.ttm-radar:after{border-color:rgba(165,243,252,.55)}
+.ttm-radar b{font-size:34px}
+.ttm-pin{background:radial-gradient(circle at 35% 30%,#ffd6ea,#ff4fa3 68%);
+ box-shadow:0 0 0 12px rgba(255,79,163,.22),0 0 40px rgba(255,79,163,.9)}
+.ttm-cta{background:#fff;color:#7c3aed;box-shadow:0 12px 26px rgba(10,4,40,.4)}
+.ttm-radarmeta{color:#e0e7ff;font-weight:700}
+.ttm-voice{background:radial-gradient(280px 200px at 95% 112%,rgba(168,85,247,.75),transparent 65%),
+ linear-gradient(150deg,#06b6d4,#2563eb 55%,#7c3aed)}
+.ttm-party{background:radial-gradient(280px 200px at 98% -12%,rgba(251,191,36,.55),transparent 62%),
+ linear-gradient(150deg,#ec4899,#f43f5e 55%,#fb923c)}
+.ttm-live-card{background:radial-gradient(280px 200px at 95% 112%,rgba(255,79,163,.8),transparent 65%),
+ linear-gradient(150deg,#7c3aed,#db2777 58%,#f43f5e)}
+.ttm-ai-card{background:radial-gradient(280px 200px at 98% -12%,rgba(52,211,153,.5),transparent 62%),
+ linear-gradient(150deg,#0891b2,#06b6d4 50%,#3b82f6)}
+.ttm-livepill{background:#ff2e63;box-shadow:0 8px 18px rgba(255,46,99,.55)}
+.ttm-jelajah h2 em{color:#ff7ac0}
+.ttm-jelajah p{color:#c4b5fd}
+.ttm-jsearch{background:rgba(30,20,80,.78);border:1px solid rgba(167,139,250,.45);
+ box-shadow:0 10px 26px rgba(124,58,237,.3)}
+.chip{background:rgba(30,20,80,.78)!important;color:#ddd6fe!important;border-color:rgba(167,139,250,.4)!important}
+.chip.on{background:linear-gradient(135deg,#7c3aed,#ec4899)!important;
+ box-shadow:0 10px 22px rgba(168,85,247,.5)}
+#genderChips .gicon{display:none}
+#view-near #genderChips .chip{overflow:hidden;text-overflow:ellipsis;font-size:12.5px;padding:8px 4px}
+.nearcard{background:linear-gradient(160deg,rgba(38,24,96,.92),rgba(20,12,58,.95))!important;
+ border:1px solid rgba(167,139,250,.34)!important;
+ box-shadow:0 18px 36px rgba(10,4,40,.48)!important}
+.nearphoto{border:2.5px solid #ff7ac0;box-shadow:0 0 0 3px rgba(236,72,153,.28),0 10px 22px rgba(168,85,247,.4)}
+.nearinf .meta{color:#c4b5fd!important}
+.gbadge{background:rgba(124,58,237,.28)!important;color:#e9d5ff!important;border-color:rgba(167,139,250,.5)}
+.ttm-tag{color:#ddd6fe;background:rgba(124,58,237,.22);border-color:rgba(167,139,250,.45)}
+.ttm-match{color:#ffd6ea;background:rgba(236,72,153,.30);border-color:rgba(255,122,192,.65)}
+.chatbtn{background:linear-gradient(135deg,#7c3aed,#ec4899)!important;
+ box-shadow:0 12px 24px rgba(190,60,180,.5)}
+#nearList .followbtn{border:1.5px solid rgba(255,122,192,.8);background:rgba(236,72,153,.20);color:#ffc2dd}
+#nearList .followbtn.on{background:rgba(255,255,255,.08);border-color:rgba(167,139,250,.45);color:#b9b3e8}
+.buycoinbar,.coinguide,.shakebanner,.banner,.switchrow,.empty{
+ background:rgba(30,20,80,.72)!important;border-color:rgba(167,139,250,.34)!important}
+nav.bottom{background:rgba(18,10,52,.92)!important;border-top:1px solid rgba(167,139,250,.3)!important;
+ backdrop-filter:blur(16px)}
+.scrolllike{background:linear-gradient(135deg,#ec4899,#f43f5e)!important;color:#fff!important}
+.scrollnext{background:linear-gradient(135deg,#7c3aed,#ec4899)!important;color:#fff!important;border:0!important}
+.ttm-quick button{background:linear-gradient(135deg,rgba(124,58,237,.55),rgba(236,72,153,.45))!important;
+ border:1px solid rgba(196,181,253,.55)!important;color:#fff!important;padding:11px 4px;font-size:13px;
+ box-shadow:0 10px 22px rgba(124,58,237,.35)}
+nav.bottom #ttmPlus{background:linear-gradient(140deg,#a855f7,#ec4899)!important;
+ box-shadow:0 14px 30px rgba(190,60,180,.65);border-color:#150b3d}
+nav.bottom button{color:#a5a0d8!important}
+nav.bottom button.on{color:#ff8ac2!important;background:rgba(236,72,153,.18)}
+.btn{background:linear-gradient(135deg,#7c3aed,#ec4899)!important}
+#auth{background:radial-gradient(640px 420px at 92% -40px,rgba(236,72,153,.4),transparent 62%),
+ radial-gradient(700px 520px at -15% 30%,rgba(124,58,237,.45),transparent 62%),
+ radial-gradient(560px 460px at 110% 80%,rgba(6,182,212,.28),transparent 62%),
+ linear-gradient(180deg,#150b3d,#0a0620)!important}
+.authcard{background:rgba(24,14,66,.9)!important;border-color:rgba(167,139,250,.4)!important}
+.authcard .tabs button.on{background:linear-gradient(135deg,#7c3aed,#ec4899)!important}
+.profhead{background:radial-gradient(380px 220px at 90% -20%,rgba(236,72,153,.55),transparent 62%),
+ linear-gradient(150deg,#4c1d95,#1e1450)!important;border-color:rgba(167,139,250,.4)!important}
+</style>
 </head>
 <body>
 <div id="updateBar" class="hidden" role="alert"><span id="updateBarTx">🔄 Versi baru tersedia</span><button id="updateBarBtn" type="button">Perbarui</button><button id="updateBarClose" type="button" aria-label="Tutup pemberitahuan update">✕</button></div>
@@ -3515,7 +3638,7 @@ header.top{gap:6px;padding:9px 10px!important}
     <div class="view on" id="view-near"><button class="ttm-search" id="ttmHomeSearch" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Cari teman baru</span><span class="ttm-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span></button>
 <div class="ttm-sect"><b>Online Sekarang</b><span class="ttm-count" id="ttmOnlineCount"></span><button class="ttm-seeall" id="ttmSeeAll" type="button">Lihat Semua &rsaquo;</button></div>
 <div class="ttm-online" id="ttmOnlineRow"><div class="ttm-onempty">Memuat pengguna online…</div></div>
-<button class="ttm-card ttm-radar" id="ttmVibe" type="button"><span class="ttm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 12 18 6"/></svg></span><b>Radar Mesra</b><small>Temukan teman terdekat dan yang sefrekuensi dari minatmu</small><span class="ttm-pin">♥</span><span class="ttm-radarmeta" id="ttmRadarMeta">Pengguna terdaftar tampil di pencarian</span><span class="ttm-cta">Lihat di Sekitar <span>→</span></span></button>
+<button class="ttm-card ttm-radar" id="ttmVibe" type="button"><span class="ttm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M12 12 18 6"/></svg></span><b>Radar Mesra</b><small>Temukan teman yang sefrekuensi dari minatmu, tanpa GPS</small><span class="ttm-pin">♥</span><span class="ttm-radarmeta" id="ttmRadarMeta">Pengguna terdaftar tampil di pencarian</span><span class="ttm-cta">Lihat Daftar Teman <span>→</span></span></button>
 <div class="ttm-grid">
 <button class="ttm-card ttm-voice" id="ttmVoice" type="button"><span class="ttm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span><b>Suara Mesra</b><small>Ngobrol santai, bebas &amp; nyaman lewat telepon acak</small><span class="ttm-meta">Pengguna online / Teman AI</span></button>
 <button class="ttm-card ttm-party" id="ttmParty" type="button"><span class="ttm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 15v6M5 3h14l-1.5 7a5.6 5.6 0 0 1-11 0L5 3Z"/><path d="M5 6H3a2 2 0 0 0 2 3M19 6h2a2 2 0 0 1-2 3"/></svg></span><b>Pesta Mesra</b><small>Acara &amp; kumpul seru, ngobrol ramai-ramai di grup</small><span class="ttm-meta" id="ttmPartyLive">Grup kamu</span></button>
@@ -3524,42 +3647,20 @@ header.top{gap:6px;padding:9px 10px!important}
 <button class="ttm-card ttm-live-card" type="button" onclick="window.TTM&&window.TTM.live()"><span class="ttm-livepill">LIVE</span><span class="ttm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.8 4.8a10.2 10.2 0 0 0 0 14.4M19.2 4.8a10.2 10.2 0 0 1 0 14.4"/></svg></span><b>Live TTM</b><small>Tonton &amp; sapa langsung, chat + sawer topup</small><span class="ttm-meta">Gratis • pelanggan • coin topup</span></button>
 <button class="ttm-card ttm-ai-card" id="ttmAI" type="button"><span class="ttm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8L19 15.5Z"/></svg></span><b>Teman AI <span class="aibadge">AI</span></b><small>70 Teman AI berlabel jelas, siap ngobrol 24 jam untukmu</small><span class="ttm-meta">Mulai Chat →</span></button>
 </div>
-<div class="ttm-jelajah"><h2>Jelajah <em>Teman</em></h2><p>Temukan orang baru di sekitarmu</p></div>
+<div class="ttm-jelajah"><h2>Jelajah <em>Teman</em></h2><p>Semua pengguna terdaftar tampil di sini, yang online di atas. Tanpa GPS.</p></div>
 <div class="ttm-jsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="ttmJelajahSearch" placeholder="Cari nama atau kota" autocomplete="off"></div>
 <div class="ttm-sect"><b>Pengguna terdaftar</b><span class="ttm-count" id="ttmActiveCount"></span></div>
 
-      <div class="locpanel">
-        <div class="locrow">
-          <button class="locbtn" id="locRefresh" type="button">📍 Perbarui lokasi saya</button>
-          <div class="locinfo" id="locInfo">Lokasi saya belum dibaca. Ketuk tombol untuk mengaktifkan GPS.</div>
-        </div>
-        <div class="locinfo" style="margin-top:8px">🔒 Privasi: titik persismu <b>tidak dibagikan</b>. Yang dibagikan hanya area buram ±1 km, dan hanya saat “Tampil di sekitar” menyala.</div>
-      </div>
-      <div class="nearctl" id="distChips"><span class="lab">Radius</span>
-        <button class="chip" data-km="1" type="button">1 km</button>
-        <button class="chip" data-km="5" type="button">5 km</button>
-        <button class="chip" data-km="10" type="button">10 km</button>
-        <button class="chip" data-km="25" type="button">25 km</button>
-        <button class="chip" data-km="50" type="button">50 km</button>
-        <button class="chip on" data-km="999" type="button">Semua</button>
-      </div>
-      <div class="nearctl" id="genderChips"><span class="lab">Tampil</span>
+      <div class="nearctl" id="genderChips">
         <button class="chip on" data-gender="" type="button">Semua</button>
-        <button class="chip" data-gender="m" type="button"><span class="gicon" data-gicon="m" data-gsize="15"></span> Laki-laki</button>
         <button class="chip" data-gender="f" type="button"><span class="gicon" data-gicon="f" data-gsize="15"></span> Perempuan</button>
+        <button class="chip" data-gender="m" type="button"><span class="gicon" data-gicon="m" data-gsize="15"></span> Laki-laki</button>
+        <button class="chip" id="onlineChip" type="button"><span class="ttm-ondot"></span> Online</button>
       </div>
-      <div class="nearctl" id="sortChips"><span class="lab">Urut</span>
-        <button class="chip on" data-sort="near" type="button">Terdekat</button>
-        <button class="chip" data-sort="online" type="button">Online</button>
-        <button class="chip" data-sort="recent" type="button">Terbaru aktif</button>
-        <span class="seg" id="modeSeg">
-          <button class="on" data-mode="list" type="button">Daftar</button>
-          <button data-mode="map" type="button">Peta</button>
-        </span>
-      </div>
-      <div id="nearMap" class="hidden"></div>
 <div id="nearList"><div class="skelcard" aria-hidden="true"><span class="skel skelphoto"></span><span class="skelinf"><span class="skel skelline w55"></span><span class="skel skelline w80"></span><span class="skel skelline w40"></span><span class="skel skelbtn"></span></span></div><div class="skelcard" aria-hidden="true"><span class="skel skelphoto"></span><span class="skelinf"><span class="skel skelline w55"></span><span class="skel skelline w80"></span><span class="skel skelline w40"></span><span class="skel skelbtn"></span></span></div><div class="skelcard" aria-hidden="true"><span class="skel skelphoto"></span><span class="skelinf"><span class="skel skelline w55"></span><span class="skel skelline w80"></span><span class="skel skelline w40"></span><span class="skel skelbtn"></span></span></div></div>
 <div class="ttm-jelajah-bawah">
+<button class="ttm-locopt" id="locRefresh" type="button">📍 Tampilkan jarak dari saya (opsional, area buram ±1 km)</button>
+<div class="locinfo" id="locInfo" style="display:none"></div>
 <button class="ttm-card" id="ttmAdminCard" type="button" onclick="window.TTM&&window.TTM.admin()" style="display:none;width:100%;min-height:96px;margin-bottom:14px;background:linear-gradient(135deg,#10254d,#3a2f14)"><b>Menu Admin</b><small id="ttmAdminBadge">Pengguna, laporan antrean, ACC topup/WD</small><span class="ttm-ico">🛡️</span></button>
 <button class="ttm-card" id="ttmMyMonCard" type="button" style="width:100%;min-height:92px;margin-bottom:14px;background:linear-gradient(135deg,#10254d,#3a2f14)"><b>⭐ Monetisasi Kreator</b><small id="ttmMyMonText">Sawer, langganan &amp; live berbayar terbuka sesudah 500 pengikut nyata — memuat progresmu…</small></button>
 <button class="buycoinbar" id="buyCoinHome" type="button"><span class="bcico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg></span><span class="bctx"><b>Top Up Coin</b><small>GoPay / PayPal, kirim bukti di chat Admin</small></span><span class="bcbal" data-coinbal>0 ¢</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -3576,8 +3677,8 @@ header.top{gap:6px;padding:9px 10px!important}
       </div>
       <div class="homepair"><span class="tdpair" role="img" aria-label="Ilustrasi pengguna perempuan dan laki-laki TTM"><span class="tdava f"></span><span class="tdava m"></span></span><span><b>Teman baru menunggumu</b><small>Ilustrasi pengguna TTM. Foto profilmu tetap foto aslimu sendiri.</small></span></div>
       <div class="mainmenu" role="navigation" aria-label="Menu utama pencarian">
-        <button class="mmcard gps on" id="mmGps" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><b>Pencarian GPS</b><small>Teman terdekat di sekitarmu, urut jarak dan radius.</small><span class="mmtag">Buka chat baru 5¢</span></button>
-        <button class="mmcard scroll" id="mmScroll" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span><b>Scroll Pencarian</b><small>Geser pengguna aktif satu per satu, sukai dan berteman.</small><span class="mmtag">2¢ / scroll</span></button>
+        <button class="mmcard gps on" id="mmGps" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><b>Daftar Teman</b><small>Semua pengguna terdaftar, yang online tampil dulu.</small><span class="mmtag">Buka chat baru 5¢</span></button>
+        <button class="mmcard scroll" id="mmScroll" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span><b>Scroll Teman</b><small>Geser kartu pengguna terdaftar satu per satu, sukai dan berteman.</small><span class="mmtag">2¢ / scroll</span></button>
       </div>
 
       <button class="aihomecard" id="aiHomeCard" type="button">
@@ -3607,12 +3708,12 @@ header.top{gap:6px;padding:9px 10px!important}
     <!-- SCROLL PENCARIAN (v1.8.7) -->
     <div class="view" id="view-scroll">
       <div class="mainmenu" role="navigation" aria-label="Menu utama pencarian">
-        <button class="mmcard gps" id="mmGps2" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><b>Pencarian GPS</b><small>Teman terdekat di sekitarmu, urut jarak dan radius.</small><span class="mmtag">Buka chat baru 5¢</span></button>
-        <button class="mmcard scroll on" id="mmScroll2" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span><b>Scroll Pencarian</b><small>Geser pengguna aktif satu per satu, sukai dan berteman.</small><span class="mmtag">2¢ / scroll</span></button>
+        <button class="mmcard gps" id="mmGps2" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><b>Daftar Teman</b><small>Semua pengguna terdaftar, yang online tampil dulu.</small><span class="mmtag">Buka chat baru 5¢</span></button>
+        <button class="mmcard scroll on" id="mmScroll2" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span><b>Scroll Teman</b><small>Geser kartu pengguna terdaftar satu per satu, sukai dan berteman.</small><span class="mmtag">2¢ / scroll</span></button>
       </div>
       <button class="buycoinbar" id="buyCoinHome2" type="button"><span class="bcico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg></span><span class="bctx"><b>Top Up Coin</b><small>GoPay / PayPal, kirim bukti di chat Admin</small></span><span class="bcbal" data-coinbal>0 ¢</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
       <div class="scrollhead"><span class="shico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span>
-        <span><b>Pengguna aktif</b><small>Kartu pertama gratis, scroll berikutnya 2¢. Suka + pesan pertama gratis, tanpa potongan 5¢.</small></span>
+        <span><b>Scroll Teman</b><small>Geser kartu pengguna terdaftar satu per satu, yang online dulu. Kartu pertama gratis, berikutnya 2¢.</small></span>
         <span class="shcoin"><b id="scrollCoin">0 ¢</b><small>sisa coin</small></span>
       </div>
       <div id="scrollBox"><div class="skelscroll" aria-hidden="true"><span class="skel skelscrollphoto"></span><span class="skel skelline w55"></span><span class="skel skelline w80"></span></div></div>
@@ -10275,14 +10376,14 @@ function getLocalLocation(share,manual){
     myLoc={lat:pos.coords.latitude,lng:pos.coords.longitude};
     myLocAcc=pos.coords.accuracy||0;
     myLocAt=pos.timestamp||Date.now();
-    if(btn){btn.disabled=false;btn.textContent="📍 Perbarui lokasi saya"}
+    if(btn){btn.disabled=false;btn.textContent="📍 Jarak tampil (area buram ±1 km) — ketuk untuk perbarui"}
     renderLocInfo();
     if(visible)touchPresence();
     renderNear(true);
     if(manual)toast("Lokasi diperbarui 📍");
   },function(err){
     locBusy=false;showFrogLoading(false);
-    if(btn){btn.disabled=false;btn.textContent="📍 Perbarui lokasi saya"}
+    if(btn){btn.disabled=false;btn.textContent="📍 Jarak tampil (area buram ±1 km) — ketuk untuk perbarui"}
     var m="Lokasi tidak terbaca. Coba lagi di tempat terbuka.";
     if(err&&err.code===1)m="Izin lokasi ditolak. Aktifkan izin lokasi untuk TTM di pengaturan HP/browser.";
     else if(err&&err.code===3)m="GPS terlalu lama menjawab. Coba lagi di tempat terbuka.";
@@ -10291,12 +10392,12 @@ function getLocalLocation(share,manual){
     renderNear(true);
   },{enableHighAccuracy:!!manual,timeout:15000,maximumAge:manual?0:60000});
 }
-$("locRefresh").onclick=function(){getLocalLocation(false,true)};
-$("shakeBanner").onclick=function(){if(!visible)$("visSw").click();else $("locRefresh").click()};
+(function(){var b=$("locRefresh");if(b)b.onclick=function(){getLocalLocation(false,true)};})();
+$("shakeBanner").onclick=function(){var e=document.querySelector(".ttm-jelajah");if(e)e.scrollIntoView({behavior:"smooth"})};
 $("visSw").onclick=function(){
   visible=!visible;
   $("visSw").classList.toggle("on",visible);
-  if(visible){getLocalLocation(true,true);toast("Menyalakan tampil di sekitar… lokasi diburamkan ±1 km");}
+  if(visible){toast("Kamu tampil di daftar pengguna terdaftar, tanpa GPS");}
   else{touchPresence();renderLocInfo();toast("Kamu hilang dari daftar orang lain");}
   touchPresence();srvProfileUp(true);
 };
@@ -10445,14 +10546,16 @@ function setDist(v){
 Array.prototype.forEach.call(document.querySelectorAll("#distChips .chip"),function(c){
   c.onclick=function(){setDist(parseInt(c.getAttribute("data-km"),10))};
 });
-Array.prototype.forEach.call(document.querySelectorAll("#genderChips .chip"),function(c){
+Array.prototype.forEach.call(document.querySelectorAll("#genderChips .chip[data-gender]"),function(c){
   c.onclick=function(){
     nearGender=c.getAttribute("data-gender")||"";
-    Array.prototype.forEach.call(document.querySelectorAll("#genderChips .chip"),function(x){
+    Array.prototype.forEach.call(document.querySelectorAll("#genderChips .chip[data-gender]"),function(x){
       x.classList.toggle("on",x===c)});
     renderNear(true);
   };
 });
+(function(){var oc=$("onlineChip");if(oc)oc.onclick=function(){
+  nearOnlineOnly=!nearOnlineOnly;oc.classList.toggle("on",nearOnlineOnly);renderNear(true);};})();
 Array.prototype.forEach.call(document.querySelectorAll("#sortChips .chip"),function(c){
   c.onclick=function(){
     nearSort=c.getAttribute("data-sort");
@@ -10476,33 +10579,29 @@ function syncNearControls(){
     c.classList.toggle("on",parseInt(c.getAttribute("data-km"),10)===nearRadius)});
   Array.prototype.forEach.call(document.querySelectorAll("#sortChips .chip"),function(c){
     c.classList.toggle("on",c.getAttribute("data-sort")===nearSort)});
-  Array.prototype.forEach.call(document.querySelectorAll("#genderChips .chip"),function(c){
+  Array.prototype.forEach.call(document.querySelectorAll("#genderChips .chip[data-gender]"),function(c){
     c.classList.toggle("on",(c.getAttribute("data-gender")||"")===nearGender)});
+  var _oc=$("onlineChip");if(_oc)_oc.classList.toggle("on",nearOnlineOnly);
   Array.prototype.forEach.call(document.querySelectorAll("#modeSeg button"),function(b){
     b.classList.toggle("on",b.getAttribute("data-mode")===nearMode)});
 }
+var nearOnlineOnly=false;
+function ttmIsOnline(p){return !!(p&&(p._online||isOnline(p)))}
 function nearPeople(){
-  var now=Date.now();
   var list=Object.keys(people).map(function(k){return people[k]})
     .filter(function(p){
-      if(p.pub===me.pub||blocked[p.pub]||p._hidden)return false;
-      if(p._srv)return true; /* pengguna terdaftar server: tampil walau lokasi mati */
-      if(!p.visible||!p.lat||!p.lng)return false;
-      if(now-(p.lastSeen||0)>=10*60*1000)return false;
-      var locTs=p.locAt||p.lastSeen||0;
-      if(now-locTs>=15*60*1000)return false;
-      return true;
+      if(!p||p.pub===me.pub||blocked[p.pub]||p._hidden)return false;
+      if(p._srv)return true; /* pengguna terdaftar/pendownload: tampil walau lokasi mati */
+      return !!(p.name&&p.visible); /* profil relay yang tampil di pencarian */
     });
-  list.forEach(function(p){var d=distLabel(p);p._km=d?d.km:99999;p._dl=d?d.label:null;
-    if(typeof p._srvKm==="number"){p._km=p._srvKm;
+  list.forEach(function(p){var d=(myLoc&&p.visible)?distLabel(p):null;
+    p._km=d?d.km:99999;p._dl=d?d.label:null;
+    if(myLoc&&typeof p._srvKm==="number"){p._km=p._srvKm;
       p._dl=p._srvKm<1?"±"+Math.max(100,Math.round(p._srvKm*10)*100)+" m":("±"+(p._srvKm<10?String(p._srvKm).replace(".",","):Math.round(p._srvKm))+" km");}});
-  if(myLoc&&nearRadius<999)list=list.filter(function(p){return p._km>=99999||p._km<=nearRadius});
   if(nearGender)list=list.filter(function(p){return p.gender===nearGender});
-  if(nearSort==="online")list.sort(function(a,b){
-    return ((isOnline(b)?1:0)-(isOnline(a)?1:0))||(a._km-b._km)||((b.lastSeen||0)-(a.lastSeen||0))});
-  else if(nearSort==="recent")list.sort(function(a,b){
-    return ((b.lastSeen||0)-(a.lastSeen||0))||(a._km-b._km)});
-  else list.sort(function(a,b){return ((isOnline(b)?1:0)-(isOnline(a)?1:0))||(a._km-b._km)||((b.lastSeen||0)-(a.lastSeen||0))});
+  if(nearOnlineOnly)list=list.filter(function(p){return ttmIsOnline(p)});
+  list.sort(function(a,b){
+    return ((ttmIsOnline(b)?1:0)-(ttmIsOnline(a)?1:0))||((b.lastSeen||0)-(a.lastSeen||0))||(a._km-b._km)});
   return list;
 }
 function renderNearMap(list){
@@ -10553,23 +10652,19 @@ function renderNear(){
   nostrFetchProfiles();srvNearby();
   syncNearControls();renderLocInfo();
   var list=nearPeople();
-  renderNearMap(list);
-  var warn="";
-  if(!myLoc)warn='<div class="banner">📍 <b>Lokasi saya belum aktif</b> — jarak &amp; radius belum bisa dihitung. Ketuk “Perbarui lokasi saya” di atas.</div>';
   if(!list.length){
-    box.innerHTML=warn+'<div class="empty"><div class="big"><span class="tdpair" role="img" aria-label="Ilustrasi pengguna perempuan dan laki-laki TTM"><span class="tdava f"></span><span class="tdava m"></span></span></div><b>Belum ada teman terdekat yang tampil'+
-      (nearRadius<999&&myLoc?' dalam radius '+nearRadius+' km':'')+'</b><br>'+
-      (nearRadius<999&&myLoc?'Coba radius yang lebih besar, atau ':'')+
-      'nyalakan "Tampil di sekitar" dan ajak temanmu membuka TTM. Semakin banyak yang tampil, semakin ramai di sini.</div>';
+    box.innerHTML='<div class="empty"><div class="big"><span class="tdpair" role="img" aria-label="Ilustrasi pengguna perempuan dan laki-laki TTM"><span class="tdava f"></span><span class="tdava m"></span></span></div><b>Belum ada pengguna yang cocok</b><br>'+
+      (nearOnlineOnly?'Belum ada yang online untuk filter ini. Matikan filter Online untuk melihat semua pengguna terdaftar.':
+       'Pengguna terdaftar akan tampil di sini. Ajak temanmu mengunduh TTM, lalu muat ulang.')+'</div>';
     return;
   }
-  box.innerHTML=warn+list.map(function(p,i){
+  box.innerHTML=list.map(function(p,i){
     var un=unlocked[p.pub]||isOwner();
     var mins=Math.max(0,Math.floor((Date.now()-(p.lastSeen||0))/60000));
-    var agoShort=isOnline(p)?"online":(mins<60?mins+" mnt":Math.floor(mins/60)+" jam");
+    var agoShort=ttmIsOnline(p)?"online":(p.lastSeen?(mins<60?mins+" mnt":Math.floor(mins/60)+" jam"):"terdaftar");
     return '<div class="nearcard" style="animation-delay:'+Math.min(i*55,440)+'ms"><div class="nearphoto" data-card-pub="'+esc(p.pub)+'" style="'+avaBg(p)+'">'+avaTxt(p)+
       (p.gender?'<span class="gcorner">'+genderIcon(p.gender,13)+'</span>':"")+
-      '<span class="dot'+(isOnline(p)?" on":"")+'"></span></div>'+
+      '<span class="dot'+(ttmIsOnline(p)?" on":"")+'"></span></div>'+
       '<div class="nearinf"><div class="nm" data-card-pub="'+esc(p.pub)+'">'+esc(p.name)+((p.username||"").toLowerCase()===OWNER?' <span class="badge">Pemilik</span>':"")+'</div>'+
       (p.gender?'<span class="gbadge '+p.gender+'"><span class="gicon">'+genderIcon(p.gender,13)+'</span>'+(p.age?esc(p.age)+" th":genderLabel(p.gender))+'</span>':"")+
       ((p.city||p.country)?'<div class="meta">📍 '+esc([p.city,countryLabel(p)].filter(Boolean).join(", "))+'</div>':"")+
@@ -10577,11 +10672,15 @@ function renderNear(){
       '</div>'+
       '<div class="nearright"><div class="neardist">'+(p._dl?'<b>'+esc(p._dl)+'</b> | ':"")+esc(agoShort)+'</div>'+
       (p.bio?'<div class="biobubble'+(p.gender==="f"?" f":"")+'">'+esc(p.bio)+'</div>':"")+
-      '<div class="nearact"><button class="chatbtn" data-chat="'+esc(p.pub)+'">'+(un?"Chat":"Chat • 5¢")+'</button>'+
+      '<div class="nearact">'+(p.username?'<button class="followbtn'+(ttmFollowing(p.pub)?" on":"")+'" data-follow="'+esc(p.pub)+'">'+(ttmFollowing(p.pub)?"Mengikuti":"Ikuti")+'</button>':"")+
+      '<button class="chatbtn" data-chat="'+esc(p.pub)+'">'+(un?"Chat":"Chat • 5¢")+'</button>'+
       '<button class="menubtn" data-menu="'+esc(p.pub)+'" aria-label="Menu">•••</button></div></div></div>';
   }).join("");
   Array.prototype.forEach.call(box.querySelectorAll("[data-chat]"),function(b){
     b.onclick=function(){tryOpenChat(b.getAttribute("data-chat"))};
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-follow]"),function(b){
+    b.onclick=function(){b.disabled=true;ttmToggleFollow(b.getAttribute("data-follow"),function(){renderNear(true)})};
   });
   Array.prototype.forEach.call(box.querySelectorAll("[data-menu]"),function(b){
     b.onclick=function(){personMenu(b.getAttribute("data-menu"))};
@@ -11850,18 +11949,20 @@ function renderFriendBar(){
   }else bar.classList.remove("on");
 }
 function scrollCandidates(){
-  var now=Date.now(),liked=scrollLiked(),friends=scrollFriends();
+  var liked=scrollLiked(),friends=scrollFriends();
   var list=Object.keys(people).map(function(k){return people[k]}).filter(function(p){
-    if(!p||p.pub===me.pub||blocked[p.pub]||liked[p.pub]||friends[p.pub])return false;
+    if(!p||p.pub===me.pub||blocked[p.pub]||liked[p.pub]||friends[p.pub]||p._hidden)return false;
     if(!p.name)return false;
-    if(!p._srv&&!p.epub)return false;
-    if(!p._srv&&now-(p.lastSeen||0)>=30*60*1000)return false;
+    if(!p._srv&&!(p.epub&&p.visible))return false; /* pengguna terdaftar/pendownload */
     if(nearGender&&p.gender!==nearGender)return false;
+    if(nearOnlineOnly&&!ttmIsOnline(p))return false;
     return true;
   });
-  list.forEach(function(p){var d=distLabel(p);p._km=d?d.km:99999;p._dl=d?d.label:null});
+  list.forEach(function(p){var d=(myLoc&&p.visible)?distLabel(p):null;
+    p._km=d?d.km:99999;p._dl=d?d.label:(myLoc&&typeof p._srvKm==="number"
+      ?(p._srvKm<1?"±"+Math.max(100,Math.round(p._srvKm*10)*100)+" m":"±"+(p._srvKm<10?String(p._srvKm).replace(".",","):Math.round(p._srvKm))+" km"):null)});
   list.sort(function(a,b){
-    return ((isOnline(b)?1:0)-(isOnline(a)?1:0))||(a._km-b._km)||((b.lastSeen||0)-(a.lastSeen||0))});
+    return ((ttmIsOnline(b)?1:0)-(ttmIsOnline(a)?1:0))||((b.lastSeen||0)-(a.lastSeen||0))||(a._km-b._km)});
   return list;
 }
 function scrollCurrent(){
@@ -11870,7 +11971,7 @@ function scrollCurrent(){
 }
 function scrollPaywall(){
   openSheet('<h3>Coin kurang untuk scroll</h3>'+
-    '<p>Scroll Pencarian memakai <b>2 coin sekali scroll</b> ke pengguna aktif berikutnya. Saldo kamu <b>'+getCoins()+' coin</b>.</p>'+
+    '<p>Scroll Pencarian memakai <b>2 coin sekali scroll</b> ke pengguna terdaftar berikutnya. Saldo kamu <b>'+getCoins()+' coin</b>.</p>'+
     '<p style="margin-top:8px">Pesan, gambar, voice note, dan telepon suara tetap gratis. Suka + pesan pertama dari scroll juga gratis.</p>'+
     '<button class="btn" id="scrollBuy">🪙 Beli coin</button>'+
     '<button class="btn ghost" id="scrollNo">Nanti saja</button>');
@@ -11880,11 +11981,11 @@ function scrollPaywall(){
 function scrollCharge(){
   if(isOwner())return true;
   if(getCoins()<SCROLL_COST){scrollPaywall();return false}
-  return spendCoin("scroll_active",SCROLL_COST,"Scroll pengguna aktif",
+  return spendCoin("scroll_active",SCROLL_COST,"Scroll pengguna terdaftar",
     (scrollCurrent()&&scrollCurrent().username)||"");
 }
 function enterScroll(){
-  nostrFetchProfiles();
+  nostrFetchProfiles();srvNearby();
   if(!scrollCurrent()){
     scrollQueue=scrollCandidates().map(function(p){return p.pub});
     scrollIdx=-1;
@@ -11945,7 +12046,7 @@ function renderScroll(){
     box.innerHTML='<div class="empty"><div class="big"><span class="tdpair" role="img" aria-label="Ilustrasi pengguna perempuan dan laki-laki TTM"><span class="tdava f"></span><span class="tdava m"></span></span></div><b>Belum ada pengguna aktif lain</b><br>'+
       'Pengguna yang online / baru aktif akan muncul di sini satu per satu. '+
       'Ajak temanmu membuka TTM, lalu muat ulang.'+
-      '<br><button class="scrollnext" id="scrollRefresh" type="button">Muat ulang pengguna aktif</button></div>';
+      '<br><button class="scrollnext" id="scrollRefresh" type="button">Muat ulang daftar teman</button></div>';
     $("scrollRefresh").onclick=refreshScroll;
     return;
   }
@@ -11954,12 +12055,12 @@ function renderScroll(){
   var photoHtml=(p.photo&&/^data:image\//.test(p.photo))?'<img class="scrollimg" alt="Foto profil '+esc(p.name)+'" src="'+p.photo+'">':avaTxt(p);
   box.innerHTML='<div class="scrollcard"><div class="scrollphoto" id="scrollPhoto" style="'+avaBg(p)+'">'+photoHtml+
     (p.gender?'<span class="gcorner">'+genderIcon(p.gender,22)+'</span>':"")+
-    '<span class="dot'+(isOnline(p)?" on":"")+'"></span>'+
+    '<span class="dot'+(ttmIsOnline(p)?" on":"")+'"></span>'+
     '<span class="scrollhint">Geser ke atas / Berikutnya • 2¢/scroll</span></div>'+
     '<div class="scrollinf"><div class="nm">'+esc(p.name)+(p.age?', '+esc(p.age):"")+
     (p.gender?' <span class="gicon">'+genderIcon(p.gender,20)+'</span>':"")+
     ((p.username||"").toLowerCase()===OWNER?' <span class="badge">Pemilik</span>':"")+'</div>'+
-    '<div class="meta">'+(isOnline(p)?'<b style="color:#15803d">● online sekarang</b>':esc(ago(p.lastSeen)))+
+    '<div class="meta">'+(ttmIsOnline(p)?'<b style="color:#15803d">● online sekarang</b>':esc(ago(p.lastSeen)))+
     ((p.city||p.country)?' • 📍 '+esc([p.city,countryLabel(p)].filter(Boolean).join(", ")):"")+(p._dl?' • '+esc(p._dl)+' dari kamu':"")+
     (p.gender?' • '+genderLabel(p.gender):"")+'</div>'+
     (p.bio?'<div class="bio">'+esc(p.bio)+'</div>':"")+'</div>'+
@@ -11967,7 +12068,7 @@ function renderScroll(){
     '<div class="scrollact"><button class="scrollskip" id="scrollSkip" type="button" aria-label="Lewati">✕</button>'+
     '<button class="scrolllike'+(scrollLiked()[p.pub]?' loved':'')+'" id="scrollLike" type="button" aria-label="Suka"'+(scrollLiked()[p.pub]?' disabled':'')+'><span class="loveico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg></span>'+(scrollLiked()[p.pub]?'Disukai':'Suka &amp; kirim pesan')+'</button></div></div>'+
     '<button class="scrollnext" id="scrollNext" type="button">Berikutnya • 2¢/scroll</button>'+
-    '<div class="scrollcount">'+(sisa?sisa+" pengguna aktif lagi di antrean":"Pengguna aktif terakhir di antrean")+
+    '<div class="scrollcount">'+(sisa?sisa+" pengguna terdaftar lagi di antrean":"Kartu terakhir di antrean")+
     ' • sisa coin '+(isOwner()?"∞ pemilik":getCoins()+" ¢")+'</div>';
   $("scrollSkip").onclick=nextScroll;
   $("scrollNext").onclick=nextScroll;
@@ -13519,7 +13620,7 @@ function ttmLiveRoom(roomId,host,meta){
   }
 }
 
-window.TTM={sawer:ttmSawer,monetization:ttmMonFetch,monHtml:ttmMonHtml,notifications:ttmNotifications,notifBadge:ttmNotifBadge,followUser:ttmFollowUser,unfollowUser:ttmUnfollowUser,syncFollows:ttmSyncFollows,myMonCard:ttmMyMonCard,shop:ttmTopUp,gifts:TTM_GIFTS,admin:ttmAdmin,adminBadge:ttmAdminBadge,wallet:ttmWallet,subscribe:ttmSubscribe,live:ttmLive,liveRoom:ttmLiveRoom,liveGate:ttmLiveGate,match:ttmMatch,interests:ttmInterests,vibeMatch:ttmVibeMatch,voiceMatch:ttmVoiceMatch,party:ttmParty,voiceRoom:ttmVoiceRoom,onboard:ttmOnboard,following:ttmFollowing,renderOnline:ttmRenderOnline};
+window.TTM={sawer:ttmSawer,monetization:ttmMonFetch,monHtml:ttmMonHtml,notifications:ttmNotifications,notifBadge:ttmNotifBadge,followUser:ttmFollowUser,unfollowUser:ttmUnfollowUser,syncFollows:ttmSyncFollows,myMonCard:ttmMyMonCard,shop:ttmTopUp,gifts:TTM_GIFTS,admin:ttmAdmin,adminBadge:ttmAdminBadge,wallet:ttmWallet,subscribe:ttmSubscribe,live:ttmLive,liveRoom:ttmLiveRoom,liveGate:ttmLiveGate,match:ttmMatch,interests:ttmInterests,vibeMatch:ttmVibeMatch,voiceMatch:ttmVoiceMatch,party:ttmParty,voiceRoom:ttmVoiceRoom,onboard:ttmOnboard,following:ttmFollowing,renderOnline:ttmRenderOnline,renderNear:renderNear,nearPeople:nearPeople,enterScroll:enterScroll,nextScroll:nextScroll,scrollCandidates:scrollCandidates,_state:function(o){if(o){if(o.me)me=o.me;if(o.people)people=o.people;myLoc=o.myLoc||null;if(o.resetScroll){scrollQueue=[];scrollIdx=-1;scrollFreeUsed=false}}return{me:me,people:people,scrollQueue:scrollQueue,scrollIdx:scrollIdx,nearGender:nearGender,nearOnlineOnly:nearOnlineOnly}}};
 
 
 window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,current:(scrollCurrent()||{}).pub||null,liked:scrollLiked(),friends:scrollFriends(),pending:scrollPendingIn()}},call:function(){return _call},callDiag:callDiag,coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,groups:function(){return myGroups},curGroup:function(){return curGroup},referral:function(){return{link:refLinkOf(myAlias()),stats:refStatsLoad(),pending:pendingRef()}},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats,$:$,openSheet:openSheet,closeSheet:closeSheet,spendCoin:spendCoin,getCoins:getCoins,setCoins:setCoins,isOwner:isOwner,openShop:openShop,toast:toast,lang:function(){return LANG},myName:function(){return (myProfile&&myProfile.name)||""},apiFetch:apiFetch,srvOn:function(){return _srvOn&&!!_srvToken}};
@@ -13705,7 +13806,7 @@ window.TDHandleBack=function(){try{return tdBackStep()}catch(e){return false}};
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
         ?"TTM TemanDekat62 "+window.TD_VERSION+" — Teman Tapi Mesra Multichat: Radar Mesra, Suara Mesra, Pesta Mesra, Live TTM, and creator notifications. New monetization rule: a creator’s gifts, subscriptions and paid live unlock after 500 real followers (x/500 progress on profiles); locked before that. Status likes stay free, status gifts use top-up coins. Owner Heri62 always can. Your account, coins and chats stay the same. 18+ only."
-        :"TTM TemanDekat62 "+window.TD_VERSION+" — Teman Tapi Mesra Multichat: Radar Mesra, Suara Mesra, Pesta Mesra, Live TTM, dan notifikasi kreator. Larangan keras konten/live asusila, pornografi, dan prostitusi. Khusus 18+. Admin bisa menghapus konten, menutup live, membisukan, membekukan, dan membanned pelanggar berulang. Lihat yang melanggar? Ketuk Laporkan/Blokir. Akun, coin, dan chatmu tetap sama. Khusus 18+.")
+        :"TTM TemanDekat62 "+window.TD_VERSION+" — Jelajah sekarang daftar semua pengguna terdaftar, yang online tampil dulu, tanpa GPS. Filter Perempuan/Laki-laki/Online, ada tombol Ikuti dan Chat. Scroll menggeser kartu pengguna terdaftar satu per satu. Jarak hanya tampil kalau kamu mengizinkan lokasi. Larangan keras konten/live asusila tetap berlaku, khusus 18+. Akun, coin, dan chatmu tetap sama.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
