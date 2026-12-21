@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.7.2";
+window.TD_VERSION="v2.7.3";
 window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -3886,6 +3886,293 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
 /* Profil: teks baris tidak ketutup panah/ikon */
 .profrow .pl{min-width:0;overflow-wrap:break-word}
 </style>
+
+<style>
+/* ===== v2.7.3 tampilan chat referensi Heri =====
+   Terang bersih: header Ikuti, kartu Kecocokan/Tentang Dia,
+   bubble beravatar + Dibaca, toolbar bawah. Khusus #chatscreen. */
+#chatscreen{background:#f4f4f8;z-index:70}
+.modal{z-index:95}
+.toast{z-index:120}
+#chatscreen .chathead{background:#fff!important;color:#17171c;border-bottom:1px solid #ececf1;
+ padding:10px 12px;gap:10px;box-shadow:none;border-radius:0}
+#chatscreen .chathead .ava{width:42px;height:42px;border-radius:50%;flex:none}
+#chatscreen .chathead .nm{font-size:16.5px;font-weight:800;color:#17171c;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chatscreen .chathead .st{font-size:12px;color:#8a8a96;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis}
+#chatscreen .backbtn,#chatscreen .menubtn{background:transparent!important;color:#17171c!important;border:0!important;flex:none}
+#chatCallVoice,#chatCallVideo{display:none!important}
+.chatfollow{flex:none;border:1.5px solid #e3e0ff;background:#fff;color:#6c5ce7;
+ font-weight:800;font-size:14px;border-radius:999px;padding:8px 18px;cursor:pointer}
+.chatfollow.on{background:#6c5ce7;border-color:#6c5ce7;color:#fff}
+.chatfollow:active{transform:scale(.96)}
+/* kartu kecocokan */
+#chatMatch{background:#fff;border-radius:20px;margin:12px 12px 2px;padding:14px 16px 8px;
+ box-shadow:0 4px 18px rgba(30,20,80,.07);flex:none}
+#chatMatch.hidden{display:none}
+.cm-top{display:flex;align-items:center;gap:12px}
+.cm-avas{display:flex;flex:none}
+.cm-ava{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+ color:#fff;font-weight:800;font-size:19px;border:2.5px solid #fff;
+ background-size:cover;background-position:center}
+.cm-ava.me{margin-left:-16px}
+.cm-mid{flex:1;min-width:0}
+.cm-lbl{font-size:13px;color:#8a8a96;font-weight:600;margin-bottom:5px}
+.cm-bar{height:26px;border-radius:999px;background:#ffe3ee;overflow:hidden}
+.cm-bar i{display:flex;align-items:center;justify-content:center;height:100%;min-width:44px;
+ border-radius:999px;background:linear-gradient(90deg,#ff5f9e,#ff2e63);color:#fff;
+ font-style:normal;font-weight:900;font-size:14px;transition:width .5s ease}
+.cm-bar.none i{background:#d9d9e3;color:#8a8a96}
+.cm-prof{flex:none;border:0;background:#f1f1f6;color:#6c5ce7;font-weight:800;font-size:13.5px;
+ border-radius:999px;padding:9px 14px;cursor:pointer}
+.cm-body{margin-top:12px}
+#chatMatch.collapsed .cm-body{display:none}
+.cm-about{font-size:14px;color:#55555f;font-weight:600;margin-bottom:8px}
+.cm-badges{display:flex;flex-wrap:wrap;gap:7px}
+.cm-badge{background:#f1f1f6;color:#26262e;font-weight:700;font-size:13px;
+ border-radius:999px;padding:6px 12px;max-width:100%;overflow-wrap:anywhere}
+.cm-badge.shared{background:#ffe3ee;color:#d81b60}
+.cm-bio{margin-top:10px;font-size:14px;color:#33333c;line-height:1.5;overflow-wrap:anywhere}
+.cm-note{margin-top:12px;background:#eef1ff;color:#5a4bd1;border-radius:14px;
+ padding:11px 14px;text-align:center;font-size:14px;line-height:1.5;font-weight:600}
+.cm-chev{display:block;width:100%;border:0;background:transparent;color:#6c5ce7;
+ font-size:17px;padding:5px 0 3px;cursor:pointer;line-height:1}
+#chatMatch.collapsed .cm-chev{transform:rotate(180deg)}
+/* bubble beravatar */
+#chatscreen #msgs{padding:14px 12px 10px;gap:10px;background:transparent!important}
+.msgrow{display:flex;align-items:flex-end;gap:8px;max-width:100%}
+.msgrow.me{flex-direction:row-reverse}
+.msgava{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;
+ color:#fff;font-weight:800;font-size:13px;background-size:cover;background-position:center}
+#chatscreen .bub{max-width:calc(100% - 92px);border-radius:19px;padding:10px 14px;
+ font-size:15px;line-height:1.45;box-shadow:0 1px 3px rgba(30,20,80,.08)}
+#chatscreen .bub.me{background:#6c5ce7;color:#fff;border-bottom-right-radius:6px;
+ border-top-right-radius:19px;align-self:auto}
+#chatscreen .bub.them{background:#fff;color:#17171c;border:0;border-bottom-left-radius:6px;
+ border-top-left-radius:19px;align-self:auto}
+#chatscreen .bub.me .tm{color:rgba(255,255,255,.8)}
+#chatscreen .bub.them .tm{color:#a3a3ad}
+#chatscreen .bub .ticks.read{color:#bfe3ff}
+.readlbl{align-self:flex-end;margin:-6px 46px 0 0;font-size:12px;color:#8a8a96;font-weight:600}
+#chatscreen .datesep{background:#e9e9f0;border:0;color:#8a8a96}
+#chatscreen .sysmsg{background:#fff7e8;color:#9a6a12;border:0}
+/* composer + toolbar */
+#chatscreen .composer{background:#fff;border-top:1px solid #ececf1;margin:0;
+ padding:9px 10px 3px;gap:7px;align-items:center;border-radius:0;box-shadow:none;
+ backdrop-filter:none;-webkit-backdrop-filter:none}
+#chatscreen .composer input{background:#f1f1f5!important;color:#17171c!important;border:0!important;border-radius:999px;
+ padding:12px 16px;font-size:15px;box-shadow:none;margin:0;min-width:0}
+#chatscreen .micbtn,#chatscreen .emojibtn{background:#f1f1f5!important;color:#55555f!important;border:0!important;flex:none}
+#chatscreen .composer input::placeholder{color:#9a9aa6!important}
+#chatscreen .sendbtn{background:#6c5ce7;color:#fff;flex:none;box-shadow:none}
+#chatTools{background:#fff;display:flex;justify-content:space-around;align-items:center;
+ padding:5px 8px calc(9px + env(safe-area-inset-bottom));flex:none}
+#chatTools button{width:46px;height:42px;border:0;background:transparent;color:#55555f;
+ display:grid;place-items:center;cursor:pointer;border-radius:14px}
+#chatTools button:active{background:#f1f1f6;transform:scale(.94)}
+#chatTools .lic{width:26px;height:26px}
+#chatGiftBtn{color:#ff2e63}
+@media(max-width:380px){
+ .cm-ava{width:46px;height:46px;font-size:16px}
+ .chatfollow{padding:7px 13px;font-size:13px}
+ #chatscreen .bub{max-width:calc(100% - 84px)}
+ .cm-prof{padding:8px 11px}
+}
+@media(prefers-color-scheme:dark){
+ #chatscreen{background:#121218}
+ #chatscreen .chathead{background:#1c1c24;border-bottom-color:#2a2a35}
+ #chatscreen .chathead .nm{color:#f2f2f7}
+ #chatscreen .backbtn,#chatscreen .menubtn{color:#f2f2f7}
+ .chatfollow{background:#1c1c24;border-color:#3a3560}
+ #chatMatch{background:#1c1c24;box-shadow:none}
+ .cm-ava{border-color:#1c1c24}
+ .cm-bar{background:#3a2432}.cm-bar.none i{background:#2c2c38;color:#8a8a96}
+ .cm-prof{background:#262633}
+ .cm-about{color:#b9b9c4}.cm-badge{background:#262633;color:#e8e8ef}
+ .cm-badge.shared{background:#3a2432;color:#ff7aa8}
+ .cm-bio{color:#d8d8e0}.cm-note{background:#232040;color:#b3a8ff}
+ #chatscreen .bub.them{background:#262633;color:#f2f2f7}
+ #chatscreen .datesep{background:#262633}
+ #chatscreen .composer,#chatTools{background:#1c1c24;border-top-color:#2a2a35}
+ #chatscreen .composer input{background:#262633;color:#f2f2f7}
+ #chatscreen .micbtn,#chatscreen .emojibtn{background:#262633;color:#b9b9c4}
+ #chatTools button{color:#b9b9c4}
+ #chatTools button:active{background:#262633}
+ #chatGiftBtn{color:#ff5f9e}
+}
+</style>
+
+<style>
+/* ===== v2.7.3 sheet Koin + Ransel/Hadiah/Bingkai ===== */
+.coin273,.gift273{background:#fff;color:#17171c;border-radius:24px;padding:18px 16px;margin:-6px}
+.coin273 h3,.gift273 h3{color:#17171c;margin:0;font-size:20px}
+.coin273 p,.gift273 p{color:#55555f}
+.coin273-head{display:flex;align-items:center;gap:10px}
+.coin273-head h3{flex:1}
+.coin273-sisa{background:#fff4d6;color:#8a6d00;font-weight:900;border-radius:999px;
+ padding:8px 14px;font-size:13.5px;white-space:nowrap}
+.coin273 .ttm-pkgs{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.coin273 .ttm-pkg{position:relative;text-align:left;cursor:pointer;color:#17171c;
+ border-radius:20px;padding:15px 14px;background:#f6f6fa;border:2px solid transparent}
+.coin273 .ttm-pkg.sel{border-color:#6c5ce7;background:#f0edff;
+ box-shadow:0 10px 24px rgba(108,92,231,.22)}
+.coin273 .ttm-pkg .p-coin{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+ font-size:24px;margin-bottom:9px;background:radial-gradient(circle at 32% 28%,#ffe9a8,#ffc93c 55%,#e8a200);
+ box-shadow:inset 0 -4px 8px rgba(146,90,0,.45),inset 0 3px 6px rgba(255,255,255,.8),0 6px 14px rgba(232,162,0,.4)}
+.coin273 .ttm-pkg .p-total{display:block;font-size:21px;font-weight:900;line-height:1.1;color:#17171c}
+.coin273 .ttm-pkg .p-total small{font-size:12.5px;color:#8a8a96;font-weight:700}
+.coin273 .ttm-pkg .p-detail{display:block;font-size:12px;color:#8a8a96;margin-top:5px;line-height:1.5}
+.coin273 .ttm-pkg .p-detail b{color:#d81b60}
+.coin273 .ttm-pkg .p-price{display:inline-block;margin-top:10px;font-weight:900;font-size:14.5px;
+ color:#fff;background:#6c5ce7;padding:7px 15px;border-radius:999px}
+.coin273 .ttm-pkg .p-badge{position:absolute;top:11px;right:11px;font-size:9.5px;font-weight:900;
+ letter-spacing:.6px;color:#d81b60;background:#ffe3ee;border:0;padding:4px 8px;border-radius:999px}
+.coin273 .ttm-pkg .p-badge.gold{color:#8a6d00;background:#fff0c2}
+.coin273 h4{color:#17171c;margin:16px 0 9px}
+.coin273 .btn{background:#6c5ce7!important;color:#fff!important;border-radius:999px!important}
+.coin273 .btn.ghost{background:#f1f1f6!important;color:#33333c!important}
+.coin273 .paybox{background:#f6f6fa;border:1px solid #ececf1;color:#33333c;border-radius:16px}
+.coin273 input{background:#f1f1f5!important;color:#17171c!important;border:0!important;border-radius:999px!important}
+.coin273 label{color:#55555f!important}
+.coin273 .menubtn{background:#f1f1f6!important;color:#33333c!important;border:0!important}
+.coin273-big{width:100%;padding:16px!important;font-size:17px!important;font-weight:900!important;
+ border-radius:999px!important;margin-top:12px;box-shadow:0 12px 26px rgba(108,92,231,.4)}
+/* hadiah */
+.gift273-tabs{display:flex;background:#f1f1f6;border-radius:999px;padding:4px;margin:14px 0}
+.gift273-tabs button{flex:1;border:0;background:transparent;color:#8a8a96;font-weight:800;
+ font-size:14.5px;padding:10px 4px;border-radius:999px;cursor:pointer}
+.gift273-tabs button.on{background:#fff;color:#17171c;box-shadow:0 3px 10px rgba(30,20,80,.14)}
+.gift273-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.gift273-item{border:2px solid transparent;background:#f8f8fb;border-radius:18px;padding:12px 4px 10px;
+ cursor:pointer;text-align:center;color:#17171c}
+.gift273-item.sel{border-color:#6c5ce7;background:#f0edff}
+.gift273-item:active{transform:scale(.95)}
+.gift273-medal{width:54px;height:54px;margin:0 auto 7px;border-radius:50%;display:grid;place-items:center;
+ font-size:29px;position:relative;overflow:hidden;
+ box-shadow:inset 0 -6px 12px rgba(0,0,0,.22),inset 0 4px 8px rgba(255,255,255,.65),0 8px 16px rgba(30,20,80,.2)}
+.gift273-medal::after{content:"";position:absolute;top:5px;left:9px;width:20px;height:12px;
+ border-radius:50%;background:rgba(255,255,255,.75);filter:blur(3px);transform:rotate(-24deg)}
+.gift273-item b{display:block;font-size:12.5px;line-height:1.25}
+.gift273-price{display:inline-flex;align-items:center;gap:3px;margin-top:5px;font-size:11.5px;
+ font-weight:900;color:#8a6d00;background:#fff4d6;border-radius:999px;padding:3px 8px}
+.gift273-days{display:flex;gap:8px;margin:0 0 12px}
+.gift273-days button{flex:1;border:2px solid #ececf1;background:#fff;color:#55555f;font-weight:800;
+ border-radius:999px;padding:9px;cursor:pointer}
+.gift273-days button.on{border-color:#6c5ce7;color:#6c5ce7;background:#f0edff}
+.gift273-foot{display:flex;gap:10px;margin-top:16px}
+.gift273-foot .kirim{flex:1.4;background:#ff2e63!important;color:#fff!important;border:0;
+ border-radius:999px;padding:15px;font-size:16px;font-weight:900;cursor:pointer;
+ box-shadow:0 12px 26px rgba(255,46,99,.4)}
+.gift273-foot .topup{flex:1;background:#fff4d6!important;color:#8a6d00!important;border:0;
+ border-radius:999px;padding:15px;font-size:16px;font-weight:900;cursor:pointer}
+.gift273-empty{text-align:center;color:#8a8a96;padding:26px 10px;font-size:14px;line-height:1.6}
+.frame-prev{width:54px;height:54px;margin:0 auto 7px;border-radius:50%;display:grid;place-items:center;
+ color:#fff;font-weight:900;font-size:18px;background-size:cover;background-position:center;position:relative}
+.frame-prev .fdeco{position:absolute;top:-9px;right:-7px;font-size:19px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+/* bingkai avatar terpasang */
+body[data-frame="perak"] #myAva,body[data-frame="perak"] .msgava.me,body[data-frame="perak"] .cm-ava.me,.frame-perak{box-shadow:0 0 0 3px #cfd8e3,0 0 0 5px #8fa3b8,0 6px 16px rgba(120,140,160,.55)}
+body[data-frame="emas"] #myAva,body[data-frame="emas"] .msgava.me,body[data-frame="emas"] .cm-ava.me,.frame-emas{box-shadow:0 0 0 3px #ffd93c,0 0 0 5px #e8a200,0 6px 18px rgba(232,162,0,.6)}
+body[data-frame="sakura"] #myAva,body[data-frame="sakura"] .msgava.me,body[data-frame="sakura"] .cm-ava.me,.frame-sakura{box-shadow:0 0 0 3px #ffb3d1,0 0 0 5px #ff5f9e,0 6px 18px rgba(255,95,158,.55)}
+body[data-frame="galaxy"] #myAva,body[data-frame="galaxy"] .msgava.me,body[data-frame="galaxy"] .cm-ava.me,.frame-galaxy{box-shadow:0 0 0 3px #a78bfa,0 0 0 5px #6c5ce7,0 6px 20px rgba(108,92,231,.65)}
+body[data-frame="api"] #myAva,body[data-frame="api"] .msgava.me,body[data-frame="api"] .cm-ava.me,.frame-api{box-shadow:0 0 0 3px #ffb03c,0 0 0 5px #ff4d00,0 6px 20px rgba(255,77,0,.6)}
+body[data-frame="es"] #myAva,body[data-frame="es"] .msgava.me,body[data-frame="es"] .cm-ava.me,.frame-es{box-shadow:0 0 0 3px #b3ecff,0 0 0 5px #29b6f6,0 6px 18px rgba(41,182,246,.55)}
+body[data-frame="raja"] #myAva,body[data-frame="raja"] .msgava.me,body[data-frame="raja"] .cm-ava.me,.frame-raja{box-shadow:0 0 0 3px #ffe9a8,0 0 0 6px #b8860b,0 8px 22px rgba(184,134,11,.65)}
+body[data-frame="sultan"] #myAva,body[data-frame="sultan"] .msgava.me,body[data-frame="sultan"] .cm-ava.me,.frame-sultan{box-shadow:0 0 0 3px #f5d0fe,0 0 0 6px #c026d3,0 8px 24px rgba(192,38,211,.65)}
+@media(max-width:380px){.gift273-medal,.frame-prev{width:48px;height:48px;font-size:26px}}
+</style>
+
+<style>
+/* ===== v2.7.3 profil pengguna ===== */
+.prof273{background:#fff;color:#17171c;border-radius:26px;overflow:hidden;margin:-6px}
+.prof273-cover{height:158px;position:relative;background-size:cover;background-position:center}
+.prof273-cover::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,rgba(10,10,30,.18),rgba(10,10,30,0) 45%,rgba(255,255,255,.25))}
+.prof273-close{position:absolute;top:12px;left:12px;z-index:2;width:38px;height:38px;border:0;
+ border-radius:50%;background:rgba(255,255,255,.92);color:#17171c;font-size:17px;cursor:pointer;
+ box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.prof273-online{position:absolute;top:14px;right:12px;z-index:2;background:rgba(255,255,255,.94);
+ color:#15803d;font-weight:900;font-size:12px;border-radius:999px;padding:6px 11px}
+.prof273-online.off{color:#8a8a96}
+.prof273-body{padding:0 18px 18px;text-align:center}
+.prof273-ava{width:104px;height:104px;border-radius:50%;margin:-52px auto 0;position:relative;z-index:2;
+ display:grid;place-items:center;color:#fff;font-size:38px;font-weight:900;
+ border:5px solid #fff;background-size:cover;background-position:center;
+ box-shadow:0 14px 30px rgba(30,20,80,.3)}
+.prof273-ava .dot{position:absolute;right:4px;bottom:6px;width:22px;height:22px;border-radius:50%;
+ background:#22c55e;border:4px solid #fff}
+.prof273-ava .dot.off{background:#c4c4ce}
+.prof273 h3{margin:12px 0 2px;font-size:24px;color:#17171c}
+.prof273-id{color:#8a8a96;font-size:13.5px;font-weight:700}
+.prof273-bio{color:#33333c;font-size:14.5px;line-height:1.55;margin:11px 4px 0}
+.prof273-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+.prof273-chips span{background:#f1f1f6;color:#33333c;font-weight:800;font-size:12.5px;
+ border-radius:999px;padding:7px 12px}
+.prof273-chips span.zod{background:#f0edff;color:#6c5ce7}
+.prof273-stats{display:flex;margin:17px 0 4px;background:#f8f8fb;border-radius:20px;padding:14px 6px}
+.prof273-stats div{flex:1}
+.prof273-stats b{display:block;font-size:19px;color:#17171c}
+.prof273-stats small{color:#8a8a96;font-weight:700;font-size:12px}
+.prof273-actions{display:flex;gap:10px;margin-top:15px}
+.prof273-actions button{border:0;border-radius:999px;padding:15px 10px;font-size:15.5px;
+ font-weight:900;cursor:pointer}
+.prof273-follow{flex:1;background:#f0edff!important;color:#6c5ce7!important}
+.prof273-follow.on{background:#ececf1!important;color:#55555f!important}
+.prof273-chat{flex:1.5;background:#6c5ce7!important;color:#fff!important;
+ box-shadow:0 12px 26px rgba(108,92,231,.4)}
+.prof273-gift{width:54px;flex:none;background:#ffe3ee!important;color:#d81b60!important;font-size:21px!important}
+.prof273-row{display:flex;gap:9px;margin-top:10px}
+.prof273-row button{flex:1;border:0;border-radius:999px;padding:12px 6px;font-weight:800;
+ font-size:13.5px;cursor:pointer;background:#f1f1f6!important;color:#33333c!important}
+.prof273-row button.locked{color:#9a9aa6!important}
+.prof273-posts{text-align:left;margin-top:20px}
+.prof273-posts h4{margin:0 0 11px;font-size:16.5px;color:#17171c}
+.prof273-post{display:flex;gap:12px;width:100%;text-align:left;border:0;cursor:pointer;
+ background:#f8f8fb;border-radius:18px;padding:12px;margin-bottom:10px;color:#17171c;align-items:center}
+.prof273-post img{width:58px;height:58px;border-radius:14px;object-fit:cover;flex:none}
+.prof273-post .thumb{width:58px;height:58px;border-radius:14px;flex:none;display:grid;place-items:center;
+ color:#fff;font-size:24px;background:linear-gradient(145deg,#a78bfa,#6c5ce7)}
+.prof273-post b{display:block;font-size:14px;line-height:1.45;font-weight:700}
+.prof273-post small{color:#8a8a96;font-weight:700}
+.prof273-empty{text-align:center;color:#8a8a96;padding:18px 8px;font-size:13.5px;line-height:1.6;
+ background:#f8f8fb;border-radius:18px}
+.prof273-danger{display:flex;gap:9px;margin-top:14px}
+.prof273-danger button{flex:1;border:0;background:transparent!important;color:#c62828!important;
+ font-weight:800;font-size:13px;cursor:pointer;padding:8px}
+.prof273-safety{background:#f0edff;color:#4a3f9e;border-radius:16px;padding:12px 14px;
+ font-size:12.5px;line-height:1.55;text-align:left;margin-top:8px}
+</style>
+
+<style>
+/* ===== v2.7.3 menu tekan lama daftar Pesan ===== */
+.chatmenu273{background:#fff;color:#17171c;border-radius:24px;padding:16px;margin:-6px}
+.chatmenu273-head{display:flex;gap:12px;align-items:center;padding:4px 4px 14px}
+.chatmenu273-head .ava{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+ color:#fff;font-weight:900;font-size:19px;position:relative;background-size:cover;background-position:center;flex:none}
+.chatmenu273-head .ava .dot{position:absolute;right:1px;bottom:2px;width:14px;height:14px;border-radius:50%;
+ background:#c4c4ce;border:3px solid #fff}
+.chatmenu273-head .ava .dot.on{background:#22c55e}
+.chatmenu273-head b{display:block;font-size:17px}
+.chatmenu273-head small{color:#8a8a96;font-weight:700}
+.chatmenu273 button.item{display:flex;gap:13px;align-items:center;width:100%;text-align:left;border:0;
+ background:#f8f8fb!important;color:#17171c!important;border-radius:17px;padding:16px;margin-bottom:9px;
+ font-size:15.5px;font-weight:800;cursor:pointer}
+.chatmenu273 button.item:active{transform:scale(.98)}
+.chatmenu273 button.item .ic{font-size:21px;width:30px;text-align:center;flex:none}
+.chatmenu273 button.item small{display:block;color:#8a8a96;font-weight:600;font-size:12.5px;margin-top:2px}
+.chatmenu273 button.item.danger{color:#c62828!important;background:#fff1f2!important}
+.chatmenu273 button.item.cancel{justify-content:center;background:#f1f1f6!important;color:#55555f!important}
+.chatrow .pinbadge{color:#6c5ce7;font-size:12px}
+</style>
+
+<style>
+.prof273 p{color:#33333c!important}
+.prof273 .ttm-mon{background:#fff7e8;border:1px solid #ffe3ae;color:#5c4a12;border-radius:18px;
+ padding:14px;text-align:left;margin-top:14px}
+.prof273 .ttm-mon b{color:#5c4a12}
+.prof273 .ttm-mon p{color:#7a6420!important;font-size:13px;line-height:1.55}
+.prof273-row button{border-radius:18px;padding:11px 4px;font-size:12.5px;line-height:1.35}
+</style>
 </head>
 <body>
 <div id="ttmSplash" aria-hidden="true"><img src="logo-ttm.png" alt=""><b>TTM TemanDekat62</b><span>Pengguna baru dapat 500 coin gratis</span></div><script>setTimeout(function(){var e=document.getElementById("ttmSplash");if(e){e.classList.add("hide");setTimeout(function(){e.remove()},300)}},650)</script>
@@ -4362,28 +4649,35 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
     <button class="backbtn" id="chatBack" type="button" aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
     <div class="ava" id="chatAva">?</div>
     <div class="inf"><div class="nm" id="chatName">—</div><div class="st" id="chatStatus">—</div></div>
-    <button class="headbtn" id="chatCallVoice" type="button" aria-label="Panggilan suara"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg></button><button class="headbtn vc" id="chatCallVideo" type="button" aria-label="Video call • 20¢/menit" title="Video call • 20¢/menit"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg><span class="vctag">20¢/mnt</span></button><button class="menubtn" id="chatMenu" type="button"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg></button>
+    <button class="chatfollow" id="chatFollowBtn" type="button">Ikuti</button><button class="headbtn" id="chatCallVoice" type="button" aria-label="Panggilan suara"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg></button><button class="headbtn vc" id="chatCallVideo" type="button" aria-label="Video call • 20¢/menit" title="Video call • 20¢/menit"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg><span class="vctag">20¢/mnt</span></button><button class="menubtn" id="chatMenu" type="button"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg></button>
   </div>
   <div id="friendBar"><span id="friendBarTx"></span><button id="friendAcceptBtn" type="button">Terima &amp; berteman</button></div>
+  <div id="chatMatch" class="hidden"></div>
   <div id="msgs"></div>
   <div id="replyBar"><span>↩️</span><span class="rt" id="replyText"></span><button id="replyCancel" type="button" aria-label="Batal balas">✕</button></div>
   <div id="emojiRow"></div>
   <form class="composer" id="composer">
-    <button class="emojibtn" id="emojiBtn" type="button" aria-label="Emoji"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.8 1.2 2 1.8 3.5 1.8s2.7-.6 3.5-1.8"/><circle cx="9" cy="9.5" r=".6" fill="currentColor"/><circle cx="15" cy="9.5" r=".6" fill="currentColor"/></svg></button>
-    <input id="msgInput" placeholder="Ketik pesan…" autocomplete="off" maxlength="1000">
+    <button class="micbtn" id="micBtn" type="button" aria-label="Rekam pesan suara"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button>
+    <input id="msgInput" placeholder="Katakan sesuatu" autocomplete="off" maxlength="1000">
     <div id="recBar"><span id="recDot"></span><span id="recTime">0:00</span><div id="recWave"></div>
       <button class="recact" id="recCancel" type="button" aria-label="Batal rekam"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button>
       <button class="recact" id="recSend" type="button" aria-label="Kirim pesan suara"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"/></svg></button></div>
-    <button class="attachbtn" id="attachBtn" type="button" aria-label="Lampirkan gambar atau dokumen" title="Kirim gambar / dokumen"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l8.5-8.5a4 4 0 0 1 5.7 5.7l-8.5 8.5a2 2 0 0 1-2.9-2.9l7.8-7.8"/></svg></button>
-    <button class="cambtn" id="camBtn" type="button" aria-label="Kamera" title="Foto dari kamera"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>
+    <button class="emojibtn" id="emojiBtn" type="button" aria-label="Emoji"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.8 1.2 2 1.8 3.5 1.8s2.7-.6 3.5-1.8"/><circle cx="9" cy="9.5" r=".6" fill="currentColor"/><circle cx="15" cy="9.5" r=".6" fill="currentColor"/></svg></button>
     <input type="file" id="imgInput" accept="image/*" style="display:none">
     <input type="file" id="imgCamInput" accept="image/*" capture="environment" style="display:none">
     <input type="file" id="vidInput" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" style="display:none">
     <input type="file" id="vidCamInput" accept="video/*" capture="environment" style="display:none">
     <input type="file" id="docInput" accept=".pdf,.xls,.xlsx,.doc,.docx,.ppt,.pptx,.txt,.csv,.zip,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,text/csv,application/zip" style="display:none">
-    <button class="micbtn" id="micBtn" type="button" aria-label="Rekam pesan suara"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button>
     <button class="sendbtn" type="submit" aria-label="Kirim"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"/></svg></button>
   </form>
+  <div id="chatTools">
+    <button class="cambtn" id="camBtn" type="button" aria-label="Kamera" title="Foto dari kamera"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>
+    <button class="attachbtn" id="attachBtn" type="button" aria-label="Galeri dan lampiran" title="Galeri, video, dokumen"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4.5 18 5-5 3.5 3.5 3-3 3.5 3.5"/></svg></button>
+    <button id="chatInfoBtn" type="button" aria-label="Profil dan keamanan" title="Profil &amp; keamanan"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="4"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.4 2.4c-.8.3-.9.8-.9 1.6"/><circle cx="12" cy="16.8" r=".7" fill="currentColor"/></svg></button>
+    <button id="chatGiftBtn" type="button" aria-label="Kirim hadiah sawer" title="Hadiah sawer"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v8h13v-8M12 8v12M12 8s-4.5.2-4.5-2.4C7.5 3.4 10 3 11 4.2 11.8 5.1 12 8 12 8Zm0 0s4.5.2 4.5-2.4C16.5 3.4 14 3 13 4.2 12.2 5.1 12 8 12 8Z"/></svg></button>
+    <button id="chatToolCall" type="button" aria-label="Panggilan suara gratis" title="Telepon suara • gratis"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg></button>
+    <button id="chatToolVideo" type="button" aria-label="Video call 20 coin per menit" title="Video call • 20¢/menit"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></button>
+  </div>
 </section>
 
 
@@ -6322,7 +6616,7 @@ var I18N=[
 ["Pilih jenis kelaminmu supaya logo profilmu tampil benar di pencarian terdekat.","Choose your gender so your profile badge shows correctly in nearby search."],
 ["Promo pengguna baru:","New-user promo:"],["kamu dapat","you get"],["500 coin gratis","500 free coins"],
 ["(cukup untuk 100 chat baru). Membuka profil & chat orang baru = 5 coin, chat lanjutan gratis.","(enough for 40 new chats). Opening a new profile & chat = 5 coins, follow-up chats are free."],
-["Ketik pesan…","Type a message…"],["Pesan terenkripsi","Encrypted messages"],
+["Ketik pesan…","Type a message…"],["Katakan sesuatu","Say something"],["Pesan terenkripsi","Encrypted messages"],
 ["Terima & berteman","Accept & become friends"],
 ["Senyapkan","Mute"],["Akhiri","End"],["Speaker","Speaker"],["Video","Video"],["Lainnya","More"],
 ["Terenkripsi end-to-end","End-to-end encrypted"],
@@ -7786,6 +8080,8 @@ function updateMsgState(pub,id,state){
   if(el&&changed){
     el.textContent=state==="relay"?"✓":"✓✓";
     el.classList.toggle("read",state==="read");
+    var _bb=el.closest?el.closest(".bub"):null;if(_bb)_bb.setAttribute("data-state",state);
+    if(window.ttmChatReadLbl)window.ttmChatReadLbl();
   }
   return changed;
 }
@@ -11256,42 +11552,88 @@ function renderNear(){
     el.onclick=function(){openPersonCard(el.getAttribute("data-card-pub"))};
   });
 }
+function ttmZodiac(p){
+  var signs=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagitarius","Capricorn","Aquarius","Pisces"];
+  var src=String((p&&p.zodiac)||"")+" "+String((p&&p.bio)||"");
+  for(var i=0;i<signs.length;i++)
+    if(src.toLowerCase().split(/[^a-z]+/).indexOf(signs[i].toLowerCase())>-1)return signs[i];
+  return "";
+}
 function openPersonCard(pub){
   var p=people[pub]||{name:(chats[pub]&&chats[pub].name)||"Teman"};
   var d=people[pub]?distLabel(p):null;
-  var sts=liveStatuses(pub),latest=sts[sts.length-1];
-  var stHtml="";
-  if(latest){
-    var quote=latest.type==="photo"?(latest.overlay||latest.text||"Foto status"):latest.text;
-    stHtml='<button class="btn ghost" id="pcStatus" style="text-align:left">⭕ <b>Status terbaru</b> • '+esc(statusAgo(latest.ts))+'<br><span style="font-weight:600">'+esc(String(quote||"").slice(0,90))+'</span><br><small>Ketuk untuk melihat</small></button>';
-  }
-  openSheet('<div style="text-align:center"><div class="ava" id="pcPhoto" style="width:132px;height:132px;border-radius:50%;margin:0 auto;font-size:46px;'+avaBg(p)+'">'+avaTxt(p)+'</div>'+
-    '<h3 style="margin-top:12px;font-size:23px">'+esc(p.name)+((p.username||"").toLowerCase()===OWNER?' 👑':"")+'</h3>'+
-    '<p style="margin-top:6px">'+genderBadge(p)+'</p>'+
-    '<p>@'+esc(p.username||"")+((p.city||p.country)?' • 📍 '+esc([p.city,countryLabel(p)].filter(Boolean).join(", ")):"")+'</p>'+
-    '<p>'+(isOnline(p)?'<b style="color:#15803d">● online</b>':esc(ago(p.lastSeen)))+'</p>'+
-    (d?'<p style="margin-top:8px"><span class="dist">📍 '+esc(d.label)+' dari kamu (perkiraan, area buram ±1 km)</span></p>':"")+
-    (p.bio?'<p style="margin-top:12px">'+esc(p.bio)+'</p>':"")+
-    '<div class="ttm-matchcard"><b>Kecocokan</b><div class="ttm-matchbar"><i style="width:'+ttmMatch(p)+'%">'+ttmMatch(p)+'%</i></div>'+ttmTagsHtml(p)+
-    '<p style="margin:8px 0 0;font-size:13px;color:#6b7280">'+ttmMatchWhy(p)+'</p></div>'+
-    '<div id="pcMon">'+ttmMonHtml(p,p.username)+'</div>'+
-    '<button class="ttm-follow'+(ttmFollowing(pub)?" on":"")+'" id="pcFollow">'+(ttmFollowing(pub)?"Mengikuti":"Ikuti")+'</button>'+
-    '<button class="ttm-follow'+(p._monetized?"":" locked")+'" id="pcSawer">'+(p._monetized?"🎁 Sawer":"🔒 Sawer "+(p._progress||"0/500"))+'</button>'+
-    '<button class="ttm-follow'+(p._monetized?"":" locked")+'" id="pcSub">'+(p._monetized?"⭐ Langganan Rp100rb/bln":"🔒 Langganan "+(p._progress||"0/500"))+'</button></div>'+
-    stHtml+
-    '<div style="display:flex;gap:10px"><button class="btn" id="pcCallVideo" style="flex:1">📹 Video call • 20¢/menit</button>'+
-    '<button class="btn" id="pcCallVoice" style="flex:1">📞 Telepon suara • gratis</button></div>'+
-    '<button class="btn" id="pcChat">'+((unlocked[pub]||isOwner()||chats[pub])?"💬 Chat":"Chat • 5¢")+'</button>'+
-    '<div style="display:flex;gap:10px"><button class="btn ghost" id="pcBlock" style="flex:1">🚫 Blokir</button>'+
-    '<button class="btn ghost" id="pcReport" style="flex:1">⚠️ Laporkan</button></div>'+
-    '<div class="safetybox">🔒 <b>Pesan terenkripsi antar perangkat.</b> Jangan bagikan alamat rumah, nomor HP, atau kirim uang ke orang yang baru dikenal.</div>'+
-    '<button class="btn ghost" id="pcClose">Tutup</button>');
+  var on=isOnline(p);
+  var sts=liveStatuses(pub).slice().reverse();
+  var zod=ttmZodiac(p);
+  var coverStyle=p.photo
+    ? 'background-image:url("'+String(p.photo).replace(/"/g,"%22")+'")'
+    : avaBg(p);
+  var chips="";
+  if(p.age)chips+='<span>'+esc(p.age)+' th</span>';
+  if(p.gender)chips+='<span>'+(String(p.gender).toLowerCase().charAt(0)==="f"?"♀ Perempuan":"♂ Laki-laki")+'</span>';
+  if(p.city||p.country)chips+='<span>📍 '+esc([p.city,countryLabel(p)].filter(Boolean).join(", "))+'</span>';
+  if(zod)chips+='<span class="zod">✨ '+esc(zod)+'</span>';
+  if(d)chips+='<span>🧭 '+esc(d.label)+' dari kamu</span>';
+  var postsHtml=sts.length?sts.map(function(st){
+      var txt=st.type==="photo"?(st.overlay||st.text||"Foto status")
+        :(st.type==="video"?(st.text||"Video status"):st.text);
+      var thumb=st.type==="photo"&&st.photo
+        ? '<img alt="Foto status" src="'+String(st.photo).replace(/"/g,"%22")+'">'
+        : '<span class="thumb">'+(st.type==="video"?"▶":"💬")+'</span>';
+      return '<button type="button" class="prof273-post" data-pcstatus="1">'+thumb+
+        '<span><b>'+esc(String(txt||"").slice(0,110))+'</b><small>'+esc(statusAgo(st.ts))+' • ketuk untuk melihat</small></span></button>';
+    }).join("")
+    : '<div class="prof273-empty">Belum ada postingan status.<br>Status yang dibuat '+esc(p.name)+' akan tampil di sini.</div>';
+  openSheet('<div class="prof273">'+
+    '<div class="prof273-cover" style="'+coverStyle+'">'+
+      '<button type="button" class="prof273-close" id="pcClose">✕</button>'+
+      '<span class="prof273-online'+(on?"":" off")+'">'+(on?"● Online":esc(ago(p.lastSeen)))+'</span></div>'+
+    '<div class="prof273-body">'+
+      '<div class="prof273-ava" style="'+avaBg(p)+'">'+avaTxt(p)+'<span class="dot'+(on?"":" off")+'"></span></div>'+
+      '<h3>'+esc(p.name)+((p.username||"").toLowerCase()===OWNER?' 👑':"")+'</h3>'+
+      '<div class="prof273-id">ID: @'+esc(p.username||"-")+'</div>'+
+      (p.bio?'<p class="prof273-bio">'+esc(p.bio)+'</p>':"")+
+      (chips?'<div class="prof273-chips">'+chips+'</div>':"")+
+      '<div class="prof273-stats">'+
+        '<div><b id="pcFollowing">…</b><small>Mengikuti</small></div>'+
+        '<div><b id="pcFollowers">'+(typeof p._followers==="number"?p._followers.toLocaleString("id-ID"):"…")+'</b><small>Pengikut</small></div>'+
+        '<div><b>'+(window.ttmChatMatch&&ttmChatMatch(p).pct!=null?ttmChatMatch(p).pct+"%":"—")+'</b><small>Kecocokan</small></div></div>'+
+      '<div id="pcMon">'+ttmMonHtml(p,p.username)+'</div>'+
+      '<div class="prof273-actions">'+
+        '<button type="button" class="prof273-follow'+(ttmFollowing(pub)?" on":"")+'" id="pcFollow">'+(ttmFollowing(pub)?"Mengikuti":"Ikuti")+'</button>'+
+        '<button type="button" class="prof273-chat" id="pcChat">Chat Sekarang'+((unlocked[pub]||isOwner()||chats[pub])?"":" • 5¢")+'</button>'+
+        '<button type="button" class="prof273-gift" id="pcGift" title="Kirim hadiah">🎁</button></div>'+
+      '<div class="prof273-row">'+
+        '<button type="button" id="pcCallVoice">📞 Telepon gratis</button>'+
+        '<button type="button" id="pcCallVideo">📹 Video • 20¢/mnt</button>'+
+        '<button type="button" id="pcSawer" class="'+(p._monetized?"":"locked")+'">'+(p._monetized?"🎁 Sawer":"🔒 Sawer "+(p._progress||"0/500"))+'</button>'+
+        '<button type="button" id="pcSub" class="'+(p._monetized?"":"locked")+'">'+(p._monetized?"⭐ Langganan":"🔒 Langganan")+'</button></div>'+
+      '<div class="prof273-posts"><h4>Postingan Status</h4>'+postsHtml+'</div>'+
+      '<div class="prof273-safety">🔒 <b>Pesan terenkripsi antar perangkat.</b> Jangan bagikan alamat rumah, nomor HP, atau kirim uang ke orang yang baru dikenal.</div>'+
+      '<div class="prof273-danger"><button type="button" id="pcBlock">🚫 Blokir</button>'+
+      '<button type="button" id="pcReport">⚠️ Laporkan</button></div>'+
+    '</div></div>');
   $("pcClose").onclick=closeSheet;
-  var _pf=$("pcFollow");if(_pf)_pf.onclick=function(){ttmToggleFollow(pub,function(){openPersonCard(pub)})};var _ps=$("pcSawer");if(_ps)_ps.onclick=function(){ttmSawer(p.username||p.name,"profil")};var _pb=$("pcSub");if(_pb)_pb.onclick=function(){ttmSubscribe(p.username||p.name)};if(p.username)ttmMonFetch(p.username,function(info){var el=document.getElementById("pcMon");if(el&&info)el.innerHTML=ttmMonHtml(info,p.username);var bs=document.getElementById("pcSawer"),bb=document.getElementById("pcSub");if(info&&bs){bs.textContent=info.monetized?"🎁 Sawer":"🔒 Sawer "+info.progress;bs.classList.toggle("locked",!info.monetized)}if(info&&bb){bb.textContent=info.monetized?"⭐ Langganan Rp100rb/bln":"🔒 Langganan "+info.progress;bb.classList.toggle("locked",!info.monetized)}});
+  var _pf=$("pcFollow");if(_pf)_pf.onclick=function(){ttmToggleFollow(pub,function(){openPersonCard(pub)})};
+  var _ps=$("pcSawer");if(_ps)_ps.onclick=function(){ttmSawer(p.username||p.name,"profil")};
+  var _pb=$("pcSub");if(_pb)_pb.onclick=function(){ttmSubscribe(p.username||p.name)};
+  var _pg=$("pcGift");if(_pg)_pg.onclick=function(){ttmGiftSheet(p.username||p.name,"profil")};
+  if(p.username)ttmMonFetch(p.username,function(info,r){
+    var el=document.getElementById("pcMon");if(el&&info)el.innerHTML=ttmMonHtml(info,p.username);
+    var fe=document.getElementById("pcFollowers"),fg=document.getElementById("pcFollowing");
+    if(fe&&r&&typeof r.followers==="number")fe.textContent=r.followers.toLocaleString("id-ID");
+    else if(fe&&info&&typeof info.followers==="number")fe.textContent=info.followers.toLocaleString("id-ID");
+    if(fg&&r&&typeof r.following_count==="number")fg.textContent=r.following_count.toLocaleString("id-ID");
+    else if(fg)fg.textContent="—";
+    var bs=document.getElementById("pcSawer"),bb=document.getElementById("pcSub");
+    if(info&&bs){bs.textContent=info.monetized?"🎁 Sawer":"🔒 Sawer "+info.progress;bs.classList.toggle("locked",!info.monetized)}
+    if(info&&bb){bb.textContent=info.monetized?"⭐ Langganan":"🔒 Langganan";bb.classList.toggle("locked",!info.monetized)}
+  });
   $("pcChat").onclick=function(){closeSheet();tryOpenChat(pub)};
   $("pcCallVideo").onclick=function(){closeSheet();startCall(pub,true)};
   $("pcCallVoice").onclick=function(){closeSheet();startCall(pub,false)};
-  if(latest)$("pcStatus").onclick=function(){closeSheet();openStatusViewer(pub)};
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pcstatus]"),function(b){
+    b.onclick=function(){closeSheet();openStatusViewer(pub)}});
   $("pcBlock").onclick=function(){blocked[pub]=p.name;saveBlocked();closeSheet();renderNear();renderChats();renderStatus();toast(p.name+" diblokir")};
   $("pcReport").onclick=function(){
     var reps=[];try{reps=JSON.parse(localStorage.getItem(ck("reports"))||"[]")}catch(e){}
@@ -11388,7 +11730,8 @@ function noteChat(pub,last){
 function renderChats(){
   var box=$("chatList");if(!me)return;
   var list=Object.keys(chats).map(function(k){return chats[k]}).filter(function(c){return !blocked[c.pub]});
-  list.sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+  var _pins=(typeof ttmPinnedChats==="function")?ttmPinnedChats():{};
+  list.sort(function(a,b){return ((_pins[b.pub]?1:0)-(_pins[a.pub]?1:0))||((b.ts||0)-(a.ts||0))});
   if(!list.length){
     var tb0=$("chatTabBadge");
     if(tb0){var gu=groupUnreadTotal();tb0.textContent=gu>99?"99+":gu;tb0.classList.toggle("hidden",!gu)}
@@ -11403,12 +11746,23 @@ function renderChats(){
     var un=unreadOf(c.pub);totalUnread+=un;
     return '<button class="chatrow" data-open="'+esc(c.pub)+'"><div class="ava" style="'+avaBg(people[c.pub]||{name:name})+'">'+avaTxt(people[c.pub]||{name:name})+
       '<span class="dot'+(isOnline(p)?" on":"")+'"></span></div><div class="inf"><div class="nm">'+esc(name)+(p&&p.gender?' <span class="gicon">'+genderIcon(p.gender,15)+'</span>':"")+'</div>'+
-      '<div class="last'+(un?' unread':'')+'">'+(scrollFriends()[c.pub]?'<span class="friendbadge">🤝 Berteman</span> ':"")+esc((c.last&&String(c.last).indexOf("pesan terenkripsi")<0)?c.last:"Mulai ngobrol…")+'</div></div><div class="side"><div class="when'+(un?' unread':'')+'">'+when+'</div>'+(un?'<span class="unreadbadge">'+(un>99?"99+":un)+'</span>':"")+'</div></button>';
+      '<div class="last'+(un?' unread':'')+'">'+(_pins[c.pub]?'<span class="pinbadge">📌</span> ':"")+(scrollFriends()[c.pub]?'<span class="friendbadge">🤝 Berteman</span> ':"")+esc((c.last&&String(c.last).indexOf("pesan terenkripsi")<0)?c.last:"Mulai ngobrol…")+'</div></div><div class="side"><div class="when'+(un?' unread':'')+'">'+when+'</div>'+(un?'<span class="unreadbadge">'+(un>99?"99+":un)+'</span>':"")+'</div></button>';
   }).join("");
   var tb=$("chatTabBadge");if(tb){tb.textContent=totalUnread>99?"99+":totalUnread;tb.classList.toggle("hidden",!totalUnread)}
   bindAdminChatRow(box);
   Array.prototype.forEach.call(box.querySelectorAll("[data-open]"),function(b){
-    b.onclick=function(){openChat(b.getAttribute("data-open"))};
+    var _lpTimer=null,_lpFired=false;
+    b.addEventListener("pointerdown",function(){
+      _lpFired=false;
+      _lpTimer=setTimeout(function(){_lpFired=true;
+        if(navigator.vibrate)navigator.vibrate(35);
+        ttmChatMenu(b.getAttribute("data-open"))},550);
+    });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+      b.addEventListener(ev,function(){if(_lpTimer)clearTimeout(_lpTimer)})});
+    b.addEventListener("contextmenu",function(ev){ev.preventDefault();
+      ttmChatMenu(b.getAttribute("data-open"))});
+    b.onclick=function(){if(_lpFired){_lpFired=false;return}openChat(b.getAttribute("data-open"))};
     var av=b.querySelector(".ava");
     if(av){av.title="Lihat profil";av.onclick=function(ev){ev.stopPropagation();openPersonCard(b.getAttribute("data-open"))}}
   });
@@ -13514,14 +13868,14 @@ function ttmTopUp(){
   function dest(){return destState.filter(function(x){return x.method===method})[0]||TTM_DEST[0]}
   function render(pkgs,paid,reqs){if(paid!=null)paidState=paid;if(reqs&&reqs.length)reqState=reqs;paid=paidState;reqs=reqState;
     var d=dest();
-    openSheet('<div class="ttm-shop-head"><h3>Top Up Coin</h3>'+
-     (paid!=null?'<span class="ttm-balance">'+Number(paid).toLocaleString("id-ID")+' coin topup</span>':"")+'</div>'+
+    openSheet('<div class="coin273"><div class="coin273-head"><h3>🪙 Koin</h3>'+
+     '<span class="coin273-sisa">Sisa '+(paid!=null?Number(paid).toLocaleString("id-ID")+' coin topup':(isOwner()?'∞ pemilik':'…'))+'</span></div>'+
      '<p>Coin <b>topup</b> terpisah dari coin gratis: bisa untuk sawer hadiah dan langganan kreator Rp100rb/bln. Makin besar paket, makin besar bonusnya.</p>'+
      '<div class="ttm-pkgs">'+
      pkgs.map(function(p){
        return '<button type="button" class="ttm-pkg'+(sel&&sel.id===p.id?" sel":"")+'" data-topup="'+esc(p.id)+'" aria-label="Top Up '+ttmRp(p.price_rp)+' total '+p.coin.toLocaleString("id-ID")+' coin">'+
         (p.id==="rp100rb"?'<span class="p-badge">TERLARIS</span>':p.id==="rp1jt"?'<span class="p-badge gold">BONUS 25%</span>':"")+
-        '<span class="p-coin">¢</span>'+
+        '<span class="p-coin">🪙</span>'+
         '<span class="p-total">'+p.coin.toLocaleString("id-ID")+' <small>coin</small></span>'+
         '<span class="p-detail" style="display:block">'+(p.bonus_coin?(p.base_coin.toLocaleString("id-ID")+' coin + <b>bonus '+p.bonus_coin.toLocaleString("id-ID")+'</b> ('+p.bonus_pct+'%)'):"tanpa bonus")+
         (p.id==="rp100rb"?'<br>Cukup langganan 1 bulan + sisa 200':"")+'</span>'+
@@ -13539,11 +13893,12 @@ function ttmTopUp(){
      '<button class="btn ghost" id="tuChatAdmin" type="button">💬 Kirim bukti di chat Admin</button>'+
      '<label>'+(method==="paypal"?"ID transaksi PayPal / email pengirim":"Nama pengirim "+esc(d.label)+" / bukti transfer")+'</label>'+
      '<input id="tuProof" autocomplete="off" placeholder="bukti bayar kamu">'+
-     '<button class="btn" id="tuSend">Kirim bukti, minta ACC Heri62</button>'+
+     '<button class="btn coin273-big" id="tuSend">Top Up • '+ttmRp(sel.price_rp)+'</button>'+
+     '<p style="text-align:center;font-size:12.5px;margin-top:8px">Kirim bukti, coin masuk sesudah ACC Heri62/Admin.</p>'+
      ((reqs&&reqs.length)?('<h4>Top up saya</h4>'+reqs.map(function(r){
        return '<div style="font-size:13px;padding:6px 0;border-bottom:1px solid #e8eaf2">'+ttmRp(r.price_rp)+' → '+r.coin.toLocaleString("id-ID")+
         ' coin • '+esc(ttmMethodLabel(r.method))+' • <b>'+(r.status==="pending"?"menunggu ACC Heri62/Admin":r.status==="approved"?"ACC, coin masuk":"ditolak")+'</b></div>'}).join("")):"")+
-     '<button class="btn ghost" id="tuClose">Tutup</button>');
+     '<button class="btn ghost" id="tuClose">Tutup</button></div>');
     Array.prototype.forEach.call(document.querySelectorAll("[data-topup]"),function(b){b.onclick=function(){
       sel=pkgs.filter(function(p){return p.id===b.getAttribute("data-topup")})[0]||sel;render(pkgs,paid,reqs)}});
     Array.prototype.forEach.call(document.querySelectorAll("[data-method]"),function(b){b.onclick=function(){
@@ -14558,7 +14913,7 @@ document.addEventListener("DOMContentLoaded",function(){
 });
 })();
 
-window.TTM={radar:window.TTM_RADAR.open,onboard270:window.ttmOnboard,sawer:ttmSawer,monetization:ttmMonFetch,monHtml:ttmMonHtml,notifications:ttmNotifications,notifBadge:ttmNotifBadge,followUser:ttmFollowUser,unfollowUser:ttmUnfollowUser,syncFollows:ttmSyncFollows,myMonCard:ttmMyMonCard,shop:ttmTopUp,gifts:TTM_GIFTS,admin:ttmAdmin,adminBadge:ttmAdminBadge,wallet:ttmWallet,subscribe:ttmSubscribe,live:ttmLive,liveRoom:ttmLiveRoom,liveGate:ttmLiveGate,ensureSession:ttmEnsureServerSession,isAdminMe:ttmIsAdminMe,match:ttmMatch,interests:ttmInterests,vibeMatch:ttmVibeMatch,voiceMatch:ttmVoiceMatch,party:ttmParty,voiceRoom:ttmVoiceRoom,onboard:ttmOnboard,following:ttmFollowing,renderOnline:ttmRenderOnline,renderNear:renderNear,renderMyProfile:renderMyProfile,earlyProfile:earlyProfile,nearPeople:nearPeople,nearRetry:ttmNearRetry,nearCacheLoad:nearCacheLoad,nearState:function(){return _nearState},srvNearby:srvNearby,enterScroll:enterScroll,nextScroll:nextScroll,scrollCandidates:scrollCandidates,_state:function(o){if(o){if(o.me)me=o.me;if(o.myProfile)myProfile=o.myProfile;if(o.people)people=o.people;myLoc=o.myLoc||null;if(o.resetScroll){scrollQueue=[];scrollIdx=-1;scrollFreeUsed=false};if(o.srvToken)_srvToken=o.srvToken;if(o.nearBoot)_nearBootAt=o.nearBoot}return{me:me,people:people,scrollQueue:scrollQueue,scrollIdx:scrollIdx,nearGender:nearGender,nearOnlineOnly:nearOnlineOnly}}};
+window.TTM={radar:window.TTM_RADAR.open,onboard270:window.ttmOnboard,sawer:ttmSawer,monetization:ttmMonFetch,monHtml:ttmMonHtml,notifications:ttmNotifications,notifBadge:ttmNotifBadge,followUser:ttmFollowUser,unfollowUser:ttmUnfollowUser,syncFollows:ttmSyncFollows,myMonCard:ttmMyMonCard,shop:ttmTopUp,gifts:TTM_GIFTS,admin:ttmAdmin,adminBadge:ttmAdminBadge,wallet:ttmWallet,subscribe:ttmSubscribe,live:ttmLive,liveRoom:ttmLiveRoom,liveGate:ttmLiveGate,ensureSession:ttmEnsureServerSession,isAdminMe:ttmIsAdminMe,match:ttmMatch,interests:ttmInterests,vibeMatch:ttmVibeMatch,voiceMatch:ttmVoiceMatch,party:ttmParty,voiceRoom:ttmVoiceRoom,onboard:ttmOnboard,following:ttmFollowing,renderOnline:ttmRenderOnline,renderNear:renderNear,renderMyProfile:renderMyProfile,earlyProfile:earlyProfile,nearPeople:nearPeople,nearRetry:ttmNearRetry,nearCacheLoad:nearCacheLoad,nearState:function(){return _nearState},srvNearby:srvNearby,enterScroll:enterScroll,nextScroll:nextScroll,scrollCandidates:scrollCandidates,_state:function(o){if(o){if(o.me)me=o.me;if(o.myProfile)myProfile=o.myProfile;if(o.people)people=o.people;if(o.statuses)statuses=o.statuses;if(o.chats)chats=o.chats;myLoc=o.myLoc||null;if(o.resetScroll){scrollQueue=[];scrollIdx=-1;scrollFreeUsed=false};if(o.srvToken)_srvToken=o.srvToken;if(o.nearBoot)_nearBootAt=o.nearBoot}return{me:me,people:people,scrollQueue:scrollQueue,scrollIdx:scrollIdx,nearGender:nearGender,nearOnlineOnly:nearOnlineOnly}}};
 
 
 window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,current:(scrollCurrent()||{}).pub||null,liked:scrollLiked(),friends:scrollFriends(),pending:scrollPendingIn()}},call:function(){return _call},callDiag:callDiag,coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,groups:function(){return myGroups},curGroup:function(){return curGroup},referral:function(){return{link:refLinkOf(myAlias()),stats:refStatsLoad(),pending:pendingRef()}},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats,$:$,openSheet:openSheet,closeSheet:closeSheet,spendCoin:spendCoin,getCoins:getCoins,setCoins:setCoins,isOwner:isOwner,openShop:openShop,toast:toast,lang:function(){return LANG},myName:function(){return (myProfile&&myProfile.name)||""},apiFetch:apiFetch,srvOn:function(){return _srvOn&&!!_srvToken}};
@@ -14595,6 +14950,315 @@ window.TDHandleBack=function(){try{return tdBackStep()}catch(e){return false}};
     });
   }catch(e){}
 })();
+
+/* ===== v2.7.3 chat: kartu kecocokan data asli + bubble beravatar ===== */
+(function(){
+function vibesOf(p){
+  var txt=(((p&&p.bio)||"")+" "+((p&&p.city)||"")).toLowerCase();
+  return TTM_VIBES.map(function(v){return v[0]}).filter(function(n){
+    return txt.indexOf(n.toLowerCase())>-1});
+}
+function chatMatch(p){
+  var mine=(typeof ttmInterests==="function")?ttmInterests():[];
+  var theirs=vibesOf(p);
+  var shared=mine.filter(function(v){return theirs.indexOf(v)>-1});
+  var pct=null;
+  if(mine.length&&theirs.length)
+    pct=Math.round(shared.length/Math.max(mine.length,theirs.length)*100);
+  return {mine:mine,theirs:theirs,shared:shared,pct:pct};
+}
+function avaHtml(p,cls){
+  return '<span class="'+cls+'" style="'+avaBg(p||{name:"?"})+'">'+avaTxt(p||{name:"?"})+'</span>';
+}
+window.ttmChatMatch=chatMatch;
+function renderChatMatch(){
+  var card=document.getElementById("chatMatch");
+  var followBtn=document.getElementById("chatFollowBtn");
+  if(!card||!curChat)return;
+  var adm=(typeof isAdminChat==="function")&&isAdminChat(curChat);
+  var p=people[curChat]||{name:(chats[curChat]&&chats[curChat].name)||"Teman"};
+  if(followBtn){
+    followBtn.style.display=adm?"none":"";
+    var on=(typeof ttmFollowing==="function")&&ttmFollowing(curChat);
+    followBtn.textContent=on?t("Mengikuti","Following"):t("Ikuti","Follow");
+    followBtn.classList.toggle("on",!!on);
+  }
+  if(adm){card.classList.add("hidden");card.innerHTML="";return}
+  var m=chatMatch(p);
+  var badges=m.theirs.slice(0,6).map(function(n){
+    return '<span class="cm-badge'+(m.shared.indexOf(n)>-1?" shared":"")+'">'+esc(n)+'</span>'}).join("");
+  if(p.age)badges+='<span class="cm-badge">'+esc(String(p.age))+' th</span>';
+  if(p.city)badges+='<span class="cm-badge">📍 '+esc(p.city)+'</span>';
+  if(!badges)badges='<span class="cm-badge">'+t("Belum ada minat tertulis","No interests written yet")+'</span>';
+  var note;
+  if(m.shared.length)note=t("Kalian sama-sama suka ","You both like ")+m.shared.join(", ")+". "+t("Sefrekuensi nih!","Same vibe!");
+  else if(!m.mine.length)note=t("Pilih minatmu di Profil, biar kecocokan dihitung dari minat yang benar-benar sama.","Pick your interests in Profile so compatibility is counted from interests you really share.");
+  else if(p.city&&myProfile&&myProfile.city&&String(p.city).toLowerCase()===String(myProfile.city).toLowerCase())
+    note=t("Satu kota di ","Same city: ")+p.city+t(", gampang nyambungnya.",", easy to connect.");
+  else note=t("Belum ada minat yang sama tertulis. Kenalan dulu, siapa tahu sefrekuensi.","No shared interests written yet. Say hi first, you might click.");
+  var bar=m.pct===null
+    ? '<div class="cm-bar none"><i style="width:100%">—</i></div>'
+    : '<div class="cm-bar"><i style="width:'+Math.max(14,m.pct)+'%">'+m.pct+'%</i></div>';
+  var collapsed=card.classList.contains("collapsed");
+  card.classList.remove("hidden");
+  card.innerHTML=
+    '<div class="cm-top"><div class="cm-avas">'+avaHtml(p,"cm-ava")+avaHtml(myProfile,"cm-ava me")+'</div>'+
+    '<div class="cm-mid"><div class="cm-lbl">'+t("Kecocokan","Compatibility")+'</div>'+bar+'</div>'+
+    '<button class="cm-prof" id="cmProf" type="button">⌂ '+t("Profil","Profile")+'</button></div>'+
+    '<div class="cm-body"><div class="cm-about">✦ '+t("Tentang Dia","About them")+'</div>'+
+    '<div class="cm-badges">'+badges+'</div>'+
+    (p.bio?'<div class="cm-bio">'+esc(p.bio)+'</div>':"")+
+    '<div class="cm-note">'+esc(note)+'</div></div>'+
+    '<button class="cm-chev" id="cmChev" type="button" aria-label="'+t("Lipat kartu kecocokan","Collapse compatibility card")+'">⌄</button>';
+  if(collapsed)card.classList.add("collapsed");
+  document.getElementById("cmProf").onclick=function(){openPersonCard(curChat)};
+  document.getElementById("cmChev").onclick=function(){card.classList.toggle("collapsed")};
+  /* avatar bubble ikut segar bila profil baru termuat */
+  Array.prototype.forEach.call(document.querySelectorAll("#msgs .msgava.them"),function(el){
+    el.setAttribute("style",avaBg(p));el.textContent=p.photo?"":initials(p.name||"?")});
+  Array.prototype.forEach.call(document.querySelectorAll("#msgs .msgava.me"),function(el){
+    el.setAttribute("style",avaBg(myProfile||{name:"?"}));
+    el.textContent=(myProfile&&myProfile.photo)?"":initials((myProfile&&myProfile.name)||"?")});
+}
+window.ttmRenderChatMatch=renderChatMatch;
+var _origHead=renderChatHead;
+renderChatHead=function(){_origHead();try{renderChatMatch()}catch(e){}};
+
+function readLbl(){
+  var box=document.getElementById("msgs");if(!box)return;
+  var old=box.querySelector(".readlbl");if(old)old.remove();
+  var rows=box.querySelectorAll(".msgrow.me"),last=null;
+  Array.prototype.forEach.call(rows,function(r){
+    var b=r.querySelector(".bub");
+    if(b&&b.getAttribute("data-state")==="read")last=r});
+  if(!last)return;
+  var lbl=document.createElement("div");lbl.className="readlbl";
+  lbl.textContent=t("Dibaca","Read");
+  if(last.nextSibling)box.insertBefore(lbl,last.nextSibling);else box.appendChild(lbl);
+}
+window.ttmChatReadLbl=readLbl;
+
+var _origAppend=appendMsg;
+appendMsg=function(m,scroll){
+  _origAppend(m,false);
+  var box=document.getElementById("msgs");
+  var d=m&&m.id?box.querySelector('[data-mid="'+m.id+'"]'):null;
+  if(d&&d.classList.contains("bub")&&!(d.parentNode&&d.parentNode.classList&&d.parentNode.classList.contains("msgrow"))){
+    var mine=(typeof me!=="undefined")&&me&&m.from===me.pub;
+    d.setAttribute("data-state",m.state||"relay");
+    var row=document.createElement("div");
+    row.className="msgrow "+(mine?"me":"them");
+    var p=mine?myProfile:(people[curChat]||{name:(chats[curChat]&&chats[curChat].name)||"Teman"});
+    var ava=document.createElement("span");
+    ava.className="msgava "+(mine?"me":"them");
+    ava.setAttribute("style",avaBg(p||{name:"?"}));
+    ava.textContent=(p&&p.photo)?"":initials((p&&p.name)||"?");
+    box.insertBefore(row,d);row.appendChild(ava);row.appendChild(d);
+  }
+  readLbl();
+  if(scroll)box.scrollTop=box.scrollHeight;
+};
+
+var fb=document.getElementById("chatFollowBtn");
+if(fb)fb.onclick=function(){
+  if(!curChat)return;
+  ttmToggleFollow(curChat,function(){renderChatMatch()});
+};
+var ib=document.getElementById("chatInfoBtn");
+if(ib)ib.onclick=function(){if(curChat)openPersonCard(curChat)};
+var gb=document.getElementById("chatGiftBtn");
+if(gb)gb.onclick=function(){
+  if(!curChat)return;
+  var p=people[curChat]||{};
+  ttmGiftSheet(p.username||p.name,"chat");
+};
+var cb=document.getElementById("chatToolCall");
+if(cb)cb.onclick=function(){if(curChat)startCall(curChat,false)};
+var vb=document.getElementById("chatToolVideo");
+if(vb)vb.onclick=function(){if(curChat)startCall(curChat,true)};
+})();
+if(window.TTM){window.TTM.openChat=openChat;window.TTM.renderChatHead=renderChatHead}
+
+/* ===== v2.7.3 sheet Ransel/Hadiah/Bingkai ===== */
+var TTM_FRAMES=[
+ {id:"perak",name:"Perak",deco:"✨",price7:100,price30:300},
+ {id:"emas",name:"Emas",deco:"⭐",price7:200,price30:600},
+ {id:"sakura",name:"Sakura",deco:"🌸",price7:200,price30:600},
+ {id:"galaxy",name:"Galaxy",deco:"🌌",price7:300,price30:900},
+ {id:"api",name:"Api",deco:"🔥",price7:500,price30:1500},
+ {id:"es",name:"Es Kristal",deco:"❄️",price7:500,price30:1500},
+ {id:"raja",name:"Mahkota Raja",deco:"👑",price7:1000,price30:2500},
+ {id:"sultan",name:"Sultan",deco:"💎",price7:2000,price30:5000}];
+var GIFT_MEDAL=["linear-gradient(145deg,#ffb3c6,#ff2e63)","linear-gradient(145deg,#ffd6e8,#ff7aa8)",
+ "linear-gradient(145deg,#ffe0b3,#e08a3c)","linear-gradient(145deg,#b3d9ff,#3c7de0)",
+ "linear-gradient(145deg,#c2f0ff,#29b6f6)","linear-gradient(145deg,#a8ecff,#0091c9)",
+ "linear-gradient(145deg,#e6d6ff,#7c4dff)","linear-gradient(145deg,#ffd6a8,#ff6d00)"];
+function ttmApplyFrame(id,until){
+  try{
+    if(id&&until>Date.now())localStorage.setItem("td62_frame",JSON.stringify({id:id,until:until}));
+    else if(!id)localStorage.removeItem("td62_frame");
+  }catch(e){}
+  if(id&&until>Date.now())document.body.setAttribute("data-frame",id);
+  else document.body.removeAttribute("data-frame");
+}
+window.ttmApplyFrame=ttmApplyFrame;
+try{
+  var _fr=JSON.parse(localStorage.getItem("td62_frame")||"null");
+  if(_fr&&_fr.until>Date.now())document.body.setAttribute("data-frame",_fr.id);
+}catch(e){}
+function ttmGiftSheet(username,context){
+  var tab="hadiah",selGift=TTM_GIFTS[0],selFrame=TTM_FRAMES[1],days=7,paid=null,mine=[],active="";
+  function framePrice(f){return days===30?f.price30:f.price7}
+  function sisaTx(){return paid!=null?Number(paid).toLocaleString("id-ID")+" coin topup":(isOwner()?"∞ pemilik":"…")}
+  function render(){
+    var grid="";
+    if(tab==="hadiah"){
+      grid='<div class="gift273-grid">'+TTM_GIFTS.map(function(g,i){
+        return '<button type="button" class="gift273-item'+(selGift.id===g.id?" sel":"")+'" data-gift273="'+g.id+'">'+
+        '<span class="gift273-medal" style="background:'+GIFT_MEDAL[i%8]+'">'+g.icon+'</span>'+
+        '<b>'+esc(g.name)+'</b><span class="gift273-price">🪙 '+g.price_coin.toLocaleString("id-ID")+'</span></button>'}).join("")+'</div>'+
+        '<p style="text-align:center;font-size:12.5px;margin-top:12px">Hadiah untuk @'+esc(username)+' • kreator terima 70%, TTM 30% • hanya coin topup.</p>';
+    }else if(tab==="bingkai"){
+      grid='<div class="gift273-days"><button type="button" data-days="7" class="'+(days===7?"on":"")+'">7 hari</button>'+
+        '<button type="button" data-days="30" class="'+(days===30?"on":"")+'">30 hari</button></div>'+
+        '<div class="gift273-grid">'+TTM_FRAMES.map(function(f){
+        return '<button type="button" class="gift273-item'+(selFrame.id===f.id?" sel":"")+'" data-frame273="'+f.id+'">'+
+        '<span class="frame-prev frame-'+f.id+'" style="'+avaBg(myProfile||{name:"?"})+'">'+avaTxt(myProfile||{name:"?"})+
+        '<span class="fdeco">'+f.deco+'</span></span>'+
+        '<b>'+esc(f.name)+'</b><span class="gift273-price">🪙 '+framePrice(f).toLocaleString("id-ID")+'</span></button>'}).join("")+'</div>'+
+        '<p style="text-align:center;font-size:12.5px;margin-top:12px">Bingkai avatar '+days+' hari, dibeli pakai coin topup. Beli lagi = masa berlaku ditambah.</p>';
+    }else{
+      var now=Date.now(),owned=mine.filter(function(x){return x.expires_at>now});
+      grid=owned.length?'<div class="gift273-grid">'+owned.map(function(x){
+        var f=TTM_FRAMES.filter(function(y){return y.id===x.frame_id})[0]||{id:x.frame_id,name:x.frame_id,deco:"✨"};
+        var sisa=Math.max(1,Math.ceil((x.expires_at-now)/86400000));
+        return '<button type="button" class="gift273-item'+(active===f.id?" sel":"")+'" data-useframe="'+f.id+'">'+
+        '<span class="frame-prev frame-'+f.id+'" style="'+avaBg(myProfile||{name:"?"})+'">'+avaTxt(myProfile||{name:"?"})+
+        '<span class="fdeco">'+f.deco+'</span></span><b>'+esc(f.name)+'</b>'+
+        '<span class="gift273-price">'+(active===f.id?"Dipakai ✓":"Sisa "+sisa+" hari")+'</span></button>'}).join("")+'</div>'
+        :'<div class="gift273-empty">Ranselmu masih kosong.<br>Beli bingkai avatar di tab Bingkai, nanti tersimpan di sini.</div>';
+    }
+    openSheet('<div class="gift273"><div class="coin273-head"><h3>🎁 Hadiah</h3>'+
+      '<span class="coin273-sisa">🪙 '+sisaTx()+'</span></div>'+
+      '<div class="gift273-tabs">'+
+      [["ransel","🎒 Ransel"],["hadiah","🎁 Hadiah"],["bingkai","🖼️ Bingkai"]].map(function(x){
+        return '<button type="button" data-gtab="'+x[0]+'" class="'+(tab===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div>'+
+      grid+
+      '<div class="gift273-foot"><button type="button" class="topup" id="giftTopUp">🪙 Top Up</button>'+
+      (tab==="ransel"?'':'<button type="button" class="kirim" id="giftSend">'+(tab==="bingkai"?"Beli & Pakai":"Kirim")+'</button>')+
+      '</div><button class="btn ghost" id="giftClose" style="width:100%;margin-top:10px;background:#f1f1f6!important;color:#33333c!important;border-radius:999px">Tutup</button></div>');
+    Array.prototype.forEach.call(document.querySelectorAll("[data-gtab]"),function(b){
+      b.onclick=function(){tab=b.getAttribute("data-gtab");render()}});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-gift273]"),function(b){
+      b.onclick=function(){selGift=TTM_GIFTS.filter(function(g){return g.id===b.getAttribute("data-gift273")})[0];render()}});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-frame273]"),function(b){
+      b.onclick=function(){selFrame=TTM_FRAMES.filter(function(f){return f.id===b.getAttribute("data-frame273")})[0];render()}});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-days]"),function(b){
+      b.onclick=function(){days=parseInt(b.getAttribute("data-days"),10);render()}});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-useframe]"),function(b){
+      b.onclick=function(){
+        var id=b.getAttribute("data-useframe");
+        var own=mine.filter(function(x){return x.frame_id===id})[0];
+        active=id;ttmApplyFrame(id,own?own.expires_at:0);render();
+        apiFetch("/api/frame/use",{method:"POST",body:{frame_id:id}}).catch(function(){});
+        toast("Bingkai dipakai ✓");
+      }});
+    document.getElementById("giftClose").onclick=closeSheet;
+    document.getElementById("giftTopUp").onclick=function(){ttmTopUp()};
+    var send=document.getElementById("giftSend");
+    if(send)send.onclick=function(){
+      if(tab==="bingkai"){
+        var price=framePrice(selFrame);
+        if(!confirm("Beli bingkai "+selFrame.name+" "+days+" hari seharga "+price.toLocaleString("id-ID")+" coin topup?"))return;
+        send.disabled=true;
+        apiFetch("/api/frame/buy",{method:"POST",body:{frame_id:selFrame.id,days:days,idempotency_key:ttmIdem()}})
+        .then(function(x){var r=x&&x.data;send.disabled=false;
+          if(r&&r.ok){paid=r.paid_coin;mine=r.mine||mine;active=selFrame.id;
+            ttmApplyFrame(selFrame.id,r.expires_at);tab="ransel";render();
+            toast("Bingkai "+selFrame.name+" terpasang ✓ sampai "+new Date(r.expires_at).toLocaleDateString("id-ID"));}
+          else if(r&&r.code==="paid_coin_kurang"){toast(r.error);ttmTopUp()}
+          else toast((r&&r.error)||"Beli bingkai gagal, cek koneksi.");
+        }).catch(function(){send.disabled=false;toast("Beli bingkai gagal, cek koneksi.")});
+        return;
+      }
+      var g=selGift;
+      if(!confirm("Kirim "+g.icon+" "+g.name+" ("+g.price_coin.toLocaleString("id-ID")+" coin topup) ke @"+username+"? Kreator terima "+ttmRp(g.creator_rp||g.price_rp*.7)+"."))return;
+      send.disabled=true;
+      apiFetch("/api/sawer",{method:"POST",body:{to_username:username,gift_id:g.id,amount:g.price_coin,
+        context:context||"chat",idempotency_key:ttmIdem()}})
+      .then(function(x){var r=x&&x.data;send.disabled=false;
+        if(r&&r.ok){paid=r.paid_coin;render();
+          toast(g.icon+" "+g.name+" terkirim! Kreator terima "+ttmRp(r.creator_rp));
+          if(typeof r.coin==="number")setCoins(r.coin);}
+        else if(r&&r.code==="monetisasi_terkunci")ttmMonLockedSheet(username,r.monetization,"Sawer");
+        else if(r&&r.code==="paid_coin_kurang"){toast(r.error);ttmTopUp()}
+        else toast((r&&r.error)||"Sawer gagal. Top up dulu ya.");
+      }).catch(function(){send.disabled=false;toast("Sawer gagal, cek koneksi.")});
+    };
+  }
+  render();
+  apiFetch("/api/frame").then(function(x){var r=x&&x.data;
+    if(r&&r.ok){mine=r.mine||[];active=r.active||"";if(r.paid_coin!=null)paid=r.paid_coin;render()}}).catch(function(){});
+  apiFetch("/api/wallet").then(function(x){var r=x&&x.data;
+    if(r&&r.ok&&r.paid_coin!=null){paid=r.paid_coin;render()}}).catch(function(){});
+}
+window.ttmGiftSheet=ttmGiftSheet;
+if(window.TTM){window.TTM.giftSheet=ttmGiftSheet;window.TTM.topUp=ttmTopUp;window.TTM.frames=TTM_FRAMES}
+
+/* ===== v2.7.3 daftar Pesan: pin + hapus percakapan ===== */
+function ttmPinnedChats(){
+  try{return JSON.parse(localStorage.getItem(ck("pinned_chats"))||"{}")}catch(e){return{}}
+}
+function ttmSavePinned(m){
+  try{localStorage.setItem(ck("pinned_chats"),JSON.stringify(m))}catch(e){}
+}
+function ttmDeleteConversation(pub){
+  delete chats[pub];
+  var pins=ttmPinnedChats();delete pins[pub];ttmSavePinned(pins);
+  try{localStorage.removeItem(ck("msgs_"+pub.slice(0,24)))}catch(e){}
+  try{localStorage.removeItem(ck("unread_"+pub.slice(0,24)))}catch(e){}
+  if(curChat===pub){curChat=null;$("chatscreen").classList.remove("on")}
+  saveChatsLocal();renderChats();updateAppBadge();
+}
+function ttmChatMenu(pub){
+  var p=people[pub]||{},name=p.name||(chats[pub]&&chats[pub].name)||"Teman";
+  var pinned=!!ttmPinnedChats()[pub];
+  var total=Object.keys(chats).length;
+  openSheet('<div class="chatmenu273">'+
+    '<div class="chatmenu273-head"><span class="ava" style="'+avaBg(p.name?p:{name:name})+'">'+avaTxt(p.name?p:{name:name})+
+    '<span class="dot'+(isOnline(p)?" on":"")+'"></span></span>'+
+    '<span><b>'+esc(name)+'</b><small>'+(isOnline(p)?"● Online":esc(ago(p.lastSeen)))+
+    (chats[pub]&&chats[pub].last?' • '+esc(String(chats[pub].last).slice(0,42)):"")+'</small></span></div>'+
+    '<button type="button" class="item" id="cmPin"><span class="ic">📌</span><span>'+
+      (pinned?"Lepas Pin":"Pin")+'<small>'+(pinned?"Percakapan kembali urut waktu":"Percakapan selalu di atas daftar Pesan")+'</small></span></button>'+
+    '<button type="button" class="item danger" id="cmDelete"><span class="ic">🗑️</span><span>Hapus percakapan'+
+      '<small>Riwayat chat dengan '+esc(name)+' di HP ini dihapus</small></span></button>'+
+    '<button type="button" class="item danger" id="cmDeleteAll"><span class="ic">🧹</span><span>Hapus Semua'+
+      '<small>Semua '+total+' percakapan di daftar Pesan dihapus dari HP ini</small></span></button>'+
+    '<button type="button" class="item cancel" id="cmCancel">Batalkan</button></div>');
+  document.getElementById("cmCancel").onclick=closeSheet;
+  document.getElementById("cmPin").onclick=function(){
+    var pins=ttmPinnedChats();
+    if(pins[pub])delete pins[pub];else pins[pub]=Date.now();
+    ttmSavePinned(pins);closeSheet();renderChats();
+    toast(pins[pub]?"📌 Percakapan dipin di atas":"Pin dilepas");
+  };
+  document.getElementById("cmDelete").onclick=function(){
+    if(!confirm("Hapus percakapan dengan "+name+"? Riwayat chat di HP ini akan hilang."))return;
+    ttmDeleteConversation(pub);closeSheet();
+    toast("Percakapan dengan "+name+" dihapus");
+  };
+  document.getElementById("cmDeleteAll").onclick=function(){
+    if(!confirm("Hapus SEMUA "+total+" percakapan dari daftar Pesan? Riwayat chat di HP ini akan hilang."))return;
+    Object.keys(chats).slice().forEach(ttmDeleteConversation);
+    ttmSavePinned({});saveChatsLocal();renderChats();closeSheet();
+    toast("Semua percakapan dihapus");
+  };
+}
+window.ttmChatMenu=ttmChatMenu;
+if(window.TTM){window.TTM.chatMenu=ttmChatMenu;window.TTM.renderChats=renderChats;window.TTM.pinnedChats=ttmPinnedChats}
+
+
 
 })();
 </script>
@@ -14743,8 +15407,8 @@ window.TDHandleBack=function(){try{return tdBackStep()}catch(e){return false}};
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"TTM TemanDekat62 "+window.TD_VERSION+" — Visual fixes: home card labels now show in full, icons no longer cover text, Explore buttons no longer cover tags, Radar names are not cut off, and the bottom of the page clears the navigation bar. Your account, coins and chats stay the same. 18+ only."
-        :"TTM TemanDekat62 "+window.TD_VERSION+" — Perbaikan tampilan: label kartu beranda tampil utuh, ikon tidak lagi menutup teks, tombol Jelajah tidak menutup tag, nama di Radar tidak kepotong, dan bagian bawah halaman bebas dari nav bawah. Akun, coin, dan chatmu tetap sama. Larangan keras konten/live asusila tetap berlaku, khusus 18+.")
+        ?"TTM TemanDekat62 "+window.TD_VERSION+" — New chat look: follow button in the header, a compatibility card counted from interests you really share, About badges from their bio, bubbles with avatars and a Read label, plus a camera, gallery, gift, call and video toolbar. Your account, coins and chats stay the same. 18+ only."
+        :"TTM TemanDekat62 "+window.TD_VERSION+" — Tampilan chat baru: tombol Ikuti di header, kartu Kecocokan dihitung dari minat yang benar-benar sama, badge Tentang Dia dari bio temanmu, bubble beravatar dengan label Dibaca, dan toolbar kamera, galeri, hadiah, telepon, video. Akun, coin, dan chatmu tetap sama. Larangan keras konten/live asusila tetap berlaku, khusus 18+.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
