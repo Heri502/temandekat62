@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.5.2";
+window.TD_VERSION="v2.5.3";
 window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2881,6 +2881,25 @@ header.top .coinpill{padding:5px 8px;font-size:11.5px;white-space:nowrap}
 .bub.img .chatimg{width:min(168px,52vw);max-height:176px;object-fit:cover}
 .bub.vid{max-width:min(200px,58vw)!important}
 .bub video{max-height:200px}
+
+/* ===== v2.5.3 perbaikan header + navigasi 5 menu ===== */
+header.top{display:flex;align-items:center;gap:8px;padding:9px 12px!important}
+header.top .ttl{flex:1;min-width:0;display:flex;align-items:center;gap:9px}
+.pinbadge.tdlogo{width:38px!important;height:38px!important;flex:none;border-radius:10px!important}
+.ttltx{font-size:15.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+.ttltx small{font-size:9.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#searchBtn,#menuBtn{display:none!important}
+.hicon{width:36px!important;height:36px!important;flex:none}
+.coinpill{padding:6px 10px!important;font-size:12.5px!important;flex:none}
+main{padding-bottom:132px!important}
+nav.bottom{display:flex!important;align-items:flex-end;justify-content:space-around;padding:8px 8px!important}
+nav.bottom button{flex:1;font-size:11px!important;padding:6px 2px!important;gap:3px}
+nav.bottom button svg{width:22px;height:22px}
+nav.bottom #ttmPlus{flex:none;width:50px;height:50px;margin-top:-24px}
+nav.bottom button.navhidden{display:none!important}
+.ttm-quick{display:flex;gap:8px;margin:0 0 16px}
+.ttm-quick button{flex:1;background:rgba(14,33,69,.72);border:1px solid var(--ttm-line);color:#dbe6ff;border-radius:999px;padding:9px 4px;font-weight:700;font-size:12.5px;cursor:pointer}
+@media(max-width:380px){.ttltx{font-size:14.5px!important}.coinpill{padding:5px 8px!important}}
 </style>
 
 <style id="ttm-style">
@@ -3287,6 +3306,31 @@ nav.bottom #ttmPlus{width:46px;height:46px;font-size:25px;margin-top:-22px}
 @media (max-width:380px){.ttltx{font-size:17px!important}.ttm-radar b{font-size:26px}
  .ttm-pin{right:34px}.ttm-grid .ttm-card b{font-size:18px}}
 </style>
+<style>
+/* v2.5.3 final: rapi serapi referensi, nama sendiri */
+main{padding-bottom:136px!important}
+header.top{gap:6px;padding:9px 10px!important}
+.pinbadge.tdlogo{width:36px!important;height:36px!important}
+.ttltx{font-size:14px!important;letter-spacing:0}
+.ttltx small{font-size:9px!important}
+.hicon{width:32px!important;height:32px!important}
+.coinpill{padding:6px 9px!important;font-size:12px!important}
+.coinpill .c{display:none}
+#auth .authcard .btn,#auth button[type=submit]{min-height:54px;font-size:16px;border-radius:999px!important}
+#auth input{min-height:52px;font-size:15px}
+.ttm-vibe-chip{padding:11px 17px;font-size:14px}
+.genderpick label{padding:14px!important;font-size:15px}
+.ttm-feedtabs{gap:26px;margin-bottom:14px}
+.ttm-feedtabs button{font-size:19px;padding:6px 0}
+.chatrow{padding:13px 8px!important;border-radius:18px}
+.statusrow{padding:12px 8px!important}
+.profrow{min-height:56px;padding:12px 16px!important}
+.ttm-card{min-height:0}
+.ttm-grid .ttm-card{min-height:158px}
+.sheet .btn{min-height:50px;margin:6px 0;width:100%}
+.ttm-roomcard,.ttm-livecard{border-radius:24px;overflow:hidden}
+@media(max-width:380px){.ttltx{font-size:13.5px!important}}
+</style>
 </head>
 <body>
 <div id="updateBar" class="hidden" role="alert"><span id="updateBarTx">🔄 Versi baru tersedia</span><button id="updateBarBtn" type="button">Perbarui</button><button id="updateBarClose" type="button" aria-label="Tutup pemberitahuan update">✕</button></div>
@@ -3377,7 +3421,7 @@ nav.bottom #ttmPlus{width:46px;height:46px;font-size:25px;margin-top:-22px}
 <section id="app">
   <div id="notifBanner" role="button" aria-label="Pesan baru"><div class="nava" id="notifAva">?</div><div class="ninf"><div class="nnm" id="notifName">Pesan baru</div><div class="ntx" id="notifText"></div></div><div class="nbell">🔔</div></div>
   <header class="top">
-    <div class="ttl"><span class="pinbadge tdlogo"><img src="logo-ttm.png" alt="" aria-hidden="true" style="width:100%;height:100%;display:block;border-radius:50%"></span><span class="ttltx">TTM TemanDekat62<small>Teman Tapi Mesra Multichat</small></span></div>
+    <div class="ttl"><span class="pinbadge tdlogo"><img src="logo-ttm.png" alt="" aria-hidden="true" style="width:100%;height:100%;display:block;border-radius:50%"></span><span class="ttltx">TTM TemanDekat62<small>Teman Tapi Mesra</small></span></div>
     <button class="hicon" id="searchBtn" type="button" aria-label="Cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
     <button class="hicon" id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
     <button class="coinpill" id="coinPill" type="button"><span class="c">¢</span><span id="coinBal">0</span></button>
@@ -3769,11 +3813,11 @@ nav.bottom #ttmPlus{width:46px;height:46px;font-size:25px;margin-top:-22px}
     </div>
   </main>
   <nav class="bottom">
-    <button data-view="near" class="on" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Terdekat</button>
-    <button data-view="scroll" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg>Scroll</button>
+    <button data-view="near" class="on" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Beranda</button><button id="jelajahBtn" data-view="near" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg>Jelajah</button>
+    <button class="navhidden" data-view="scroll" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg>Scroll</button>
     <button id="ttmPlus" type="button" aria-label="Buat status">+</button><button data-view="chats" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg>Chat<span class="tabbadge hidden" id="chatTabBadge"></span></button>
-    <button data-view="status" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5" stroke-dasharray="4.5 3.2"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>Status</button>
-    <button data-view="calls" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>Panggilan</button>
+    <button class="navhidden" data-view="status" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5" stroke-dasharray="4.5 3.2"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>Status</button>
+    <button class="navhidden" data-view="calls" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>Panggilan</button>
     <button data-view="profile" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</button>
   </nav>
 </section>
@@ -11914,12 +11958,12 @@ $("searchInput").addEventListener("input",function(){var v=this.value;
 $("menuBtn").onclick=function(){
   openSheet('<h3>Menu</h3>'+
     '<button class="btn" id="mBuy">🪙 Beli coin</button>'+
-    '<button class="btn ghost" id="mProfile">👤 Profil saya</button>'+
+    '<button class="btn ghost" id="mScroll">📱 Scroll Pencarian</button>'+'<button class="btn ghost" id="mStatus">⭕ Status</button>'+'<button class="btn ghost" id="mCalls">📞 Panggilan</button>'+'<button class="btn ghost" id="mProfile">👤 Profil saya</button>'+
     '<a class="btn ghost apkdl" style="text-align:center;text-decoration:none" href="temandekat62.apk" download><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4.5 20h15"/></svg> Download aplikasi Android</a>'+
     '<button class="btn ghost" id="mClose">Tutup</button>');
   if(navigator.userAgent.indexOf("TemanDekat62App")>-1){var a=document.querySelector("#sheet .apkdl");if(a)a.style.display="none"}
   $("mBuy").onclick=function(){openShop()};
-  $("mProfile").onclick=function(){closeSheet();document.querySelector('nav.bottom button[data-view="profile"]').click()};
+  $("mScroll").onclick=function(){closeSheet();goView("scroll")};$("mStatus").onclick=function(){closeSheet();goView("status")};$("mCalls").onclick=function(){closeSheet();goView("calls")};$("mProfile").onclick=function(){closeSheet();document.querySelector('nav.bottom button[data-view="profile"]').click()};
   $("mClose").onclick=closeSheet;
 };
 
@@ -15500,6 +15544,14 @@ window.TD_AI={count:P.length,personas:P.map(function(_,i){return persona(i).name
  startCall:startCall,confirmVideo:function(i){confirmCall(i,true)},startVideo:function(i){startCall(i,true)},endCall:endCall,pickVoice:function(i,vs){return pickVoiceAI(persona(i),vs)},voiceScore:function(i,v){return voiceScoreAI(persona(i),v)},
  setCallMinuteMs:function(ms){callMinuteMs=ms},listenLangs:function(i){return listenLangsAI(persona(i))},superVoice:function(i){return superVoiceAI(persona(i))},superLang:function(i){return superLangAI(persona(i))},superState:superStateAI,renderSuperCard:renderSuperCard,isEcho:function(tx,last){var keep=callAI;callAI={lastSpeak:last};var r=isEchoAI(tx);callAI=keep;return r}};
 })();
+</script>
+<script>
+(function(){var j=document.getElementById("jelajahBtn");if(j)j.addEventListener("click",function(){setTimeout(function(){var e=document.querySelector(".ttm-jelajah")||document.getElementById("nearList");if(e)e.scrollIntoView({behavior:"smooth"})},80)});
+var hs=document.getElementById("ttmHomeSearch");
+if(hs&&!document.getElementById("ttmQuick")){var d=document.createElement("div");d.className="ttm-quick";d.id="ttmQuick";
+d.innerHTML='<button type="button" data-q="scroll">Scroll</button><button type="button" data-q="status">Status</button><button type="button" data-q="calls">Panggilan</button>';
+hs.parentNode.insertBefore(d,hs.nextSibling);
+d.addEventListener("click",function(e){var b=e.target.closest("button");if(b){var nb=document.querySelector('nav.bottom button[data-view="'+b.getAttribute("data-q")+'"]');if(nb)nb.click()}});}})();
 </script>
 </body>
 </html>
