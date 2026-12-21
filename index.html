@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.7.4";
+window.TD_VERSION="v2.7.5";
 window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -4217,6 +4217,68 @@ body[data-frame="sultan"] #myAva,body[data-frame="sultan"] .msgava.me,body[data-
 @media(max-width:380px){.gift273-medal,.gift274-img,.frame274,.frame274>img{width:54px;height:54px}}
 @media(prefers-reduced-motion:reduce){.gift274-img,.frame274>img,.ttm-gift .g-ico img{animation:none}}
 </style>
+
+<style>
+/* ===== v2.7.5 sheet pilih metode pembayaran ikon jelas ===== */
+.pay275-title{text-align:center;font-size:17px;font-weight:800;color:#17171c;margin:18px 0 4px}
+.pay275-sum{text-align:center;font-size:13.5px;color:#55555f;margin:0 0 12px}
+.pay275-sum b{color:#6c5ce7}
+.pay275-list{display:flex;flex-direction:column;gap:11px}
+.pay275-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+ background:#fff;border:2px solid #e8e8ef;border-radius:18px;padding:13px 15px;color:#17171c;
+ box-shadow:0 2px 10px rgba(30,20,80,.05);transition:border-color .15s,background .15s,transform .1s}
+.pay275-row:active{transform:scale(.985)}
+.pay275-row.sel{border-color:#6c5ce7;background:#f4f1ff;box-shadow:0 8px 22px rgba(108,92,231,.20)}
+.pay275-ico{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;
+ overflow:hidden;font-weight:900;letter-spacing:-.3px;box-shadow:inset 0 2px 5px rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.16),0 5px 12px rgba(30,20,80,.16)}
+.pay275-ico svg{width:58px;height:58px;display:block}
+.pay275-tx{flex:1;min-width:0}
+.pay275-name{display:block;font-size:17.5px;font-weight:850;line-height:1.2}
+.pay275-sub{display:block;font-size:12.5px;color:#777783;margin-top:3px;line-height:1.35;word-break:break-word}
+.pay275-sub b{color:#33333c;letter-spacing:.3px}
+.pay275-check{flex:none;width:27px;height:27px;border-radius:50%;border:2px solid #d8d8e2;
+ display:grid;place-items:center;color:#fff;font-size:15px;font-weight:900;background:#fff}
+.pay275-row.sel .pay275-check{background:#6c5ce7;border-color:#6c5ce7}
+.pay275-chev{flex:none;color:#b9b9c4;font-size:22px;font-weight:700}
+.pay275-dest{margin-top:14px;background:#f6f6fa;border:1.5px solid #ececf1;border-radius:18px;padding:15px}
+.pay275-dest-top{display:flex;align-items:center;gap:11px}
+.pay275-dest-top .pay275-ico{width:46px;height:46px;border-radius:13px}
+.pay275-dest-top .pay275-ico svg{width:46px;height:46px}
+.pay275-dest-top b{font-size:16px}
+.pay275-dest-top small{display:block;color:#777783;font-size:12.5px;margin-top:2px}
+.pay275-price{margin-left:auto;text-align:right}
+.pay275-price small{display:block;color:#777783;font-size:11.5px}
+.pay275-price b{font-size:18px;color:#6c5ce7;white-space:nowrap}
+.pay275-num{display:flex;align-items:center;gap:10px;margin-top:13px;background:#fff;border:1.5px dashed #c9c2f2;
+ border-radius:14px;padding:11px 13px}
+.pay275-num b{flex:1;min-width:0;font-size:18.5px;letter-spacing:.5px;word-break:break-all}
+.pay275-copy{flex:none;border:0;cursor:pointer;background:#6c5ce7;color:#fff;font-weight:900;
+ border-radius:999px;padding:11px 17px;font-size:14px;box-shadow:0 7px 16px rgba(108,92,231,.35)}
+.pay275-copy:active{transform:scale(.96)}
+.pay275-note{font-size:12.5px;color:#55555f;line-height:1.55;margin-top:11px}
+@media(max-width:380px){.pay275-ico{width:52px;height:52px}.pay275-ico svg{width:52px;height:52px}
+ .pay275-name{font-size:16.5px}.pay275-num b{font-size:16.5px}}
+</style>
+
+<style>
+/* ===== v2.7.5 smooth: tanpa blur kaca elemen tetap, kartu di luar layar tidak dirender ===== */
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{overscroll-behavior-y:none}
+header.top,nav.bottom,.searchbar,.composer,.chathead,.modal,.toast,#notifBanner,.authcard{
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header.top{background:rgba(5,13,31,.97)!important}
+nav.bottom{background:rgba(18,10,52,.97)!important}
+.searchbar{background:rgba(5,13,31,.97)!important}
+.modal{background:rgba(4,24,46,.62)}
+.ttm-card,.nearcard,.profgroup,.panel{content-visibility:auto;contain-intrinsic-size:auto 130px}
+.view:not(.on){display:none!important}
+body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+<link rel="preconnect" href="https://temandekat62.temandekat62.workers.dev" crossorigin>
+<link rel="dns-prefetch" href="https://temandekat62.temandekat62.workers.dev">
 </head>
 <body>
 <div id="ttmSplash" aria-hidden="true"><img src="logo-ttm.png" alt=""><b>TTM TemanDekat62</b><span>Pengguna baru dapat 500 coin gratis</span></div><script>setTimeout(function(){var e=document.getElementById("ttmSplash");if(e){e.classList.add("hide");setTimeout(function(){e.remove()},300)}},650)</script>
@@ -4344,7 +4406,7 @@ body[data-frame="sultan"] #myAva,body[data-frame="sultan"] .msgava.me,body[data-
 <div class="locinfo" id="locInfo" style="display:none"></div>
 <button class="ttm-card" id="ttmAdminCard" type="button" onclick="window.TTM&&window.TTM.admin()" style="display:none;width:100%;min-height:96px;margin-bottom:14px;background:linear-gradient(135deg,#10254d,#3a2f14)"><b>Menu Admin</b><small id="ttmAdminBadge">Pengguna, laporan antrean, ACC topup/WD</small><span class="ttm-ico">🛡️</span></button>
 <button class="ttm-card" id="ttmMyMonCard" type="button" style="width:100%;min-height:92px;margin-bottom:14px;background:linear-gradient(135deg,#10254d,#3a2f14)"><b>⭐ Monetisasi Kreator</b><small id="ttmMyMonText">Sawer, langganan &amp; live berbayar terbuka sesudah 500 pengikut nyata — memuat progresmu…</small></button>
-<button class="buycoinbar" id="buyCoinHome" type="button"><span class="bcico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg></span><span class="bctx"><b>Top Up Coin</b><small>GoPay / PayPal, kirim bukti di chat Admin</small></span><span class="bcbal" data-coinbal>0 ¢</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+<button class="buycoinbar" id="buyCoinHome" type="button"><span class="bcico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg></span><span class="bctx"><b>Top Up Coin</b><small>DANA • Mandiri • GoPay • PayPal</small></span><span class="bcbal" data-coinbal>0 ¢</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
       <div class="coinguide"><h4>🪙 Coin buat apa?</h4>
 <p><b>GRATIS:</b> chat, gambar, voice note &amp; telepon suara antar pengguna.</p>
 <p><b>Buka chat orang baru</b> dari pencarian 5 coin • <b>Scroll</b> 2 coin • <b>Video call</b> 20 coin/menit.</p>
@@ -4392,7 +4454,7 @@ body[data-frame="sultan"] #myAva,body[data-frame="sultan"] .msgava.me,body[data-
         <button class="mmcard gps" id="mmGps2" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><b>Daftar Teman</b><small>Semua pengguna terdaftar, yang online tampil dulu.</small><span class="mmtag">Buka chat baru 5¢</span></button>
         <button class="mmcard scroll on" id="mmScroll2" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span><b>Scroll Teman</b><small>Geser kartu pengguna terdaftar satu per satu, sukai dan berteman.</small><span class="mmtag">2¢ / scroll</span></button>
       </div>
-      <button class="buycoinbar" id="buyCoinHome2" type="button"><span class="bcico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg></span><span class="bctx"><b>Top Up Coin</b><small>GoPay / PayPal, kirim bukti di chat Admin</small></span><span class="bcbal" data-coinbal>0 ¢</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button class="buycoinbar" id="buyCoinHome2" type="button"><span class="bcico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg></span><span class="bctx"><b>Top Up Coin</b><small>DANA • Mandiri • GoPay • PayPal</small></span><span class="bcbal" data-coinbal>0 ¢</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
       <div class="scrollhead"><span class="shico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span>
         <span><b>Scroll Teman</b><small>Geser kartu pengguna terdaftar satu per satu, yang online dulu. Kartu pertama gratis, berikutnya 2¢.</small></span>
         <span class="shcoin"><b id="scrollCoin">0 ¢</b><small>sisa coin</small></span>
@@ -6628,7 +6690,7 @@ var I18N=[
 ["Buka chat baru","Open a new chat"],["sekali scroll","per scroll"],
 ["Tampil di sekitar","Show me nearby"],["Perbarui lokasi saya","Update my location"],
 ["Mencari teman terdekat...","Finding friends nearby..."],["Mencari teman terdekat","Finding friends nearby"],
-["Beli coin","Buy coins"],["Top Up Coin","Buy Coins"],["GoPay / PayPal, kirim bukti di chat Admin","GoPay / PayPal, send proof in Admin chat"],["Kirim bukti di chat Admin","Send proof in Admin chat"],["Coin saya:","My coins:"],
+["Beli coin","Buy coins"],["Top Up Coin","Buy Coins"],["DANA • Mandiri • GoPay • PayPal","GoPay / PayPal, send proof in Admin chat"],["Kirim bukti di chat Admin","Send proof in Admin chat"],["Coin saya:","My coins:"],
 ["Coin dipakai membuka profil lengkap & memulai chat dengan orang baru.","Coins open full profiles & start chats with new people."],
 ["Kode aktivasi dari admin","Activation code from admin"],
 ["Tukar kode jadi coin","Redeem code for coins"],
@@ -13057,12 +13119,18 @@ $("mmGps2").onclick=function(){goView("near")};
 function openSheet(html){$("sheet").innerHTML=html;$("modal").classList.add("on")}
 function closeSheet(){$("modal").classList.remove("on")}
 $("modal").addEventListener("click",function(ev){if(ev.target===this)closeSheet()});
+var _navRenderTimer=null,_navLastClick=0,_navForce=false;
 Array.prototype.forEach.call(document.querySelectorAll("nav.bottom button"),function(b){
   b.onclick=function(){
+    if(!b.getAttribute("data-view"))return;
+    if(b.classList.contains("on")&&$("view-"+b.getAttribute("data-view")).classList.contains("on"))return;
     Array.prototype.forEach.call(document.querySelectorAll("nav.bottom button"),function(x){x.classList.remove("on")});
     b.classList.add("on");
     Array.prototype.forEach.call(document.querySelectorAll(".view"),function(v){v.classList.remove("on")});
     $("view-"+b.getAttribute("data-view")).classList.add("on");
+    var _now=Date.now(),_rapid=!_navForce&&(_now-_navLastClick<160);_navForce=false;_navLastClick=_now;
+    if(_navRenderTimer){clearTimeout(_navRenderTimer);_navRenderTimer=null}
+    if(_rapid){var _bb=b;_navRenderTimer=setTimeout(function(){_navRenderTimer=null;_navForce=true;_bb.classList.remove("on");_bb.click()},110);return}
     if(b.getAttribute("data-view")==="near")renderNear();
     if(b.getAttribute("data-view")==="scroll")enterScroll();
     if(b.getAttribute("data-view")==="chats")renderChats();
@@ -13933,6 +14001,17 @@ var TTM_DEST=[
  {method:"dana",label:"DANA",account_name:"HERI HARYADI",account_number:"085695447938"},
  {method:"gopay",label:"GoPay",account_name:"HERI HARYADI",account_number:"085695447938"},
  {method:"paypal",label:"PayPal",account_name:"HERI HARYADI",account_number:"heriharyadi502@gmail.com"}];
+
+function ttmPayIcon(m){
+  if(m==="dana")return '<span class="pay275-ico" aria-hidden="true"><svg viewBox="0 0 58 58"><rect width="58" height="58" rx="16" fill="#108EE9"/><path d="M10 22c7-6 15-6 21 0 5 5 11 6 17 2v7c-7 5-15 4-21-2-5-5-11-6-17-2z" fill="#fff"/><text x="29" y="47" text-anchor="middle" font-family="Arial,sans-serif" font-size="12.5" font-weight="900" fill="#fff" letter-spacing=".5">DANA</text></svg></span>';
+  if(m==="mandiri")return '<span class="pay275-ico" aria-hidden="true"><svg viewBox="0 0 58 58"><rect width="58" height="58" rx="16" fill="#fff"/><rect x="1.5" y="1.5" width="55" height="55" rx="15" fill="none" stroke="#dbe3f2" stroke-width="3"/><path d="M12 20c8-8 26-8 34 0" fill="none" stroke="#FFC20E" stroke-width="5" stroke-linecap="round"/><text x="29" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="11.5" font-weight="900" fill="#003D79">mandiri</text><text x="29" y="51" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" fill="#5b7aa6">BANK</text></svg></span>';
+  if(m==="gopay")return '<span class="pay275-ico" aria-hidden="true"><svg viewBox="0 0 58 58"><rect width="58" height="58" rx="16" fill="#fff"/><rect x="1.5" y="1.5" width="55" height="55" rx="15" fill="none" stroke="#d7eef5" stroke-width="3"/><circle cx="20" cy="23" r="9" fill="#00AED6"/><path d="M15.5 23.5a4.6 4.6 0 1 0 4.6 4.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><text x="29" y="47" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="900"><tspan fill="#00AED6">go</tspan><tspan fill="#00880d">pay</tspan></text></svg></span>';
+  if(m==="paypal")return '<span class="pay275-ico" aria-hidden="true"><svg viewBox="0 0 58 58"><rect width="58" height="58" rx="16" fill="#fff"/><rect x="1.5" y="1.5" width="55" height="55" rx="15" fill="none" stroke="#dbe7f5" stroke-width="3"/><text x="24" y="36" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="900" font-style="italic" fill="#003087">P</text><text x="34" y="36" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="900" font-style="italic" fill="#0079C1" opacity=".85">P</text><text x="29" y="50" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" font-weight="900" font-style="italic" fill="#003087">PayPal</text></svg></span>';
+  return '<span class="pay275-ico" aria-hidden="true"><svg viewBox="0 0 58 58"><rect width="58" height="58" rx="16" fill="#6c5ce7"/><text x="29" y="38" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">Rp</text></svg></span>';
+}
+var TTM_PAY_ORDER={dana:0,mandiri:1,gopay:2,paypal:3};
+function ttmPaySorted(list){return (list||[]).slice().sort(function(a,b){
+  return (TTM_PAY_ORDER[a.method]!=null?TTM_PAY_ORDER[a.method]:9)-(TTM_PAY_ORDER[b.method]!=null?TTM_PAY_ORDER[b.method]:9)})}
 function ttmMethodLabel(m){var d=TTM_DEST.filter(function(x){return x.method===m})[0];
   return d?d.label:String(m||"").toUpperCase()}
 function ttmCopy(text,label){
@@ -13948,7 +14027,7 @@ function ttmCopyFallback(text,done){
   document.body.removeChild(ta);
 }
 function ttmTopUp(){
-  var sel=TTM_TOPUP[2],method="mandiri",paidState=null,reqState=[],destState=TTM_DEST;
+  var sel=TTM_TOPUP[2],method="dana",paidState=null,reqState=[],destState=TTM_DEST;
   function dest(){return destState.filter(function(x){return x.method===method})[0]||TTM_DEST[0]}
   function render(pkgs,paid,reqs){if(paid!=null)paidState=paid;if(reqs&&reqs.length)reqState=reqs;paid=paidState;reqs=reqState;
     var d=dest();
@@ -13964,16 +14043,25 @@ function ttmTopUp(){
         '<span class="p-detail" style="display:block">'+(p.bonus_coin?(p.base_coin.toLocaleString("id-ID")+' coin + <b>bonus '+p.bonus_coin.toLocaleString("id-ID")+'</b> ('+p.bonus_pct+'%)'):"tanpa bonus")+
         (p.id==="rp100rb"?'<br>Cukup langganan 1 bulan + sisa 200':"")+'</span>'+
         '<span class="p-price">'+ttmRp(p.price_rp)+'</span></button>'}).join("")+'</div>'+
-     '<h4>Bayar pakai</h4><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+
-     destState.map(function(x){
-       return '<button class="btn '+(method===x.method?"":"ghost")+'" data-method="'+esc(x.method)+'">'+esc(x.label)+'</button>'}).join("")+'</div>'+
-     '<div class="paybox" style="margin-top:12px">'+
-       'Transfer <b>'+esc(d.label)+'</b> persis <b>'+ttmRp(sel.price_rp)+'</b> ke:<br>'+
-       '<b style="font-size:19px;letter-spacing:.4px">'+esc(d.account_number)+'</b>'+
-       ' <button class="menubtn" id="tuCopy" type="button">📋 Salin nomor</button><br>'+
-       'Atas nama <b>'+esc(d.account_name)+'</b>'+
-     '<br><small>Alur: 1) transfer persis nominal paket, 2) kirim bukti pembayaran di <b>chat Admin</b>, '+
-     '3) isi nama pengirim/bukti di bawah lalu kirim permintaan. Coin masuk sesudah <b>ACC Heri62/Admin</b>, bukan otomatis.</small></div>'+
+     '<div class="pay275-title">Silakan pilih metode pembayaran</div>'+
+     '<p class="pay275-sum">Paket terpilih <b>'+sel.coin.toLocaleString("id-ID")+' coin</b> • harga <b>'+ttmRp(sel.price_rp)+'</b></p>'+
+     '<div class="pay275-list" role="radiogroup" aria-label="Metode pembayaran">'+
+     ttmPaySorted(destState).map(function(x){
+       var on=method===x.method;
+       return '<button type="button" class="pay275-row'+(on?" sel":"")+'" data-method="'+esc(x.method)+'" role="radio" aria-checked="'+(on?"true":"false")+'" aria-label="Bayar pakai '+esc(x.label)+' '+esc(x.account_number)+'">'+
+        ttmPayIcon(x.method)+
+        '<span class="pay275-tx"><span class="pay275-name">'+esc(x.label)+'</span>'+
+        '<span class="pay275-sub"><b>'+esc(x.account_number)+'</b> • '+esc(x.account_name)+'</span></span>'+
+        (on?'<span class="pay275-check">✓</span>':'<span class="pay275-chev">›</span>')+
+        '</button>'}).join("")+'</div>'+
+     '<div class="pay275-dest">'+
+       '<div class="pay275-dest-top">'+ttmPayIcon(d.method)+
+       '<span><b>'+esc(d.label)+'</b><small>Atas nama '+esc(d.account_name)+'</small></span>'+
+       '<span class="pay275-price"><small>Bayar persis</small><b>'+ttmRp(sel.price_rp)+'</b></span></div>'+
+       '<div class="pay275-num"><b id="tuNum">'+esc(d.account_number)+'</b>'+
+       '<button class="pay275-copy" id="tuCopy" type="button">📋 Salin</button></div>'+
+       '<div class="pay275-note">Alur: 1) transfer persis <b>'+ttmRp(sel.price_rp)+'</b> untuk <b>'+sel.coin.toLocaleString("id-ID")+' coin</b>, 2) kirim bukti pembayaran di <b>chat Admin</b>, '+
+       '3) isi nama pengirim/bukti di bawah lalu kirim permintaan. Coin masuk sesudah <b>ACC Heri62/Admin</b>, bukan otomatis.</div></div>'+
      '<button class="btn ghost" id="tuChatAdmin" type="button">💬 Kirim bukti di chat Admin</button>'+
      '<label>'+(method==="paypal"?"ID transaksi PayPal / email pengirim":"Nama pengirim "+esc(d.label)+" / bukti transfer")+'</label>'+
      '<input id="tuProof" autocomplete="off" placeholder="bukti bayar kamu">'+
@@ -13988,6 +14076,7 @@ function ttmTopUp(){
     Array.prototype.forEach.call(document.querySelectorAll("[data-method]"),function(b){b.onclick=function(){
       method=b.getAttribute("data-method");render(pkgs,paid,reqs)}});
     document.getElementById("tuCopy").onclick=function(){ttmCopy(d.account_number,"Nomor "+d.label)};
+    var _tuNum=document.getElementById("tuNum");if(_tuNum)_tuNum.onclick=function(){ttmCopy(d.account_number,"Nomor "+d.label)};
     document.getElementById("tuChatAdmin").onclick=function(){
       if(typeof openAdminChat==="function"){closeSheet();openAdminChat()}
       else toast("Chat Admin belum bisa dibuka, kirim bukti lewat menu Chat Admin di Profil ya.")};
@@ -15489,8 +15578,8 @@ if(window.TTM){window.TTM.chatMenu=ttmChatMenu;window.TTM.renderChats=renderChat
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"TTM TemanDekat62 "+window.TD_VERSION+" — New chat look: follow button in the header, a compatibility card counted from interests you really share, About badges from their bio, bubbles with avatars and a Read label, plus a camera, gallery, gift, call and video toolbar. Your account, coins and chats stay the same. 18+ only."
-        :"TTM TemanDekat62 "+window.TD_VERSION+" — Tampilan chat baru: tombol Ikuti di header, kartu Kecocokan dihitung dari minat yang benar-benar sama, badge Tentang Dia dari bio temanmu, bubble beravatar dengan label Dibaca, dan toolbar kamera, galeri, hadiah, telepon, video. Akun, coin, dan chatmu tetap sama. Larangan keras konten/live asusila tetap berlaku, khusus 18+.")
+        ?"TTM TemanDekat62 "+window.TD_VERSION+" — Clear payment sheet: choose DANA, Mandiri, GoPay or PayPal with big brand icons, destination number and copy button, package prices shown. Your account, coins and chats stay the same. 18+ only."
+        :"TTM TemanDekat62 "+window.TD_VERSION+" — Sheet pembayaran jelas: pilih DANA, Mandiri, GoPay atau PayPal dengan ikon besar, nomor tujuan + tombol salin, harga paket tampil. Akun, coin dan chat tetap sama. Khusus 18+.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
@@ -17432,6 +17521,26 @@ document.addEventListener("DOMContentLoaded",function(){
    c.style.display=(!q||c.textContent.toLowerCase().indexOf(q)>-1)?"":"none";});
  });
 });
+</script>
+
+<script>
+/* v2.7.5 smooth */
+(function(){
+  document.addEventListener("visibilitychange",function(){
+    document.body.classList.toggle("perf-hidden",document.hidden);
+  });
+  function lazyImgs(){
+    try{
+      var imgs=document.querySelectorAll("img:not([loading])");
+      for(var i=0;i<imgs.length;i++){
+        if(imgs[i].closest("header.top"))continue;
+        imgs[i].loading="lazy";imgs[i].decoding="async";
+      }
+    }catch(e){}
+  }
+  if(window.requestIdleCallback)requestIdleCallback(lazyImgs,{timeout:2500});
+  else setTimeout(lazyImgs,800);
+})();
 </script>
 </body>
 </html>
