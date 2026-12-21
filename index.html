@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.6.2";
+window.TD_VERSION="v2.6.3";
 window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -10411,35 +10411,85 @@ $("formReg").addEventListener("submit",function(ev){
     }).catch(function(){createLocal(0)});
   });
 });
+/* v2.6.3: login username dicek ke server DULU (cepat, jelas salah/lambat/
+   terkunci). Dulu username hanya lewat Gun lokal + relay Nostr: relay
+   lambat/data belum sinkron = login "batal"/salah padahal kata sandi
+   benar. Kata sandi terbukti benar di server tapi data akun relay lambat
+   -> dicoba lagi otomatis, tidak dinyatakan salah. */
+var _loginBusy=false;
+function srvLoginCheck(raw,pass){
+  var ident=String(raw||"").trim();
+  function once(){return apiFetch("/api/login",{method:"POST",
+    body:{identifier:ident,password:pass},noAuth:true},10000)}
+  return once().then(function(r){
+    if(r)return r;
+    return new Promise(function(res){setTimeout(res,1200)}).then(once);
+  });
+}
 $("formLogin").addEventListener("submit",function(ev){
   ev.preventDefault();
+  if(_loginBusy)return;
   $("authErr").style.display="none";
   var raw=$("liUser").value,pass=$("liPass").value;
   if(!raw.trim()||!pass)return authErr("Isi email/username/nomor dan kata sandi.");
-  if(raw.indexOf("@")>-1||/^[+0-9][0-9 ()-]{7,19}$/.test(raw.trim())){
-    var _f=this;busy(_f,true);
-    apiFetch("/api/login",{method:"POST",body:{identifier:raw.trim(),password:pass},noAuth:true}).then(function(r){
-      busy(_f,false);
-      if(r&&r.ok&&r.data&&r.data.username){$("liUser").value=r.data.username;
-        document.getElementById("formLogin").dispatchEvent(new Event("submit",{cancelable:true}));}
-      else authErr("Email/nomor atau kata sandi salah, atau akun belum terdaftar pakai email/nomor itu.");
-    });return;
-  }
-  _pendingBridge={pass:pass,fresh:false};
-  busy(this,true);var form=this;
-  var cs=$("connStat");if(cs)cs.textContent="⏳ Menghubungkan ke server, mohon tunggu…";
-  authVariants(raw,pass,function(res){
-    if(!res.err){busy(form,false);return onLoggedIn(res.alias,null);}
-    var cs2=$("connStat");if(cs2)cs2.textContent="⏳ Mengambil data akun dari server…";
-    nostrLogin(raw,pass).then(function(res2){
-      busy(form,false);
-      if(res2&&!res2.err)return onLoggedIn(res2.alias,null);
-      if(res.err==="server"&&(!res2||res2.err==="server"))
-        return authErr("Server belum menjawab, jadi login belum bisa dicek. Periksa internetmu lalu coba lagi sebentar lagi.");
-      authErr("Username atau kata sandi salah. Cek huruf besar/kecil kata sandimu, lalu coba lagi.");
+  var form=this;_loginBusy=true;busy(form,true);
+  function done(){_loginBusy=false;busy(form,false)}
+  var cs=$("connStat");if(cs)cs.textContent="⏳ Mengecek kata sandi ke server…";
+  srvLoginCheck(raw,pass).then(function(r){
+    var serverOk=!!(r&&r.ok&&r.data&&r.data.token);
+    var serverWrong=!!(r&&r.status===401);
+    if(r&&r.status===429){
+      done();
+      return authErr((r.data&&r.data.error)||"Terlalu banyak percobaan masuk. Tunggu sebentar, lalu coba lagi.");
+    }
+    if(serverOk){
+      /* kata sandi BENAR: simpan sesi server sekarang, jangan batal */
+      var uname=String(r.data.username||raw.trim()).toLowerCase();
+      try{localStorage.setItem("td62_srv_token_"+uname,r.data.token);
+        localStorage.setItem("td62_last_alias",uname);
+        if(r.data.role)localStorage.setItem("td62_srv_role_"+uname,r.data.role);}catch(e){}
+      _pendingBridge=null; /* sesi server sudah ada, tidak perlu jembatan */
+      var cs1=$("connStat");if(cs1)cs1.textContent="✓ Kata sandi benar, memuat akunmu…";
+      raw=r.data.username||raw.trim();
+    }else if(serverWrong){
+      var cs2=$("connStat");if(cs2)cs2.textContent="⏳ Mengecek akun lama…";
+    }else{
+      var cs3=$("connStat");if(cs3)cs3.textContent="🐢 Server lambat, mencoba jalur akun lama…";
+    }
+    _pendingBridge=serverOk?null:{pass:pass,fresh:false};
+    authVariants(raw,pass,function(res){
+      if(!res.err){done();return onLoggedIn(res.alias,null);}
+      var cs4=$("connStat");if(cs4)cs4.textContent=serverOk
+        ?"✓ Kata sandi benar, data akun masih dimuat dari relay…"
+        :"⏳ Mengambil data akun dari relay…";
+      nostrLogin(raw,pass).then(function(res2){
+        if(res2&&!res2.err){done();return onLoggedIn(res2.alias,null);}
+        if(serverOk){
+          /* kata sandi terbukti benar: JANGAN bilang salah/batal.
+             Coba relay sekali lagi, lalu pesan jujur + sesi server utuh. */
+          var cs5=$("connStat");if(cs5)cs5.textContent="⏳ Mencoba lagi memuat data akun…";
+          return nostrLogin(raw,pass).then(function(res3){
+            done();
+            if(res3&&!res3.err)return onLoggedIn(res3.alias,null);
+            authErr("Kata sandimu BENAR dan sesi servermu sudah tersimpan, tapi data akun dari relay belum termuat karena jaringan lambat. Tekan Masuk sekali lagi sebentar lagi — tidak perlu daftar ulang, akunmu tidak hilang.");
+          });
+        }
+        done();
+        if(serverWrong&&(!res2||res2.err!=="server"))
+          return authErr("Username atau kata sandi salah. Cek huruf besar/kecil kata sandimu, lalu coba lagi.");
+        if(res.err==="server"&&(!res2||res2.err==="server")&&!r)
+          return authErr("Server belum menjawab, jadi login belum bisa dicek. Periksa internetmu lalu coba lagi sebentar lagi — akunmu tidak hilang.");
+        if(serverWrong)
+          return authErr("Username atau kata sandi salah menurut server. Cek lagi kata sandimu, lalu coba lagi.");
+        authErr("Login belum berhasil karena jaringan lambat. Tekan Masuk lagi sebentar lagi — akunmu tidak hilang.");
+      });
     });
-  });
+  }).catch(function(){done();
+    authErr("Login belum berhasil karena jaringan. Tekan Masuk lagi sebentar lagi — akunmu tidak hilang.");});
 });
+/* username terakhir terisi otomatis, tinggal kata sandi */
+try{var _lastU=localStorage.getItem("td62_alias_exact")||localStorage.getItem("td62_last_alias")||"";
+  if(_lastU&&!$("liUser").value)$("liUser").value=_lastU;}catch(e){}
 
 /* ---------- after login ---------- */
 function onLoggedIn(alias,freshProfile){
@@ -12398,14 +12448,33 @@ $("menuBtn").onclick=function(){
   try{saved=JSON.parse(localStorage.getItem("td62_session")||"null")}catch(e){}
   if(saved&&saved.pair&&saved.pair.pub&&saved.pair.priv&&saved.pair.epriv&&validAlias(saved.alias)){
     $("auth").style.display="none";
-    user.auth(saved.pair,function(ack){
-      if(ack&&ack.err){
-        try{localStorage.removeItem("td62_session")}catch(e){}
-        $("auth").style.display="";
-        return;
-      }
-      onLoggedIn(saved.alias,null);
-    });
+    /* v2.6.3: satu gangguan TIDAK menghapus sesi (dulu login hilang
+       sendiri). Coba 3x + watchdog: callback tidak datang pun layar
+       masuk tampil lagi dengan username terisi, sesi tetap disimpan. */
+    var tries=0,settled=false;
+    var watchdog=setTimeout(function(){
+      if(settled)return;settled=true;
+      $("auth").style.display="";
+      try{if(!$("liUser").value)$("liUser").value=
+        localStorage.getItem("td62_alias_exact")||saved.alias;}catch(e){}
+      authErr("Sesi tersimpanmu belum termuat karena jaringan lambat. Isi kata sandi lalu tekan Masuk — akunmu tidak hilang.");
+    },9000);
+    (function attempt(){
+      user.auth(saved.pair,function(ack){
+        if(settled)return;
+        if(ack&&ack.err){
+          if(++tries<3){setTimeout(attempt,1500);return}
+          settled=true;clearTimeout(watchdog);
+          $("auth").style.display="";
+          try{if(!$("liUser").value)$("liUser").value=
+            localStorage.getItem("td62_alias_exact")||saved.alias;}catch(e){}
+          authErr("Sesi tersimpanmu belum bisa dimuat. Isi kata sandi lalu tekan Masuk — akunmu tidak hilang, tidak perlu daftar ulang.");
+          return;
+        }
+        settled=true;clearTimeout(watchdog);
+        onLoggedIn(saved.alias,null);
+      });
+    })();
     return;
   }
   try{
@@ -14125,8 +14194,8 @@ window.TDHandleBack=function(){try{return tdBackStep()}catch(e){return false}};
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"TTM TemanDekat62 "+window.TD_VERSION+" — Admin, Live list, Wallet, and Notifications now say so clearly when the connection or server fails, with a retry button — no more blank screens or looking like you are not an admin / no live exists. Profile age is no longer made up. Your account, coins and chats stay the same. 18+ only."
-        :"TTM TemanDekat62 "+window.TD_VERSION+" — Menu Admin, daftar Live, Dompet, dan Notifikasi sekarang jujur saat koneksi/server bermasalah: ada pesan jelas + tombol Coba lagi, tidak lagi tampil kosong atau seolah bukan admin/belum ada live. Umur profil juga tidak lagi dikarang. Akun, coin, dan chatmu tetap sama. Larangan keras konten/live asusila tetap berlaku, khusus 18+.")
+        ?"TTM TemanDekat62 "+window.TD_VERSION+" — Login fixed: username sign-in now checks the server first, a slow relay no longer cancels your login, and your saved session is no longer deleted on one hiccup. Wrong password and slow server now say so clearly. Your account, coins and chats stay the same. 18+ only."
+        :"TTM TemanDekat62 "+window.TD_VERSION+" — Login diperbaiki: masuk pakai username sekarang dicek ke server dulu, relay lambat tidak lagi membatalkan login, dan sesi tersimpan tidak lagi dihapus karena satu gangguan. Kata sandi salah dan server lambat sekarang pesannya jelas. Akun, coin, dan chatmu tetap sama. Larangan keras konten/live asusila tetap berlaku, khusus 18+.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
