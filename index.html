@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.7.5";
+window.TD_VERSION="v2.7.6";
 window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -6576,26 +6576,41 @@ function sessSave(alias,pair){
   try{localStorage.setItem("td62_session",raw)}catch(e){}
   try{localStorage.setItem("td62_session_bak",raw)}catch(e){}
   try{document.cookie="td62s="+encodeURIComponent(raw)+"; Max-Age=34560000; Path="+sessCookiePath()+"; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"")}catch(e){}
+  /* v2.7.6: salinan keempat di penyimpanan native APK (SharedPreferences)
+     bila jembatannya ada — selamat walau data WebView dibersihkan */
+  try{if(window.TDAndroid&&TDAndroid.saveSession)TDAndroid.saveSession(raw)}catch(e){}
+  /* minta browser jangan membuang penyimpanan aplikasi ini */
+  try{if(!window._tdPersistAsked&&navigator.storage&&navigator.storage.persist){
+    window._tdPersistAsked=1;navigator.storage.persist()}}catch(e){}
 }
 function sessRead(){
+  /* v2.7.6: pilih salinan TERBARU dari semua tempat; salinan lama yang
+     tertinggal di satu tempat tidak boleh menimpa sesi yang lebih baru */
   var cands=[];
   try{cands.push(localStorage.getItem("td62_session"))}catch(e){}
   try{cands.push(localStorage.getItem("td62_session_bak"))}catch(e){}
   try{var m=document.cookie.match(/(?:^|;\s*)td62s=([^;]*)/);if(m)cands.push(decodeURIComponent(m[1]))}catch(e){}
+  try{if(window.TDAndroid&&TDAndroid.getSession)cands.push(TDAndroid.getSession())}catch(e){}
+  var best=null;
   for(var i=0;i<cands.length;i++){
     if(!cands[i])continue;
-    try{var v=JSON.parse(cands[i]);if(sessValid(v))return v}catch(e){}
+    try{var v=JSON.parse(cands[i]);
+      if(sessValid(v)&&(!best||(v.at||0)>(best.at||0)))best=v}catch(e){}
   }
-  return null;
+  return best;
 }
 function sessClear(){
   try{localStorage.removeItem("td62_session")}catch(e){}
   try{localStorage.removeItem("td62_session_bak")}catch(e){}
   try{document.cookie="td62s=; Max-Age=0; Path="+sessCookiePath()+"; SameSite=Lax"}catch(e){}
+  try{if(window.TDAndroid&&TDAndroid.clearSession)TDAndroid.clearSession()}catch(e){}
 }
 /* tulis ulang sesi berkala + saat aplikasi disembunyikan/ditutup, supaya
    WebView yang dibunuh Android tidak kehilangan salinan terakhir */
-function sessFlush(){try{if(window._tdLoggedOut)return;if(window.me&&me.alias&&user&&user._&&user._.sea)sessSave(me.alias,user._.sea)}catch(e){}}
+function sessFlush(){try{if(window._tdLoggedOut)return;
+  if(window.me&&me.alias&&user&&user._&&user._.sea)sessSave(me.alias,user._.sea);
+  if(typeof _srvToken!=="undefined"&&_srvToken&&typeof srvSaveToken==="function")srvSaveToken(_srvToken);
+}catch(e){}}
 document.addEventListener("visibilitychange",function(){if(document.hidden)sessFlush()});
 window.addEventListener("pagehide",sessFlush);
 setInterval(sessFlush,30000);
@@ -6988,13 +7003,36 @@ function srvSyncCoin(serverCoin){
   try{localStorage.setItem(srvKey("coin"),String(serverCoin))}catch(e){}
   setCoins(serverCoin+srvExtra());
 }
+/* v2.7.6: token server rangkap tiga seperti sesi utama. Sebelumnya hanya
+   satu salinan localStorage: hilang sekali (WebView dibersihkan sebagian)
+   -> Live/Dompet/Admin minta kata sandi lagi walau aplikasi tetap masuk,
+   terasa seperti keluar sendiri. Sekarang sembuh dari cadangan/cookie. */
 function srvSaveToken(token){
   _srvToken=token||"";
-  try{if(token)localStorage.setItem(srvKey("token"),token);
-      else localStorage.removeItem(srvKey("token"))}catch(e){}
+  try{
+    if(token){
+      localStorage.setItem(srvKey("token"),token);
+      localStorage.setItem(srvKey("token_bak"),token);
+      var raw=JSON.stringify({alias:myAlias(),token:token,at:Date.now()});
+      document.cookie="td62t="+encodeURIComponent(raw)+"; Max-Age=34560000; Path="+sessCookiePath()+"; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");
+    }else{
+      localStorage.removeItem(srvKey("token"));
+      localStorage.removeItem(srvKey("token_bak"));
+      document.cookie="td62t=; Max-Age=0; Path="+sessCookiePath()+"; SameSite=Lax";
+    }
+  }catch(e){}
 }
 function srvLoadToken(){
-  try{_srvToken=localStorage.getItem(srvKey("token"))||""}catch(e){_srvToken=""}
+  var found="";
+  try{found=localStorage.getItem(srvKey("token"))||""}catch(e){}
+  if(!found){try{found=localStorage.getItem(srvKey("token_bak"))||""}catch(e){}}
+  if(!found){
+    try{var m=document.cookie.match(/(?:^|;\s*)td62t=([^;]*)/);
+      if(m){var v=JSON.parse(decodeURIComponent(m[1]));
+        if(v&&v.token&&v.alias===myAlias())found=v.token}}catch(e){}
+  }
+  _srvToken=found||"";
+  if(_srvToken)srvSaveToken(_srvToken); /* sembuhkan ketiga salinan */
   return _srvToken;
 }
 /* kredit lokal yang belum ada di server (kode aktivasi, ACC jalur lama,
@@ -14175,7 +14213,7 @@ function ttmAdmin(){
           '<br>WD pending <b>'+st.withdraw_pending+'</b> ('+ttmRp(st.withdraw_pending_rp)+') • Notifikasi belum dibaca <b>'+st.notifikasi_belum_dibaca+'</b>'+
           '<br>Sawer platform '+ttmRp((st.sawer||{}).platform_rp||0)+' • Langganan aktif '+st.langganan_aktif+
           ' • Topup ACC '+((st.topup_acc||{}).transaksi||0)+'x / '+Number((st.topup_acc||{}).coin||0).toLocaleString("id-ID")+' coin</p>';
-        if(rp&&rp.ok)h+='<p style="font-size:13px;color:#6b7280">Laporan keuangan 30 hari: pengguna baru '+rp.pengguna_baru+
+        if(rp&&rp.ok)h+='<p style="font-size:13px;color:#6b7280">Laporan keuangan 30 hari: pengguna baru '+(rp.pengguna_baru||0)+
           ', kreator '+ttmRp(rp.kreator_rp_total)+', platform '+ttmRp(rp.platform_rp_total)+' (70/30).</p>';
       }
       // Peran admin: pemilik tambah/hapus, admin biasa hanya lihat.
@@ -14348,8 +14386,8 @@ function ttmWallet(){
       document.getElementById("wdRetry").onclick=function(){ttmWallet()};
       return}
     openSheet('<h3>👛 Dompet Kreator</h3>'+ttmMonHtml(r.monetization,myAlias())+
-     '<p>Saldo sawer+langganan: <b>Rp'+Number(r.wallet_rp).toLocaleString("id-ID")+'</b><br>'+
-     'Total penghasilan: Rp'+Number(r.total_earned_rp).toLocaleString("id-ID")+'<br>'+
+     '<p>Saldo sawer+langganan: <b>Rp'+Number(r.wallet_rp||0).toLocaleString("id-ID")+'</b><br>'+
+     'Total penghasilan: Rp'+Number(r.total_earned_rp||0).toLocaleString("id-ID")+'<br>'+
      'Coin topup: '+(r.paid_coin==null?"∞":r.paid_coin)+' • Coin gratis: '+(r.free_coin==null?"∞":r.free_coin)+'<br>'+
      'Bagi hasil kreator 70% • TTM 30%. Tarik minimal Rp50.000 ke GoPay/PayPal, ACC Heri62.</p>'+
      '<label>Jumlah tarik (Rp)</label><input id="wdAmount" type="number" min="50000" step="1000" placeholder="50000">'+
@@ -15578,8 +15616,8 @@ if(window.TTM){window.TTM.chatMenu=ttmChatMenu;window.TTM.renderChats=renderChat
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"TTM TemanDekat62 "+window.TD_VERSION+" — Clear payment sheet: choose DANA, Mandiri, GoPay or PayPal with big brand icons, destination number and copy button, package prices shown. Your account, coins and chats stay the same. 18+ only."
-        :"TTM TemanDekat62 "+window.TD_VERSION+" — Sheet pembayaran jelas: pilih DANA, Mandiri, GoPay atau PayPal dengan ikon besar, nomor tujuan + tombol salin, harga paket tampil. Akun, coin dan chat tetap sama. Khusus 18+.")
+        ?"TTM TemanDekat62 "+window.TD_VERSION+" — Stay signed in like WhatsApp: your login is kept safely in several places and heals itself, so reopening the app goes straight in. Only tapping Log out signs you out. Account, coins and chats stay the same. 18+ only."
+        :"TTM TemanDekat62 "+window.TD_VERSION+" — Login tersimpan terus seperti WhatsApp: sesi disimpan rangkap dan menyembuhkan diri, tutup-buka aplikasi langsung masuk. Hanya tombol Keluar yang mengeluarkanmu. Akun, coin dan chat tetap sama. Khusus 18+.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
