@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.5.1";
+window.TD_VERSION="v2.5.2";
 window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -3360,7 +3360,7 @@ nav.bottom #ttmPlus{width:46px;height:46px;font-size:25px;margin-top:-22px}
         <input id="rgPhoto" type="file" accept="image/*" class="hidden">
       </div>
       <p class="note" id="rgPhotoNote">Foto otomatis dikecilkan supaya ringan. Tanpa foto, avatar inisial namamu yang tampil.</p>
-      <div class="agecheck"><input type="checkbox" id="rgAdult"><span>Saya berusia <b>18 tahun ke atas</b> dan setuju bersikap sopan. TTM khusus dewasa.</span></div>
+      <div class="agecheck"><input type="checkbox" id="rgAdult"><span>Saya berusia <b>18 tahun ke atas</b>. Saya paham <b>larangan keras konten/live asusila, pornografi, dan prostitusi</b> di TTM — melanggar = konten dihapus, akun dibekukan, berulang dibanned.</span></div>
       <button class="btn" type="submit">Daftar &amp; dapat 500 coin</button>
     </form>
     <div class="err" id="authErr"></div>
@@ -6110,6 +6110,9 @@ function srvAfterConnect(data){
      sesudah potongan itu, jadi tidak terpotong dua kali. */
   srvFlushSpends().then(function(){return srvClaim()});
   setTimeout(function(){srvProfileUp(true);srvNearby()},600);
+  apiFetch("/api/moderation/removed").then(function(x){var r=x&&x.data;
+    if(r&&r.ok){window._ttmRemovedStatus={};(r.removed||[]).forEach(function(z){window._ttmRemovedStatus[z.status_id]=1});
+      if(typeof renderStatus==="function")renderStatus(true)}}).catch(function(){});
 }
 function srvBridge(pass,fresh){
   if(!SRV_BASE||!me||_srvBusy)return Promise.resolve(false);
@@ -6120,6 +6123,7 @@ function srvBridge(pass,fresh){
     var body={username:alias,password:pass};
     var ref=pendingRef();if(fresh&&ref&&ref!==alias)body.ref=ref;
     if(fresh){body.fresh=true;body.device_id=deviceId();
+      try{var pb=_pendingBridge||{};body.adult=pb.adult===true;body.age=pb.age;body.name=pb.name||"";body.bio=pb.bio||"";body.city=pb.city||""}catch(e){}
       try{body.phone=localStorage.getItem(ck("phone"))||myPhone||"";try{body.email=localStorage.getItem("td62_email")||""}catch(e){}}catch(e){body.phone=myPhone||""}}
     return apiFetch("/api/register",{method:"POST",body:body,noAuth:true}).then(function(r){
       if(r&&r.ok&&r.data&&r.data.token){
@@ -9893,7 +9897,8 @@ $("formReg").addEventListener("submit",function(ev){
   if(!age||age<18)return authErr("Maaf, TTM khusus 18 tahun ke atas.");
   if(age>99)return authErr("Umur tidak masuk akal.");
   if(!$("rgAdult").checked)return authErr("Centang pernyataan umur 18+ dulu.");
-  _pendingBridge={pass:pass,fresh:true};
+  _pendingBridge={pass:pass,fresh:true,adult:true,age:age,name:name,bio:bio,city:city};
+  if(ttmModTolak(name,bio,city,alias))return authErr(TTM_MOD_PESAN);
   busy(this,true);var form=this;
   var fresh={name:name,age:age,gender:gender,city:city,country:$("rgCountry").value,bio:bio,phone:phone,photo:pendingRegPhoto};try{var _em=($("rgEmail")||{}).value||"";if(_em)localStorage.setItem("td62_email",_em.trim().toLowerCase())}catch(e){}
   function taken(){
@@ -11297,7 +11302,7 @@ function loadMyStatuses(){
 function liveStatuses(pub){
   var arr=(statuses[pub]||[]).slice();
   if(legacyStatus[pub])arr.push(legacyStatus[pub]);
-  return arr.filter(function(st){return Date.now()-st.ts<=24*3600*1000})
+  return arr.filter(function(st){return Date.now()-st.ts<=24*3600*1000&&!(window._ttmRemovedStatus&&st.id&&window._ttmRemovedStatus[st.id])&&!ttmModTolak(st.text,st.overlay)})
     .sort(function(a,b){return a.ts-b.ts});
 }
 function ringBg(n,colored){
@@ -11459,7 +11464,7 @@ $("statusPhotoInput").addEventListener("change",function(){
     if(err)return toast(err);
     pendingStatusPhoto=data;
     openSheet('<h3>Status foto</h3><div class="statuspreview" style="padding:0"><img id="stPhotoPrev" alt="Foto status"><div class="st-ovprev pos-bottom" id="stOvPrev"></div></div>'+
-      '<label>Teks di atas foto (boleh kosong)</label><input id="stOverlay" maxlength="80" placeholder="Tulis teks besar di foto…">'+
+      '<p style="font-size:12.5px;color:#b91c1c;font-weight:700">🚫 Larangan keras foto/status asusila. Khusus 18+. Admin bisa menghapus dan membekukan akun pelanggar.</p><label>Teks di atas foto (boleh kosong)</label><input id="stOverlay" maxlength="80" placeholder="Tulis teks besar di foto…">'+
       '<div class="poschips" id="stPosChips"><button type="button" data-pos="0" class="'+(selOverlayPos===0?"on":"")+'">Posisi bawah</button><button type="button" data-pos="1" class="'+(selOverlayPos===1?"on":"")+'">Posisi tengah</button></div>'+
       '<label>Keterangan (boleh kosong)</label><input id="stCaption" maxlength="140" placeholder="Tulis keterangan…">'+
       '<button class="btn" id="stPostPhoto">Kirim status</button>'+
@@ -11482,7 +11487,7 @@ $("statusPhotoInput").addEventListener("change",function(){
 function openStatusTextComposer(){
   openSheet('<h3>Status tulisan</h3>'+
     '<div class="statuspreview" id="stTextPrev" style="background:'+STATUS_COLORS[selStatusColor]+'">Tulis statusmu…</div>'+
-    '<label>Tulisan status</label><textarea id="stText" rows="3" maxlength="280" placeholder="Apa yang sedang kamu pikirkan?"></textarea>'+
+    '<p style="font-size:12.5px;color:#b91c1c;font-weight:700">🚫 Larangan keras status asusila/pornografi/prostitusi. Khusus 18+. Melanggar = dihapus, dibekukan, berulang dibanned.</p><label>Tulisan status</label><textarea id="stText" rows="3" maxlength="280" placeholder="Apa yang sedang kamu pikirkan?"></textarea>'+
     '<div class="swatches" id="stSwatches">'+STATUS_COLORS.map(function(c,i){
       return '<button class="swatch'+(i===selStatusColor?" on":"")+'" data-color="'+i+'" type="button" aria-label="Warna '+(i+1)+'" style="background:'+c+'"></button>';
     }).join("")+'</div>'+
@@ -11514,7 +11519,12 @@ function openStatusTextComposer(){
   };
   setTimeout(function(){ta.focus()},200);
 }
+var TTM_MOD_KATA=["bokep","pornografi","porno","jualdiri","openbo","prostitusi","asusila","mesum","ngentot","kontol","memek","pepek","ngewe","sexchat","telanjang","bugil","onlyfans","jablay","pijatplus","ayamkampus","gigolo"];
+function ttmModTolak(){for(var i=0;i<arguments.length;i++){var n=String(arguments[i]||"").toLowerCase().replace(/[0@]/g,"o").replace(/3/g,"e").replace(/1/g,"i").replace(/[^a-z]/g,"");for(var j=0;j<TTM_MOD_KATA.length;j++)if(n.indexOf(TTM_MOD_KATA[j])>=0)return true}return false}
+var TTM_MOD_PESAN="🚫 Dilarang keras konten/live asusila, pornografi, dan prostitusi di TTM. Perbaiki kata-katamu. Melanggar berulang = akun dibekukan/dibanned.";
 function postStatus(st){
+  if(ttmModTolak(st.text,st.overlay))return toast(TTM_MOD_PESAN);
+  if(window._ttmRemovedStatus&&window._ttmRemovedStatus[st.id])return toast("Status ini sudah dihapus Admin.");
   var id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
   var item={type:st.type,text:st.text||"",photo:st.photo||"",video:st.video||"",
     poster:st.poster||"",dur:st.dur||0,color:st.color||0,font:st.font||0,
@@ -12808,11 +12818,11 @@ function ttmAdmin(){
       apiFetch("/api/admin/withdrawals?status=pending"),
       apiFetch("/api/admin/users?limit=50"+(q?("&q="+encodeURIComponent(q)):"")),
       apiFetch("/api/admin/report?days=30"),apiFetch("/api/admin/topup/requests?status=pending"),
-      apiFetch("/api/admin/roles"),apiFetch("/api/admin/audit?limit=50")
+      apiFetch("/api/admin/roles"),apiFetch("/api/admin/audit?limit=50"),apiFetch("/api/admin/reports")
     ]).then(function(all){
       var meR=all[0]&&all[0].data,st=all[1]&&all[1].data,nt=all[2]&&all[2].data,wd=all[3]&&all[3].data,
           us=all[4]&&all[4].data,rp=all[5]&&all[5].data,tu=all[6]&&all[6].data,
-          rl=all[7]&&all[7].data,au=all[8]&&all[8].data,el=document.getElementById("ttmAdminBody");
+          rl=all[7]&&all[7].data,au=all[8]&&all[8].data,md=all[9]&&all[9].data,el=document.getElementById("ttmAdminBody");
       if(!el)return;
       if(!meR||!meR.ok){el.innerHTML='<p>'+esc((meR&&meR.error)||"Menu Admin khusus Admin. Minta Heri62 menjadikan akunmu admin dulu.")+'</p>';return}
       var isOwner=meR.role==="owner";
@@ -12847,6 +12857,29 @@ function ttmAdmin(){
         '<button class="chatbtn" id="admRoleAdd">Tambah admin</button></div>'+
         '<p style="font-size:12.5px;color:#6b7280">Admin biasa bisa lihat pengguna/laporan antrean dan bantu ACC topup/WD. '+
         'Hanya kamu (pemilik) yang bisa ubah peran dan lihat keuangan penuh. Semua ACC tercatat di audit log.</p>';
+      h+='<h4>🚫 Laporan &amp; Moderasi — larangan keras asusila</h4>';
+      var reps=(md&&md.reports)||[];
+      h+=reps.length?reps.map(function(r){
+        var un=String(r.target||"").replace(/^@/,"");
+        return '<div class="nearcard" style="padding:10px;margin-bottom:8px"><b>'+(r.status==="baru"?"🔴 ":"✅ ")+esc(r.target)+'</b> — '+esc(r.reason)+
+         '<div style="font-size:13px">dilaporkan @'+esc(r.reporter)+(r.detail?": "+esc(r.detail):"")+' • '+new Date(r.created_at).toLocaleString("id-ID")+'</div>'+
+         '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+
+         '<button class="menubtn" data-mod="freeze" data-un="'+esc(un)+'">🧊 Bekukan 24 jam</button>'+
+         '<button class="menubtn" data-mod="strike" data-un="'+esc(un)+'">⚠️ Catatan sanksi</button>'+
+         '<button class="menubtn" data-mod="ban" data-un="'+esc(un)+'">⛔ Banned</button>'+
+         '<button class="menubtn" data-mod="clear_profile" data-un="'+esc(un)+'">🧹 Bersihkan profil</button>'+
+         (r.status==="baru"?'<button class="menubtn" data-mod-done="'+r.id+'">✅ Selesai</button>':"")+'</div></div>'}).join("")
+        :'<p>Belum ada laporan pengguna.</p>';
+      var sancs=(md&&md.sanctions)||[];
+      if(sancs.length)h+='<p style="font-size:13px"><b>Akun kena sanksi:</b><br>'+sancs.map(function(x){
+        return '@'+esc(x.username)+' — '+(x.banned?"⛔ BANNED":(x.frozen_until>Date.now()?"🧊 dibekukan s.d. "+new Date(x.frozen_until).toLocaleString("id-ID"):""))+
+         ' • sanksi '+x.strikes+'/3 <button class="menubtn" data-mod="unban" data-un="'+esc(x.username)+'">Cabut sanksi</button>'}).join("<br>")+'</p>';
+      h+='<label>Moderasi manual — username pelanggar</label><div style="display:flex;gap:6px;flex-wrap:wrap">'+
+        '<input id="admModUser" placeholder="username" style="flex:1;min-width:140px">'+
+        '<button class="menubtn" data-mod-manual="freeze">🧊 Bekukan</button>'+
+        '<button class="menubtn" data-mod-manual="ban">⛔ Banned</button>'+
+        '<button class="menubtn" data-mod-manual="unban">Cabut sanksi</button></div>'+
+        '<p style="font-size:12.5px;color:#6b7280">Hapus chat live / tutup live / bisukan / hapus status lewat API moderasi Admin. Deteksi gambar otomatis belum ada — tindak dari laporan.</p>';
       h+='<h4>🔔 Notifikasi Admin</h4>';
       var notifs=(nt&&nt.notifications)||[];
       h+=notifs.length?notifs.map(function(n){
@@ -12913,6 +12946,18 @@ function ttmAdmin(){
         if(!confirm("Hapus peran admin @"+un+"? Menu Admin langsung tidak bisa dibuka lagi."))return;
         apiFetch("/api/admin/roles/remove",{method:"POST",body:{username:un}})
         .then(function(x){var r=x&&x.data;toast(r&&r.ok?("Peran admin @"+un+" dicabut"):((r&&r.error)||"Gagal hapus admin"));load(q)})}});
+      function modAct(action,un,extra){
+        if(!un)return toast("Isi username pelanggar dulu.");
+        if(!confirm("Tindakan moderasi: "+action+" untuk @"+un+"?"))return;
+        apiFetch("/api/admin/moderation/action",{method:"POST",body:Object.assign({action:action,username:un,reason:"larangan keras konten/live asusila"},extra||{})})
+        .then(function(x){var r=x&&x.data;toast(r&&r.ok?("Moderasi ✓ "+(r.note||action)):((r&&r.error)||"Gagal moderasi"));load(q)})}
+      Array.prototype.forEach.call(el.querySelectorAll("[data-mod]"),function(b){b.onclick=function(){
+        modAct(b.getAttribute("data-mod"),b.getAttribute("data-un"))}});
+      Array.prototype.forEach.call(el.querySelectorAll("[data-mod-manual]"),function(b){b.onclick=function(){
+        modAct(b.getAttribute("data-mod-manual"),(document.getElementById("admModUser")||{}).value.trim())}});
+      Array.prototype.forEach.call(el.querySelectorAll("[data-mod-done]"),function(b){b.onclick=function(){
+        apiFetch("/api/admin/moderation/action",{method:"POST",body:{action:"report_done",report_id:Number(b.getAttribute("data-mod-done"))}})
+        .then(function(){load(q)})}});
       Array.prototype.forEach.call(el.querySelectorAll("[data-notif-read]"),function(b){b.onclick=function(){
         apiFetch("/api/admin/notifications/read",{method:"POST",body:{id:Number(b.getAttribute("data-notif-read"))}})
         .then(function(){ttmAdminBadge();load(q)})}});
@@ -13161,7 +13206,7 @@ function ttmLive(){
   if(window._ttmLiveTimer)clearInterval(window._ttmLiveTimer);
   openSheet('<h3>🔴 Live TTM</h3><p>Kreator live, penonton chat + sawer topup. Room bisa gratis, khusus pelanggan, atau terkunci berbayar coin topup — harga masuk jelas sebelum gabung.</p>'+
    '<div id="ttmLiveMyMon"></div><div id="ttmLiveList">Memuat live…</div>'+
-   '<label>Judul live kamu</label><input id="ttmLiveTitle" maxlength="80" placeholder="mis. Ngobrol santai malam ini">'+
+   '<p style="font-size:12.5px;color:#b91c1c;font-weight:700">🚫 Larangan keras live asusila/pornografi/prostitusi. Khusus 18+. Admin bisa menutup live, membisukan, membekukan, dan membanned pelanggar.</p><label>Judul live kamu</label><input id="ttmLiveTitle" maxlength="80" placeholder="mis. Ngobrol santai malam ini">'+
    ttmLiveAccessFields("ttmLive","free",200)+
    '<label>Jadwal (boleh kosong = mulai sekarang)</label><input id="ttmLiveWhen" type="datetime-local">'+
    '<button class="btn" id="ttmLiveStart">🔴 Mulai / Jadwalkan Live</button>'+
@@ -13191,6 +13236,7 @@ function ttmLive(){
   }).catch(function(){});
   document.getElementById("ttmLiveStart").onclick=function(){
     var acc=ttmReadLiveAccess("ttmLive");if(!acc)return;
+    if(ttmModTolak(document.getElementById("ttmLiveTitle").value))return toast(TTM_MOD_PESAN);
     var when=document.getElementById("ttmLiveWhen").value;
     apiFetch("/api/live/start",{method:"POST",body:{title:document.getElementById("ttmLiveTitle").value.trim(),
       access_mode:acc.access_mode,entry_price_coin:acc.entry_price_coin,
@@ -13316,6 +13362,7 @@ function ttmLiveRoom(roomId,host,meta){
   refresh();window._ttmLiveTimer=setInterval(refresh,4000);
   document.getElementById("ttmLiveSend").onclick=function(){
     var inp=document.getElementById("ttmLiveInput"),text=inp.value.trim();if(!text)return;
+    if(ttmModTolak(text))return toast(TTM_MOD_PESAN);
     apiFetch("/api/live/chat",{method:"POST",body:{room_id:roomId,text:text}}).then(function(x){var r=x&&x.data;
       if(r&&r.ok){inp.value="";refresh()}
       else{toast((r&&r.error)||"Chat gagal terkirim.");refresh()}});
@@ -13531,7 +13578,7 @@ window.TDHandleBack=function(){try{return tdBackStep()}catch(e){return false}};
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
         ?"TTM TemanDekat62 "+window.TD_VERSION+" — Teman Tapi Mesra Multichat: Radar Mesra, Suara Mesra, Pesta Mesra, Live TTM, and creator notifications. New monetization rule: a creator’s gifts, subscriptions and paid live unlock after 500 real followers (x/500 progress on profiles); locked before that. Status likes stay free, status gifts use top-up coins. Owner Heri62 always can. Your account, coins and chats stay the same. 18+ only."
-        :"TTM TemanDekat62 "+window.TD_VERSION+" — Teman Tapi Mesra Multichat: Radar Mesra, Suara Mesra, Pesta Mesra, Live TTM, dan notifikasi kreator. Aturan monetisasi baru: sawer, langganan, dan live berbayar kreator terbuka sesudah 500 pengikut nyata (progres x/500 tampil di profil); sebelum itu terkunci. Like status tetap gratis, sawer status pakai hadiah coin topup. Heri62 pemilik selalu bisa. Akun, coin, dan chatmu tetap sama. Khusus 18+.")
+        :"TTM TemanDekat62 "+window.TD_VERSION+" — Teman Tapi Mesra Multichat: Radar Mesra, Suara Mesra, Pesta Mesra, Live TTM, dan notifikasi kreator. Larangan keras konten/live asusila, pornografi, dan prostitusi. Khusus 18+. Admin bisa menghapus konten, menutup live, membisukan, membekukan, dan membanned pelanggar berulang. Lihat yang melanggar? Ketuk Laporkan/Blokir. Akun, coin, dan chatmu tetap sama. Khusus 18+.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
