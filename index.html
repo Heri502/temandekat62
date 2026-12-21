@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.6.4";
+window.TD_VERSION="v2.6.5";
 window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -10533,6 +10533,20 @@ try{var _lastU=localStorage.getItem("td62_alias_exact")||localStorage.getItem("t
   if(_lastU&&!$("liUser").value)$("liUser").value=_lastU;}catch(e){}
 
 /* ---------- after login ---------- */
+/* v2.6.5: profil tidak boleh kosong — nama/alias dicat seketika dari sesi,
+   sebelum cache profil/server/relay menjawab; profil segar menimpa belakangan */
+function paintProfileFallback(alias){
+  try{
+    var a=String(alias||(me&&me.alias)||"").toLowerCase();
+    if(!validAlias(a))return;
+    var dn=(a===OWNER)?"Heri62":a;
+    var nm=$("myName"),av=$("myAva"),mt=$("myMeta");
+    if(nm&&(!nm.textContent||nm.textContent==="—"))nm.textContent=dn;
+    if(av&&(!av.textContent||av.textContent==="?"))av.textContent=dn.charAt(0).toUpperCase();
+    if(mt&&(!mt.textContent||mt.textContent==="—"))mt.textContent="@"+a;
+    var ob=$("ownerBadge");if(ob)ob.classList.toggle("hidden",a!==OWNER);
+  }catch(e){}
+}
 function onLoggedIn(alias,freshProfile){
   if(!validAlias(alias)){
     var last="";try{last=localStorage.getItem("td62_last_alias")||""}catch(e){}
@@ -10547,6 +10561,7 @@ function onLoggedIn(alias,freshProfile){
   sessSave(alias,user._.sea);
   if(alias)localStorage.setItem("td62_last_alias",alias);
   $("auth").style.display="none";$("app").style.display="block";
+  paintProfileFallback(alias);
   setTimeout(promptNotifOnOpen,1500);setTimeout(autoRequestPermsOnOpen,2600);
   initCoins();loadBlocked();loadStatusSeen();renderReferral();renderTx();groupsInit();
   setTimeout(processPendingGroup,1800);
@@ -10593,7 +10608,7 @@ function onLoggedIn(alias,freshProfile){
   document.addEventListener("visibilitychange",function(){if(!document.hidden){touchPresence();renderNotifBtn()}});
   window.addEventListener("beforeunload",function(){touchPresence()});
 }
-function exactAlias(){try{var e=localStorage.getItem("td62_alias_exact")||"";return validAlias(e)&&e.toLowerCase()===myAlias()?e:(myAlias()==="heri62"?"Heri62":myAlias())}catch(e){return myAlias()==="heri62"?"Heri62":myAlias()}}
+function exactAlias(){if(myAlias()==="heri62")return "Heri62";try{var e=localStorage.getItem("td62_alias_exact")||"";return validAlias(e)&&e.toLowerCase()===myAlias()?e:myAlias()}catch(e){return myAlias()}}
 function earlyProfile(alias){
   var cache=null;try{cache=cachedProfile()}catch(e){}
   myProfile=cache||{username:alias,name:exactAlias()||alias,age:"",gender:"",city:"",country:"ID",bio:"",photo:"",epub:me.epub,visible:0,lat:0,lng:0,lastSeen:Date.now(),updatedAt:0};
@@ -10630,7 +10645,7 @@ function afterProfile(){
   setTimeout(function(){srvProfileUp(true)},1500);
 }
 function renderMyProfile(){
-  if(!myProfile)return;
+  if(!myProfile){paintProfileFallback(me&&me.alias);return;}
   var _dn=(myProfile.name&&myProfile.name!==myAlias())?myProfile.name:(exactAlias()||myAlias()||"Pengguna");
   $("myAva").textContent=myProfile.photo?"":initials(_dn);
   $("myAva").setAttribute("style",avaBg(myProfile));
@@ -12436,7 +12451,7 @@ Array.prototype.forEach.call(document.querySelectorAll("nav.bottom button"),func
     if(b.getAttribute("data-view")==="chats")renderChats();
     if(b.getAttribute("data-view")==="status"){enableStatusWatch();fetchStatusesNostr(true);renderStatus(true)}
     if(b.getAttribute("data-view")==="calls")renderCalls();
-    if(b.getAttribute("data-view")==="profile"){closeProfPage();renderCoins();renderTx();renderBlocked();enableStats()}
+    if(b.getAttribute("data-view")==="profile"){closeProfPage();paintProfileFallback(me&&me.alias);try{renderMyProfile()}catch(e){paintProfileFallback(me&&me.alias)}renderCoins();renderTx();renderBlocked();enableStats()}
   };
 });
 setInterval(function(){if(!me||document.hidden)return;
