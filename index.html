@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.6.0";
+window.TD_VERSION="v2.6.1";
 window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -3798,7 +3798,7 @@ nav.bottom button.on{color:#ff8ac2!important;background:rgba(236,72,153,.18)}
         <button class="chip" data-gender="m" type="button"><span class="gicon" data-gicon="m" data-gsize="15"></span> Laki-laki</button>
         <button class="chip" id="onlineChip" type="button"><span class="ttm-ondot"></span> Online</button>
       </div>
-<div id="nearList"><div class="skelcard" aria-hidden="true"><span class="skel skelphoto"></span><span class="skelinf"><span class="skel skelline w55"></span><span class="skel skelline w80"></span><span class="skel skelline w40"></span><span class="skel skelbtn"></span></span></div><div class="skelcard" aria-hidden="true"><span class="skel skelphoto"></span><span class="skelinf"><span class="skel skelline w55"></span><span class="skel skelline w80"></span><span class="skel skelline w40"></span><span class="skel skelbtn"></span></span></div><div class="skelcard" aria-hidden="true"><span class="skel skelphoto"></span><span class="skelinf"><span class="skel skelline w55"></span><span class="skel skelline w80"></span><span class="skel skelline w40"></span><span class="skel skelbtn"></span></span></div></div>
+<div id="nearList"><div class="nearload"><b>Memuat daftar teman…</b><br>Sebentar ya, daftar pengguna terdaftar sedang diambil.</div></div>
 <div class="ttm-jelajah-bawah">
 <button class="ttm-locopt" id="locRefresh" type="button">📍 Tampilkan jarak dari saya (opsional, area buram ±1 km)</button>
 <div class="locinfo" id="locInfo" style="display:none"></div>
@@ -10462,6 +10462,7 @@ function onLoggedIn(alias,freshProfile){
   if(isOwner())$("ownerBadge").classList.remove("hidden");
   $("ownerPanel").classList.toggle("hidden",!isOwner());
   $("statsPanel").classList.toggle("hidden",!isOwner());
+  if(!freshProfile)earlyProfile(alias);
   initDirectory(!!freshProfile);
   watchDirectory();renderStats();
   // profile: write fresh or load existing
@@ -10501,6 +10502,15 @@ function onLoggedIn(alias,freshProfile){
   document.addEventListener("visibilitychange",function(){if(!document.hidden){touchPresence();renderNotifBtn()}});
   window.addEventListener("beforeunload",function(){touchPresence()});
 }
+function exactAlias(){try{var e=localStorage.getItem("td62_alias_exact")||"";return validAlias(e)&&e.toLowerCase()===myAlias()?e:(myAlias()==="heri62"?"Heri62":myAlias())}catch(e){return myAlias()==="heri62"?"Heri62":myAlias()}}
+function earlyProfile(alias){
+  var cache=null;try{cache=cachedProfile()}catch(e){}
+  myProfile=cache||{username:alias,name:exactAlias()||alias,age:"",gender:"",city:"",country:"ID",bio:"",photo:"",epub:me.epub,visible:0,lat:0,lng:0,lastSeen:Date.now(),updatedAt:0};
+  if(!myProfile.name||myProfile.name===alias)myProfile.name=exactAlias()||alias;
+  if(!myProfile.username)myProfile.username=alias;
+  myProfile.epub=me.epub;
+  try{renderMyProfile()}catch(e){}
+}
 function cacheProfile(){
   try{localStorage.setItem("td62_profile_"+myAlias(),JSON.stringify(myProfile))}catch(e){}
 }
@@ -10524,17 +10534,19 @@ function afterProfile(){
   if(!window._nostrIv)window._nostrIv=setInterval(function(){nostrFetchProfiles();fetchStatusesNostr()},30000);
   setTimeout(function(){publishSync(true)},6000);
   $("visSw").classList.toggle("on",visible);
+  cacheProfile();
   renderMyProfile();renderStatus();touchPresence(true);
   setTimeout(function(){srvProfileUp(true)},1500);
 }
 function renderMyProfile(){
   if(!myProfile)return;
-  $("myAva").textContent=myProfile.photo?"":initials(myProfile.name);
+  var _dn=(myProfile.name&&myProfile.name!==myAlias())?myProfile.name:(exactAlias()||myAlias()||"Pengguna");
+  $("myAva").textContent=myProfile.photo?"":initials(_dn);
   $("myAva").setAttribute("style",avaBg(myProfile));
   if(pendingEditPhoto===null)setPhotoPrev("edPhotoPrev",myProfile.photo||"");
-  $("myName").textContent=myProfile.name+(isOwner()?"":"");
+  $("myName").textContent=_dn;
   $("myMeta").textContent="@"+(myAlias()||"pengguna")+(myProfile.age?" • "+myProfile.age+" th":"")+(myProfile.city?" • "+myProfile.city:"")+(myProfile.country?" • "+countryLabel(myProfile):"")+(myPhone?" • "+myPhone:"");
-  if(!window._profDirty){$("edName").value=myProfile.name||"";$("edCity").value=myProfile.city||"";$("edBio").value=myProfile.bio||"";if(myProfile.country)$("edCountry").value=myProfile.country;}var _el=$("edLang");if(_el)_el.value=LANG;
+  if(!window._profDirty){$("edName").value=_dn;$("edCity").value=myProfile.city||"";$("edBio").value=myProfile.bio||"";if(myProfile.country)$("edCountry").value=myProfile.country;}var _el=$("edLang");if(_el)_el.value=LANG;
   if(document.activeElement!==$("edPhone"))$("edPhone").value=myPhone||"";
   $("phoneBanner").classList.toggle("hidden",!!myPhone);
   $("myGenderBadge").innerHTML=genderBadge(myProfile);
@@ -13898,7 +13910,7 @@ function ttmLiveRoom(roomId,host,meta){
   }
 }
 
-window.TTM={sawer:ttmSawer,monetization:ttmMonFetch,monHtml:ttmMonHtml,notifications:ttmNotifications,notifBadge:ttmNotifBadge,followUser:ttmFollowUser,unfollowUser:ttmUnfollowUser,syncFollows:ttmSyncFollows,myMonCard:ttmMyMonCard,shop:ttmTopUp,gifts:TTM_GIFTS,admin:ttmAdmin,adminBadge:ttmAdminBadge,wallet:ttmWallet,subscribe:ttmSubscribe,live:ttmLive,liveRoom:ttmLiveRoom,liveGate:ttmLiveGate,ensureSession:ttmEnsureServerSession,isAdminMe:ttmIsAdminMe,match:ttmMatch,interests:ttmInterests,vibeMatch:ttmVibeMatch,voiceMatch:ttmVoiceMatch,party:ttmParty,voiceRoom:ttmVoiceRoom,onboard:ttmOnboard,following:ttmFollowing,renderOnline:ttmRenderOnline,renderNear:renderNear,nearPeople:nearPeople,nearRetry:ttmNearRetry,nearCacheLoad:nearCacheLoad,nearState:function(){return _nearState},srvNearby:srvNearby,enterScroll:enterScroll,nextScroll:nextScroll,scrollCandidates:scrollCandidates,_state:function(o){if(o){if(o.me)me=o.me;if(o.people)people=o.people;myLoc=o.myLoc||null;if(o.resetScroll){scrollQueue=[];scrollIdx=-1;scrollFreeUsed=false};if(o.srvToken)_srvToken=o.srvToken;if(o.nearBoot)_nearBootAt=o.nearBoot}return{me:me,people:people,scrollQueue:scrollQueue,scrollIdx:scrollIdx,nearGender:nearGender,nearOnlineOnly:nearOnlineOnly}}};
+window.TTM={sawer:ttmSawer,monetization:ttmMonFetch,monHtml:ttmMonHtml,notifications:ttmNotifications,notifBadge:ttmNotifBadge,followUser:ttmFollowUser,unfollowUser:ttmUnfollowUser,syncFollows:ttmSyncFollows,myMonCard:ttmMyMonCard,shop:ttmTopUp,gifts:TTM_GIFTS,admin:ttmAdmin,adminBadge:ttmAdminBadge,wallet:ttmWallet,subscribe:ttmSubscribe,live:ttmLive,liveRoom:ttmLiveRoom,liveGate:ttmLiveGate,ensureSession:ttmEnsureServerSession,isAdminMe:ttmIsAdminMe,match:ttmMatch,interests:ttmInterests,vibeMatch:ttmVibeMatch,voiceMatch:ttmVoiceMatch,party:ttmParty,voiceRoom:ttmVoiceRoom,onboard:ttmOnboard,following:ttmFollowing,renderOnline:ttmRenderOnline,renderNear:renderNear,renderMyProfile:renderMyProfile,earlyProfile:earlyProfile,nearPeople:nearPeople,nearRetry:ttmNearRetry,nearCacheLoad:nearCacheLoad,nearState:function(){return _nearState},srvNearby:srvNearby,enterScroll:enterScroll,nextScroll:nextScroll,scrollCandidates:scrollCandidates,_state:function(o){if(o){if(o.me)me=o.me;if(o.myProfile)myProfile=o.myProfile;if(o.people)people=o.people;myLoc=o.myLoc||null;if(o.resetScroll){scrollQueue=[];scrollIdx=-1;scrollFreeUsed=false};if(o.srvToken)_srvToken=o.srvToken;if(o.nearBoot)_nearBootAt=o.nearBoot}return{me:me,people:people,scrollQueue:scrollQueue,scrollIdx:scrollIdx,nearGender:nearGender,nearOnlineOnly:nearOnlineOnly}}};
 
 
 window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,current:(scrollCurrent()||{}).pub||null,liked:scrollLiked(),friends:scrollFriends(),pending:scrollPendingIn()}},call:function(){return _call},callDiag:callDiag,coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,groups:function(){return myGroups},curGroup:function(){return curGroup},referral:function(){return{link:refLinkOf(myAlias()),stats:refStatsLoad(),pending:pendingRef()}},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats,$:$,openSheet:openSheet,closeSheet:closeSheet,spendCoin:spendCoin,getCoins:getCoins,setCoins:setCoins,isOwner:isOwner,openShop:openShop,toast:toast,lang:function(){return LANG},myName:function(){return (myProfile&&myProfile.name)||""},apiFetch:apiFetch,srvOn:function(){return _srvOn&&!!_srvToken}};
@@ -14083,8 +14095,8 @@ window.TDHandleBack=function(){try{return tdBackStep()}catch(e){return false}};
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"TTM TemanDekat62 "+window.TD_VERSION+" — Explore no longer hangs on white loading cards: the registered-user list appears instantly from this phone, refreshes in the background, and shows a clear message with a retry button if the connection or server is slow. Your account, coins and chats stay the same. 18+ only."
-        :"TTM TemanDekat62 "+window.TD_VERSION+" — Jelajah tidak lagi nyangkut di kartu putih lemot: daftar pengguna terdaftar tampil seketika dari HP ini, diperbarui di belakang layar, dan bila koneksi/server lambat muncul pesan jelas dengan tombol Coba lagi. Akun, coin, dan chatmu tetap sama. Larangan keras konten/live asusila tetap berlaku, khusus 18+.")
+        ?"TTM TemanDekat62 "+window.TD_VERSION+" — Your profile now appears instantly from your saved session even when the server is slow — no more blank name or avatar. Explore no longer shows old white loading cards after updating. Your account, coins and chats stay the same. 18+ only."
+        :"TTM TemanDekat62 "+window.TD_VERSION+" — Profilmu langsung tampil dari sesi tersimpan walau server lambat — nama dan avatar tidak kosong lagi. Jelajah juga tidak menampilkan kartu putih lama sesudah update. Akun, coin, dan chatmu tetap sama. Larangan keras konten/live asusila tetap berlaku, khusus 18+.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
