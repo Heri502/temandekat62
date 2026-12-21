@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.3.9";
+window.TD_VERSION="v2.4.0";
 window.TD_APK_LATEST_FALLBACK="2.0.4";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2808,6 +2808,8 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 .aicallbtn{width:min(56px,13.5vw);height:min(56px,13.5vw);flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;
  font-size:11px;font-weight:900;cursor:pointer;padding:0}
 .aicallbtn.off{background:#fff;color:#c2187a}
+.aicallbtn.listening{background:#22c55e;color:#fff;box-shadow:0 0 0 0 rgba(34,197,94,.55);animation:micpulse 1.2s ease-out infinite}
+@keyframes micpulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}100%{box-shadow:0 0 0 16px rgba(34,197,94,0)}}
 .aicallbtn.end{background:#e11d48;width:min(64px,15.5vw);height:min(64px,15.5vw);font-size:12px}
 .aicallform{display:none;gap:9px;width:100%;max-width:460px;margin-bottom:10px}
 #aicallscreen.showtype .aicallform{display:flex}
@@ -12030,8 +12032,8 @@ window.TDHandleBack=function(){try{return tdBackStep()}catch(e){return false}};
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"Updated "+window.TD_VERSION+" — AI chat messages can now be deleted: long-press a message, or clear the whole AI chat history from the menu. 18+ only."
-        :"Pembaruan "+window.TD_VERSION+" sudah aktif — pesan chat Teman AI sekarang bisa dihapus: tekan lama pesannya, atau hapus semua riwayat dari menu titik tiga. Khusus 18+.")
+        ?"Updated "+window.TD_VERSION+" — AI friends now listen better on voice and video calls, remember you across calls, and greet you like they missed you. 18+ only."
+        :"Pembaruan "+window.TD_VERSION+" sudah aktif — Teman AI sekarang lebih peka mendengar suaramu di telepon dan video call, mengingatmu lintas telepon, dan menyapa seolah kangen. Khusus 18+.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
@@ -12336,6 +12338,22 @@ function reply(i,text){
           "santai"+bro+", dompetmu aman dari aku wkwk. sini cerita, lagi sibuk apa?"],
          ["relax"+call+", I'll never ask for money haha. just 5 coins a message in here, that's it. so, what's your story today?",
           "your wallet's safe with me"+call+" haha. come on, what've you been up to?"]);
+ }else if(/(masih (inget|ingat)|inget aku|ingat aku|inget namaku|ingat namaku|namaku siapa|aku tinggal di mana|remember me|my name\?|what is my name|where do i live)/.test(x)){
+   var bf=st.brainFacts||{},bits=[];
+   if(st.userName||bf.name)bits.push(L("namamu ","your name is ")+(st.userName||bf.name));
+   if(st.city||bf.city)bits.push(L("tinggal di ","you live in ")+(st.city||bf.city));
+   if(bf.job)bits.push(L("kerja ","you work as ")+bf.job);
+   if(bf.hobbies&&bf.hobbies.length)bits.push(L("suka ","you love ")+bf.hobbies.join(", "));
+   if(bf.notes&&bf.notes.length)bits.push(L("terakhir kamu cerita: ","last time you told me: ")+bf.notes[bf.notes.length-1]);
+   out=bits.length
+     ?V(["inget dong"+call+"! "+bits.join(", ")+". masa lupa wkwk. lanjut cerita yang kemarin yuk, gimana kelanjutannya?",
+         "ya inget lah"+call+", "+bits.join(", ")+". aku nyimpen ceritamu baik-baik. hari ini ada apa lagi?"],
+        ["of course I remember"+call+"! "+bits.join(", ")+". as if I'd forget haha. so, how did that story end?",
+         "I remember"+call+", "+bits.join(", ")+". I keep your stories safe. what's new today?"])
+     :V(["pengennya inget semua"+call+", tapi kamu belum banyak cerita ke aku wkwk. mulai dari namamu sama kotamu dong, biar aku simpen.",
+         "jujur nih"+call+", ingatanku tentang kamu masih tipis. cerita dikit dong, kamu tinggal di mana, lagi sibuk apa?"],
+        ["I want to remember everything"+call+", but you haven't told me much yet haha. start with your name and city, I'll keep it safe.",
+         "honestly"+call+", my memory of you is still thin. tell me a bit, where do you live, what keeps you busy?"]);
  }else if(/(kamu manusia|kamu asli|kamu bot|kamu ai|are you real|are you human|are you a bot|you real)/.test(x)){
    out=V(["AI dong"+call+", labelnya aja nempel di namaku wkwk. foto juga hasil generate. tapi nemenin ngobrol, itu aku serius. lagi pengen apa nih, curhat apa bercanda?",
           "aku AI"+call+", jujur-jujuran aja kita. nggak bisa ketemu, tapi di sini aku standby terus. "+U+" lagi ngapain?"],
@@ -12753,7 +12771,8 @@ function brainReply(i,text){
    persona_id:i,text:text,lang:(TD.lang&&TD.lang()==="en")?"en":"id",
    persona:{name:p.name,base:p.base,country:p.countryEn,lang:p.lang,
      trait:p.trait,interest:p.interest,slang:p.slang,gender:p.gender,code:p.code},
-   history:hist}},12000).then(function(r){
+   channel:(callAI&&callAI.connected)?(callAI.video?"video":"call"):"chat",
+   last_call_at:st.lastCallAt||0,history:hist}},12000).then(function(r){
    if(r&&r.ok&&r.data&&r.data.reply){
      st.brainFeelings=r.data.feelings||st.brainFeelings;
      st.brainFacts=r.data.facts||st.brainFacts;
@@ -12977,7 +12996,7 @@ function callEl(){
    $("aiCallHear").classList.remove("on");speakAI(persona(callAI.i),callAI.lastSpeak,true)};
  $("aiCallMic").onclick=function(){if(!callAI)return;callAI.mic=!callAI.mic;
    $("aiCallMic").classList.toggle("off",!callAI.mic);
-   if(callAI.mic)startRecog();else stopRecog();};
+   if(callAI.mic){callAI.recBlocked=false;callAI.recFails=0;micVisualAI(false);startRecog()}else{stopRecog();micVisualAI(false)}};
  $("aiCallCam").onclick=function(){if(!callAI||!callAI.video)return;callAI.cam=!callAI.cam;
    $("aiCallCam").classList.toggle("off",!callAI.cam);
    var sv=$("aiVSelf");if(sv)sv.classList.toggle("off",!callAI.cam);
@@ -13326,7 +13345,9 @@ function confirmCall(i,video){
   +'<button class="btn" id="aiCallStart" type="button">'+(video?L("Mulai video call (30 coin/menit)","Start video call (30 coins/minute)"):L("Mulai telepon (20 coin/menit)","Start call (20 coins/minute)"))+'</button>'
   +'<button class="btn ghost" id="aiCallCancel" type="button">'+L("Batal","Cancel")+'</button></div>');
  $("aiCallCancel").onclick=closeSheet;
- $("aiCallStart").onclick=function(){primeVoiceAI();closeSheet();startCall(i,video)};
+ $("aiCallStart").onclick=function(){primeVoiceAI();
+   try{if(window.TDAndroid&&TDAndroid.requestMediaPermissions)TDAndroid.requestMediaPermissions()}catch(e){}
+   closeSheet();startCall(i,video)};
 }
 function nativeTTS(){return !!(window.TDAndroid&&typeof TDAndroid.speak==="function")}
 function nativeGenderTTS(){try{return nativeTTS()&&String(TDAndroid.version&&TDAndroid.version()||"")>="2.0.1"}catch(e){return false}}
@@ -13554,71 +13575,142 @@ function callTx(who,text){
  b.appendChild(d);b.scrollTop=b.scrollHeight;
 }
 function recogCtor(){return window.SpeechRecognition||window.webkitSpeechRecognition||null}
+/* v2.4.0 dengar suara manusia: bahasa persona dulu; kalau 2x tidak
+   cocok (pengguna bicara Indonesia ke bule / Inggris ke persona lokal),
+   ganti bahasa dengar Indonesia <-> Inggris <-> persona bergilir.
+   Bahasa yang berhasil dipakai diingat selama telepon itu. */
+function listenLangsAI(p){
+ var out=[],add=function(c){if(c&&out.indexOf(c)<0)out.push(c)};
+ add(p.code||"id-ID");
+ if((TD.lang&&TD.lang()==="en")){add("en-US");add("id-ID")}else{add("id-ID");add("en-US")}
+ return out;
+}
+function listenLangAI(p){
+ if(!callAI.listenLang)callAI.listenLang=listenLangsAI(p)[0];
+ return callAI.listenLang;
+}
+function rotateListenLang(p){
+ var langs=listenLangsAI(p),k=langs.indexOf(callAI.listenLang||langs[0]);
+ callAI.listenLang=langs[(k+1)%langs.length];
+ return callAI.listenLang;
+}
+function micVisualAI(on){
+ var b=$("aiCallMic");if(!b)return;
+ b.classList.toggle("listening",!!on&&!!(callAI&&callAI.mic));
+ b.textContent=(callAI&&!callAI.mic)?L("Mic mati","Mic off"):L("Mic","Mic");
+}
+function normWordsAI(t){
+ return String(t||"").toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g," ").split(/\s+/)
+  .filter(function(w){return w.length>1});
+}
+/* gema: transkrip yang isinya suara AI sendiri jangan dijawab lagi */
+function isEchoAI(tx){
+ if(!callAI||!callAI.lastSpeak)return false;
+ var a=normWordsAI(tx),b=normWordsAI(callAI.lastSpeak);
+ if(a.length<2||!b.length)return false;
+ var hit=0;for(var k=0;k<a.length;k++)if(b.indexOf(a[k])>=0)hit++;
+ return hit/a.length>=0.7;
+}
+function recogBackoffAI(){
+ callAI.recFails=(callAI.recFails||0)+1;
+ return Math.min(4000,500*Math.pow(1.7,callAI.recFails-1));
+}
 function startRecog(){
- if(!callAI||!callAI.mic||!callAI.connected||callAI.speaking)return;
- var p=persona(callAI.i);
- /* v2.2.4: pengenalan suara asli Android dulu (APK 2.0.1), bahasa persona. */
+ if(!callAI||!callAI.mic||!callAI.connected||callAI.speaking||callAI.closing)return;
+ var p=persona(callAI.i),lang=listenLangAI(p);
+ /* pengenalan suara asli Android dulu (APK), bahasa dengar terpilih. */
  if(nativeListen()){
   try{
-   var res=String(TDAndroid.startListen(p.code||"id-ID")||"");
-   if(res==="ok"){callAI.nativeListening=true;
+   var res=String(TDAndroid.startListen(lang)||"");
+   if(res==="ok"){callAI.nativeListening=true;micVisualAI(true);
      $("aiCallStat").textContent=L("Mendengarkan… bicara saja","Listening… just talk");
      return}
-   if(res==="asking"){callAI.nativeListening=false;
+   if(res==="asking"){callAI.nativeListening=false;micVisualAI(false);
      callNoteSmall(L("Izinkan mikrofon supaya bisa ngobrol suara.","Allow the microphone to talk by voice."));
      setTimeout(startRecog,2500);return}
    if(res.indexOf("unavailable")>=0){
+     micVisualAI(false);
      callNoteSmall(L("Pengenalan suara tidak tersedia di HP ini. Ketuk Ketik untuk ngobrol.",
        "Speech recognition is not available on this phone. Tap Type to chat."));
      return}
   }catch(e){}
  }
  var C=recogCtor();if(!C){
+   micVisualAI(false);
    callNoteSmall(L("Pengenalan suara tidak tersedia di HP ini. Ketuk Ketik untuk ngobrol.",
      "Speech recognition is not available on this phone. Tap Type to chat."));
    return}
  try{
   stopRecog();
   var r=new C();callAI.rec=r;
-  r.lang=p.code||"id-ID";
-  r.interimResults=false;r.continuous=false;
+  r.lang=lang;r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+  var gotFinal=false;
   r.onresult=function(ev){
-    var tx="";for(var k=0;k<ev.results.length;k++)tx+=ev.results[k][0].transcript;
-    if(tx.trim())callSay(tx.trim());
+    var fin="",part="";
+    for(var k=ev.resultIndex;k<ev.results.length;k++){
+      if(ev.results[k].isFinal)fin+=ev.results[k][0].transcript;
+      else part+=ev.results[k][0].transcript;
+    }
+    if(part.trim()&&callAI&&!callAI.speaking)
+      $("aiCallStat").textContent="“"+part.trim().slice(0,60)+"”";
+    if(fin.trim()){gotFinal=true;callAI.recFails=0;
+      if(isEchoAI(fin.trim())){setTimeout(startRecog,500);return}
+      callSay(fin.trim());}
   };
-  r.onend=function(){if(callAI&&callAI.mic&&callAI.connected&&!callAI.speaking)
-    setTimeout(startRecog,600)};
-  r.onerror=function(){};
-  r.start();
+  r.onend=function(){micVisualAI(false);
+    if(callAI&&callAI.mic&&callAI.connected&&!callAI.speaking&&!gotFinal&&!callAI.recBlocked)
+      setTimeout(startRecog,600)};
+  r.onerror=function(ev){
+    var code=ev&&ev.error||"";
+    if(code==="not-allowed"||code==="service-not-allowed"){
+      callAI.recBlocked=true;micVisualAI(false);
+      callNoteSmall(L("Mikrofon belum diizinkan. Izinkan mikrofon di browser, atau ketuk Ketik untuk ngobrol.",
+        "Microphone is not allowed yet. Allow it in the browser, or tap Type to chat."));
+      return}
+    if(code==="no-speech"||code==="audio-capture"){
+      callAI.noMatch=(callAI.noMatch||0)+1;
+      if(callAI.noMatch>=2){callAI.noMatch=0;rotateListenLang(p)}
+    }
+  };
+  r.start();micVisualAI(true);
   $("aiCallStat").textContent=L("Mendengarkan… bicara saja","Listening… just talk");
- }catch(e){}
+ }catch(e){micVisualAI(false)}
 }
-window.TDOnListenReady=function(){if(callAI)callAI.nativeListening=true};
+window.TDOnListenReady=function(){if(callAI){callAI.nativeListening=true;micVisualAI(true)}};
 window.TDOnListenPartial=function(tx){
- if(callAI&&callAI.connected&&!callAI.speaking&&String(tx||"").trim())
-  $("aiCallStat").textContent="\u201c"+String(tx).trim().slice(0,60)+"\u201d"};
+ if(callAI&&callAI.connected&&!callAI.speaking&&String(tx||"").trim()){
+  micVisualAI(true);
+  $("aiCallStat").textContent="“"+String(tx).trim().slice(0,60)+"”"}};
 window.TDOnListenFinal=function(tx){
  if(!callAI||!callAI.connected||callAI.speaking)return;
- callAI.nativeListening=false;
+ callAI.nativeListening=false;micVisualAI(false);
  tx=String(tx||"").trim();
- if(tx)callSay(tx);else setTimeout(startRecog,500)};
+ if(tx&&isEchoAI(tx)){setTimeout(startRecog,500);return}
+ if(tx){callAI.recFails=0;callAI.noMatch=0;callSay(tx)}
+ else setTimeout(startRecog,500)};
 window.TDOnListenError=function(code){
  if(!callAI||!callAI.connected)return;
- callAI.nativeListening=false;
+ callAI.nativeListening=false;micVisualAI(false);
  code=String(code||"");
- /* 6 timeout, 7 tidak ada suara cocok: dengar lagi, santai saja */
+ var p=persona(callAI.i);
+ /* 6 timeout, 7 tidak ada suara cocok: dengar lagi; 2x berturut
+    ganti bahasa dengar (Indonesia/Inggris/persona bergilir) */
  if((code==="6"||code==="7")&&callAI.mic&&!callAI.speaking){
+   callAI.noMatch=(callAI.noMatch||0)+1;
+   if(callAI.noMatch>=2){callAI.noMatch=0;rotateListenLang(p)}
    setTimeout(startRecog,700);return}
  if(code==="9"){callNoteSmall(L("Izinkan mikrofon supaya bisa ngobrol suara.",
    "Allow the microphone to talk by voice."));return}
  if(code==="start"||code==="unavailable"){
    callNoteSmall(L("Pengenalan suara tidak tersedia di HP ini. Ketuk Ketik untuk ngobrol.",
      "Speech recognition is not available on this phone. Tap Type to chat."));return}
- if(callAI.mic&&!callAI.speaking)setTimeout(startRecog,1200)};
+ /* 2 jaringan, 3 audio, 5 klien, 8 sibuk: coba lagi dengan jeda naik */
+ if(callAI.mic&&!callAI.speaking)setTimeout(startRecog,recogBackoffAI())};
 function stopRecog(){
  if(window.TDAndroid&&TDAndroid.stopListen)try{TDAndroid.stopListen()}catch(e){}
+ micVisualAI(false);
  if(callAI){callAI.nativeListening=false;
-  if(callAI.rec){try{callAI.rec.onend=null;callAI.rec.stop()}catch(e){}callAI.rec=null}}}
+  if(callAI.rec){try{callAI.rec.onend=null;callAI.rec.onerror=null;callAI.rec.stop()}catch(e){}callAI.rec=null}}}
 function callSay(text){
  text=String(text||"").trim();if(!text||!callAI||!callAI.connected)return;
  var i=callAI.i,p=persona(i),st=state(i);
@@ -13699,8 +13791,22 @@ function startCall(i,video){
     callAI.minutes=n;
   },callMinuteMs);
   var st=state(i);
-  /* v2.2.4: sapaan pendek natural seperti telepon sungguhan. */
+  /* v2.4.0: sapaan personal dari ingatan; lama tidak telepon ->
+     menyapa seolah kangen + sebut ingatan terakhir secara alami. */
   var greet=greetTextAI(p);
+  var gapH=st.lastCallAt?(Date.now()-st.lastCallAt)/3600000:0;
+  var bf2=st.brainFacts||{},nm2=st.userName||bf2.name||"";
+  var en2=/^en/i.test(p.code||"");
+  if(nm2||gapH>20){
+    var memBit="";
+    if(bf2.notes&&bf2.notes.length)memBit=en2?" Last time you told me: "+bf2.notes[bf2.notes.length-1]+". Still on your mind?"
+      :" Terakhir kamu cerita soal "+String(bf2.notes[bf2.notes.length-1]).replace(/^(janji|rencana): /,"")+", gimana kelanjutannya?";
+    else if(st.city||bf2.city)memBit=en2?" How's "+(st.city||bf2.city)+" today?":" Di "+(st.city||bf2.city)+" lagi gimana hari ini?";
+    greet=en2
+      ?("Hey"+(nm2?" "+nm2:"")+", it's "+p.base+". "+(gapH>20?"Missed you, it's been a while. ":"")+"How's your day?"+memBit)
+      :("Hai"+(nm2?" "+nm2:"")+", "+p.base+" nih. "+(gapH>20?"Kangen tau, lama nggak teleponan. ":"")+"Gimana harimu?"+memBit);
+  }
+  st.lastCallAt=Date.now();st.callCount=(st.callCount||0)+1;save();
   st.msgs.push({f:"ai",x:"📞 "+greet,ts:Date.now()});save();
   callTx(p.name,greet);speakAI(p,greet);
   setTimeout(function(){if(callAI&&callAI.connected)
@@ -13709,6 +13815,21 @@ function startCall(i,video){
 }
 function endCall(coinOut){
  if(!callAI)return;
+ if(!coinOut&&callAI.connected&&!callAI.closing&&callAI.voice){
+   callAI.closing=true;stopRecog();
+   clearInterval(callAI.minute);
+   var p3=persona(callAI.i),st3=state(callAI.i);
+   var nm3=st3.userName||(st3.brainFacts&&st3.brainFacts.name)||"";
+   var en3=/^en/i.test(p3.code||"");
+   var bye=en3?("Okay"+(nm3?" "+nm3:"")+", talk again tomorrow, yeah? I'll be here. Rest well.")
+     :("Oke"+(nm3?" "+nm3:"")+", besok teleponan lagi ya. Aku di sini terus kok. Istirahat yang cukup.");
+   st3.msgs.push({f:"ai",x:"📞 "+bye,ts:Date.now()});save();
+   callTx(p3.name,bye);
+   $("aiCallStat").textContent=L("Sampai besok ya…","Talk tomorrow…");
+   speakAI(p3,bye);
+   setTimeout(function(){if(callAI&&callAI.closing)endCall(true)},3400);
+   return;
+ }
  var dur=callAI.t0?Math.floor((Date.now()-callAI.t0)/1000):0;
  clearInterval(callAI.timer);clearInterval(callAI.minute);
  stopRecog();stopVoiceAI();stopFaceAnim();
@@ -13729,7 +13850,7 @@ $("aiChatVideo").onclick=function(){if(curAI>=0)confirmCall(curAI,true)};
 window.TD_AI={count:P.length,personas:P.map(function(_,i){return persona(i).name}),persona:persona,activity:activity,greetText:function(i){return greetTextAI(persona(i))},phraseText:function(i){return phraseTextAI(persona(i))},voiceFile:function(i,t){return voiceFileAI(persona(i),t)},openerText:openerTextAI,profileText:profileTextAI,preview:lastPreview,faceState:function(){return{mode:faceAnim.mode,mouth:faceAnim.mouth,blink:faceAnim.blink,running:!!faceAnim.raf}},faceDebug:function(mouth,blink){faceAnim.debug=(mouth===null?null:{mouth:mouth,blink:blink||0})},
  openList:openList,openChat:openChat,reply:reply,brainReply:brainReply,forgetAI:forgetAI,feelingStatus:feelingStatus,confirmCall:confirmCall,
  startCall:startCall,confirmVideo:function(i){confirmCall(i,true)},startVideo:function(i){startCall(i,true)},endCall:endCall,pickVoice:function(i,vs){return pickVoiceAI(persona(i),vs)},voiceScore:function(i,v){return voiceScoreAI(persona(i),v)},
- setCallMinuteMs:function(ms){callMinuteMs=ms}};
+ setCallMinuteMs:function(ms){callMinuteMs=ms},listenLangs:function(i){return listenLangsAI(persona(i))},isEcho:function(tx,last){var keep=callAI;callAI={lastSpeak:last};var r=isEchoAI(tx);callAI=keep;return r}};
 })();
 </script>
 </body>
