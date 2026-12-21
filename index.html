@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.5.7";
+window.TD_VERSION="v2.5.8";
 window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -6355,6 +6355,10 @@ function srvNearby(force){
 function srvAfterConnect(data){
   if(typeof _srvLocalBal!=="number"&&!isOwner())_srvLocalBal=getCoins();
   _srvOn=true;srvRenderStatus();
+  if(data&&(data.role||data.is_admin!==undefined)){
+    window._ttmRole=data.role||(data.is_owner?"owner":data.is_admin?"admin":"user");
+    try{localStorage.setItem(srvKey("role"),window._ttmRole)}catch(e){}
+  }
   if(data)srvSyncCoin(data.coin);
   /* antrean potongan dulu, baru klaim: saldo lokal yang diklaim sudah
      sesudah potongan itu, jadi tidak terpotong dua kali. */
@@ -6429,7 +6433,7 @@ function srvOnLogin(){
     srvBridge(pb.pass,pb.fresh);
   }
 }
-function srvConnectPrompt(){
+function srvConnectPrompt(afterOk){
   if(!me)return;
   if(_srvOn){srvProfileUp(true);srvNearby();
     return toast(t("Server tersambung ✓ profil & pencarian diperbarui.","Server connected ✓ profile & search refreshed."));}
@@ -6448,6 +6452,7 @@ function srvConnectPrompt(){
       closeSheet();
       toast(ok?t("Tersambung ke server ✓","Connected to the server ✓")
               :t("Belum tersambung. Cek kata sandi/internet, aplikasi tetap jalan jalur relay.","Not connected yet. Check password/internet; the app keeps working via relay."));
+      if(ok&&afterOk)afterOk();
     });
   };
 }
@@ -13298,8 +13303,47 @@ function ttmSubscribeOpen(username){
       toast(r&&r.ok?"Langganan aktif 30 hari ⭐":((r&&r.error)||"Langganan gagal."));if(r&&r.ok)closeSheet()});
   };
 }
+/* v2.5.8: pemilik/admin selalu boleh live (tanpa 500 pengikut);
+   sesi server yang hilang disambung ulang, bukan "masuk dulu". */
+function ttmIsAdminMe(){
+  if(typeof isOwner==="function"&&isOwner())return true;
+  var r=window._ttmRole||"";
+  if(!r){try{r=localStorage.getItem(srvKey("role"))||""}catch(e){}}
+  return r==="owner"||r==="admin";
+}
+function ttmEnsureServerSession(afterOk){
+  if(!myAlias()){toast("Silakan masuk dulu.");return}
+  if(!_srvToken)srvLoadToken();
+  if(_srvToken&&_srvOn){afterOk&&afterOk();return}
+  if(_srvToken){
+    apiFetch("/api/me").then(function(r){
+      if(r&&r.ok&&r.data){srvAfterConnect(r.data);afterOk&&afterOk();return}
+      if(r&&r.status===401){srvSaveToken("");_srvOn=false;
+        toast("Sesi servermu kedaluwarsa. Masukkan kata sandi sekali untuk menyambung lagi.");
+        srvConnectPrompt(afterOk);return}
+      /* jaringan gagal: coba aksi aslinya, server yang memutuskan */
+      afterOk&&afterOk();
+    }).catch(function(){afterOk&&afterOk()});
+    return;
+  }
+  if(_pendingBridge){
+    var pb=_pendingBridge;_pendingBridge=null;
+    srvBridge(pb.pass,pb.fresh).then(function(ok){
+      if(ok){afterOk&&afterOk()}
+      else{toast("Sesi server belum tersambung. Masukkan kata sandi sekali untuk menyambung lagi.");
+        srvConnectPrompt(afterOk)}});
+    return;
+  }
+  toast("Kamu sudah masuk, sesi servernya saja yang belum tersambung. Masukkan kata sandi sekali.");
+  srvConnectPrompt(afterOk);
+}
 function ttmGateLiveAccess(prefix){
   var meName=(typeof myAlias==="function")?myAlias():"";if(!meName)return;
+  if(ttmIsAdminMe()){
+    var boxA=document.getElementById("ttmLiveMyMon");
+    if(boxA)boxA.innerHTML='<div class="ttm-mon"><b>⭐ '+(isOwner()?"Heri62 pemilik":"Admin TTM")+'</b><p>Kamu selalu bisa live (gratis, khusus pelanggan, berbayar) tanpa syarat 500 pengikut.</p></div>';
+    return;
+  }
   ttmMonFetch(meName,function(info){
     var box=document.getElementById("ttmLiveMyMon");
     if(box&&info)box.innerHTML=ttmMonHtml(info,meName);
@@ -13484,14 +13528,25 @@ function ttmLive(){
   document.getElementById("ttmLiveStart").onclick=function(){
     var acc=ttmReadLiveAccess("ttmLive");if(!acc)return;
     if(ttmModTolak(document.getElementById("ttmLiveTitle").value))return toast(TTM_MOD_PESAN);
+    var title=document.getElementById("ttmLiveTitle").value.trim();
     var when=document.getElementById("ttmLiveWhen").value;
-    apiFetch("/api/live/start",{method:"POST",body:{title:document.getElementById("ttmLiveTitle").value.trim(),
-      access_mode:acc.access_mode,entry_price_coin:acc.entry_price_coin,
-      scheduled_at:when?new Date(when).getTime():null}})
-    .then(function(x){var r=x&&x.data;
-      if(r&&r.ok&&r.status==="live"){toast("Live dimulai 🔴 "+ttmLiveBadge(r));ttmLiveRoom(r.room_id,myAlias(),r)}
-      else if(r&&r.ok){toast("Live terjadwal 🗓 "+ttmLiveBadge(r));ttmLive()}
-      else toast((r&&r.error)||"Gagal mulai live.")});
+    var btn=document.getElementById("ttmLiveStart");btn.disabled=true;
+    function mulaiLive(sudahRetry){
+      apiFetch("/api/live/start",{method:"POST",body:{title:title,
+        access_mode:acc.access_mode,entry_price_coin:acc.entry_price_coin,
+        scheduled_at:when?new Date(when).getTime():null}})
+      .then(function(x){var r=x&&x.data;
+        if(r&&r.ok&&r.status==="live"){toast("Live dimulai 🔴 "+ttmLiveBadge(r));ttmLiveRoom(r.room_id,myAlias(),r)}
+        else if(r&&r.ok){toast("Live terjadwal 🗓 "+ttmLiveBadge(r));ttmLive()}
+        else if(x&&x.status===401&&myAlias()&&!sudahRetry){
+          /* sudah login di aplikasi, sesi server saja yang hilang */
+          srvSaveToken("");_srvOn=false;btn.disabled=false;
+          toast("Sesi servermu belum tersambung. Masukkan kata sandi sekali, live langsung dimulai.");
+          srvConnectPrompt(function(){btn.disabled=true;mulaiLive(true)});
+        }
+        else{btn.disabled=false;toast((r&&r.error)||"Gagal mulai live. Cek koneksi lalu coba lagi.")}});
+    }
+    ttmEnsureServerSession(function(){mulaiLive(false)});
   };
 }
 function ttmLiveGate(x){
@@ -13639,7 +13694,7 @@ function ttmLiveRoom(roomId,host,meta){
   }
 }
 
-window.TTM={sawer:ttmSawer,monetization:ttmMonFetch,monHtml:ttmMonHtml,notifications:ttmNotifications,notifBadge:ttmNotifBadge,followUser:ttmFollowUser,unfollowUser:ttmUnfollowUser,syncFollows:ttmSyncFollows,myMonCard:ttmMyMonCard,shop:ttmTopUp,gifts:TTM_GIFTS,admin:ttmAdmin,adminBadge:ttmAdminBadge,wallet:ttmWallet,subscribe:ttmSubscribe,live:ttmLive,liveRoom:ttmLiveRoom,liveGate:ttmLiveGate,match:ttmMatch,interests:ttmInterests,vibeMatch:ttmVibeMatch,voiceMatch:ttmVoiceMatch,party:ttmParty,voiceRoom:ttmVoiceRoom,onboard:ttmOnboard,following:ttmFollowing,renderOnline:ttmRenderOnline,renderNear:renderNear,nearPeople:nearPeople,enterScroll:enterScroll,nextScroll:nextScroll,scrollCandidates:scrollCandidates,_state:function(o){if(o){if(o.me)me=o.me;if(o.people)people=o.people;myLoc=o.myLoc||null;if(o.resetScroll){scrollQueue=[];scrollIdx=-1;scrollFreeUsed=false}}return{me:me,people:people,scrollQueue:scrollQueue,scrollIdx:scrollIdx,nearGender:nearGender,nearOnlineOnly:nearOnlineOnly}}};
+window.TTM={sawer:ttmSawer,monetization:ttmMonFetch,monHtml:ttmMonHtml,notifications:ttmNotifications,notifBadge:ttmNotifBadge,followUser:ttmFollowUser,unfollowUser:ttmUnfollowUser,syncFollows:ttmSyncFollows,myMonCard:ttmMyMonCard,shop:ttmTopUp,gifts:TTM_GIFTS,admin:ttmAdmin,adminBadge:ttmAdminBadge,wallet:ttmWallet,subscribe:ttmSubscribe,live:ttmLive,liveRoom:ttmLiveRoom,liveGate:ttmLiveGate,ensureSession:ttmEnsureServerSession,isAdminMe:ttmIsAdminMe,match:ttmMatch,interests:ttmInterests,vibeMatch:ttmVibeMatch,voiceMatch:ttmVoiceMatch,party:ttmParty,voiceRoom:ttmVoiceRoom,onboard:ttmOnboard,following:ttmFollowing,renderOnline:ttmRenderOnline,renderNear:renderNear,nearPeople:nearPeople,enterScroll:enterScroll,nextScroll:nextScroll,scrollCandidates:scrollCandidates,_state:function(o){if(o){if(o.me)me=o.me;if(o.people)people=o.people;myLoc=o.myLoc||null;if(o.resetScroll){scrollQueue=[];scrollIdx=-1;scrollFreeUsed=false}}return{me:me,people:people,scrollQueue:scrollQueue,scrollIdx:scrollIdx,nearGender:nearGender,nearOnlineOnly:nearOnlineOnly}}};
 
 
 window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,current:(scrollCurrent()||{}).pub||null,liked:scrollLiked(),friends:scrollFriends(),pending:scrollPendingIn()}},call:function(){return _call},callDiag:callDiag,coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,groups:function(){return myGroups},curGroup:function(){return curGroup},referral:function(){return{link:refLinkOf(myAlias()),stats:refStatsLoad(),pending:pendingRef()}},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats,$:$,openSheet:openSheet,closeSheet:closeSheet,spendCoin:spendCoin,getCoins:getCoins,setCoins:setCoins,isOwner:isOwner,openShop:openShop,toast:toast,lang:function(){return LANG},myName:function(){return (myProfile&&myProfile.name)||""},apiFetch:apiFetch,srvOn:function(){return _srvOn&&!!_srvToken}};
