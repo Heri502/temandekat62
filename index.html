@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.5.3";
+window.TD_VERSION="v2.5.4";
 window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -3331,6 +3331,86 @@ header.top{gap:6px;padding:9px 10px!important}
 .ttm-roomcard,.ttm-livecard{border-radius:24px;overflow:hidden}
 @media(max-width:380px){.ttltx{font-size:13.5px!important}}
 </style>
+
+<style>
+/* v2.5.4 Jelajah rapi: daftar langsung, kartu ringkas seperti mockup */
+.ttm-jelajah{margin:20px 2px 10px}
+.ttm-jelajah h2{font-size:28px}
+.ttm-jsearch{display:flex;align-items:center;gap:10px;background:rgba(14,33,69,.72);
+ border:1px solid var(--ttm-line);border-radius:999px;padding:6px 18px;margin:0 0 12px}
+.ttm-jsearch svg{width:19px;height:19px;flex:none;color:#aebfe8}
+.ttm-jsearch input{flex:1;min-width:0;background:none!important;border:0!important;
+ padding:9px 0!important;font-size:15px;color:#fff!important;outline:none;box-shadow:none!important}
+.ttm-jsearch input::placeholder{color:var(--ttm-mut)!important}
+#view-near .ttm-sect{margin:8px 2px 10px}
+#view-near .ttm-sect .ttm-count{white-space:nowrap}
+/* lokasi ringkas satu kartu tipis */
+#view-near .locpanel{padding:10px 14px!important;margin:0 0 10px;border-radius:18px!important}
+#view-near .locpanel .locinfo{font-size:12px;line-height:1.45}
+#view-near .locpanel .locinfo:last-child{display:none}
+#view-near .locrow{display:flex;align-items:center;gap:10px}
+#view-near .locbtn{flex:none;padding:8px 14px;font-size:12.5px}
+/* chip filter: satu baris geser, tanpa latar putih */
+#view-near .nearctl{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;
+ background:none!important;border:0!important;box-shadow:none!important;
+ margin:0 0 8px;padding:2px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#view-near .nearctl::-webkit-scrollbar{display:none}
+#view-near .nearctl .lab{flex:none}
+#view-near .nearctl .chip{flex:none;padding:8px 15px;font-size:13px;white-space:nowrap}
+#view-near .nearctl .seg{flex:none;display:flex}
+#view-near .nearctl .seg button{padding:8px 15px;font-size:13px;white-space:nowrap}
+/* kartu pengguna ringkas */
+#nearList .nearcard{display:flex;align-items:flex-start;gap:12px;padding:14px!important;
+ margin-bottom:11px;border-radius:22px!important}
+#nearList .nearphoto{width:62px!important;height:62px!important;min-height:62px!important}
+#nearList .nearinf{flex:1;min-width:0;display:block!important}
+#nearList .nearinf .nm{display:inline;font-size:16px!important;white-space:normal;
+ overflow:visible;text-overflow:clip;line-height:1.25}
+#nearList .nearinf .gbadge{display:inline-flex;margin-left:7px;vertical-align:2px;
+ padding:2px 9px;font-size:11px}
+#nearList .nearinf .meta{margin-top:3px;font-size:12.5px;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis}
+#nearList .ttm-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#nearList .ttm-tag{padding:4px 10px;font-size:11px}
+#nearList .ttm-match{margin-top:8px;padding:4px 11px;font-size:11.5px}
+#nearList .nearright{flex:none!important;width:88px;display:flex;flex-direction:column;
+ align-items:stretch;gap:8px;text-align:right}
+#nearList .neardist{font-size:11.5px;line-height:1.35;white-space:normal;word-break:break-word}
+#nearList .biobubble{display:none!important}
+#nearList .nearact{display:flex;gap:6px;justify-content:flex-end}
+#nearList .chatbtn{flex:1;padding:9px 6px;font-size:13.5px}
+#nearList .menubtn{flex:none;width:36px;padding:9px 0}
+#nearList .banner{margin:0 0 11px;padding:12px 14px;font-size:13px;line-height:1.5}
+#nearList .empty{padding:28px 20px}
+/* sampah lama di bawah daftar, tetap bisa diakses */
+.ttm-jelajah-bawah{margin-top:22px}
+.ttm-jelajah-bawah>*{margin-bottom:12px}
+
+#view-near .nearctl .lab{display:none}
+#view-near .ttm-sect{flex-wrap:wrap}
+#view-near .ttm-sect b{font-size:16px}
+#view-near .ttm-sect .ttm-count{font-size:11.5px;margin-left:auto}
+#view-near .locrow{flex-direction:row!important}
+#view-near .locbtn{width:auto!important}
+#view-near .locpanel .locinfo{flex:1;min-width:0}
+#nearList .ttm-tags{display:inline-flex;vertical-align:middle}
+#nearList .ttm-match{margin-left:5px;vertical-align:middle}
+
+#view-near .locpanel{background:none!important;border:0!important;padding:0!important}
+@media(max-width:380px){
+ #nearList .nearinf .nm{font-size:14.5px!important}
+ #nearList .nearinf .gbadge{margin-left:4px;padding:1px 7px;font-size:10.5px}
+ #nearList .ttm-tag{padding:3px 8px;font-size:10.5px}
+ #nearList .ttm-match{padding:3px 9px;font-size:11px}
+ #nearList .nearright{width:76px}
+}
+@media(max-width:380px){
+ #nearList .nearcard{gap:10px;padding:12px!important}
+ #nearList .nearphoto{width:54px!important;height:54px!important;min-height:54px!important}
+ #nearList .nearright{width:80px}
+ #nearList .nearinf .nm{font-size:15px!important}
+}
+</style>
 </head>
 <body>
 <div id="updateBar" class="hidden" role="alert"><span id="updateBarTx">🔄 Versi baru tersedia</span><button id="updateBarBtn" type="button">Perbarui</button><button id="updateBarClose" type="button" aria-label="Tutup pemberitahuan update">✕</button></div>
@@ -3445,33 +3525,9 @@ header.top{gap:6px;padding:9px 10px!important}
 <button class="ttm-card ttm-ai-card" id="ttmAI" type="button"><span class="ttm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8L19 15.5Z"/></svg></span><b>Teman AI <span class="aibadge">AI</span></b><small>70 Teman AI berlabel jelas, siap ngobrol 24 jam untukmu</small><span class="ttm-meta">Mulai Chat →</span></button>
 </div>
 <div class="ttm-jelajah"><h2>Jelajah <em>Teman</em></h2><p>Temukan orang baru di sekitarmu</p></div>
-<button class="ttm-card" id="ttmAdminCard" type="button" onclick="window.TTM&&window.TTM.admin()" style="display:none;width:100%;min-height:96px;margin-bottom:14px;background:linear-gradient(135deg,#10254d,#3a2f14)"><b>Menu Admin</b><small id="ttmAdminBadge">Pengguna, laporan antrean, ACC topup/WD</small><span class="ttm-ico">🛡️</span></button>
-<button class="ttm-card" id="ttmMyMonCard" type="button" style="width:100%;min-height:92px;margin-bottom:14px;background:linear-gradient(135deg,#10254d,#3a2f14)"><b>⭐ Monetisasi Kreator</b><small id="ttmMyMonText">Sawer, langganan &amp; live berbayar terbuka sesudah 500 pengikut nyata — memuat progresmu…</small></button>
+<div class="ttm-jsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="ttmJelajahSearch" placeholder="Cari nama atau kota" autocomplete="off"></div>
 <div class="ttm-sect"><b>Pengguna terdaftar</b><span class="ttm-count" id="ttmActiveCount"></span></div>
 
-      <div class="homepair"><span class="tdpair" role="img" aria-label="Ilustrasi pengguna perempuan dan laki-laki TTM"><span class="tdava f"></span><span class="tdava m"></span></span><span><b>Teman baru menunggumu</b><small>Ilustrasi pengguna TTM. Foto profilmu tetap foto aslimu sendiri.</small></span></div>
-      <div class="mainmenu" role="navigation" aria-label="Menu utama pencarian">
-        <button class="mmcard gps on" id="mmGps" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><b>Pencarian GPS</b><small>Teman terdekat di sekitarmu, urut jarak dan radius.</small><span class="mmtag">Buka chat baru 5¢</span></button>
-        <button class="mmcard scroll" id="mmScroll" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span><b>Scroll Pencarian</b><small>Geser pengguna aktif satu per satu, sukai dan berteman.</small><span class="mmtag">2¢ / scroll</span></button>
-      </div>
-
-      <button class="aihomecard" id="aiHomeCard" type="button">
-        <span class="aihomeico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 8V4.5M12 4.5h.01"/><circle cx="9" cy="13.5" r="1.15" fill="#fff" stroke="none"/><circle cx="15" cy="13.5" r="1.15" fill="#fff" stroke="none"/><path d="M9.5 16.8c.7.7 1.6 1 2.5 1s1.8-.3 2.5-1M2.5 13v3M21.5 13v3"/></svg></span>
-        <span class="aitx"><b>Teman AI 24 jam</b><small>70 teman AI berlabel jelas — Doni AI, Maya AI, Raisa AI dan lainnya. 5 coin per pesan, siap curhat kapan saja.</small></span>
-        <span class="aihometag">70 AI • 5¢/PESAN</span>
-      </button>
-      <button class="buycoinbar" id="buyCoinHome" type="button"><span class="bcico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg></span><span class="bctx"><b>Top Up Coin</b><small>GoPay / PayPal, kirim bukti di chat Admin</small></span><span class="bcbal" data-coinbal>0 ¢</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
-      <div class="coinguide"><h4>🪙 Coin buat apa?</h4>
-<p><b>GRATIS:</b> chat, gambar, voice note &amp; telepon suara antar pengguna.</p>
-<p><b>Buka chat orang baru</b> dari pencarian 5 coin • <b>Scroll</b> 2 coin • <b>Video call</b> 20 coin/menit.</p>
-<p><b>Teman AI:</b> chat 5 coin/pesan • telepon 20 coin/menit • video call 30 coin/menit.</p>
-<p><b>Ajak teman daftar</b> dapat +50 coin. Pengguna baru langsung dapat <b>500 coin gratis</b>!</p></div>
-      <button class="shakebanner" id="shakeBanner" type="button"><span class="shakephone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)"><rect class="sp-screen" x="7" y="2.5" width="10" height="19" rx="2.6"/><path class="sp-heart" stroke="none" d="M12 15.9c1.9-2 4-3 4-5 0-1.4-1-2.3-2.2-2.3-.8 0-1.4.4-1.8 1.1-.4-.7-1-1.1-1.8-1.1C9 8.6 8 9.5 8 10.9c0 2 2.1 3 4 5Z"/><path class="sp-wave" d="M3.5 8.5c-.7 1.2-.7 2.8 0 4M20.5 8.5c.7 1.2.7 2.8 0 4"/></svg></span><span><b>Goyang HP, dapat teman baru!</b><span>Nyalakan “Tampil di sekitar” dan lihat siapa yang dekat denganmu sekarang.</span></span></button>
-      <div class="banner">🛡️ <b>Jaga keamananmu:</b> jangan bagikan alamat rumah, nomor HP, atau kirim uang ke orang yang baru dikenal. Lokasi yang tampil diburamkan ±1 km, bukan titik persis.</div>
-      <div class="switchrow">
-        <div class="tx"><b>Tampil di pencarian</b><p id="visDesc">Pengguna terdaftar tampil di pencarian walau lokasi mati. Matikan hanya bila kamu memang mau sembunyi dari daftar orang lain.</p></div>
-        <button class="sw" id="visSw" type="button" aria-label="Tampil di pencarian"></button>
-      </div>
       <div class="locpanel">
         <div class="locrow">
           <button class="locbtn" id="locRefresh" type="button">📍 Perbarui lokasi saya</button>
@@ -3502,8 +3558,35 @@ header.top{gap:6px;padding:9px 10px!important}
         </span>
       </div>
       <div id="nearMap" class="hidden"></div>
-      <div id="nearList"><div class="skelcard" aria-hidden="true"><span class="skel skelphoto"></span><span class="skelinf"><span class="skel skelline w55"></span><span class="skel skelline w80"></span><span class="skel skelline w40"></span><span class="skel skelbtn"></span></span></div><div class="skelcard" aria-hidden="true"><span class="skel skelphoto"></span><span class="skelinf"><span class="skel skelline w55"></span><span class="skel skelline w80"></span><span class="skel skelline w40"></span><span class="skel skelbtn"></span></span></div><div class="skelcard" aria-hidden="true"><span class="skel skelphoto"></span><span class="skelinf"><span class="skel skelline w55"></span><span class="skel skelline w80"></span><span class="skel skelline w40"></span><span class="skel skelbtn"></span></span></div></div>
-    </div>
+<div id="nearList"><div class="skelcard" aria-hidden="true"><span class="skel skelphoto"></span><span class="skelinf"><span class="skel skelline w55"></span><span class="skel skelline w80"></span><span class="skel skelline w40"></span><span class="skel skelbtn"></span></span></div><div class="skelcard" aria-hidden="true"><span class="skel skelphoto"></span><span class="skelinf"><span class="skel skelline w55"></span><span class="skel skelline w80"></span><span class="skel skelline w40"></span><span class="skel skelbtn"></span></span></div><div class="skelcard" aria-hidden="true"><span class="skel skelphoto"></span><span class="skelinf"><span class="skel skelline w55"></span><span class="skel skelline w80"></span><span class="skel skelline w40"></span><span class="skel skelbtn"></span></span></div></div>
+<div class="ttm-jelajah-bawah">
+<button class="ttm-card" id="ttmAdminCard" type="button" onclick="window.TTM&&window.TTM.admin()" style="display:none;width:100%;min-height:96px;margin-bottom:14px;background:linear-gradient(135deg,#10254d,#3a2f14)"><b>Menu Admin</b><small id="ttmAdminBadge">Pengguna, laporan antrean, ACC topup/WD</small><span class="ttm-ico">🛡️</span></button>
+<button class="ttm-card" id="ttmMyMonCard" type="button" style="width:100%;min-height:92px;margin-bottom:14px;background:linear-gradient(135deg,#10254d,#3a2f14)"><b>⭐ Monetisasi Kreator</b><small id="ttmMyMonText">Sawer, langganan &amp; live berbayar terbuka sesudah 500 pengikut nyata — memuat progresmu…</small></button>
+<button class="buycoinbar" id="buyCoinHome" type="button"><span class="bcico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg></span><span class="bctx"><b>Top Up Coin</b><small>GoPay / PayPal, kirim bukti di chat Admin</small></span><span class="bcbal" data-coinbal>0 ¢</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      <div class="coinguide"><h4>🪙 Coin buat apa?</h4>
+<p><b>GRATIS:</b> chat, gambar, voice note &amp; telepon suara antar pengguna.</p>
+<p><b>Buka chat orang baru</b> dari pencarian 5 coin • <b>Scroll</b> 2 coin • <b>Video call</b> 20 coin/menit.</p>
+<p><b>Teman AI:</b> chat 5 coin/pesan • telepon 20 coin/menit • video call 30 coin/menit.</p>
+<p><b>Ajak teman daftar</b> dapat +50 coin. Pengguna baru langsung dapat <b>500 coin gratis</b>!</p></div>
+      <button class="shakebanner" id="shakeBanner" type="button"><span class="shakephone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)"><rect class="sp-screen" x="7" y="2.5" width="10" height="19" rx="2.6"/><path class="sp-heart" stroke="none" d="M12 15.9c1.9-2 4-3 4-5 0-1.4-1-2.3-2.2-2.3-.8 0-1.4.4-1.8 1.1-.4-.7-1-1.1-1.8-1.1C9 8.6 8 9.5 8 10.9c0 2 2.1 3 4 5Z"/><path class="sp-wave" d="M3.5 8.5c-.7 1.2-.7 2.8 0 4M20.5 8.5c.7 1.2.7 2.8 0 4"/></svg></span><span><b>Goyang HP, dapat teman baru!</b><span>Nyalakan “Tampil di sekitar” dan lihat siapa yang dekat denganmu sekarang.</span></span></button>
+      <div class="banner">🛡️ <b>Jaga keamananmu:</b> jangan bagikan alamat rumah, nomor HP, atau kirim uang ke orang yang baru dikenal. Lokasi yang tampil diburamkan ±1 km, bukan titik persis.</div>
+      <div class="switchrow">
+        <div class="tx"><b>Tampil di pencarian</b><p id="visDesc">Pengguna terdaftar tampil di pencarian walau lokasi mati. Matikan hanya bila kamu memang mau sembunyi dari daftar orang lain.</p></div>
+        <button class="sw" id="visSw" type="button" aria-label="Tampil di pencarian"></button>
+      </div>
+      <div class="homepair"><span class="tdpair" role="img" aria-label="Ilustrasi pengguna perempuan dan laki-laki TTM"><span class="tdava f"></span><span class="tdava m"></span></span><span><b>Teman baru menunggumu</b><small>Ilustrasi pengguna TTM. Foto profilmu tetap foto aslimu sendiri.</small></span></div>
+      <div class="mainmenu" role="navigation" aria-label="Menu utama pencarian">
+        <button class="mmcard gps on" id="mmGps" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span><b>Pencarian GPS</b><small>Teman terdekat di sekitarmu, urut jarak dan radius.</small><span class="mmtag">Buka chat baru 5¢</span></button>
+        <button class="mmcard scroll" id="mmScroll" type="button"><span class="mmico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v6M9.5 10.5 12 13l2.5-2.5"/><circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none"/></svg></span><b>Scroll Pencarian</b><small>Geser pengguna aktif satu per satu, sukai dan berteman.</small><span class="mmtag">2¢ / scroll</span></button>
+      </div>
+
+      <button class="aihomecard" id="aiHomeCard" type="button">
+        <span class="aihomeico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 8V4.5M12 4.5h.01"/><circle cx="9" cy="13.5" r="1.15" fill="#fff" stroke="none"/><circle cx="15" cy="13.5" r="1.15" fill="#fff" stroke="none"/><path d="M9.5 16.8c.7.7 1.6 1 2.5 1s1.8-.3 2.5-1M2.5 13v3M21.5 13v3"/></svg></span>
+        <span class="aitx"><b>Teman AI 24 jam</b><small>70 teman AI berlabel jelas — Doni AI, Maya AI, Raisa AI dan lainnya. 5 coin per pesan, siap curhat kapan saja.</small></span>
+        <span class="aihometag">70 AI • 5¢/PESAN</span>
+      </button>
+      </div>
+</div>
 
 
 
@@ -15552,6 +15635,18 @@ if(hs&&!document.getElementById("ttmQuick")){var d=document.createElement("div")
 d.innerHTML='<button type="button" data-q="scroll">Scroll</button><button type="button" data-q="status">Status</button><button type="button" data-q="calls">Panggilan</button>';
 hs.parentNode.insertBefore(d,hs.nextSibling);
 d.addEventListener("click",function(e){var b=e.target.closest("button");if(b){var nb=document.querySelector('nav.bottom button[data-view="'+b.getAttribute("data-q")+'"]');if(nb)nb.click()}});}})();
+</script>
+
+<script>
+/* v2.5.4: cari nama/kota menyaring kartu Jelajah langsung */
+document.addEventListener("DOMContentLoaded",function(){
+ var inp=document.getElementById("ttmJelajahSearch");if(!inp)return;
+ inp.addEventListener("input",function(){
+  var q=inp.value.trim().toLowerCase();
+  document.querySelectorAll("#nearList .nearcard").forEach(function(c){
+   c.style.display=(!q||c.textContent.toLowerCase().indexOf(q)>-1)?"":"none";});
+ });
+});
 </script>
 </body>
 </html>
