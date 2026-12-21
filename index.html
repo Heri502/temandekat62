@@ -33,8 +33,8 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.4.0";
-window.TD_APK_LATEST_FALLBACK="2.0.4";
+window.TD_VERSION="v2.4.1";
+window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
          version:"",ok:false,failedReload:false,dismissMs:24*60*60*1000};
@@ -3050,6 +3050,7 @@ header.top .coinpill{padding:5px 8px;font-size:11.5px;white-space:nowrap}
         <h2>Teman AI 24 jam</h2><span class="aibadge">AI</span>
       </div>
       <div class="ainote">Semua di sini adalah AI pendamping berlabel AI, bukan manusia dan bukan pengguna GPS. Chat 5 coin per pesan (balasan bot termasuk), riwayat tersimpan di perangkat ini.</div>
+      <div class="ainote" id="superCard" style="display:none"></div>
       <input class="aisearch" id="aiSearch" placeholder="Cari nama atau negara…" autocomplete="off">
       <p class="aicount" id="aiCount"></p>
       <div id="aiList"></div>
@@ -12032,8 +12033,8 @@ window.TDHandleBack=function(){try{return tdBackStep()}catch(e){return false}};
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"Updated "+window.TD_VERSION+" — AI friends now listen better on voice and video calls, remember you across calls, and greet you like they missed you. 18+ only."
-        :"Pembaruan "+window.TD_VERSION+" sudah aktif — Teman AI sekarang lebih peka mendengar suaramu di telepon dan video call, mengingatmu lintas telepon, dan menyapa seolah kangen. Khusus 18+.")
+        ?"Updated "+window.TD_VERSION+" — AI friends now speak with the Supertonic voice you picked. In the app, download the voice pack once on WiFi in AI Friends; until then the server voice is used. 18+ only."
+        :"Pembaruan "+window.TD_VERSION+" sudah aktif — Teman AI sekarang bersuara Supertonic pilihanmu. Di aplikasi, unduh paket suaranya sekali lewat WiFi di menu Teman AI; sebelum terunduh suara server yang dipakai. Khusus 18+.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
@@ -12253,7 +12254,7 @@ function lastPreview(i){var st=store[i];
 }
 function openList(){
  Array.prototype.forEach.call(document.querySelectorAll(".view"),function(v){v.classList.remove("on")});
- $("view-ai").classList.add("on");renderList();window.scrollTo(0,0);
+ $("view-ai").classList.add("on");renderList();renderSuperCard();window.scrollTo(0,0);
 }
 function openProfile(i){
  var p=persona(i);
@@ -12953,7 +12954,7 @@ $("aiBack").onclick=function(){
  Array.prototype.forEach.call(document.querySelectorAll(".view"),function(v){v.classList.remove("on")});
  var b=document.querySelector('nav.bottom button[data-view="near"]');if(b)b.click();
 };
-$("aiSearch").addEventListener("input",renderList);
+$("aiSearch").addEventListener("input",renderList);renderSuperCard();
 $("aiChatBack").onclick=function(){$("aiscreen").classList.remove("on");renderList()};
 $("aiChatInfo").onclick=function(){if(curAI>=0)openProfile(curAI)};
 $("aiChatMenu").onclick=function(){if(curAI>=0)aiChatMenu(curAI)};
@@ -13112,8 +13113,8 @@ function profileTextAI(i){var p=persona(i);
  return p.trait+" • "+L("sukanya","into")+" "+p.interest+" • “"+p.slang+"” • "+activity(i)+" • "+
   L("Aku AI ya, bukan manusia. Foto hasil generate, bukan orang asli. Ketemu fisik nggak bisa, ngobrol di sini gas kapan aja.",
     "I'm AI, not a human. Generated photo, not a real person. No meeting up, but chatting here anytime.")
-  +(/^(id|ms)-/.test(p.code||"")?L(" Suara sapaanku: Pocket TTS Indonesian oleh anak10thn, CC-BY-4.0 (huggingface.co/anak10thn/pocket-tts-indonesian), diubah nadanya per persona.",
-    " My greeting voice: Pocket TTS Indonesian by anak10thn, CC-BY-4.0 (huggingface.co/anak10thn/pocket-tts-indonesian), pitch-shifted per persona."):"");}
+  +L(" Suaraku: Supertonic 3 oleh Supertone, bobot model OpenRAIL-M (BigScience Open RAIL-M License), dijalankan di HP sesudah paket suara diunduh; sebelum itu suara server cadangan.",
+    " My voice: Supertonic 3 by Supertone, model weights under OpenRAIL-M (BigScience Open RAIL-M License), run on your phone after the voice pack downloads; server voice until then.");}
 
 /* ---------- wajah hidup video call AI (v2.3.2) ----------
    Orang di foto gerak kayak ngomong: mulut/rahang mengikuti keras
@@ -13513,7 +13514,110 @@ function prefetchVoiceAI(p,text){try{var lf=voiceFileAI(p,text);if(lf){var a=new
 function stopVoiceAI(){
  if(callAI&&callAI.audio){try{callAI.audio.pause()}catch(e){}callAI.audio=null}
 }
+
+/* v2.4.1 Supertonic 3: suara dinamis telepon/video Teman AI di HP.
+   10 suara F1-F5/M1-M5 dipetakan 70 persona; Maya=F2, Doni=M1 persis
+   sampel pilihan Heri. Bahasa model: id/en/ja/ko/vi/hi/nl/pt/es/fr/de.
+   Persona ms/fil/th belum didukung model -> tetap suara server.
+   Paket belum diunduh / web biasa -> suara server seperti sebelumnya. */
+var SUPER_LANG={"Indonesia":"id","Vietnam":"vi","Japan":"ja",
+ "South Korea":"ko","India":"hi","United States":"en","Australia":"en",
+ "United Kingdom":"en","Netherlands":"nl","Brazil":"pt","Spain":"es",
+ "France":"fr","Germany":"de"};
+function superLangAI(p){return SUPER_LANG[p.countryEn]||""}
+function superVoiceAI(p){return (p.gender==="m"?"M":"F")+((p.id%5)+1)}
+function superStateAI(){
+ try{
+  if(window.TDAndroid&&typeof TDAndroid.supertonicState==="function")
+   return String(TDAndroid.supertonicState()||"missing");
+ }catch(e){}
+ return "unsupported";
+}
+function superReadyAI(p){
+ return !!superLangAI(p)&&superStateAI()==="ready"&&
+  !!(window.TDAndroid&&typeof TDAndroid.speakSupertonic==="function");
+}
+function speakAISupertonic(p,text){
+ if(!callAI||!callAI.voice||!superReadyAI(p))return false;
+ var clean=String(text||"").replace(/[\u201c\u201d"]/g,"")
+  .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,"")
+  .replace(/\s+/g," ").trim();
+ if(!clean)return false;
+ var myCall=callAI;
+ try{
+  stopRecog();stopVoiceAI();
+  var res=String(TDAndroid.speakSupertonic(clean,superVoiceAI(p),
+   superLangAI(p),1.02)||"");
+  if(res!=="ok")return false;
+ }catch(e){return false}
+ callAI.lastSpeak=text;callAI.speaking=true;callAI.ttsStarted=false;
+ var scr=document.getElementById("aicallscreen");
+ if(scr)scr.classList.add("speaking");
+ var finished=false;
+ callAI.ttsDone=function(){
+  if(finished)return;finished=true;
+  if(callAI!==myCall)return;
+  callAI.speaking=false;
+  var s2=document.getElementById("aicallscreen");
+  if(s2)s2.classList.remove("speaking");
+  if(callAI.connected&&callAI.mic)setTimeout(startRecog,450);
+ };
+ setTimeout(function(){
+  if(callAI===myCall&&!callAI.ttsStarted&&!finished){
+   /* mesin HP diam: jatuh ke suara server, jangan diam saja */
+   finished=true;callAI.speaking=false;speakAIFallback(p,text);
+  }
+ },9000);
+ setTimeout(function(){if(callAI===myCall&&callAI.ttsDone)callAI.ttsDone()},
+  Math.min(45000,8000+clean.length*180));
+ return true;
+}
+window.TDOnSupertonicError=function(){
+ if(callAI&&callAI.ttsDone)callAI.ttsDone();
+};
+window.TDOnSupertonicState=function(st){renderSuperCard(String(st||""))};
+function renderSuperCard(forceState){
+ var el=document.getElementById("superCard");if(!el)return;
+ var st=forceState||superStateAI();
+ if(st==="unsupported"){el.style.display="none";return}
+ el.style.display="";
+ if(st==="ready"){
+  el.innerHTML="<b>"+L("Suara Supertonic aktif di HP ini.",
+   "Supertonic voice is active on this phone.")+"</b> "+
+   L("Telepon & video call Teman AI bersuara Supertonic 3 (Supertone, OpenRAIL-M), jalan offline di HP.",
+     "AI friend calls use Supertonic 3 (Supertone, OpenRAIL-M), running offline on your phone.");
+  return;
+ }
+ if(st.indexOf("downloading")===0){
+  var pct=st.split(":")[1]||"0";
+  el.innerHTML="<b>"+L("Mengunduh paket suara Supertonic… "+pct+"%",
+   "Downloading the Supertonic voice pack… "+pct+"%")+"</b> "+
+   L("Jangan tutup aplikasi. Selesai sekali, sesudah itu offline.",
+     "Keep the app open. Once done, it works offline.");
+  return;
+ }
+ var wifi=false;
+ try{wifi=window.TDAndroid&&TDAndroid.supertonicWifi&&
+  TDAndroid.supertonicWifi()==="wifi"}catch(e){}
+ el.innerHTML="<b>"+L("Suara baru Teman AI: Supertonic.",
+  "New AI friend voice: Supertonic.")+"</b> "+
+  L("Unduh paket suaranya sekali (sekitar 87 MB, disarankan WiFi), sesudah itu telepon AI bersuara Supertonic langsung dari HP. Sebelum diunduh, suara server tetap dipakai."+(wifi?"":" Kamu sedang tidak di WiFi."),
+    "Download the voice pack once (about 87 MB, WiFi recommended), then AI calls speak with Supertonic right from your phone. Until then the server voice is used."+(wifi?"":" You are not on WiFi right now."))+
+  ' <button type="button" id="superDlBtn" style="margin-top:8px;background:#0a6ebd;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:900">'+
+  L("Unduh paket suara","Download voice pack")+"</button>"+
+  (st.indexOf("error")===0?"<br><small>"+L("Unduhan sebelumnya gagal, coba lagi di WiFi yang stabil.",
+   "The last download failed, try again on stable WiFi.")+"</small>":"");
+ var btn=document.getElementById("superDlBtn");
+ if(btn)btn.onclick=function(){
+  try{TDAndroid.downloadSupertonic()}catch(e){}
+  renderSuperCard("downloading:0");
+ };
+}
 function speakAI(p,text,fromTap){
+ if(speakAISupertonic(p,text))return true;
+ return speakAIFallback(p,text,fromTap);
+}
+function speakAIFallback(p,text,fromTap){
  if(!callAI||!callAI.voice)return false;
  var clean=String(text||"").replace(/[\u201c\u201d"]/g,"")
   .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,"")
@@ -13850,7 +13954,7 @@ $("aiChatVideo").onclick=function(){if(curAI>=0)confirmCall(curAI,true)};
 window.TD_AI={count:P.length,personas:P.map(function(_,i){return persona(i).name}),persona:persona,activity:activity,greetText:function(i){return greetTextAI(persona(i))},phraseText:function(i){return phraseTextAI(persona(i))},voiceFile:function(i,t){return voiceFileAI(persona(i),t)},openerText:openerTextAI,profileText:profileTextAI,preview:lastPreview,faceState:function(){return{mode:faceAnim.mode,mouth:faceAnim.mouth,blink:faceAnim.blink,running:!!faceAnim.raf}},faceDebug:function(mouth,blink){faceAnim.debug=(mouth===null?null:{mouth:mouth,blink:blink||0})},
  openList:openList,openChat:openChat,reply:reply,brainReply:brainReply,forgetAI:forgetAI,feelingStatus:feelingStatus,confirmCall:confirmCall,
  startCall:startCall,confirmVideo:function(i){confirmCall(i,true)},startVideo:function(i){startCall(i,true)},endCall:endCall,pickVoice:function(i,vs){return pickVoiceAI(persona(i),vs)},voiceScore:function(i,v){return voiceScoreAI(persona(i),v)},
- setCallMinuteMs:function(ms){callMinuteMs=ms},listenLangs:function(i){return listenLangsAI(persona(i))},isEcho:function(tx,last){var keep=callAI;callAI={lastSpeak:last};var r=isEchoAI(tx);callAI=keep;return r}};
+ setCallMinuteMs:function(ms){callMinuteMs=ms},listenLangs:function(i){return listenLangsAI(persona(i))},superVoice:function(i){return superVoiceAI(persona(i))},superLang:function(i){return superLangAI(persona(i))},superState:superStateAI,renderSuperCard:renderSuperCard,isEcho:function(tx,last){var keep=callAI;callAI={lastSpeak:last};var r=isEchoAI(tx);callAI=keep;return r}};
 })();
 </script>
 </body>
