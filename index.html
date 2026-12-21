@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.6.3";
+window.TD_VERSION="v2.6.4";
 window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -5950,6 +5950,47 @@ var PEERS=[]; /* v1.5: relay Gun publik lama terbukti mati; sinkron akun/profil 
 try{var q=new URLSearchParams(location.search);if(q.get("peer"))PEERS.unshift(q.get("peer"));}catch(e){}
 var gun=Gun({peers:PEERS,localStorage:true});
 var user=gun.user();
+/* ===== v2.6.4 sesi awet seperti WhatsApp =====
+   Akar bug: masuk aplikasi digerbang user.auth(pair) Gun lokal; data akun
+   Gun di localStorage WebView bisa belum tersinkron/terbuang saat aplikasi
+   ditutup paksa, auth gagal -> layar masuk lagi walau sesi tersimpan.
+   Sekarang: sesi disimpan rangkap tiga (localStorage + cadangan + cookie
+   400 hari), dibaca dari mana pun yang masih ada lalu disembuhkan ke
+   ketiganya, dan aplikasi LANGSUNG masuk dari pasangan kunci tersimpan
+   tanpa menunggu auth Gun (auth jalan di latar untuk kemampuan tulis).
+   Sesi hanya hilang bila pengguna sendiri menekan Keluar. */
+function sessValid(v){return !!(v&&v.pair&&v.pair.pub&&v.pair.priv&&v.pair.epub&&v.pair.epriv&&typeof v.alias==="string"&&v.alias)}
+function sessCookiePath(){var b=location.pathname;if(!/\/$/.test(b))b=/\.[a-z0-9]+$/i.test(b)?b.replace(/[^/]*$/,""):b+"/";return b}
+function sessSave(alias,pair){
+  if(!alias||!pair||!pair.pub)return;
+  var raw=JSON.stringify({alias:String(alias).toLowerCase(),pair:pair,at:Date.now()});
+  try{localStorage.setItem("td62_session",raw)}catch(e){}
+  try{localStorage.setItem("td62_session_bak",raw)}catch(e){}
+  try{document.cookie="td62s="+encodeURIComponent(raw)+"; Max-Age=34560000; Path="+sessCookiePath()+"; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"")}catch(e){}
+}
+function sessRead(){
+  var cands=[];
+  try{cands.push(localStorage.getItem("td62_session"))}catch(e){}
+  try{cands.push(localStorage.getItem("td62_session_bak"))}catch(e){}
+  try{var m=document.cookie.match(/(?:^|;\s*)td62s=([^;]*)/);if(m)cands.push(decodeURIComponent(m[1]))}catch(e){}
+  for(var i=0;i<cands.length;i++){
+    if(!cands[i])continue;
+    try{var v=JSON.parse(cands[i]);if(sessValid(v))return v}catch(e){}
+  }
+  return null;
+}
+function sessClear(){
+  try{localStorage.removeItem("td62_session")}catch(e){}
+  try{localStorage.removeItem("td62_session_bak")}catch(e){}
+  try{document.cookie="td62s=; Max-Age=0; Path="+sessCookiePath()+"; SameSite=Lax"}catch(e){}
+}
+/* tulis ulang sesi berkala + saat aplikasi disembunyikan/ditutup, supaya
+   WebView yang dibunuh Android tidak kehilangan salinan terakhir */
+function sessFlush(){try{if(window._tdLoggedOut)return;if(window.me&&me.alias&&user&&user._&&user._.sea)sessSave(me.alias,user._.sea)}catch(e){}}
+document.addEventListener("visibilitychange",function(){if(document.hidden)sessFlush()});
+window.addEventListener("pagehide",sessFlush);
+setInterval(sessFlush,30000);
+
 var ROOT="temandekat62/v1";
 var OWNER="heri62", COST=5, BONUS=500, VC_COST=20, REF_BONUS=50, SCROLL_COST=2; /* scroll pencarian pengguna aktif: 2 coin sekali scroll */ /* ajak teman daftar: yang mengajak +50 coin otomatis */ /* video call 20 coin/menit, penelepon yang bayar */
 var PACKAGES=[{coins:400,price:20000},{coins:1050,price:50000},{coins:2200,price:100000},{coins:4600,price:200000},{coins:12000,price:500000},{coins:25000,price:1000000}];
@@ -10503,7 +10544,7 @@ function onLoggedIn(alias,freshProfile){
       localStorage.setItem("td62_alias_exact",alias);}catch(e){}
   alias=alias.toLowerCase();
   me={alias:alias,pub:user.is.pub,epub:user._.sea.epub};
-  try{localStorage.setItem("td62_session",JSON.stringify({alias:alias,pair:user._.sea}))}catch(e){}
+  sessSave(alias,user._.sea);
   if(alias)localStorage.setItem("td62_last_alias",alias);
   $("auth").style.display="none";$("app").style.display="block";
   setTimeout(promptNotifOnOpen,1500);setTimeout(autoRequestPermsOnOpen,2600);
@@ -10778,10 +10819,12 @@ function closeProfPage(){
   var pv=$("profVerMenu");if(pv)pv.textContent=window.TD_VERSION||"";
 })();
 $("logoutBtn").onclick=function(){
+  window._tdLoggedOut=true;
   visible=false;touchPresence();
   if(_srvToken)apiFetch("/api/logout",{method:"POST"});
   srvSaveToken("");_srvOn=false;
-  try{localStorage.removeItem("td62_session")}catch(e){}
+  sessClear();
+  try{sessionStorage.clear()}catch(e){}
   setTimeout(function(){try{user.leave()}catch(e){}location.reload()},350);
 };
 
@@ -12444,36 +12487,22 @@ $("menuBtn").onclick=function(){
 /* sesi awet v1.8: sekali login langsung masuk lagi (tutup-buka, update, restart HP)
    sampai pengguna sendiri menekan Keluar. Sesi hanya di perangkat ini. */
 (function restoreSession(){
-  var saved=null;
-  try{saved=JSON.parse(localStorage.getItem("td62_session")||"null")}catch(e){}
-  if(saved&&saved.pair&&saved.pair.pub&&saved.pair.priv&&saved.pair.epriv&&validAlias(saved.alias)){
-    $("auth").style.display="none";
-    /* v2.6.3: satu gangguan TIDAK menghapus sesi (dulu login hilang
-       sendiri). Coba 3x + watchdog: callback tidak datang pun layar
-       masuk tampil lagi dengan username terisi, sesi tetap disimpan. */
-    var tries=0,settled=false;
-    var watchdog=setTimeout(function(){
-      if(settled)return;settled=true;
-      $("auth").style.display="";
-      try{if(!$("liUser").value)$("liUser").value=
-        localStorage.getItem("td62_alias_exact")||saved.alias;}catch(e){}
-      authErr("Sesi tersimpanmu belum termuat karena jaringan lambat. Isi kata sandi lalu tekan Masuk — akunmu tidak hilang.");
-    },9000);
-    (function attempt(){
-      user.auth(saved.pair,function(ack){
-        if(settled)return;
-        if(ack&&ack.err){
-          if(++tries<3){setTimeout(attempt,1500);return}
-          settled=true;clearTimeout(watchdog);
-          $("auth").style.display="";
-          try{if(!$("liUser").value)$("liUser").value=
-            localStorage.getItem("td62_alias_exact")||saved.alias;}catch(e){}
-          authErr("Sesi tersimpanmu belum bisa dimuat. Isi kata sandi lalu tekan Masuk — akunmu tidak hilang, tidak perlu daftar ulang.");
-          return;
-        }
-        settled=true;clearTimeout(watchdog);
-        onLoggedIn(saved.alias,null);
-      });
+  var saved=sessRead();
+  if(saved&&validAlias(saved.alias)){
+    /* sembuhkan ketiga salinan dari yang masih ada */
+    sessSave(saved.alias,saved.pair);
+    /* masuk SEKETIKA dari pasangan kunci tersimpan — tidak digerbang
+       auth Gun, tidak menunggu jaringan (seperti WhatsApp) */
+    try{user.is={pub:saved.pair.pub,alias:saved.alias};user._.sea=saved.pair}catch(e){}
+    onLoggedIn(saved.alias,null);
+    /* auth Gun di latar untuk kemampuan tulis profil/chat lokal;
+       gagal pun pengguna tetap masuk, dicoba lagi berkala */
+    var tries=0;
+    (function bgAuth(){
+      try{user.auth(saved.pair,function(ack){
+        if(ack&&ack.err){if(++tries<10)setTimeout(bgAuth,3000);return}
+        try{touchPresence(true);cacheProfile()}catch(e){}
+      })}catch(e){if(++tries<10)setTimeout(bgAuth,3000)}
     })();
     return;
   }
