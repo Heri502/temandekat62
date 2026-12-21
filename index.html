@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.6.1";
+window.TD_VERSION="v2.6.2";
 window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -10479,7 +10479,7 @@ function onLoggedIn(alias,freshProfile){
       if(data&&data.name){myProfile=cleanProfile(data);
         if(cache&&(cache.updatedAt||0)>(myProfile.updatedAt||0)){myProfile=cache;touchPresence(true);}}
       else if(cache){myProfile=cache;myProfile.epub=me.epub;profRef.put(myProfile);}
-      else{myProfile={username:alias,name:alias,age:18,city:"",country:"ID",bio:"",photo:"",epub:me.epub,visible:0,lat:0,lng:0,lastSeen:Date.now()};profRef.put(myProfile);}
+      else{myProfile={username:alias,name:exactAlias()||alias,age:"",gender:"",city:"",country:"ID",bio:"",photo:"",epub:me.epub,visible:0,lat:0,lng:0,lastSeen:Date.now()};profRef.put(myProfile);}
       myProfile.epub=me.epub;
       if(!me.alias&&myProfile.username){me.alias=myProfile.username;localStorage.setItem("td62_last_alias",me.alias);initCoins();loadBlocked();loadStatusSeen()}
       if(!myProfile.username&&me.alias)myProfile.username=me.alias;
@@ -12907,7 +12907,7 @@ function ttmMyMonCard(){
   var meName=(typeof myAlias==="function")?myAlias():"";
   if(!meName)return;
   ttmMonFetch(meName,function(info){
-    if(!info)return;
+    if(!info){el.textContent="Sawer, langganan & live berbayar terbuka sesudah 500 pengikut nyata. Progresmu belum termuat (koneksi/server) — ketuk kartu ini untuk coba lagi.";return}
     el.textContent=info.monetized
       ?((info.badge||"⭐ Kreator Termonetisasi")+" • "+info.progress+" pengikut nyata • sawer, langganan & live berbayar terbuka")
       :("Progresmu "+info.progress+" pengikut nyata • kurang "+Number(info.remaining).toLocaleString("id-ID")+" lagi untuk sawer, langganan & live berbayar");
@@ -13292,7 +13292,16 @@ function ttmAdmin(){
           us=all[4]&&all[4].data,rp=all[5]&&all[5].data,tu=all[6]&&all[6].data,
           rl=all[7]&&all[7].data,au=all[8]&&all[8].data,md=all[9]&&all[9].data,el=document.getElementById("ttmAdminBody");
       if(!el)return;
-      if(!meR||!meR.ok){el.innerHTML='<p>'+esc((meR&&meR.error)||"Menu Admin khusus Admin. Minta Heri62 menjadikan akunmu admin dulu.")+'</p>';return}
+      if(!meR||!meR.ok){
+        var _netFail=!all[0]||all[0].status>=500||!meR;
+        if(_netFail){
+          el.innerHTML='<p><b>Data Admin belum termuat.</b> Koneksi atau server sedang bermasalah — ini bukan berarti akunmu bukan admin'+(myAlias()==="heri62"?' (kamu Heri62, pemilik)':'')+'. Periksa internetmu, lalu coba lagi.</p>'+
+           '<button class="btn" id="ttmAdminRetry" type="button">Coba lagi</button>';
+          var _rb=document.getElementById("ttmAdminRetry");if(_rb)_rb.onclick=function(){el.innerHTML="Memuat data server…";load(q)};
+        }else{
+          el.innerHTML='<p>'+esc(meR.error||"Menu Admin khusus Admin. Minta Heri62 menjadikan akunmu admin dulu.")+'</p>';
+        }
+        return}
       var isOwner=meR.role==="owner";
       window._ttmRole=meR.role;window._ttmRoleAt=Date.now();
       var h='<p>'+(isOwner
@@ -13304,15 +13313,15 @@ function ttmAdmin(){
           st.daftar_hari_ini+' hari ini<br>Coin beredar '+Number(st.coin_beredar).toLocaleString("id-ID")+
           ' (topup '+Number(st.coin_topup_beredar).toLocaleString("id-ID")+') • Live sekarang '+st.live_sekarang+
           '<br>WD pending <b>'+st.withdraw_pending+'</b> ('+ttmRp(st.withdraw_pending_rp)+') • Notifikasi belum dibaca <b>'+st.notifikasi_belum_dibaca+'</b>'+
-          '<br>Sawer platform '+ttmRp(st.sawer.platform_rp)+' • Langganan aktif '+st.langganan_aktif+
-          ' • Topup ACC '+st.topup_acc.transaksi+'x / '+Number(st.topup_acc.coin).toLocaleString("id-ID")+' coin</p>';
+          '<br>Sawer platform '+ttmRp((st.sawer||{}).platform_rp||0)+' • Langganan aktif '+st.langganan_aktif+
+          ' • Topup ACC '+((st.topup_acc||{}).transaksi||0)+'x / '+Number((st.topup_acc||{}).coin||0).toLocaleString("id-ID")+' coin</p>';
         if(rp&&rp.ok)h+='<p style="font-size:13px;color:#6b7280">Laporan keuangan 30 hari: pengguna baru '+rp.pengguna_baru+
           ', kreator '+ttmRp(rp.kreator_rp_total)+', platform '+ttmRp(rp.platform_rp_total)+' (70/30).</p>';
       }
       // Peran admin: pemilik tambah/hapus, admin biasa hanya lihat.
       h+='<h4>🛡️ Peran Admin</h4>';
       if(rl&&rl.ok){
-        h+='<div style="padding:8px 0;border-bottom:1px solid #e8eaf2"><b>👑 @'+esc(rl.owner.username)+'</b> — pemilik utama</div>';
+        h+='<div style="padding:8px 0;border-bottom:1px solid #e8eaf2"><b>👑 @'+esc((rl.owner||{}).username||'heri62')+'</b> — pemilik utama</div>';
         h+=(rl.admins&&rl.admins.length)?rl.admins.map(function(a){
           return '<div style="padding:8px 0;border-bottom:1px solid #e8eaf2"><b>🛡️ @'+esc(a.username)+'</b> — admin'+
            '<div style="font-size:12.5px;color:#6b7280">dijadikan admin oleh @'+esc(a.granted_by||"Heri62")+
@@ -13460,14 +13469,24 @@ function ttmAdmin(){
       document.getElementById("admUserSearch").onclick=function(){load(document.getElementById("admUserQ").value.trim())};
     }).catch(function(){
       var el=document.getElementById("ttmAdminBody");
-      if(el)el.innerHTML='<p>Server admin belum bisa dimuat, cek koneksi lalu buka lagi.</p>';
+      if(el){el.innerHTML='<p><b>Data Admin belum termuat.</b> Koneksi atau server sedang bermasalah. Periksa internetmu, lalu coba lagi.</p><button class="btn" id="ttmAdminRetry" type="button">Coba lagi</button>';
+        var _rb2=document.getElementById("ttmAdminRetry");if(_rb2)_rb2.onclick=function(){el.innerHTML="Memuat data server…";load(q)}}
     });
   }
   load("");
 }
 function ttmWallet(){
+  openSheet('<h3>👛 Dompet Kreator</h3><p>Memuat dompet… saldo coin di HP ini: <b>'+(isOwner()?"∞ (pemilik)":(typeof getCoins==="function"?getCoins():"—"))+'</b></p><button class="btn ghost" id="wdClose" type="button">Tutup</button>');
+  document.getElementById("wdClose").onclick=closeSheet;
   apiFetch("/api/wallet").then(function(x){var r=x&&x.data;
-    if(!r||!r.ok)return toast("Dompet belum bisa dimuat.");
+    if(!r||!r.ok){
+      openSheet('<h3>👛 Dompet Kreator</h3>'+
+       '<p><b>Dompet belum termuat.</b> Koneksi atau server sedang bermasalah. Saldo coin di HP ini: <b>'+(isOwner()?"∞ (pemilik)":(typeof getCoins==="function"?getCoins():"—"))+'</b>. Periksa internetmu, lalu coba lagi.</p>'+
+       '<button class="btn" id="wdRetry" type="button">Coba lagi</button>'+
+       '<button class="btn ghost" id="wdClose" type="button">Tutup</button>');
+      document.getElementById("wdClose").onclick=closeSheet;
+      document.getElementById("wdRetry").onclick=function(){ttmWallet()};
+      return}
     openSheet('<h3>👛 Dompet Kreator</h3>'+ttmMonHtml(r.monetization,myAlias())+
      '<p>Saldo sawer+langganan: <b>Rp'+Number(r.wallet_rp).toLocaleString("id-ID")+'</b><br>'+
      'Total penghasilan: Rp'+Number(r.total_earned_rp).toLocaleString("id-ID")+'<br>'+
@@ -13597,7 +13616,8 @@ function ttmNotifications(){
       _ttmNotifUnread=0;ttmNotifBadge(false);ttmNotifications()})};
   apiFetch("/api/notifications?limit=50").then(function(x){var r=x&&x.data;
     var el=document.getElementById("ttmNotifList");if(!el)return;
-    if(!r||!r.ok){el.innerHTML='<p>Notifikasi belum bisa dimuat, cek koneksi/server.</p>';return}
+    if(!r||!r.ok){el.innerHTML='<p><b>Notifikasi belum termuat.</b> Koneksi atau server sedang bermasalah. Periksa internetmu, lalu coba lagi.</p><button class="btn ghost" id="ttmNotifRetry" type="button">Coba lagi</button>';
+      var _nr=document.getElementById("ttmNotifRetry");if(_nr)_nr.onclick=function(){ttmNotifications()};return}
     _ttmNotifUnread=r.unread;
     var badge=document.getElementById("ttmBellBadge");
     if(badge){badge.textContent=r.unread>99?"99+":String(r.unread);badge.style.display=r.unread?"grid":"none"}
@@ -13721,9 +13741,15 @@ function ttmLive(){
    '<p style="font-size:12px;color:#6b7280">Video live gratis mesh puluhan penonton. Ribuan penonton bersamaan butuh server streaming berbayar, arsitektur siap naik kelas.</p>');
   ttmWireLiveAccess("ttmLive");ttmGateLiveAccess("ttmLive");
   document.getElementById("ttmLiveClose").onclick=closeSheet;
+  function loadLiveList(){
   apiFetch("/api/live/list").then(function(x){var r=x&&x.data;
     var el=document.getElementById("ttmLiveList");if(!el)return;
-    var rooms=(r&&r.rooms)||[];window._ttmLiveRooms={};
+    if(!x||!r||!Array.isArray(r.rooms)){
+      el.innerHTML='<p><b>Daftar live belum termuat.</b> Koneksi atau server sedang bermasalah. Periksa internetmu, lalu coba lagi.</p>'+
+       '<button class="btn ghost" id="ttmLiveRetry" type="button">Coba lagi</button>';
+      var _lr=document.getElementById("ttmLiveRetry");if(_lr)_lr.onclick=function(){el.innerHTML="Memuat live…";loadLiveList()};
+      return}
+    var rooms=r.rooms;window._ttmLiveRooms={};
     el.innerHTML=rooms.length?rooms.map(function(x){window._ttmLiveRooms[x.id]=x;
       var btn="";
       if(x.status==="live"){
@@ -13740,7 +13766,11 @@ function ttmLive(){
     Array.prototype.forEach.call(el.querySelectorAll("[data-join-live]"),function(b){
       b.onclick=function(){var room=(window._ttmLiveRooms||{})[Number(b.getAttribute("data-join-live"))];
         if(room)ttmLiveGate(room)}});
-  }).catch(function(){});
+  }).catch(function(){var el=document.getElementById("ttmLiveList");
+    if(el){el.innerHTML='<p><b>Daftar live belum termuat.</b> Koneksi atau server sedang bermasalah. Periksa internetmu, lalu coba lagi.</p><button class="btn ghost" id="ttmLiveRetry" type="button">Coba lagi</button>';
+      var _lr2=document.getElementById("ttmLiveRetry");if(_lr2)_lr2.onclick=function(){el.innerHTML="Memuat live…";loadLiveList()}}});
+  }
+  loadLiveList();
   document.getElementById("ttmLiveStart").onclick=function(){
     var acc=ttmReadLiveAccess("ttmLive");if(!acc)return;
     if(ttmModTolak(document.getElementById("ttmLiveTitle").value))return toast(TTM_MOD_PESAN);
@@ -14095,8 +14125,8 @@ window.TDHandleBack=function(){try{return tdBackStep()}catch(e){return false}};
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"TTM TemanDekat62 "+window.TD_VERSION+" — Your profile now appears instantly from your saved session even when the server is slow — no more blank name or avatar. Explore no longer shows old white loading cards after updating. Your account, coins and chats stay the same. 18+ only."
-        :"TTM TemanDekat62 "+window.TD_VERSION+" — Profilmu langsung tampil dari sesi tersimpan walau server lambat — nama dan avatar tidak kosong lagi. Jelajah juga tidak menampilkan kartu putih lama sesudah update. Akun, coin, dan chatmu tetap sama. Larangan keras konten/live asusila tetap berlaku, khusus 18+.")
+        ?"TTM TemanDekat62 "+window.TD_VERSION+" — Admin, Live list, Wallet, and Notifications now say so clearly when the connection or server fails, with a retry button — no more blank screens or looking like you are not an admin / no live exists. Profile age is no longer made up. Your account, coins and chats stay the same. 18+ only."
+        :"TTM TemanDekat62 "+window.TD_VERSION+" — Menu Admin, daftar Live, Dompet, dan Notifikasi sekarang jujur saat koneksi/server bermasalah: ada pesan jelas + tombol Coba lagi, tidak lagi tampil kosong atau seolah bukan admin/belum ada live. Umur profil juga tidak lagi dikarang. Akun, coin, dan chatmu tetap sama. Larangan keras konten/live asusila tetap berlaku, khusus 18+.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
