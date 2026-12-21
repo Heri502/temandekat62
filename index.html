@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.5.9";
+window.TD_VERSION="v2.6.0";
 window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -3667,6 +3667,14 @@ nav.bottom button.on{color:#ff8ac2!important;background:rgba(236,72,153,.18)}
 .scrollinf .meta,.scrollinf small{color:#c4b5fd!important}
 .scrollbio{color:#e9d5ff!important}
 </style>
+<style>
+/* v2.6.0 Jelajah tidak lemot: status muat/gagal jelas, bukan skeleton abadi */
+#nearList .nearload{text-align:center;padding:34px 22px;color:var(--ttm-mut,#b9b3e8);line-height:1.65;background:rgba(11,26,54,.7);border:1px solid var(--ttm-line,rgba(167,139,250,.35));border-radius:26px}
+#nearList .nearload b{color:#fff;font-size:17px}
+#nearList .nearretry{display:inline-block;margin-top:14px;padding:12px 26px;border:0;border-radius:999px;background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+#nearList .nearnote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 11px;padding:11px 14px;border-radius:16px;background:rgba(236,72,153,.16);border:1px solid rgba(255,122,192,.55);color:#ffd7ea;font-size:13px;line-height:1.45}
+#nearList .nearnote button{margin-left:auto;padding:8px 16px;border:0;border-radius:999px;background:#ec4899;color:#fff;font-weight:800;cursor:pointer}
+</style>
 </head>
 <body>
 <div id="updateBar" class="hidden" role="alert"><span id="updateBarTx">🔄 Versi baru tersedia</span><button id="updateBarBtn" type="button">Perbarui</button><button id="updateBarClose" type="button" aria-label="Tutup pemberitahuan update">✕</button></div>
@@ -6415,15 +6423,80 @@ function srvProfileUp(force){
     else if(r&&r.status===401){_srvOn=false;srvRenderStatus()}
   });
 }
-var _srvMembersAt=0;
+var _srvMembersAt=0,_nearState="idle",_nearErr="",_nearErrAt=0,_nearPromise=null,_nearWatchdog=null,_nearBootAt=0;
+/* v2.6.0: daftar pendownload disimpan di HP supaya Jelajah tampil
+   seketika; server lambat/gagal tidak lagi menyisakan skeleton putih. */
+function nearCacheSave(users){
+  try{
+    var slim=users.slice(0,100).map(function(u){
+      var o={username:u.username,name:u.name,age:u.age,gender:u.gender,city:u.city,
+        country:u.country,bio:u.bio,pub:u.pub,epub:u.epub,last_seen:u.last_seen,
+        followers:u.followers,progress:u.progress,monetized:u.monetized,badge:u.badge,
+        distance_km:u.distance_km};
+      if(u.photo_url&&String(u.photo_url).length<40000)o.photo_url=u.photo_url;
+      return o});
+    localStorage.setItem(srvKey("members_cache"),JSON.stringify({at:Date.now(),users:slim}));
+  }catch(e){}
+}
+function nearCacheLoad(){
+  var n=0;
+  try{
+    var c=JSON.parse(localStorage.getItem(srvKey("members_cache"))||"null");
+    if(!c||!Array.isArray(c.users))return 0;
+    c.users.forEach(function(u){
+      var uname=String(u.username||"").toLowerCase();
+      if(!uname||uname===myAlias())return;
+      var pub=u.pub||("srv:"+uname);
+      if(people[pub]&&!people[pub]._cache)return;
+      people[pub]={pub:pub,username:uname,name:u.name||u.username,age:u.age,gender:u.gender,
+        city:u.city,country:u.country,bio:u.bio,epub:u.epub,photo:u.photo_url||"",
+        visible:1,_srv:1,_cache:1,_online:false,lastSeen:u.last_seen||0,
+        _followers:u.followers,_progress:u.progress,_monetized:!!u.monetized,_badge:u.badge||null,
+        _srvKm:typeof u.distance_km==="number"?u.distance_km:null};
+      n++;
+    });
+  }catch(e){}
+  return n;
+}
+function ttmNearRetry(){
+  _srvMembersAt=0;_nearErrAt=0;
+  if(me&&!_srvToken&&typeof srvOnLogin==="function")srvOnLogin();
+  srvNearby(true);
+  if(typeof renderNear==="function")renderNear(true);
+}
+window.ttmNearRetry=ttmNearRetry; /* tombol onclick butuh global (script dalam IIFE) */
 function srvNearby(force){
-  if(!_srvOn||!_srvToken||!me)return;
-  var now=Date.now();if(!force&&now-_srvMembersAt<30000)return;
-  _srvMembersAt=now;
+  if(!me)return Promise.resolve(false);
+  var now=Date.now();
+  if(_nearPromise&&!force)return _nearPromise;
+  if(!force&&_nearState==="ok"&&now-_srvMembersAt<30000)return Promise.resolve(true);
+  if(!force&&_nearState==="error"&&now-_nearErrAt<15000)return Promise.resolve(false);
+  if(!_srvToken){
+    /* sesi server masih disambung sesudah login: anggap memuat, bukan gagal */
+    if(_nearBootAt&&now-_nearBootAt<10000){_nearState="loading";return Promise.resolve(false)}
+    _nearState="error";_nearErr="sesi";_nearErrAt=now;
+    return Promise.resolve(false);
+  }
+  _srvMembersAt=now;_nearState="loading";
+  clearTimeout(_nearWatchdog);
+  _nearWatchdog=setTimeout(function(){
+    if(_nearState!=="loading")return;
+    _nearState="error";_nearErr="lambat";_nearErrAt=Date.now();_nearPromise=null;
+    if(typeof renderNear==="function")renderNear(true);
+  },7000);
   var q="/api/members?limit=100"+(nearGender?"&gender="+nearGender:"")+
     (myLoc?("&lat="+encodeURIComponent(round2(myLoc.lat))+"&lng="+encodeURIComponent(round2(myLoc.lng))):"");
-  apiFetch(q).then(function(r){
-    if(!r||!r.ok||!r.data||!Array.isArray(r.data.users))return;
+  _nearPromise=apiFetch(q,{},6000).then(function(r){
+    clearTimeout(_nearWatchdog);_nearPromise=null;
+    if(!r||!r.ok||!r.data||!Array.isArray(r.data.users)){
+      _nearState="error";_nearErrAt=Date.now();
+      _nearErr=(r&&r.status===401)?"sesi":(r?"server":"jaringan");
+      if(r&&r.status===401){_srvOn=false;srvRenderStatus()}
+      if(typeof renderNear==="function")renderNear(true);
+      return false;
+    }
+    _srvOn=true;_nearState="ok";_nearErr="";
+    nearCacheSave(r.data.users);
     var changed=false;
     r.data.users.forEach(function(u){
       var uname=String(u.username||"").toLowerCase();
@@ -6460,8 +6533,11 @@ function srvNearby(force){
     var rm=document.getElementById("ttmRadarMeta");
     if(rm)rm.innerHTML="<i>●</i> "+_on+" online • "+r.data.users.length+" terdaftar tampil";
     if(typeof ttmRenderOnline==="function")ttmRenderOnline();
-    if(changed){renderNear(true);if(typeof renderScroll==="function")renderScroll()}
+    renderNear(true);
+    if(changed&&typeof renderScroll==="function")renderScroll();
+    return true;
   });
+  return _nearPromise;
 }
 function srvAfterConnect(data){
   if(typeof _srvLocalBal!=="number"&&!isOwner())_srvLocalBal=getCoins();
@@ -6474,7 +6550,7 @@ function srvAfterConnect(data){
   /* antrean potongan dulu, baru klaim: saldo lokal yang diklaim sudah
      sesudah potongan itu, jadi tidak terpotong dua kali. */
   srvFlushSpends().then(function(){return srvClaim()});
-  setTimeout(function(){srvProfileUp(true);srvNearby()},600);
+  srvNearby(true);setTimeout(function(){srvProfileUp(true)},600);
   apiFetch("/api/moderation/removed").then(function(x){var r=x&&x.data;
     if(r&&r.ok){window._ttmRemovedStatus={};(r.removed||[]).forEach(function(z){window._ttmRemovedStatus[z.status_id]=1});
       if(typeof renderStatus==="function")renderStatus(true)}}).catch(function(){});
@@ -6535,14 +6611,17 @@ function srvOnLogin(){
         srvSaveToken("");_srvOn=false;srvRenderStatus();
         if(_pendingBridge)srvBridge(_pendingBridge.pass,_pendingBridge.fresh);
       }
-      /* jaringan gagal: sesi server disimpan, coba lagi nanti */
+      /* jaringan gagal: sesi server disimpan, daftar tetap dicoba
+         langsung pakai token yang ada (tidak menunggu /api/me) */
+      else srvNearby(true);
     });
     return;
   }
   if(_pendingBridge){
     var pb=_pendingBridge;_pendingBridge=null;
     srvBridge(pb.pass,pb.fresh);
-  }
+  }else{_nearState="error";_nearErr="sesi";_nearErrAt=Date.now();
+    if(typeof renderNear==="function")renderNear(true)}
 }
 function srvConnectPrompt(afterOk){
   if(!me)return;
@@ -10414,7 +10493,7 @@ function onLoggedIn(alias,freshProfile){
   gun.get(ROOT+"/members").get(me.pub).put({pub:me.pub,u:myAlias(),ts:Date.now()});
   loadPhone();
   loadChatsLocal();loadUnlockedLocal();
-  setTimeout(srvOnLogin,900);
+  _nearBootAt=Date.now();nearCacheLoad();renderNear(true);setTimeout(srvOnLogin,0);
   watchMembers();watchChats();watchUnlocked();loadMyStatuses();watchStatus(me.pub);renderStatus(true);
   clearInterval(heartbeat);
   heartbeat=setInterval(function(){if(document.hidden)return;
@@ -10783,17 +10862,31 @@ function renderNearMap(list){
   });
 }
 function renderNear(){
-  var box=$("nearList");if(!me)return;
+  var box=$("nearList");if(!box)return;
+  if(!me){box.innerHTML='<div class="nearload"><b>Masuk dulu</b><br>Daftar teman tampil sesudah kamu masuk.</div>';return}
   nostrFetchProfiles();srvNearby();
   syncNearControls();renderLocInfo();
   var list=nearPeople();
   if(!list.length){
-    box.innerHTML='<div class="empty"><div class="big"><span class="tdpair" role="img" aria-label="Ilustrasi pengguna perempuan dan laki-laki TTM"><span class="tdava f"></span><span class="tdava m"></span></span></div><b>Belum ada pengguna yang cocok</b><br>'+
-      (nearOnlineOnly?'Belum ada yang online untuk filter ini. Matikan filter Online untuk melihat semua pengguna terdaftar.':
-       'Pengguna terdaftar akan tampil di sini. Ajak temanmu mengunduh TTM, lalu muat ulang.')+'</div>';
+    if(_nearState==="loading"||_nearState==="idle"){
+      box.innerHTML='<div class="nearload" role="status"><b>Memuat daftar teman…</b><br>Sebentar ya, daftar pengguna terdaftar sedang diambil.</div>';
+    }else if(_nearState==="error"){
+      box.innerHTML='<div class="nearload" role="alert"><b>Daftar teman belum termuat</b><br>'+
+        (_nearErr==="sesi"?'Sesi servermu belum tersambung. Ketuk Coba lagi, atau sambungkan sesi di Profil bila diminta kata sandi.':
+         _nearErr==="lambat"?'Server terlalu lama menjawab. Periksa internetmu, lalu coba lagi.':
+         'Koneksi atau server sedang bermasalah. Periksa internetmu, lalu coba lagi.')+
+        '<br><button class="nearretry" type="button" onclick="ttmNearRetry()">Coba lagi</button></div>';
+    }else{
+      box.innerHTML='<div class="empty"><div class="big"><span class="tdpair" role="img" aria-label="Ilustrasi pengguna perempuan dan laki-laki TTM"><span class="tdava f"></span><span class="tdava m"></span></span></div><b>Belum ada pengguna yang cocok</b><br>'+
+        (nearOnlineOnly?'Belum ada yang online untuk filter ini. Matikan filter Online untuk melihat semua pengguna terdaftar.':
+         'Pengguna terdaftar akan tampil di sini. Ajak temanmu mengunduh TTM, lalu muat ulang.')+
+        '<br><button class="nearretry" type="button" onclick="ttmNearRetry()">Muat ulang daftar</button></div>';
+    }
     return;
   }
-  box.innerHTML=list.map(function(p,i){
+  box.innerHTML=(_nearState==="error"
+    ?'<div class="nearnote" role="alert"><span>Daftar tersimpan ditampilkan — koneksi/server lambat, data terbaru belum termuat.</span><button type="button" onclick="ttmNearRetry()">Coba lagi</button></div>'
+    :"")+list.map(function(p,i){
     var un=unlocked[p.pub]||isOwner();
     var mins=Math.max(0,Math.floor((Date.now()-(p.lastSeen||0))/60000));
     var agoShort=ttmIsOnline(p)?"online":(p.lastSeen?(mins<60?mins+" mnt":Math.floor(mins/60)+" jam"):"terdaftar");
@@ -13805,7 +13898,7 @@ function ttmLiveRoom(roomId,host,meta){
   }
 }
 
-window.TTM={sawer:ttmSawer,monetization:ttmMonFetch,monHtml:ttmMonHtml,notifications:ttmNotifications,notifBadge:ttmNotifBadge,followUser:ttmFollowUser,unfollowUser:ttmUnfollowUser,syncFollows:ttmSyncFollows,myMonCard:ttmMyMonCard,shop:ttmTopUp,gifts:TTM_GIFTS,admin:ttmAdmin,adminBadge:ttmAdminBadge,wallet:ttmWallet,subscribe:ttmSubscribe,live:ttmLive,liveRoom:ttmLiveRoom,liveGate:ttmLiveGate,ensureSession:ttmEnsureServerSession,isAdminMe:ttmIsAdminMe,match:ttmMatch,interests:ttmInterests,vibeMatch:ttmVibeMatch,voiceMatch:ttmVoiceMatch,party:ttmParty,voiceRoom:ttmVoiceRoom,onboard:ttmOnboard,following:ttmFollowing,renderOnline:ttmRenderOnline,renderNear:renderNear,nearPeople:nearPeople,enterScroll:enterScroll,nextScroll:nextScroll,scrollCandidates:scrollCandidates,_state:function(o){if(o){if(o.me)me=o.me;if(o.people)people=o.people;myLoc=o.myLoc||null;if(o.resetScroll){scrollQueue=[];scrollIdx=-1;scrollFreeUsed=false}}return{me:me,people:people,scrollQueue:scrollQueue,scrollIdx:scrollIdx,nearGender:nearGender,nearOnlineOnly:nearOnlineOnly}}};
+window.TTM={sawer:ttmSawer,monetization:ttmMonFetch,monHtml:ttmMonHtml,notifications:ttmNotifications,notifBadge:ttmNotifBadge,followUser:ttmFollowUser,unfollowUser:ttmUnfollowUser,syncFollows:ttmSyncFollows,myMonCard:ttmMyMonCard,shop:ttmTopUp,gifts:TTM_GIFTS,admin:ttmAdmin,adminBadge:ttmAdminBadge,wallet:ttmWallet,subscribe:ttmSubscribe,live:ttmLive,liveRoom:ttmLiveRoom,liveGate:ttmLiveGate,ensureSession:ttmEnsureServerSession,isAdminMe:ttmIsAdminMe,match:ttmMatch,interests:ttmInterests,vibeMatch:ttmVibeMatch,voiceMatch:ttmVoiceMatch,party:ttmParty,voiceRoom:ttmVoiceRoom,onboard:ttmOnboard,following:ttmFollowing,renderOnline:ttmRenderOnline,renderNear:renderNear,nearPeople:nearPeople,nearRetry:ttmNearRetry,nearCacheLoad:nearCacheLoad,nearState:function(){return _nearState},srvNearby:srvNearby,enterScroll:enterScroll,nextScroll:nextScroll,scrollCandidates:scrollCandidates,_state:function(o){if(o){if(o.me)me=o.me;if(o.people)people=o.people;myLoc=o.myLoc||null;if(o.resetScroll){scrollQueue=[];scrollIdx=-1;scrollFreeUsed=false};if(o.srvToken)_srvToken=o.srvToken;if(o.nearBoot)_nearBootAt=o.nearBoot}return{me:me,people:people,scrollQueue:scrollQueue,scrollIdx:scrollIdx,nearGender:nearGender,nearOnlineOnly:nearOnlineOnly}}};
 
 
 window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,current:(scrollCurrent()||{}).pub||null,liked:scrollLiked(),friends:scrollFriends(),pending:scrollPendingIn()}},call:function(){return _call},callDiag:callDiag,coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,groups:function(){return myGroups},curGroup:function(){return curGroup},referral:function(){return{link:refLinkOf(myAlias()),stats:refStatsLoad(),pending:pendingRef()}},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats,$:$,openSheet:openSheet,closeSheet:closeSheet,spendCoin:spendCoin,getCoins:getCoins,setCoins:setCoins,isOwner:isOwner,openShop:openShop,toast:toast,lang:function(){return LANG},myName:function(){return (myProfile&&myProfile.name)||""},apiFetch:apiFetch,srvOn:function(){return _srvOn&&!!_srvToken}};
@@ -13990,8 +14083,8 @@ window.TDHandleBack=function(){try{return tdBackStep()}catch(e){return false}};
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"TTM TemanDekat62 "+window.TD_VERSION+" — visual tidy-up: home card text is no longer covered by icons, Explore cards are cleaner (country shown in full, other people’s monetization progress moved to their profile), and Status, Chat, AI Friends, and Scroll screens now match the theme and stay readable. Explore still lists every registered user, online first; location is optional and distance only shows if you allow it. Owner and admins can always go live without the 500-follower requirement, and the server session reconnects. Your account, coins and chats stay the same. 18+ only."
-        :"TTM TemanDekat62 "+window.TD_VERSION+" — tampilan dirapikan: teks kartu beranda tidak lagi tertutup ikon, kartu Jelajah lebih bersih (negara tampil utuh, progres monetisasi orang lain pindah ke profilnya), layar Status, Chat, Teman AI, dan Scroll warnanya selaras dan terbaca. Jelajah tetap daftar semua pengguna terdaftar, yang online tampil dulu; lokasi pilihan, jarak hanya tampil bila kamu mengizinkan lokasi. Pemilik dan admin selalu boleh live tanpa syarat 500 pengikut, dan sesi server tersambung ulang. Larangan keras konten/live asusila tetap berlaku, khusus 18+. Akun, coin, dan chatmu tetap sama.")
+        ?"TTM TemanDekat62 "+window.TD_VERSION+" — Explore no longer hangs on white loading cards: the registered-user list appears instantly from this phone, refreshes in the background, and shows a clear message with a retry button if the connection or server is slow. Your account, coins and chats stay the same. 18+ only."
+        :"TTM TemanDekat62 "+window.TD_VERSION+" — Jelajah tidak lagi nyangkut di kartu putih lemot: daftar pengguna terdaftar tampil seketika dari HP ini, diperbarui di belakang layar, dan bila koneksi/server lambat muncul pesan jelas dengan tombol Coba lagi. Akun, coin, dan chatmu tetap sama. Larangan keras konten/live asusila tetap berlaku, khusus 18+.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
@@ -15524,7 +15617,7 @@ function speakAISupertonic(p,text){
    /* mesin HP diam: jatuh ke suara server, jangan diam saja */
    finished=true;callAI.speaking=false;speakAIFallback(p,text);
   }
- },9000);
+ },7000);
  setTimeout(function(){if(callAI===myCall&&callAI.ttsDone)callAI.ttsDone()},
   Math.min(45000,8000+clean.length*180));
  return true;
