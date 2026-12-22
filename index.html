@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.7.6";
+window.TD_VERSION="v2.7.7";
 window.TD_APK_LATEST_FALLBACK="2.0.6";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -3902,7 +3902,26 @@ main{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
 #chatscreen .chathead .st{font-size:12px;color:#8a8a96;white-space:nowrap;
  overflow:hidden;text-overflow:ellipsis}
 #chatscreen .backbtn,#chatscreen .menubtn{background:transparent!important;color:#17171c!important;border:0!important;flex:none}
-#chatCallVoice,#chatCallVideo{display:none!important}
+/* v2.7.7: telepon & video call di header chat tampil lagi dan bisa diketuk */
+#chatCallVoice,#chatCallVideo{display:flex!important;flex:none;width:38px;height:38px;
+ border-radius:50%;border:0;background:#f1f1f6;color:#6c5ce7;align-items:center;
+ justify-content:center;cursor:pointer;touch-action:manipulation}
+#chatCallVideo{background:#ffe3ee;color:#d81b60;width:auto;border-radius:999px;padding:0 10px;gap:3px}
+#chatCallVoice .lic,#chatCallVideo .lic{width:21px;height:21px}
+#chatCallVideo .vctag{font-size:10px;font-weight:800}
+@media(max-width:380px){#chatCallVideo .vctag{display:none}
+ #chatCallVoice,#chatCallVideo{width:36px;height:36px;padding:0}
+ .chatfollow{padding:7px 12px;font-size:13px}}
+/* banner versi/notifikasi tidak boleh menutupi layar chat */
+body:has(#chatscreen.on) #whatsNew,body:has(#chatscreen.on) #updateBar,
+body:has(#chatscreen.on) #notifBanner,body:has(#groupscreen.on) #whatsNew,
+body:has(#aiscreen.on) #whatsNew{display:none!important}
+body:has(.modal.on) #whatsNew,body:has(.modal.on) #updateBar{display:none!important}
+#chatscreen .chathead{gap:6px;padding:10px 8px}
+#chatscreen .chathead .ava{width:38px;height:38px}
+#chatscreen .chatfollow{padding:7px 12px;font-size:13px}
+#chatTools{position:relative;z-index:5}
+#chatTools button{min-width:48px;min-height:48px;touch-action:manipulation}
 .chatfollow{flex:none;border:1.5px solid #e3e0ff;background:#fff;color:#6c5ce7;
  font-weight:800;font-size:14px;border-radius:999px;padding:8px 18px;cursor:pointer}
 .chatfollow.on{background:#6c5ce7;border-color:#6c5ce7;color:#fff}
@@ -4480,7 +4499,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
           <button id="statusAddVideo" type="button">Status video</button>
         </div>
         <input id="statusPhotoInput" type="file" accept="image/*" class="hidden">
-        <input id="statusVideoInput" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" class="hidden">
+        <input id="statusVideoInput" type="file" accept="video/*" class="hidden">
         <input id="statusVideoCamInput" type="file" accept="video/*" capture="environment" class="hidden">
         <div class="ttm-feedtabs"><button type="button" id="ttmFeedFor" class="on">Untukmu</button><button type="button" id="ttmFeedFollow">Mengikuti</button></div><div class="statussec">Pembaruan terkini</div>
         <div id="statusList"></div>
@@ -4771,7 +4790,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
     <button class="emojibtn" id="emojiBtn" type="button" aria-label="Emoji"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.8 1.2 2 1.8 3.5 1.8s2.7-.6 3.5-1.8"/><circle cx="9" cy="9.5" r=".6" fill="currentColor"/><circle cx="15" cy="9.5" r=".6" fill="currentColor"/></svg></button>
     <input type="file" id="imgInput" accept="image/*" style="display:none">
     <input type="file" id="imgCamInput" accept="image/*" capture="environment" style="display:none">
-    <input type="file" id="vidInput" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" style="display:none">
+    <input type="file" id="vidInput" accept="video/*" style="display:none">
     <input type="file" id="vidCamInput" accept="video/*" capture="environment" style="display:none">
     <input type="file" id="docInput" accept=".pdf,.xls,.xlsx,.doc,.docx,.ppt,.pptx,.txt,.csv,.zip,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,text/csv,application/zip" style="display:none">
     <button class="sendbtn" type="submit" aria-label="Kirim"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"/></svg></button>
@@ -8186,7 +8205,15 @@ function enableNotif(){
 }
 function promptNotifOnOpen(){
   /* notifikasi bawaan menyala untuk semua akun: minta izin jelas saat masuk,
-     bukan tersembunyi di Profil. Izin sistem tetap keputusan pengguna. */
+     bukan tersembunyi di Profil. Izin sistem tetap keputusan pengguna.
+     v2.7.7: jangan menutupi layar chat/modal lain — tombol hadiah,
+     telepon & video call di bawahnya jadi tidak bisa diketuk. */
+  var _cs=$("chatscreen"),_gs=$("groupscreen"),_md=$("modal");
+  if((_cs&&_cs.classList.contains("on"))||(_gs&&_gs.classList.contains("on"))||
+     (_md&&_md.classList.contains("on"))){
+    try{sessionStorage.setItem("td62_notif_prompted","1")}catch(e){}
+    return; /* banner Aktifkan di atas aplikasi tetap tampil */
+  }
   var state=renderNotifBtn();
   if(state==="granted"||state==="app"||state==="unsupported")return;
   var shown=false;try{shown=sessionStorage.getItem("td62_notif_prompted")==="1"}catch(e){}
@@ -9436,8 +9463,38 @@ function endVcCoinHabis(){
 function startCall(pub,video){
   if(_call){toast("Kamu sedang dalam panggilan.");return}
   if(!vcGateOk(video))return;
-  if(!people[pub]||!people[pub].epub){toast("Profil teman belum termuat, coba lagi sebentar.");return}
-  checkVersionThen(function(){startCallNow(pub,video)});
+  if(people[pub]&&people[pub].epub){
+    checkVersionThen(function(){startCallNow(pub,video)});return;
+  }
+  /* v2.7.7: profil/epub teman belum termuat (mis. dari direktori server
+     pub srv:username) — muat dulu dari server, lalu telepon beneran jalan,
+     bukan berhenti di toast yang terasa tombol mati. */
+  var uname=String((people[pub]&&people[pub].username)||
+    (String(pub).indexOf("srv:")===0?String(pub).slice(4):"")).toLowerCase();
+  var nama=(people[pub]&&people[pub].name)||uname||"Teman";
+  toast("Menyiapkan panggilan ke "+nama+"…");
+  var done=false;
+  function lanjut(){
+    if(done)return;done=true;
+    var target=null;
+    if(people[pub]&&people[pub].epub)target=pub;
+    else if(uname){
+      var ks=Object.keys(people);
+      for(var i=0;i<ks.length;i++){
+        if(String(people[ks[i]].username||"").toLowerCase()===uname&&people[ks[i]].epub){
+          target=ks[i];break}}
+    }
+    if(target){
+      if(curChat===pub&&target!==pub){curChat=target;renderChatHead()}
+      checkVersionThen(function(){startCallNow(target,video)});
+    }else{
+      toast(nama+" belum membuka aplikasi versi terbaru, jadi panggilan belum bisa tersambung. Minta ia tutup-buka TTM sekali, lalu coba lagi ya.");
+    }
+  }
+  var janji=(typeof srvNearby==="function")?srvNearby(true):Promise.resolve(false);
+  Promise.resolve(janji).then(function(){setTimeout(lanjut,350)},
+    function(){setTimeout(lanjut,350)});
+  setTimeout(lanjut,6000); /* jangan menggantung selamanya */
 }
 function startCallNow(pub,video){
   if(_call)return;
@@ -10035,8 +10092,8 @@ function handleDocChunk(other,payload,ts,live){
    sebelum dikirim. Isi video disimpan di IndexedDB, bukan
    localStorage, supaya tidak memenuhi penyimpanan chat. */
 var VID_MAX=3*1024*1024;
-var VID_TYPES={mp4:"video/mp4",webm:"video/webm",mov:"video/quicktime"};
-function vidExt(name){var m=String(name||"").toLowerCase().match(/\.(mp4|webm|mov)$/);return m?m[1]:""}
+var VID_TYPES={mp4:"video/mp4",webm:"video/webm",mov:"video/quicktime","3gp":"video/3gpp",mkv:"video/x-matroska",avi:"video/x-msvideo",m4v:"video/mp4"};
+function vidExt(name){var m=String(name||"").toLowerCase().match(/\.(mp4|webm|mov|3gp|mkv|avi|m4v)$/);return m?m[1]:""}
 var _vidDb=null;
 function vidDb(){
   return new Promise(function(res){
@@ -11981,6 +12038,11 @@ function loadMsgs(pub){
 }
 function unreadOf(pub){try{return parseInt(localStorage.getItem(ck("unread_"+pub.slice(0,24)))||"0",10)||0}catch(e){return 0}}
 function openChat(pub){
+  /* v2.7.7: prompt notifikasi yang tampil sebelum chat dibuka tidak boleh
+     tertinggal menutupi chat (hadiah/telepon/video tidak bisa diketuk) */
+  try{var _md=$("modal"),_sh=$("sheet");
+    if(_md&&_md.classList.contains("on")&&_sh&&_sh.querySelector("#notifPromptLater"))
+      closeSheet()}catch(e){}
   curChat=pub;
   try{sendReadAcks(pub)}catch(e){}
   try{localStorage.removeItem(ck("unread_"+pub.slice(0,24)))}catch(e){}
@@ -11999,7 +12061,7 @@ function openChat(pub){
   loadMsgs(pub).forEach(function(m){appendMsg(m,false)});
   box.scrollTop=box.scrollHeight;
   $("chatscreen").classList.add("on");
-  setTimeout(function(){$("msgInput").focus()},250);
+  if(window.matchMedia&&matchMedia("(pointer:fine)").matches)setTimeout(function(){$("msgInput").focus()},250); /* v2.7.7: di HP jangan autofocus, keyboard menutup toolbar hadiah/telepon/video */
 }
 function renderChatHead(){
   var p=people[curChat],name=(p&&p.name)||(chats[curChat]&&chats[curChat].name)||"Teman";
@@ -12690,8 +12752,8 @@ var STATUS_VID_MAX=Math.round(1.2*1024*1024);
 function pickStatusVideo(file){
   if(!file)return;
   var ext=vidExt(file.name);
-  if(!ext&&file.type)ext={"video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov"}[file.type]||"";
-  if(!ext)return toast("Jenis video ini tidak didukung. Yang bisa: MP4, WebM, MOV.");
+  if(!ext&&file.type)ext={"video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov","video/3gpp":"3gp","video/x-matroska":"mkv","video/x-msvideo":"avi"}[file.type]||(file.type.indexOf("video/")===0?"mp4":"");
+  if(!ext)return toast("File ini bukan video. Pilih video dari galeri ya.");
   if(!file.size)return toast("Video kosong, pilih video lain ya.");
   if(file.size>60*1024*1024)return toast("Video terlalu besar ("+fmtSize(file.size)+"). Potong dulu jadi klip pendek maksimal sekitar 1 menit ya.");
   var url=URL.createObjectURL(file);
@@ -12712,7 +12774,7 @@ function pickStatusVideo(file){
   $("stPostVideo").onclick=function(){
     var cap=$("stVidCaption").value.trim();
     if(!poster)poster=vidPosterOf(prev);
-    var need=file.size>STATUS_VID_MAX||ext==="mov";
+    var need=file.size>STATUS_VID_MAX||(ext!=="mp4"&&ext!=="webm");
     if(dur>65)return toast("Video status maksimal sekitar 1 menit ("+fmtDur(dur)+"). Potong dulu ya.");
     function deliver(blob,mime){
       var rd=new FileReader();
@@ -13155,7 +13217,7 @@ $("mmGps2").onclick=function(){goView("near")};
 
 /* ---------- modal + nav ---------- */
 function openSheet(html){$("sheet").innerHTML=html;$("modal").classList.add("on")}
-function closeSheet(){$("modal").classList.remove("on")}
+function closeSheet(){$("modal").classList.remove("on");$("sheet").innerHTML=""}
 $("modal").addEventListener("click",function(ev){if(ev.target===this)closeSheet()});
 var _navRenderTimer=null,_navLastClick=0,_navForce=false;
 Array.prototype.forEach.call(document.querySelectorAll("nav.bottom button"),function(b){
@@ -13881,7 +13943,7 @@ document.addEventListener("DOMContentLoaded",function(){
   if(sa)sa.onclick=function(){var el=document.getElementById("nearList");if(el)el.scrollIntoView({behavior:"smooth"})};
   setInterval(function(){if(typeof ttmRenderOnline==="function")ttmRenderOnline()},20000);
   setTimeout(function(){if(typeof ttmRenderOnline==="function")ttmRenderOnline()},2500); var ai=document.getElementById("ttmAI"); if(ai)ai.onclick=function(){if(window.TD_AI)TD_AI.openList()}; if(vo)vo.onclick=ttmVoiceMatch; if(pa)pa.onclick=ttmParty;
-  if(pl)pl.onclick=function(){goView("status");var b=document.getElementById("statusAddPhoto");if(b)b.click()};
+  if(pl)pl.onclick=function(){goView("status");if(typeof openStatusChoices==="function")openStatusChoices()}; /* v2.7.7: + membuka pilihan foto/video/tulisan */
   var ff=document.getElementById("ttmFeedFor"),fo=document.getElementById("ttmFeedFollow");
   function feed(follow){if(ff)ff.classList.toggle("on",!follow);if(fo)fo.classList.toggle("on",follow);
     window.__ttmFeedFollow=follow;if(typeof renderStatus==="function")renderStatus()}
@@ -15279,9 +15341,19 @@ var ib=document.getElementById("chatInfoBtn");
 if(ib)ib.onclick=function(){if(curChat)openPersonCard(curChat)};
 var gb=document.getElementById("chatGiftBtn");
 if(gb)gb.onclick=function(){
-  if(!curChat)return;
+  if(!curChat){toast("Buka chat teman dulu ya.");return}
   var p=people[curChat]||{};
-  ttmGiftSheet(p.username||p.name,"chat");
+  var uname=p.username||(String(curChat).indexOf("srv:")===0?String(curChat).slice(4):"");
+  if(uname){ttmGiftSheet(uname,"chat");return}
+  /* v2.7.7: username belum termuat — muat direktori dulu, sheet tetap terbuka */
+  toast("Menyiapkan hadiah…");
+  var buka=function(){
+    var q=people[curChat]||{};
+    ttmGiftSheet(q.username||q.name||p.name||"teman","chat")};
+  if(typeof srvNearby==="function"){
+    Promise.resolve(srvNearby(true)).then(function(){setTimeout(buka,300)},buka);
+    setTimeout(function(){if(!document.querySelector(".modal.on"))buka()},5000);
+  }else buka();
 };
 var cb=document.getElementById("chatToolCall");
 if(cb)cb.onclick=function(){if(curChat)startCall(curChat,false)};
@@ -15616,8 +15688,8 @@ if(window.TTM){window.TTM.chatMenu=ttmChatMenu;window.TTM.renderChats=renderChat
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"TTM TemanDekat62 "+window.TD_VERSION+" — Stay signed in like WhatsApp: your login is kept safely in several places and heals itself, so reopening the app goes straight in. Only tapping Log out signs you out. Account, coins and chats stay the same. 18+ only."
-        :"TTM TemanDekat62 "+window.TD_VERSION+" — Login tersimpan terus seperti WhatsApp: sesi disimpan rangkap dan menyembuhkan diri, tutup-buka aplikasi langsung masuk. Hanya tombol Keluar yang mengeluarkanmu. Akun, coin dan chat tetap sama. Khusus 18+.")
+        ?"TTM TemanDekat62 "+window.TD_VERSION+" — Voice call, video call and gift buttons in chat work again (also in the chat header), and video status is easy to create from the + button: photo, video or text. Account, coins and chats stay the same. 18+ only."
+        :"TTM TemanDekat62 "+window.TD_VERSION+" — Tombol telepon, video call & hadiah di chat sudah bisa diketuk lagi (juga di kepala chat), dan status video gampang dibuat dari tombol +: foto, video, atau tulisan. Akun, coin & chat tetap sama. Khusus 18+ saja.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
