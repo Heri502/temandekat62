@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050d1f">
+<meta name="theme-color" content="#fff3ec">
 <meta name="referrer" content="no-referrer">
 <!-- v2.3.7 logo boneka api resmi + v2.3.6 + v2.3.5 keamanan: CSP membatasi skrip/koneksi hanya ke asal yang
      memang dipakai aplikasi (relay Nostr, server Cloudflare Heri,
@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.7.9";
+window.TD_VERSION="v2.8.0";
 window.TD_APK_LATEST_FALLBACK="2.0.9";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -4382,11 +4382,11 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
 <link rel="dns-prefetch" href="https://temandekat62.temandekat62.workers.dev">
 </head>
 <body>
-<div id="ttmSplash" aria-hidden="true"><img src="logo-ttm.png" alt=""><b>TTM TemanDekat62</b><span>Pengguna baru dapat 500 coin gratis</span></div><script>setTimeout(function(){var e=document.getElementById("ttmSplash");if(e){e.classList.add("hide");setTimeout(function(){e.remove()},300)}},650)</script>
+<div id="ttmSplash" aria-hidden="true"><svg class="ttm-bubble-logo" viewBox="0 0 120 92" aria-hidden="true"><defs><linearGradient id="lgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ec2"/><stop offset="1" stop-color="#ff5f9e"/></linearGradient><linearGradient id="lgv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient><linearGradient id="lgt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ee8d8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs><rect x="34" y="4" width="52" height="42" rx="16" fill="#a78bfa"/><path d="M48 44l-4 14 18-12z" fill="#8b5cf6"/><rect x="4" y="26" width="54" height="44" rx="17" fill="#ff7eb0"/><path d="M20 68l-3 15 19-13z" fill="#ff5f9e"/><rect x="62" y="30" width="54" height="44" rx="17" fill="#2dd4bf"/><path d="M96 72l4 14-19-12z" fill="#2dd4bf"/><path d="M60 18c-3-6-14-5-14 2 0 6 8 9 14 14 6-5 14-8 14-14 0-7-11-8-14-2z" fill="#fff"/><path d="M31 40c-3-6-13-5-13 2 0 6 7 8 13 13 6-5 13-7 13-13 0-7-10-8-13-2z" fill="#fff"/><path d="M89 44c-3-6-13-5-13 2 0 6 7 8 13 13 6-5 13-7 13-13 0-7-10-8-13-2z" fill="#fff"/></svg><b>TTM <span class="splash62">TemanDekat62</span></b><span>Teman Tapi Mesra 💗 Pengguna baru dapat 500 coin gratis</span></div><script>setTimeout(function(){var e=document.getElementById("ttmSplash");if(e){e.classList.add("hide");setTimeout(function(){e.remove()},250)}},600)</script>
 <div id="updateBar" class="hidden" role="alert"><span id="updateBarTx">🔄 Versi baru tersedia</span><button id="updateBarBtn" type="button">Perbarui</button><button id="updateBarClose" type="button" aria-label="Tutup pemberitahuan update">✕</button></div>
 <!-- ================= AUTH ================= -->
 <section id="auth">
-  <div class="brand"><span class="brandico tdlogo"><img src="logo-ttm.png" alt="" aria-hidden="true" style="width:100%;height:100%;display:block;border-radius:50%"></span><h1>TTM TemanDekat62</h1><p>Teman Tapi Mesra Multichat</p></div>
+  <div class="brand"><span class="brandico tdlogo bubblelogo"><svg class="ttm-bubble-logo" viewBox="0 0 120 92" aria-hidden="true"><defs><linearGradient id="lgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ec2"/><stop offset="1" stop-color="#ff5f9e"/></linearGradient><linearGradient id="lgv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient><linearGradient id="lgt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ee8d8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs><rect x="34" y="4" width="52" height="42" rx="16" fill="#a78bfa"/><path d="M48 44l-4 14 18-12z" fill="#8b5cf6"/><rect x="4" y="26" width="54" height="44" rx="17" fill="#ff7eb0"/><path d="M20 68l-3 15 19-13z" fill="#ff5f9e"/><rect x="62" y="30" width="54" height="44" rx="17" fill="#2dd4bf"/><path d="M96 72l4 14-19-12z" fill="#2dd4bf"/><path d="M60 18c-3-6-14-5-14 2 0 6 8 9 14 14 6-5 14-8 14-14 0-7-11-8-14-2z" fill="#fff"/><path d="M31 40c-3-6-13-5-13 2 0 6 7 8 13 13 6-5 13-7 13-13 0-7-10-8-13-2z" fill="#fff"/><path d="M89 44c-3-6-13-5-13 2 0 6 7 8 13 13 6-5 13-7 13-13 0-7-10-8-13-2z" fill="#fff"/></svg></span><h1>TTM TemanDekat62</h1><p>Teman Tapi Mesra Multichat</p></div>
         <div class="promo">Pengguna baru dapat 500 coin gratis</div>
 
   <div class="authcard">
@@ -4468,7 +4468,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
 <section id="app">
   <div id="notifBanner" role="button" aria-label="Pesan baru"><div class="nava" id="notifAva">?</div><div class="ninf"><div class="nnm" id="notifName">Pesan baru</div><div class="ntx" id="notifText"></div></div><div class="nbell">🔔</div></div>
   <header class="top">
-    <div class="ttl"><span class="pinbadge tdlogo"><img src="logo-ttm.png" alt="" aria-hidden="true" style="width:100%;height:100%;display:block;border-radius:50%"></span><span class="ttltx">TTM TemanDekat62<small>Teman Tapi Mesra</small></span></div>
+    <div class="ttl"><span class="pinbadge tdlogo bubblelogo"><svg class="ttm-bubble-logo" viewBox="0 0 120 92" aria-hidden="true"><defs><linearGradient id="lgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ec2"/><stop offset="1" stop-color="#ff5f9e"/></linearGradient><linearGradient id="lgv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient><linearGradient id="lgt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ee8d8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs><rect x="34" y="4" width="52" height="42" rx="16" fill="#a78bfa"/><path d="M48 44l-4 14 18-12z" fill="#8b5cf6"/><rect x="4" y="26" width="54" height="44" rx="17" fill="#ff7eb0"/><path d="M20 68l-3 15 19-13z" fill="#ff5f9e"/><rect x="62" y="30" width="54" height="44" rx="17" fill="#2dd4bf"/><path d="M96 72l4 14-19-12z" fill="#2dd4bf"/><path d="M60 18c-3-6-14-5-14 2 0 6 8 9 14 14 6-5 14-8 14-14 0-7-11-8-14-2z" fill="#fff"/><path d="M31 40c-3-6-13-5-13 2 0 6 7 8 13 13 6-5 13-7 13-13 0-7-10-8-13-2z" fill="#fff"/><path d="M89 44c-3-6-13-5-13 2 0 6 7 8 13 13 6-5 13-7 13-13 0-7-10-8-13-2z" fill="#fff"/></svg></span><span class="ttltx">TTM TemanDekat62<small>Teman Tapi Mesra</small></span></div>
     <button class="hicon" id="searchBtn" type="button" aria-label="Cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
     <button class="hicon" id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
     <button class="coinpill" id="coinPill" type="button"><span class="c">¢</span><span id="coinBal">0</span></button>
@@ -4602,7 +4602,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
         <h2 id="myName">—</h2>
         <p class="meta" id="myMeta">—</p>
         <p style="margin-top:8px"><span id="myGenderBadge"></span> <span class="badge hidden" id="ownerBadge">Pemilik</span></p>
-      <button id="profUpdateCard" type="button" data-profpage="update"><span class="uico" aria-hidden="true">🔄</span><span class="utx"><b data-noi18n>Update Aplikasi</b><small id="profUpdateSub">Versi sekarang v2.7.9 • ketuk untuk cek update</small></span><span id="profUpdateBadge" class="hidden">Baru!</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button id="profUpdateCard" type="button" data-profpage="update"><span class="uico" aria-hidden="true">🔄</span><span class="utx"><b data-noi18n>Update Aplikasi</b><small id="profUpdateSub">Versi sekarang v2.8.0 • ketuk untuk cek update</small></span><span id="profUpdateBadge" class="hidden">Baru!</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
               <p><span class="profcoin"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg><span id="profCoinHead">0</span> coin</span></p>
       </div>
       <div class="profgroup">
@@ -4785,19 +4785,14 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
 <div class="panel" id="updatePanel">
         <h3 data-noi18n>🔄 Update Aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Versi yang sedang kamu pakai:</p>
-        <p class="updver" id="updCurVer">v2.7.9</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.7.9</p>
+        <p class="updver" id="updCurVer">v2.8.0</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.8.0</p>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Tiap ada versi baru, pemberitahuan update muncul otomatis di bagian atas aplikasi untuk semua pengguna. Ketuk <b>Perbarui sekarang</b> — sesi login, coin, dan chat tidak hilang.</p>
         <button class="btn" id="checkUpdateBtn" type="button">🔄 Cek update</button>
         <button class="btn hidden" id="applyUpdateBtn" type="button">⬇️ Perbarui sekarang</button>
         <p class="note" id="updateCheckStat"></p>
         <div class="updwhats">
-          <h4>✨ Yang baru di v2.7.9</h4>
-          <ul>
-            <li>Banner <b>APK baru</b> hilang sesudah kamu ketuk Unduh — tidak muncul terus. Tinggal install file-nya dari folder Unduhan.</li>
-            <li>APK v2.0.9 membaca versinya sendiri dengan benar, jadi sesudah install pemberitahuan update benar-benar berhenti.</li>
-            <li>Teks panel Update ini jelas terbaca, tidak pudar lagi.</li>
-          </ul>
+          <h4>✨ Yang baru di v2.8.0</h4><ul><li>Tampilan baru <b>bubble friendly</b>: warna pastel cerah lembut, kartu membulat besar, ikon 3D glossy — beranda, chat, dan profil seperti contoh yang kamu setujui.</li><li>Ukuran kartu, ikon, dan menu bawah dikunci persis proporsi contoh di layar 360 dan 412.</li><li>Semua fitur tetap sama: status publik, Chat/Like/Hadiah, sawer bisa cair, login tersimpan.</li></ul>
           <h4 style="margin-top:14px">v2.7.8</h4>
           <ul>
             <li>Menu <b data-noi18n>Update Aplikasi</b> jelas di atas Profil, lengkap dengan versi sekarang.</li>
@@ -4898,6 +4893,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
   <div id="chatTools">
     <button class="cambtn" id="camBtn" type="button" aria-label="Kamera" title="Foto dari kamera"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>
     <button class="attachbtn" id="attachBtn" type="button" aria-label="Galeri dan lampiran" title="Galeri, video, dokumen"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4.5 18 5-5 3.5 3.5 3-3 3.5 3.5"/></svg></button>
+    <button id="chatStickerBtn" type="button" aria-label="Stiker lucu" title="Stiker lucu"><span style="font-size:26px;line-height:1">🐰</span></button>
     <button id="chatInfoBtn" type="button" aria-label="Profil dan keamanan" title="Profil &amp; keamanan"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="4"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.4 2.4c-.8.3-.9.8-.9 1.6"/><circle cx="12" cy="16.8" r=".7" fill="currentColor"/></svg></button>
     <button id="chatGiftBtn" type="button" aria-label="Kirim hadiah sawer" title="Hadiah sawer"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v8h13v-8M12 8v12M12 8s-4.5.2-4.5-2.4C7.5 3.4 10 3 11 4.2 11.8 5.1 12 8 12 8Zm0 0s4.5.2 4.5-2.4C16.5 3.4 14 3 13 4.2 12.2 5.1 12 8 12 8Z"/></svg></button>
     <button id="chatToolCall" type="button" aria-label="Panggilan suara gratis" title="Telepon suara • gratis"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg></button>
@@ -11881,7 +11877,7 @@ function renderNear(){
       '<div class="nearact">'+(p.username?'<button class="followbtn'+(ttmFollowing(p.pub)?" on":"")+'" data-follow="'+esc(p.pub)+'">'+(ttmFollowing(p.pub)?"Mengikuti":"Ikuti")+'</button>':"")+
       '<button class="chatbtn" data-chat="'+esc(p.pub)+'">'+(un?"Chat":"Chat • 5¢")+'</button>'+
       '<button class="menubtn" data-menu="'+esc(p.pub)+'" aria-label="Menu">•••</button></div></div></div>';
-  }).join("");
+  }).join("")+(window.ttmAiCardsHtml?window.ttmAiCardsHtml(nearGender):"");
   Array.prototype.forEach.call(box.querySelectorAll("[data-chat]"),function(b){
     b.onclick=function(){tryOpenChat(b.getAttribute("data-chat"))};
   });
@@ -13986,16 +13982,25 @@ function ttmRenderOnline(){
   var list=[];try{list=nearPeople()}catch(e){return}
   var online=list.filter(function(p){return isOnline(p)});
   var cnt=document.getElementById("ttmOnlineCount");
-  if(cnt)cnt.textContent=online.length?online.length+" online":"";
-  if(!online.length){row.innerHTML='<div class="ttm-onempty">Belum ada pengguna lain yang online sekarang. Pengguna terdaftar tetap tampil di Jelajah Teman di bawah.</div>';return}
+  if(cnt)cnt.textContent=online.length?online.length+" online • Teman AI siap":"Teman AI siap 24 jam";
+  var aiFill=[];
+  if(window.TD_AI&&TD_AI.persona){var need=Math.max(0,10-online.length);
+    for(var ai=0;ai<need&&ai<(TD_AI.count||0);ai++){try{var ap=TD_AI.persona(ai);if(ap)aiFill.push(ap)}catch(e){}}}
   row.innerHTML=online.slice(0,12).map(function(p){
     var sub=p._dl||p.city||"online";
     return '<button class="ttm-onitem" type="button" data-online-pub="'+esc(p.pub)+'">'+
       '<span class="ttm-onava"><span class="in" style="'+avaBg(p)+'">'+avaTxt(p)+'</span><span class="dot"></span></span>'+
       '<b>'+esc(String(p.name||"Teman").split(" ")[0])+'</b><small>'+esc(sub)+'</small></button>';
+  }).join("")+aiFill.map(function(ap){
+    return '<button class="ttm-onitem ttm-onai" type="button" data-online-ai="1" aria-label="'+esc(ap.name)+' Teman AI">'+
+      '<span class="ttm-onava">'+(ap.ava?'<img src="'+ap.ava+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':'🤖')+
+      '<span class="dot"></span><span class="aibadge onai-badge">AI</span></span>'+
+      '<b>'+esc(String(ap.name||"Teman AI").split(" ")[0])+'</b><small>Teman AI • online</small></button>';
   }).join("");
   Array.prototype.forEach.call(row.querySelectorAll("[data-online-pub]"),function(b){
     b.onclick=function(){openPersonCard(b.getAttribute("data-online-pub"))}});
+  Array.prototype.forEach.call(row.querySelectorAll("[data-online-ai]"),function(b){
+    b.onclick=function(){if(window.TD_AI&&TD_AI.openList)TD_AI.openList()}});
 }
 function ttmVibeMatch(){
   var list=nearPeople().slice().sort(function(a,b){return ttmMatch(b)-ttmMatch(a)});
@@ -15358,7 +15363,7 @@ document.addEventListener("DOMContentLoaded",function(){
 window.TTM={radar:window.TTM_RADAR.open,onboard270:window.ttmOnboard,sawer:ttmSawer,monetization:ttmMonFetch,monHtml:ttmMonHtml,notifications:ttmNotifications,notifBadge:ttmNotifBadge,followUser:ttmFollowUser,unfollowUser:ttmUnfollowUser,syncFollows:ttmSyncFollows,myMonCard:ttmMyMonCard,shop:ttmTopUp,gifts:TTM_GIFTS,admin:ttmAdmin,adminBadge:ttmAdminBadge,wallet:ttmWallet,subscribe:ttmSubscribe,live:ttmLive,liveRoom:ttmLiveRoom,liveGate:ttmLiveGate,ensureSession:ttmEnsureServerSession,isAdminMe:ttmIsAdminMe,match:ttmMatch,interests:ttmInterests,vibeMatch:ttmVibeMatch,voiceMatch:ttmVoiceMatch,party:ttmParty,voiceRoom:ttmVoiceRoom,onboard:ttmOnboard,following:ttmFollowing,renderOnline:ttmRenderOnline,renderNear:renderNear,renderMyProfile:renderMyProfile,earlyProfile:earlyProfile,nearPeople:nearPeople,nearRetry:ttmNearRetry,nearCacheLoad:nearCacheLoad,nearState:function(){return _nearState},srvNearby:srvNearby,enterScroll:enterScroll,nextScroll:nextScroll,scrollCandidates:scrollCandidates,_state:function(o){if(o){if(o.me)me=o.me;if(o.myProfile)myProfile=o.myProfile;if(o.people)people=o.people;if(o.statuses)statuses=o.statuses;if(o.chats)chats=o.chats;myLoc=o.myLoc||null;if(o.resetScroll){scrollQueue=[];scrollIdx=-1;scrollFreeUsed=false};if(o.srvToken)_srvToken=o.srvToken;if(o.nearBoot)_nearBootAt=o.nearBoot}return{me:me,people:people,scrollQueue:scrollQueue,scrollIdx:scrollIdx,nearGender:nearGender,nearOnlineOnly:nearOnlineOnly}}};
 
 
-window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,current:(scrollCurrent()||{}).pub||null,liked:scrollLiked(),friends:scrollFriends(),pending:scrollPendingIn()}},call:function(){return _call},callDiag:callDiag,coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,groups:function(){return myGroups},curGroup:function(){return curGroup},referral:function(){return{link:refLinkOf(myAlias()),stats:refStatsLoad(),pending:pendingRef()}},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats,$:$,openSheet:openSheet,closeSheet:closeSheet,spendCoin:spendCoin,getCoins:getCoins,setCoins:setCoins,isOwner:isOwner,openShop:openShop,toast:toast,lang:function(){return LANG},myName:function(){return (myProfile&&myProfile.name)||""},apiFetch:apiFetch,srvOn:function(){return _srvOn&&!!_srvToken}};
+window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,current:(scrollCurrent()||{}).pub||null,liked:scrollLiked(),friends:scrollFriends(),pending:scrollPendingIn()}},call:function(){return _call},callDiag:callDiag,coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,groups:function(){return myGroups},curGroup:function(){return curGroup},referral:function(){return{link:refLinkOf(myAlias()),stats:refStatsLoad(),pending:pendingRef()}},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats,$:$,openSheet:openSheet,closeSheet:closeSheet,spendCoin:spendCoin,getCoins:getCoins,setCoins:setCoins,isOwner:isOwner,openShop:openShop,toast:toast,lang:function(){return LANG},myName:function(){return (myProfile&&myProfile.name)||""},apiFetch:apiFetch,sendSticker:function(url,label){if(!curChat)return false;sendImage(curChat,url,label);return true},curChat:function(){return curChat},srvOn:function(){return _srvOn&&!!_srvToken}};
 /* ---------- v2.3.2 tombol Back bertahap seperti WhatsApp ----------
    Akar keluhan Heri 18 Des 00:06: web tidak punya entri history,
    jadi Back HP langsung keluar aplikasi. Sekarang satu entri
@@ -17819,6 +17824,299 @@ document.addEventListener("DOMContentLoaded",function(){
   }
   if(window.requestIdleCallback)requestIdleCallback(lazyImgs,{timeout:2500});
   else setTimeout(lazyImgs,800);
+})();
+</script>
+<style id="ttm-bubble-v280">
+/* ===== v2.8.0 BUBBLE FRIENDLY — persis mockup Heri, ukuran terkunci 360/412 ===== */
+:root{--ink:#16264d!important;--mut:#7a7390!important;--line:#f3e2ea!important;--card:#fff!important;--bg:#fff7f1!important;--accent:#ff5f9e!important;--accent-soft:#ffe9f2!important;--grad:linear-gradient(120deg,#ff7eb0,#b18cff)!important}
+html{background:#fff7f1!important}
+body{background:radial-gradient(340px 260px at 108% -4%,#ffe3ef 0,transparent 70%),radial-gradient(300px 240px at -12% 22%,#e7defe 0,transparent 70%),radial-gradient(320px 260px at 112% 62%,#d9f6ea 0,transparent 70%),linear-gradient(180deg,#fffaf4,#fff3ec)!important;color:#16264d!important;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+#ttmSplash{background:linear-gradient(160deg,#ffe9f2,#e9e2ff 55%,#d9f6ea)!important;color:#16264d!important}
+#ttmSplash b{color:#16264d!important}#ttmSplash span{color:#ff5f9e!important;font-weight:800}
+/* header */
+header.top{background:transparent!important;color:#16264d!important;box-shadow:none!important;padding:14px 16px 8px!important}
+header.top .ttl{color:#16264d!important;font-size:21px!important;font-weight:900;letter-spacing:-.3px}
+header.top .ttl small{color:#ff5f9e!important;font-size:13px!important;font-weight:800}
+header.top .pinbadge{width:52px;height:52px;border-radius:18px!important;background:#fff;box-shadow:0 8px 20px rgba(255,95,158,.22)}
+header.top .hicon,header.top .coinpill{background:#fff!important;color:#16264d!important;border:0!important;border-radius:999px!important;box-shadow:0 8px 20px rgba(90,60,140,.13);width:46px;height:46px}
+header.top .coinpill{width:auto;padding:0 14px;font-weight:900}
+main{padding:6px 16px 118px!important}
+.view{background:transparent!important}
+/* search pill mockup: h56 r28, filter pink */
+.ttm-search{height:56px!important;border-radius:28px!important;background:#fff!important;color:#8a84a3!important;border:0!important;box-shadow:0 10px 26px rgba(90,60,140,.12)!important;font-size:16px!important;padding:0 8px 0 20px!important;width:100%}
+.ttm-search svg{color:#a78bfa}
+.ttm-filter{background:linear-gradient(120deg,#ff9ec2,#ff6fa5)!important;color:#fff!important;border-radius:22px!important;width:64px;height:42px;display:grid;place-items:center;flex:none}
+.ttm-sect{margin:20px 2px 12px!important}
+.ttm-sect b,.ttm-jelajah h2{color:#16264d!important;font-size:22px!important;font-weight:900;letter-spacing:-.3px}
+.ttm-jelajah h2 em{color:#ff5f9e!important;font-style:normal}
+.ttm-jelajah p{color:#8a84a3!important}
+.ttm-seeall{color:#3d9b6e!important;background:#e4f6ec!important;border-radius:999px!important;padding:7px 13px!important;font-weight:800;border:0!important}
+.ttm-count{color:#a39cc0!important}
+/* online: avatar 76 ring pastel */
+.ttm-online{gap:14px!important;padding:2px 2px 8px!important}
+.ttm-onitem{width:80px!important;color:#16264d!important;font-weight:700}
+.ttm-onava{width:76px!important;height:76px!important;border-radius:50%!important;border:4px solid #ffd3e4!important;background:linear-gradient(140deg,#ffd9e8,#cdbcfc)!important;color:#16264d!important;font-size:24px!important;box-shadow:0 10px 22px rgba(90,60,140,.15)}
+.ttm-onitem:nth-child(2n) .ttm-onava{border-color:#ddd0ff!important}
+.ttm-onitem:nth-child(3n) .ttm-onava{border-color:#bdeed3!important}
+.ttm-onitem:nth-child(4n) .ttm-onava{border-color:#bfe0ff!important}
+.ttm-onempty{color:#8a84a3!important;background:#fff;border-radius:24px;padding:16px;width:100%;box-shadow:0 8px 22px rgba(90,60,140,.08)}
+/* radar card mockup */
+.ttm-card{border:0!important;color:#16264d!important;box-shadow:0 14px 30px rgba(90,60,140,.14)!important}
+.ttm-radar{height:188px!important;border-radius:34px!important;background:linear-gradient(115deg,#ffb3cd 0%,#e5b8f2 48%,#b18cff 100%)!important;color:#fff!important;padding:22px!important}
+.ttm-radar b{font-size:34px!important;font-weight:900;color:#fff!important;letter-spacing:-.5px}
+.ttm-radar small{color:#fff!important;font-size:15px!important;max-width:56%}
+.ttm-radarmeta{color:rgba(255,255,255,.92)!important;font-size:11px!important;letter-spacing:.6px;text-transform:uppercase;font-weight:800}
+.ttm-radar .ttm-art{width:148px!important;height:148px!important;right:6px!important;top:20px!important;filter:drop-shadow(0 16px 22px rgba(120,40,120,.35))}
+.ttm-cta{background:#fff!important;color:#16264d!important;border-radius:999px!important;padding:11px 20px!important;font-weight:900;box-shadow:0 10px 20px rgba(120,40,120,.25)}
+/* grid cards h96 pastel */
+.ttm-grid{gap:14px!important;margin-top:14px!important}
+.ttm-grid .ttm-card{height:98px!important;border-radius:28px!important;padding:16px!important}
+.ttm-grid .ttm-card b{font-size:18px!important;font-weight:900;color:#16264d!important}
+.ttm-grid .ttm-card small{color:#6d6789!important;font-size:13px!important}
+.ttm-grid .ttm-art{width:58px!important;height:58px!important}
+.ttm-voice{background:linear-gradient(130deg,#ffeef4,#ffe0ec)!important}
+.ttm-party{background:linear-gradient(130deg,#e6f8ee,#d3f2e2)!important}
+.ttm-live-card{background:linear-gradient(130deg,#ece7ff,#ddd2ff)!important}
+.ttm-ai-card{background:linear-gradient(130deg,#fff1e2,#ffe4cd)!important}
+.ttm-meta{background:rgba(255,255,255,.75)!important;color:#5b5478!important;border-radius:999px!important;padding:4px 10px!important;font-weight:800;font-size:11px!important}
+.ttm-livepill{background:#ff4d6d!important;border-radius:999px!important}
+/* jelajah */
+.ttm-jsearch{height:52px;border-radius:26px!important;background:#fff!important;border:0!important;box-shadow:0 8px 22px rgba(90,60,140,.10)!important;color:#a78bfa}
+.ttm-jsearch input{color:#16264d!important;background:transparent!important;border:0!important}
+.chip{background:#fff!important;color:#5b5478!important;border:0!important;border-radius:999px!important;padding:10px 16px!important;font-weight:800;box-shadow:0 6px 16px rgba(90,60,140,.09)}
+.chip.on{background:linear-gradient(120deg,#ff7eb0,#b18cff)!important;color:#fff!important}
+.nearcard{background:#fff!important;border-radius:28px!important;box-shadow:0 12px 28px rgba(90,60,140,.11)!important;padding:14px!important;border:0!important}
+.nearphoto{border-radius:50%!important;width:68px!important;min-height:68px!important;height:68px!important}
+.nearcard .nm,.nearcard b{color:#16264d!important}
+.chatbtn,.nearcard .chatbtn{background:linear-gradient(120deg,#ff7eb0,#ff5f9e)!important;color:#fff!important;border-radius:999px!important;padding:12px 22px!important;font-weight:900;border:0!important;box-shadow:0 10px 20px rgba(255,95,158,.35)}
+.badge{background:#ffe9f2!important;color:#e04a86!important;border-radius:999px!important}
+.nearload{background:#fff!important;color:#8a84a3!important;border-radius:28px!important;box-shadow:0 10px 24px rgba(90,60,140,.09)}
+/* bottom nav floating pill mockup h72, plus 62 */
+nav.bottom{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;height:72px;border-radius:28px!important;background:rgba(255,255,255,.97)!important;border:0!important;box-shadow:0 18px 40px rgba(90,60,140,.20)!important;padding:8px 10px!important;align-items:center}
+nav.bottom button{color:#8a84a3!important;font-weight:800;font-size:12px!important;border-radius:20px!important;height:56px;background:transparent!important;border:0!important;position:relative}
+nav.bottom button svg{width:25px;height:25px}
+nav.bottom button.on{color:#ff5f9e!important;background:#ffe9f2!important}
+#ttmPlus{width:62px!important;height:62px!important;flex:none!important;border-radius:50%!important;background:linear-gradient(140deg,#ff9ec2,#ff5f7e)!important;color:#fff!important;font-size:34px!important;font-weight:300;transform:translateY(-16px);box-shadow:0 16px 30px rgba(255,95,126,.45)!important;border:5px solid #fff7f1!important}
+.tabbadge{background:#ff4d6d!important;color:#fff!important;border-radius:999px!important}
+/* generic cards/buttons/inputs */
+.panel,.profcard,.authcard{background:#fff!important;border:0!important;border-radius:28px!important;box-shadow:0 12px 28px rgba(90,60,140,.10)!important;color:#16264d!important}
+.btn{background:linear-gradient(120deg,#ff7eb0,#b18cff)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:15px 22px!important;font-weight:900;box-shadow:0 12px 24px rgba(177,140,255,.35)}
+.btn.ghost{background:#fff!important;color:#7c5cd6!important;box-shadow:0 8px 20px rgba(90,60,140,.10)}
+input,textarea,select{background:#fff8f3!important;color:#16264d!important;border:2px solid #f6e3ec!important;border-radius:20px!important;padding:13px 16px!important}
+input::placeholder,textarea::placeholder{color:#a39cc0!important}
+label{color:#5b5478!important;font-weight:800}
+.note{color:#8a84a3!important}
+.tabs{background:#ffeef4!important;border-radius:999px!important;padding:5px}
+.tabs button{border-radius:999px!important;color:#8a84a3!important;background:transparent!important;border:0!important;font-weight:900}
+.tabs button.on{background:#fff!important;color:#ff5f9e!important;box-shadow:0 6px 16px rgba(90,60,140,.12)}
+.brand h1{color:#16264d!important}.brand p{color:#ff5f9e!important;font-weight:800}
+.promo{background:linear-gradient(120deg,#ffe9f2,#e9e2ff)!important;color:#7c3f63!important;border-radius:999px!important;font-weight:900}
+.banner{background:#fff3d9!important;color:#8a6420!important;border-radius:22px!important;border:0!important}
+#notifBar,#micBar,#pwaBar{background:#fff!important;color:#5b5478!important;border-radius:24px!important;box-shadow:0 10px 24px rgba(90,60,140,.12);margin:8px 16px;border:0!important}
+#notifBar button,#micBar button{background:linear-gradient(120deg,#ff7eb0,#b18cff)!important;color:#fff!important;border-radius:999px!important;border:0!important;font-weight:900;padding:9px 16px}
+#updateBar{background:linear-gradient(120deg,#ff7eb0,#b18cff)!important;color:#fff!important;border-radius:0 0 26px 26px;box-shadow:0 14px 30px rgba(177,140,255,.4)}
+#updateBar button{background:#fff!important;color:#16264d!important;border-radius:999px!important;border:0!important;font-weight:900}
+/* chat list */
+.chatitem,.callrow{background:#fff!important;border-radius:26px!important;box-shadow:0 10px 24px rgba(90,60,140,.09)!important;margin-bottom:12px!important;border:0!important;color:#16264d!important}
+.ava{border-radius:50%!important;background:linear-gradient(140deg,#ffb3cd,#b18cff)!important}
+/* chat screen mockup */
+#chatscreen,#aiscreen,#groupscreen{background:radial-gradient(300px 220px at 110% 8%,#ffe3ef 0,transparent 70%),radial-gradient(280px 220px at -10% 55%,#e7defe 0,transparent 70%),linear-gradient(180deg,#fffaf4,#fff3ec)!important;color:#16264d!important}
+.chathead{background:transparent!important;border:0!important;padding:12px 14px!important;box-shadow:none!important}
+.chathead .backbtn,.chathead .headbtn,.chathead .menubtn{background:#fff!important;color:#16264d!important;border-radius:50%!important;width:46px;height:46px;box-shadow:0 8px 20px rgba(90,60,140,.13);border:0!important}
+.chathead .ava{width:56px!important;height:56px!important;border:3px solid #ffd3e4}
+.chathead .nm{color:#16264d!important;font-size:21px!important;font-weight:900}
+.chathead .st{color:#7a7390!important}
+.chatfollow{background:linear-gradient(120deg,#ff9ec2,#b18cff)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:12px 22px!important;font-weight:900;box-shadow:0 10px 22px rgba(177,140,255,.4)}
+.chatfollow.on{background:#e9e2ff!important;color:#7c5cd6!important;box-shadow:none}
+#chatMatch{background:#fff!important;border-radius:32px!important;box-shadow:0 16px 36px rgba(90,60,140,.13)!important;color:#16264d!important;margin:6px 16px!important;border:0!important}
+#msgs{padding:14px 16px!important}
+#chatscreen .bub,.bub{border-radius:24px!important;padding:12px 17px!important;font-size:16px!important;box-shadow:0 8px 20px rgba(90,60,140,.10)}
+#chatscreen .msgrow:not(.me) .bub{background:#fff!important;color:#16264d!important;border-bottom-left-radius:8px!important}
+#chatscreen .msgrow.me .bub{background:linear-gradient(120deg,#ff8fb8,#a78bfa)!important;color:#fff!important;border-bottom-right-radius:8px!important}
+.msgava{border:3px solid #ffd3e4}
+.sysmsg{background:#fff!important;color:#8a84a3!important;border-radius:999px!important;box-shadow:0 6px 16px rgba(90,60,140,.08)}
+.composer{background:transparent!important;border:0!important;padding:8px 14px 4px!important;gap:10px!important}
+.composer input{height:56px;border-radius:28px!important;background:#fff!important;border:0!important;box-shadow:0 10px 24px rgba(90,60,140,.12)!important;padding:0 20px!important}
+.micbtn,.emojibtn{background:#ffeef4!important;color:#ff5f9e!important;border-radius:50%!important;width:48px;height:48px;border:0!important}
+.sendbtn{width:56px!important;height:56px!important;border-radius:50%!important;background:linear-gradient(140deg,#ff9ec2,#a78bfa)!important;box-shadow:0 12px 24px rgba(177,140,255,.45)!important;border:0!important}
+#chatTools{background:#fff!important;border-radius:28px!important;margin:8px 14px calc(10px + env(safe-area-inset-bottom))!important;box-shadow:0 14px 32px rgba(90,60,140,.14);padding:10px 8px!important;display:flex;justify-content:space-around}
+#chatTools button{width:56px!important;height:56px!important;min-width:56px!important;border-radius:50%!important;border:0!important;color:#16264d!important}
+#chatTools button:nth-child(1){background:#e3f0ff!important}#chatTools button:nth-child(2){background:#e2f7ea!important}
+#chatTools button:nth-child(3){background:#f0eaff!important}#chatTools button:nth-child(4){background:#ffe9f2!important}
+#chatTools button:nth-child(5){background:#e0f7ec!important;color:#1fae6b!important}
+#chatTools button:nth-child(6){background:#e9e2ff!important;color:#7c5cd6!important}
+/* profile mockup */
+#view-profile .profhead{background:linear-gradient(150deg,#ffd9e8 0%,#e5d9ff 45%,#c9f2e2 100%)!important;border-radius:36px!important;padding:28px 18px 22px!important;box-shadow:0 16px 36px rgba(90,60,140,.14);position:relative;overflow:hidden}
+.profhead .ava{width:128px!important;height:128px!important;border-radius:50%!important;border:6px solid #ffd98a!important;background:linear-gradient(140deg,#ffe9f2,#e9e2ff)!important;color:#16264d!important;font-size:46px!important;box-shadow:0 16px 34px rgba(90,60,140,.22)}
+.profhead h2{color:#16264d!important;font-size:30px!important;font-weight:900}
+.profhead .meta{color:#e04a86!important;font-weight:800;font-size:16px!important}
+.profcoin{background:#fff!important;color:#16264d!important;border-radius:999px!important;padding:9px 18px!important;font-weight:900;box-shadow:0 8px 20px rgba(90,60,140,.13);display:inline-flex;gap:6px;align-items:center}
+#profUpdateCard{background:#fff!important;border-radius:28px!important;border:0!important;box-shadow:0 12px 28px rgba(90,60,140,.12)!important;color:#16264d!important;width:100%;margin-top:16px;padding:16px!important;text-align:left}
+.profgroup h4{color:#16264d!important;font-size:18px!important;font-weight:900;margin:22px 4px 10px!important}
+.profrow{min-height:64px;padding:10px 16px!important;color:#16264d!important;font-weight:800}
+.profrow+.profrow{border-top:1px solid #f7e8ef!important}
+.profrow .pic{width:48px!important;height:48px!important;border-radius:16px!important;background:#ffe9f2!important;color:#ff5f9e!important;display:grid;place-items:center;flex:none}
+.profrow:nth-child(2n) .pic{background:#e9e2ff!important;color:#7c5cd6!important}
+.profrow:nth-child(3n) .pic{background:#ffe8d6!important;color:#e07b2a!important}
+.profrow:nth-child(4n) .pic{background:#dff3ff!important;color:#2a7fd6!important}
+.profrow small{color:#8a84a3!important}
+.chev{color:#c9c2dd!important}
+/* sheets/modals */
+.modal{background:rgba(80,50,110,.38)!important}
+.sheet{background:#fffaf6!important;border-radius:34px 34px 0 0!important;color:#16264d!important;box-shadow:0 -18px 44px rgba(90,60,140,.25)}
+.sheet h3{color:#16264d!important;font-weight:900}
+.sheet p{color:#7a7390!important}
+.profpage{background:linear-gradient(180deg,#fffaf4,#fff3ec)!important;color:#16264d!important}
+.profpagehead{background:transparent!important;color:#16264d!important;border:0!important}
+.profback{background:#fff!important;color:#16264d!important;border-radius:50%!important;width:46px;height:46px;box-shadow:0 8px 20px rgba(90,60,140,.13);border:0!important}
+.statbox{background:#fff!important;border-radius:24px!important;box-shadow:0 10px 24px rgba(90,60,140,.09);border:0!important}
+.statnum{color:#16264d!important}.statlabel{color:#8a84a3!important}
+.empty{color:#8a84a3!important;background:#fff;border-radius:28px;padding:22px;box-shadow:0 10px 24px rgba(90,60,140,.08)}
+/* status */
+#view-status .statussec,.callsec{color:#16264d!important;font-weight:900;font-size:20px!important}
+#svActions button{border-radius:999px!important;font-weight:900}
+/* 360: proporsi sama, sedikit ringkas agar tidak kepotong */
+@media(max-width:380px){
+ .ttm-radar{height:172px!important;padding:18px!important}.ttm-radar b{font-size:29px!important}
+ .ttm-radar .ttm-art{width:124px!important;height:124px!important}
+ .ttm-grid .ttm-card{height:94px!important;padding:13px!important}.ttm-grid .ttm-card b{font-size:16px!important}
+ .ttm-onava{width:68px!important;height:68px!important}.ttm-onitem{width:72px!important}
+ .profhead .ava{width:112px!important;height:112px!important}
+ #chatTools button{width:50px!important;height:50px!important;min-width:50px!important}
+ .chatfollow{padding:11px 16px!important}
+}
+
+
+/* logo bubble hati + kunci ukuran + perbaikan header/chat */
+.ttm-bubble-logo{display:block;width:100%;height:100%}
+#ttmSplash{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(320px 260px at 85% 8%,#ffe3ef 0,transparent 70%),radial-gradient(300px 240px at 8% 80%,#d9f6ea 0,transparent 70%),linear-gradient(160deg,#fffaf4,#ffeef4 55%,#e9e2ff)!important}
+#ttmSplash .ttm-bubble-logo{width:150px;height:115px;filter:drop-shadow(0 18px 26px rgba(255,95,158,.35));animation:ttmBob 1.2s ease-in-out infinite alternate}
+@keyframes ttmBob{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+#ttmSplash b{font-size:30px!important;font-weight:900;color:#16264d!important}
+#ttmSplash .splash62{color:#ff5f9e}
+#ttmSplash span{color:#7a7390!important;font-weight:800;font-size:15px}
+header.top .pinbadge.bubblelogo{width:58px!important;height:46px!important;border-radius:16px!important;background:transparent!important;box-shadow:none!important;flex:none}
+.brandico.bubblelogo{width:120px!important;height:92px!important;background:transparent!important;box-shadow:none!important;margin:0 auto}
+header.top .ttltx{color:#16264d!important}
+header.top .coinpill{max-width:118px;white-space:nowrap;overflow:hidden;font-size:14px}
+.ttm-card b,.ttm-sect b,.ttm-jelajah h2,.profhead h2{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+.ttm-grid .ttm-card{height:98px!important;min-height:98px!important;max-height:98px!important;box-sizing:border-box!important;overflow:hidden!important}
+.ttm-grid .ttm-card small{display:block;max-width:62%;line-height:1.3}
+.ttm-grid .ttm-meta{display:none!important}
+#ttmPlus{flex:0 0 62px!important;width:62px!important;height:62px!important;min-width:62px!important}
+#view-near .nearcard{border-radius:28px!important}
+.chathead{gap:8px!important}
+.chathead .inf{flex:1;min-width:64px;overflow:hidden}
+.chathead .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chathead .headbtn,.chathead .menubtn,.chathead .backbtn{width:42px!important;height:42px!important;flex:none}
+.chathead .ava{width:50px!important;height:50px!important;flex:none}
+.chatfollow{padding:11px 16px!important;flex:none}
+.headbtn.vc{width:auto!important;border-radius:999px!important;padding:0 10px!important}
+@media(max-width:380px){.ttm-grid .ttm-card{height:94px!important;min-height:94px!important;max-height:94px!important}
+ .chatfollow{padding:10px 12px!important;font-size:13px!important}
+ header.top .ttl{font-size:18px!important}header.top .coinpill{display:none!important}}
+
+header.top .pinbadge.bubblelogo{overflow:visible!important}
+header.top .pinbadge.bubblelogo .ttm-bubble-logo{width:58px!important;height:44px!important}
+.ttm-grid .ttm-card{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:3px}
+.ttm-grid .ttm-card b{font-size:17px!important;line-height:1.15;max-width:64%}
+.ttm-grid .ttm-card small{font-size:12.5px!important;max-width:64%}
+.ttm-grid .ttm-art{width:54px!important;height:54px!important;position:absolute;right:10px;top:50%;transform:translateY(-50%)}
+nav.bottom #ttmPlus{height:62px!important;min-height:62px!important;max-height:62px!important;align-self:center}
+
+header.top .pinbadge.bubblelogo{padding:0!important;box-sizing:border-box!important}
+.ttm-grid .ttm-card{padding:12px 14px!important;gap:2px!important}
+.ttm-grid .ttm-card b{font-size:16px!important}
+.ttm-grid .ttm-card small{font-size:12px!important;line-height:1.25}
+@media(max-width:380px){.chathead .headbtn,.chathead .menubtn,.chathead .backbtn{width:38px!important;height:38px!important}
+ .chathead .ava{width:44px!important;height:44px!important}.headbtn .vctag{display:none!important}
+ .chatfollow{font-size:12px!important;padding:9px 11px!important}.chathead .nm{font-size:18px!important}}
+</style>
+
+<div id="stickerPanel" class="hidden" aria-label="Pilih stiker lucu">
+ <div class="sticker-head"><b>Stiker Lucu 💗</b><span>Ketuk untuk kirim</span><button id="stickerClose" type="button" aria-label="Tutup stiker">✕</button></div>
+ <div id="stickerGrid"></div>
+</div>
+<style>
+#stickerPanel{position:fixed;left:14px;right:14px;bottom:calc(168px + env(safe-area-inset-bottom));z-index:90;margin:0;background:#fff;border-radius:28px;box-shadow:0 16px 36px rgba(90,60,140,.16);padding:14px}
+#stickerPanel.hidden{display:none!important}
+.sticker-head{display:flex;align-items:center;gap:8px;color:#16264d;margin-bottom:10px}
+.sticker-head b{font-size:17px}.sticker-head span{color:#8a84a3;font-size:12px;font-weight:700;flex:1}
+#stickerClose{width:36px;height:36px;border-radius:50%;border:0;background:#ffe9f2;color:#e04a86;font-weight:900}
+#stickerGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-height:264px;overflow-y:auto;padding:2px}
+.sticker-item{border:0;border-radius:24px;padding:8px 2px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:inset 0 -6px 14px rgba(255,255,255,.55),0 8px 18px rgba(90,60,140,.10);transition:transform .15s}
+.sticker-item:active{transform:scale(.92)}
+.sticker-item .st-emo{font-size:40px;line-height:1.15;filter:drop-shadow(0 6px 8px rgba(90,60,140,.25))}
+.sticker-item .st-lbl{font-size:11px;font-weight:900;color:#16264d}
+#chatTools button{width:50px!important;height:50px!important;min-width:50px!important}
+@media(max-width:380px){#chatTools button{width:44px!important;height:44px!important;min-width:44px!important}.sticker-item .st-emo{font-size:34px}}
+</style>
+<script>
+(function(){
+ var ST=[["🥰","Sayang","#ffe0ec","#ffb3cd"],["😂","Ngakak","#fff3c9","#ffd93d"],["😍","Jatuh cinta","#ffe0ec","#ff8fb8"],
+ ["😘","Cium jauh","#ffe9f2","#ff9ec2"],["🤗","Peluk","#e2f7ea","#7ee8b8"],["😎","Keren","#e3f0ff","#7ec3ff"],
+ ["🥺","Please","#f0eaff","#b18cff"],["😴","Ngantuk","#e9e2ff","#a78bfa"],["🤣","Wkwk","#fff3c9","#ffb84d"],
+ ["😋","Yummy","#ffe8d6","#ffb27e"],["🐰","Kelinci","#ffeef4","#ffc2d9"],["🐱","Meong","#fff1e2","#ffd0a3"],
+ ["🐼","Panda","#e6f8ee","#9fe8c0"],["🦊","Rubah","#ffe8d6","#ff9e6e"],["🐸","Kodok","#e2f7ea","#6ee7a0"],
+ ["🦄","Unicorn","#f3e8ff","#d8b4fe"],["💗","Love","#ffe0ec","#ff7eb0"],["🌹","Mawar","#ffe9f2","#ff6f91"],
+ ["🎉","Hore","#fff3c9","#ffd93d"],["🔥","Semangat","#ffe8d6","#ff8a5c"],["☕","Ngopi yuk","#f3e5d8","#d9a679"],
+ ["🍰","Kue","#ffeef4","#ffb3cd"],["🌙","Malam","#e9e2ff","#8b7cf6"],["☀️","Pagi","#fff7cc","#ffd93d"],
+ ["👍","Mantap","#e3f0ff","#7ec3ff"],["🙏","Makasih","#e6f8ee","#7ee8b8"],["💪","Kuat","#ffe8d6","#ffb27e"],
+ ["🎵","Musik","#f0eaff","#b18cff"],["⚽","Bola","#e2f7ea","#6ee7a0"],["🚀","Gas","#e3f0ff","#8ecbff"]];
+ function svgUrl(st){
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">'
+   +'<defs><radialGradient id="g" cx="35%" cy="28%" r="85%"><stop offset="0%" stop-color="#ffffff"/>'
+   +'<stop offset="45%" stop-color="'+st[2]+'"/><stop offset="100%" stop-color="'+st[3]+'"/></radialGradient></defs>'
+   +'<circle cx="180" cy="168" r="138" fill="url(#g)"/>'
+   +'<ellipse cx="128" cy="92" rx="62" ry="34" fill="#ffffff" opacity=".55" transform="rotate(-24 128 92)"/>'
+   +'<text x="180" y="225" font-size="150" text-anchor="middle">'+st[0]+'</text>'
+   +'<rect x="95" y="292" width="170" height="46" rx="23" fill="#ffffff" opacity=".92"/>'
+   +'<text x="180" y="323" font-size="27" font-weight="bold" font-family="sans-serif" fill="#16264d" text-anchor="middle">'+st[1]+'</text></svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+ }
+ function build(){
+  var g=document.getElementById('stickerGrid');if(!g||g.children.length)return;
+  ST.forEach(function(st){
+   var b=document.createElement('button');b.type='button';b.className='sticker-item';
+   b.style.background='linear-gradient(145deg,'+st[2]+','+st[3]+')';
+   b.setAttribute('aria-label','Kirim stiker '+st[1]);
+   b.innerHTML='<span class="st-emo">'+st[0]+'</span><span class="st-lbl">'+st[1]+'</span>';
+   b.onclick=function(){
+    var ok=window.__td62&&window.__td62.sendSticker&&window.__td62.sendSticker(svgUrl(st),'Stiker '+st[1]);
+    if(!ok){if(window.__td62&&window.__td62.toast)window.__td62.toast('Buka chat dulu ya');return}
+    document.getElementById('stickerPanel').classList.add('hidden');
+   };
+   g.appendChild(b);
+  });
+ }
+ window.ttmAiCardsHtml=function(gender){
+  if(!window.TD_AI||!TD_AI.persona)return '';
+  var out='',shown=0;
+  for(var i=0;i<(TD_AI.count||0)&&shown<8;i++){
+   var ap;try{ap=TD_AI.persona(i)}catch(e){continue}
+   if(!ap)continue;
+   if(gender&&ap.gender&&ap.gender!==gender)continue;
+   shown++;
+   out+='<div class="nearcard nearai" data-ai-card="1"><div class="nearphoto">'
+    +(ap.ava?'<img src="'+ap.ava+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':'🤖')
+    +'<span class="dot on"></span></div><div class="nearinf"><div class="nm">'+ap.name
+    +' <span class="aibadge">AI</span></div><div class="meta">Teman AI • online 24 jam</div>'
+    +'<span class="ttm-match">Siap ngobrol kapan saja</span></div>'
+    +'<div class="nearright"><div class="neardist"><b>online</b></div>'
+    +'<div class="nearact"><button class="chatbtn" type="button" data-ai-chat="1">Chat</button></div></div></div>';
+  }
+  return out;
+ };
+ document.addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('[data-ai-chat]');
+  if(b&&window.TD_AI&&TD_AI.openList)TD_AI.openList();
+ });
+ document.addEventListener('DOMContentLoaded',build);build();
+ var btn=document.getElementById('chatStickerBtn'),panel=document.getElementById('stickerPanel');
+ if(btn&&panel)btn.onclick=function(){build();panel.classList.toggle('hidden');
+  if(!panel.classList.contains('hidden'))panel.scrollIntoView({behavior:'smooth',block:'nearest'})};
+ var cl=document.getElementById('stickerClose');
+ if(cl)cl.onclick=function(){panel.classList.add('hidden')};
 })();
 </script>
 </body>
