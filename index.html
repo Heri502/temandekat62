@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.4";
+window.TD_VERSION="v2.8.5";
 window.TD_APK_LATEST_FALLBACK="2.0.9";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -4602,7 +4602,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
         <h2 id="myName">—</h2>
         <p class="meta" id="myMeta">—</p>
         <p style="margin-top:8px"><span id="myGenderBadge"></span> <span class="badge hidden" id="ownerBadge">Pemilik</span></p>
-      <button id="profUpdateCard" type="button" data-profpage="update"><span class="uico" aria-hidden="true">🔄</span><span class="utx"><b data-noi18n>Update Aplikasi</b><small id="profUpdateSub">Versi sekarang v2.8.4 • ketuk untuk cek update</small></span><span id="profUpdateBadge" class="hidden">Baru!</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button id="profUpdateCard" type="button" data-profpage="update"><span class="uico" aria-hidden="true">🔄</span><span class="utx"><b data-noi18n>Update Aplikasi</b><small id="profUpdateSub">Versi sekarang v2.8.5 • ketuk untuk cek update</small></span><span id="profUpdateBadge" class="hidden">Baru!</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
               <p><span class="profcoin"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg><span id="profCoinHead">0</span> coin</span></p>
       </div>
       <div class="profgroup">
@@ -4785,14 +4785,14 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
 <div class="panel" id="updatePanel">
         <h3 data-noi18n>🔄 Update Aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Versi yang sedang kamu pakai:</p>
-        <p class="updver" id="updCurVer">v2.8.4</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.8.4</p>
+        <p class="updver" id="updCurVer">v2.8.5</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.8.5</p>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Tiap ada versi baru, pemberitahuan update muncul otomatis di bagian atas aplikasi untuk semua pengguna. Ketuk <b>Perbarui sekarang</b> — sesi login, coin, dan chat tidak hilang.</p>
         <button class="btn" id="checkUpdateBtn" type="button">🔄 Cek update</button>
         <button class="btn hidden" id="applyUpdateBtn" type="button">⬇️ Perbarui sekarang</button>
         <p class="note" id="updateCheckStat"></p>
         <div class="updwhats">
-          <h4>✨ Yang baru di v2.8.4</h4><ul><li><b>32 stiker bubble 3D glossy</b> di chat.</li><li>Beranda, chat, dan profil disempurnakan persis mockup: avatar 3D glossy jelas, ikon 3D besar, kartu Kecocokan besar.</li></ul>
+          <h4>✨ Yang baru di v2.8.5</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
           <h4 style="margin-top:14px">v2.7.8</h4>
           <ul>
             <li>Menu <b data-noi18n>Update Aplikasi</b> jelas di atas Profil, lengkap dengan versi sekarang.</li>
@@ -18557,5 +18557,249 @@ header.top{background:linear-gradient(180deg,#fff7f3 92%,rgba(255,247,243,0))!im
 .chathead .ava,.chathead img{flex:none}
 </style>
 <script>/*fix*/document.addEventListener('click',function(e){if(e.target.closest('nav.bottom button')){var p=document.getElementById('stickerPanel');if(p)p.classList.add('hidden');var sb=document.getElementById('searchBar');if(sb&&e.target.closest('nav.bottom button').dataset.view!=='near')sb.classList.add('hidden')}},true);</script>
+
+<style id="ttm-chat-v285">
+/* v2.8.5: kartu Kecocokan ringkas bisa ditutup + foto profil tampil */
+#chatMatch{padding:10px 12px!important;margin:8px 12px 2px!important;border-radius:22px!important}
+#chatMatch.cmx-closed{padding:6px 12px!important;background:transparent!important;box-shadow:none!important}
+.cmx-row{display:flex;align-items:center;gap:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cmx-avas{display:flex;flex:none}
+.cmx-ava{width:46px;height:46px;border-radius:50%;border:3px solid #ffd3e4;background-repeat:no-repeat;background-size:cover;background-position:center;box-shadow:0 6px 14px rgba(90,60,140,.18);flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:17px}
+.cmx-ava.me{margin-left:-14px;border-color:#c9f2e2}
+.cmx-mid{flex:1;min-width:0}
+.cmx-title{font-size:15.5px;font-weight:900;color:#16264d;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmx-title span{color:#ff5f9e}
+.cmx-sub{font-size:12.5px;color:#7a7390;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.cmx-bar{height:8px;border-radius:999px;background:#ffe9f2;overflow:hidden;margin-top:5px}
+.cmx-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff8fb8,#a78bfa)}
+.cmx-prof{flex:none;border:0;background:#ffeef4;color:#e04a86;font-weight:900;font-size:13px;border-radius:999px;padding:9px 13px;cursor:pointer}
+.cmx-x{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:#f1eef8;color:#6f6a86;font-weight:900;font-size:15px;cursor:pointer;display:grid;place-items:center}
+.cmx-detail{display:none;margin-top:9px}
+#chatMatch.cmx-open .cmx-detail{display:block}
+.cmx-chips{display:flex;gap:6px;flex-wrap:wrap}
+.cmx-chips .cm-badge{background:#ffeef4!important;color:#16264d!important;padding:6px 11px!important;font-size:12.5px!important}
+.cmx-chips .cm-badge:nth-child(2n){background:#e9e2ff!important}
+.cmx-chips .cm-badge:nth-child(3n){background:#fff1e2!important}
+.cmx-note{color:#7a7390;font-size:12.5px;margin-top:8px;line-height:1.45}
+.cmx-pill{border:0;background:#fff;color:#e04a86;font-weight:900;font-size:13px;border-radius:999px;padding:9px 14px;cursor:pointer;box-shadow:0 8px 20px rgba(90,60,140,.13)}
+.chathead .ava{background-size:cover!important;background-position:center!important}
+#chatInfoBtn{display:none!important}
+#chatTools button{width:52px!important;height:52px!important;min-width:52px!important}
+#chatToolVideo{background:linear-gradient(140deg,#b18cff,#7ec3ff)!important;color:#fff!important}
+#chatTools #chatToolVideo>*{opacity:1!important;width:30px;height:30px}
+#chatTools #chatToolCall>*{opacity:0!important}
+</style>
+<script>
+(function(){
+"use strict";
+function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){
+ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function TD(){return window.__td62||{}}
+function curChatId(){try{return TD().curChat?TD().curChat():null}catch(e){return null}}
+function peopleMap(){try{return TD().people?TD().people():{}}catch(e){return {}}}
+function chatsMap(){try{return TD().chats?TD().chats():{}}catch(e){return {}}}
+function validPhoto(v){return (typeof v==="string"&&/^(data:image\/|https:\/\/)/.test(v))?v:""}
+function cachePhoto(alias){
+ try{return validPhoto(localStorage.getItem("td62_photo_"+String(alias||"").toLowerCase())||"")}catch(e){return ""}
+}
+function aliasOf(p){return p&&p.username?String(p.username).toLowerCase():""}
+function myAliasSafe(){
+ try{if(typeof myAlias==="function")return myAlias()}catch(e){}
+ try{return (localStorage.getItem("td62_last_alias")||"").toLowerCase()}catch(e){return ""}
+}
+function myPhoto(){
+ var ph=cachePhoto(myAliasSafe());
+ if(!ph){try{
+   var c=JSON.parse(localStorage.getItem("td62_profile_"+myAliasSafe())||"null");
+   ph=validPhoto(c&&c.photo);
+ }catch(e){}}
+ if(!ph){var el=document.getElementById("myAva");
+   var bg=el?(el.style.backgroundImage||""):"";
+   var m=bg.match(/url\("?(data:image\/[^")]+|https:\/\/[^")]+)"?\)/);
+   if(m)ph=validPhoto(m[1]);}
+ return ph;
+}
+function myNameSafe(){try{return (TD().myName&&TD().myName())||"Heri62"}catch(e){return "Heri62"}}
+function peerOf(){
+ var id=curChatId();return id?(peopleMap()[id]||null):null;
+}
+function peerPhoto(p){
+ if(!p)return "";
+ var ph=validPhoto(p.photo)||cachePhoto(aliasOf(p));
+ if(ph&&!p.photo)p.photo=ph;
+ return ph;
+}
+function initialsOf(name){
+ var s=String(name||"?").trim();if(!s)return "?";
+ var w=s.split(/\s+/);
+ return ((w[0][0]||"")+(w.length>1?(w[1][0]||""):"")).toUpperCase();
+}
+function setPhotoBg(el,photo){
+ if(!el||!photo)return false;
+ var cur=el.style.backgroundImage||"";
+ if(cur.indexOf(photo.slice(0,80))>-1&&el.textContent===""&&
+    el.style.getPropertyPriority("background-image")==="important")return true;
+ el.style.setProperty("background-image",'url("'+photo+'")',"important");
+ el.style.setProperty("background-size","cover","important");
+ el.style.setProperty("background-position","center","important");
+ el.style.setProperty("background-repeat","no-repeat","important");
+ el.textContent="";
+ el.dataset.cmxPhoto="1";
+ return true;
+}
+function ensureNotEmpty(el,name,female){
+ if(!el)return;
+ if(el.textContent.trim())return;
+ var bg=el.style.backgroundImage||"";
+ if(bg&&bg!=="none"&&bg.indexOf("gradient")===-1)return; /* sprite/foto sudah tampil */
+ el.textContent=initialsOf(name);
+ el.style.setProperty("background",female
+   ?"linear-gradient(135deg,#ff9ec2,#b18cff)"
+   :"linear-gradient(135deg,#7cc7ff,#8f7bff)","important");
+ el.style.setProperty("color","#fff","important");
+ el.style.setProperty("display","grid","important");
+ el.style.setProperty("place-items","center","important");
+ el.style.setProperty("font-weight","900","important");
+}
+function fixAvatars(){
+ var p=peerOf(),ph=peerPhoto(p),mine=myPhoto();
+ var head=document.querySelector(".chathead .ava");
+ if(head){
+   if(ph)setPhotoBg(head,ph);
+   else ensureNotEmpty(head,(p&&p.name)||((document.querySelector(".chathead .nm")||{}).textContent)||"Teman",
+     !p||p.gender!=="m");
+ }
+ var myName=myNameSafe();
+ ["#myAva",".profhead .ava"].forEach(function(sel){
+   var el=document.querySelector(sel);if(!el)return;
+   if(mine)setPhotoBg(el,mine);
+   else ensureNotEmpty(el,myName,false);
+ });
+ document.querySelectorAll("#msgs .msgava.me").forEach(function(el){
+   if(mine)setPhotoBg(el,mine);
+ });
+ document.querySelectorAll("#msgs .msgava.them").forEach(function(el){
+   if(ph)setPhotoBg(el,ph);
+ });
+}
+var giftIcon="",phoneIcon="";
+function fixTools(){
+ var info=document.getElementById("chatInfoBtn"),
+     gift=document.getElementById("chatGiftBtn"),
+     call=document.getElementById("chatToolCall"),
+     video=document.getElementById("chatToolVideo");
+ if(!gift||!call||!video)return;
+ if(!giftIcon&&info&&info.style.backgroundImage)giftIcon=info.style.backgroundImage;
+ if(!phoneIcon&&gift.style.backgroundImage&&gift.style.backgroundImage!==giftIcon)
+   phoneIcon=gift.style.backgroundImage;
+ if(giftIcon&&gift.style.backgroundImage!==giftIcon){
+   gift.style.setProperty("background-image",giftIcon,"important");
+   gift.style.setProperty("background-size","cover","important");
+   gift.style.setProperty("background-position","center","important");}
+ if(phoneIcon&&call.style.backgroundImage!==phoneIcon){
+   call.style.setProperty("background-image",phoneIcon,"important");
+   call.style.setProperty("background-size","cover","important");
+   call.style.setProperty("background-position","center","important");}
+ video.setAttribute("aria-label","Video call");
+ video.setAttribute("title","Video call");
+ call.setAttribute("aria-label","Telepon suara");
+ call.setAttribute("title","Telepon suara");
+}
+var expanded=false,lastSig="";
+function closedKey(){return "td62_cmx_closed_"+String(curChatId()||"")}
+function isClosed(){try{return sessionStorage.getItem(closedKey())==="1"}catch(e){return false}}
+function setClosed(v){try{
+ if(v)sessionStorage.setItem(closedKey(),"1");else sessionStorage.removeItem(closedKey());
+}catch(e){}}
+function photoSig(ph){return ph?(ph.length+":"+ph.slice(0,48)+":"+ph.slice(-24)):"-"}
+function renderCompact(){
+ var card=document.getElementById("chatMatch");
+ var curChat=curChatId();
+ if(!card||!curChat)return;
+ var peer0=peerOf();
+ var adm=!!(peer0&&String(peer0.username||"").toLowerCase()==="heri62"&&
+   myAliasSafe()!=="heri62");
+ try{if(localStorage.getItem("td62_owner_pub")===curChat&&myAliasSafe()!=="heri62")adm=true}catch(e){}
+ var fb=document.getElementById("chatFollowBtn");
+ if(fb)fb.style.display=adm?"none":"";
+ if(adm){card.classList.add("hidden");card.innerHTML="";lastSig="adm";return}
+ var p=peerOf()||{name:((chatsMap()[curChat]&&chatsMap()[curChat].name)||"Teman")};
+ var m={theirs:[],shared:[],pct:null};
+ try{if(window.ttmChatMatch)m=window.ttmChatMatch(p)}catch(e){}
+ var pct=(m.pct===null||m.pct===undefined)?null:m.pct;
+ var ph=peerPhoto(p),mine=myPhoto(),closed=isClosed();
+ var sig=[curChat,closed?"c":"o",expanded?"x":"-",pct,photoSig(ph),photoSig(mine),
+          (p.name||""),(m.theirs||[]).join(","),p.city||"",p.age||""].join("|");
+ var needs=card.querySelector(".cm-top,.cm2-title")||!card.querySelector(".cmx-row,.cmx-pill");
+ if(sig===lastSig&&!needs)return;
+ /* simpan sprite 3D yang sudah tampil bila belum ada foto asli */
+ var oldAvas=card.querySelectorAll(".cm2-ava,.cm-ava");
+ var spritePeer="",spriteMe="";
+ if(oldAvas[0])spritePeer=oldAvas[0].style.backgroundImage||"";
+ if(oldAvas[1])spriteMe=oldAvas[1].style.backgroundImage||"";
+ lastSig=sig;
+ card.classList.remove("hidden");
+ card.classList.toggle("cmx-closed",closed);
+ card.classList.toggle("cmx-open",expanded&&!closed);
+ if(closed){
+   card.innerHTML='<button class="cmx-pill" id="cmxShow" type="button">💗 Kecocokan '+
+     (pct===null?"—":pct+"%")+' · tampilkan</button>';
+   document.getElementById("cmxShow").onclick=function(){setClosed(false);lastSig="";renderCompact()};
+   return;
+ }
+ var chips='<span class="cm-badge">💗 Tentang Dia</span>'+
+   (m.theirs||[]).slice(0,3).map(function(n){
+     return '<span class="cm-badge">'+esc(n)+'</span>'}).join("");
+ if(p.age)chips+='<span class="cm-badge">'+esc(String(p.age))+' th</span>';
+ if(p.city)chips+='<span class="cm-badge">📍 '+esc(p.city)+'</span>';
+ var note=(m.shared&&m.shared.length)
+   ?("Kalian sama-sama suka "+m.shared.join(", ")+". Sefrekuensi nih!")
+   :(p.bio||"Kenalan dulu, siapa tahu sefrekuensi.");
+ card.innerHTML=
+  '<div class="cmx-row" id="cmxRow" role="button" aria-label="Kartu kecocokan, ketuk untuk detail">'+
+   '<div class="cmx-avas"><span class="cmx-ava" id="cmxAvaPeer"></span>'+
+   '<span class="cmx-ava me" id="cmxAvaMe"></span></div>'+
+   '<div class="cmx-mid"><div class="cmx-title">✨ Kecocokan <span>'+
+     (pct===null?"—":pct+"%")+'</span></div>'+
+   '<div class="cmx-sub">'+esc(note)+'</div>'+
+   '<div class="cmx-bar"><i style="width:'+(pct===null?8:Math.max(10,pct))+'%"></i></div></div>'+
+   '<button class="cmx-prof" id="cmProf" type="button">⌂ Profil</button>'+
+   '<button class="cmx-x" id="cmxClose" type="button" aria-label="Tutup kartu kecocokan">✕</button>'+
+  '</div>'+
+  '<div class="cmx-detail"><div class="cmx-chips">'+chips+'</div>'+
+  '<div class="cmx-note">'+esc(note)+'</div></div>';
+ var ea=document.getElementById("cmxAvaPeer"),eb=document.getElementById("cmxAvaMe");
+ if(ph)setPhotoBg(ea,ph);
+ else if(spritePeer&&spritePeer.indexOf("gradient")===-1){
+   ea.style.backgroundImage=spritePeer;ea.style.backgroundSize=
+     (oldAvas[0]&&oldAvas[0].style.backgroundSize)||"cover";
+   ea.style.backgroundPosition=(oldAvas[0]&&oldAvas[0].style.backgroundPosition)||"center";
+ }else ensureNotEmpty(ea,p.name,p.gender!=="m");
+ if(mine)setPhotoBg(eb,mine);
+ else if(spriteMe&&spriteMe.indexOf("gradient")===-1){
+   eb.style.backgroundImage=spriteMe;eb.style.backgroundSize=
+     (oldAvas[1]&&oldAvas[1].style.backgroundSize)||"cover";
+   eb.style.backgroundPosition=(oldAvas[1]&&oldAvas[1].style.backgroundPosition)||"center";
+ }else ensureNotEmpty(eb,myNameSafe(),false);
+ document.getElementById("cmProf").onclick=function(ev){
+   ev.stopPropagation();
+   var ib=document.getElementById("chatInfoBtn");if(ib)ib.click();};
+ document.getElementById("cmxClose").onclick=function(ev){
+   ev.stopPropagation();expanded=false;setClosed(true);lastSig="";renderCompact()};
+ document.getElementById("cmxRow").onclick=function(){
+   expanded=!expanded;lastSig="";renderCompact()};
+}
+window.renderChatMatch=renderCompact;
+var ticking=false;
+function tick(){
+ if(ticking)return;ticking=true;
+ try{renderCompact();fixAvatars();fixTools()}catch(e){}
+ ticking=false;
+}
+new MutationObserver(function(){tick()}).observe(document.body,{childList:true,subtree:true});
+setInterval(tick,900);
+tick();
+})();
+</script>
 </body>
 </html>
