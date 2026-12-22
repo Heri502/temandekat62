@@ -33,11 +33,20 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.7.8";
-window.TD_APK_LATEST_FALLBACK="2.0.6";
+window.TD_VERSION="v2.7.9";
+window.TD_APK_LATEST_FALLBACK="2.0.9";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
-         version:"",ok:false,failedReload:false,dismissMs:30*60*1000};
+         version:"",ok:false,failedReload:false,downloaded:false,
+         dismissMs:30*60*1000};
+  /* v2.7.9: APK yang sudah diketuk Unduh tidak dimunculkan lagi
+     bannernya (Heri: "Udh unduh masih muncul begitu"). Flag per versi:
+     versi APK yang lebih baru tetap memunculkan banner. Panel Update
+     tetap menawarkan unduh ulang + petunjuk install. */
+  function apkDownloaded(v){try{return !!localStorage.getItem(
+    "td62_apk_dl_"+v)}catch(e){return false}}
+  function markApkDownloaded(v){try{localStorage.setItem(
+    "td62_apk_dl_"+v,String(Date.now()))}catch(e){}}
   function parseVer(v){var m=String(v||"").match(/(\d+)\.(\d+)(?:\.(\d+))?/);
     return m?[+m[1],+m[2],+(m[3]||0)]:null}
   function cmpVer(a,b){var x=parseVer(a),y=parseVer(b);if(!x||!y)return 0;
@@ -63,12 +72,14 @@ window.TD_APK_LATEST_FALLBACK="2.0.6";
   function stillNew(){
     if(S.kind==="web")return cmpVer(S.version,curWeb())>0;
     if(S.kind==="apk"){var inst=installedApk();
-      return !inst||cmpVer(S.version,inst)>0}
+      if(inst&&cmpVer(S.version,inst)<=0)return false;
+      return !apkDownloaded(S.version)}
     return false}
   function render(){
     var b=barEl();if(!b)return;
+    S.downloaded=S.kind==="apk"&&apkDownloaded(S.version);
     if(!S.kind||!stillNew()||dismissed()){
-      if(S.kind&&!stillNew()){S.kind="";S.version=""}
+      if(S.kind&&!stillNew()&&!S.downloaded){S.kind="";S.version=""}
       b.classList.add("hidden");
       if(document.body){document.body.classList.remove("upd-on");
         document.body.style.setProperty("--updH","0px")}
@@ -131,7 +142,8 @@ window.TD_APK_LATEST_FALLBACK="2.0.6";
             localStorage.removeItem("td62_upd_dismiss_until_web_"+S.serverWeb)}
           if(inst&&S.serverApk&&cmpVer(inst,S.serverApk)>=0){
             localStorage.setItem("td62_upd_done_apk_"+S.serverApk,"1");
-            localStorage.removeItem("td62_upd_dismiss_until_apk_"+S.serverApk)}
+            localStorage.removeItem("td62_upd_dismiss_until_apk_"+S.serverApk);
+            localStorage.removeItem("td62_apk_dl_"+S.serverApk)}
         }catch(e){}}
       /* muat ulang sebelumnya belum membawa versi baru? */
       var attempt="";
@@ -159,6 +171,12 @@ window.TD_APK_LATEST_FALLBACK="2.0.6";
         "&r="+Math.random().toString(36).slice(2,10);
       a.download="temandekat62.apk";
       document.body.appendChild(a);a.click();a.remove();
+      markApkDownloaded(S.version);S.downloaded=true;
+      try{localStorage.removeItem(
+        "td62_upd_dismiss_until_apk_"+S.version)}catch(e){}
+      render();
+      try{document.dispatchEvent(new CustomEvent("td-update",{detail:S}))}
+      catch(e){}
       return;
     }
     if(S.kind!=="web")return;
@@ -669,6 +687,15 @@ nav.bottom button svg{width:17px;height:17px}
 .st-ovprev{position:absolute;left:14px;right:14px;text-align:center;color:#fff;font-size:22px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.85);white-space:pre-wrap;word-break:break-word;pointer-events:none}
 .st-ovprev.pos-bottom{bottom:18px}
 .st-ovprev.pos-center{top:50%;transform:translateY(-50%)}
+.ttm-statusbadge{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:7px 12px;border-radius:999px;
+ background:linear-gradient(120deg,#ff4fa3,#7c3aed);color:#fff;font-weight:900;font-size:12.5px;min-height:36px;touch-action:manipulation}
+.sv-actions{display:flex;gap:10px;padding:10px 14px 4px;background:#000}
+.sv-actions button{flex:1;min-height:52px;border-radius:999px;font-weight:900;font-size:15.5px;color:#fff;
+ display:flex;align-items:center;justify-content:center;gap:7px;touch-action:manipulation}
+#svChat{background:linear-gradient(120deg,#0077e6,#7c3aed)}
+#svLike{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45)}
+#svLike.on{background:linear-gradient(120deg,#ff2d55,#ff4fa3);border-color:transparent}
+#svGift{background:linear-gradient(120deg,#f59e0b,#ff4fa3)}
 .sv-reactions{display:flex;justify-content:center;gap:14px;padding:8px 12px 2px;background:#000}
 .sv-reactions button{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.14);font-size:27px;display:flex;align-items:center;justify-content:center}
 .sv-reactions button:active{transform:scale(1.18);background:rgba(27,154,170,.55)}
@@ -2278,7 +2305,9 @@ body.upd-on header.top{top:calc(88px + env(safe-area-inset-top))}
   z-index:10001;display:flex;gap:10px;align-items:center;background:#0a6ebd;color:#fff;
   border-radius:16px;box-shadow:0 14px 34px rgba(0,90,180,.45);padding:13px 14px;
   border:1.5px solid rgba(255,255,255,.65);font-size:14.5px;font-weight:700;line-height:1.4}
+#whatsNew{pointer-events:none}
 #whatsNew span{flex:1}
+#whatsNew button{pointer-events:auto;min-height:44px}
 #whatsNew button{background:#fff;color:#0a6ebd;border:0;border-radius:999px;
   padding:8px 16px;font-weight:900;font-size:13.5px;flex:none}
 @media(max-width:430px){
@@ -3923,6 +3952,7 @@ body:has(#chatscreen.on) #whatsNew,
 body:has(#chatscreen.on) #notifBanner,body:has(#groupscreen.on) #whatsNew,
 body:has(#aiscreen.on) #whatsNew{display:none!important}
 body:has(.modal.on) #whatsNew{display:none!important}
+body:has(#statusViewer.on) #updateBar,body:has(#statusViewer.on) #whatsNew{display:none!important}
 /* v2.7.8: banner update tampil ke semua pengguna tiap versi baru,
    termasuk di chat, tapi konten digeser turun setinggi banner
    (--updH) jadi tidak menutupi tombol chat/header/toolbar. */
@@ -3958,10 +3988,16 @@ body.upd-on nav.bottom button[data-view="profile"]::after{content:"";position:ab
 #profUpdateBadge{flex:none;background:#ff2d55;color:#fff;font-size:12px;font-weight:900;
  border-radius:999px;padding:5px 11px;box-shadow:0 4px 14px rgba(255,45,85,.55)}
 #profUpdateCard .chev{width:19px;height:19px;color:#fff;flex:none}
-#updatePanel .updver{font-size:30px;font-weight:900;letter-spacing:.2px;margin:6px 0 2px}
+/* v2.7.9 panel update: dulu latar putih + teks terang tema gelap = pudar
+   tidak terbaca di HP Heri. Kunci latar navy + teks terang kontras. */
+#updatePanel{background:linear-gradient(180deg,#0d2148,#08142c)!important;
+ color:#f4f7ff!important;border:1px solid rgba(148,178,255,.28)!important}
+#updatePanel h3,#updatePanel h4{color:#fff!important}
+#updatePanel p,#updatePanel .note,#updatePanel .updwhats li{color:#d7e3ff!important}
+#updatePanel .updver{font-size:30px;font-weight:900;letter-spacing:.2px;margin:6px 0 2px;color:#fff!important}
 #updatePanel .updwhats{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 #updatePanel .updwhats h4{font-size:15px;margin-bottom:8px}
-#updatePanel .updwhats li{margin:0 0 7px 19px;font-size:13.5px;line-height:1.55;color:var(--mut)}
+#updatePanel .updwhats li{margin:0 0 7px 19px;font-size:13.5px;line-height:1.55}
 #applyUpdateBtn{margin-top:10px}
 #chatscreen .chathead{gap:6px;padding:10px 8px}
 #chatscreen .chathead .ava{width:38px;height:38px}
@@ -4566,7 +4602,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
         <h2 id="myName">—</h2>
         <p class="meta" id="myMeta">—</p>
         <p style="margin-top:8px"><span id="myGenderBadge"></span> <span class="badge hidden" id="ownerBadge">Pemilik</span></p>
-      <button id="profUpdateCard" type="button" data-profpage="update"><span class="uico" aria-hidden="true">🔄</span><span class="utx"><b data-noi18n>Update Aplikasi</b><small id="profUpdateSub">Versi sekarang v2.7.8 • ketuk untuk cek update</small></span><span id="profUpdateBadge" class="hidden">Baru!</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button id="profUpdateCard" type="button" data-profpage="update"><span class="uico" aria-hidden="true">🔄</span><span class="utx"><b data-noi18n>Update Aplikasi</b><small id="profUpdateSub">Versi sekarang v2.7.9 • ketuk untuk cek update</small></span><span id="profUpdateBadge" class="hidden">Baru!</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
               <p><span class="profcoin"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg><span id="profCoinHead">0</span> coin</span></p>
       </div>
       <div class="profgroup">
@@ -4749,23 +4785,24 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
 <div class="panel" id="updatePanel">
         <h3 data-noi18n>🔄 Update Aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Versi yang sedang kamu pakai:</p>
-        <p class="updver" id="updCurVer">v2.7.8</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.7.8</p>
+        <p class="updver" id="updCurVer">v2.7.9</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.7.9</p>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Tiap ada versi baru, pemberitahuan update muncul otomatis di bagian atas aplikasi untuk semua pengguna. Ketuk <b>Perbarui sekarang</b> — sesi login, coin, dan chat tidak hilang.</p>
         <button class="btn" id="checkUpdateBtn" type="button">🔄 Cek update</button>
         <button class="btn hidden" id="applyUpdateBtn" type="button">⬇️ Perbarui sekarang</button>
         <p class="note" id="updateCheckStat"></p>
         <div class="updwhats">
-          <h4>✨ Yang baru di v2.7.8</h4>
+          <h4>✨ Yang baru di v2.7.9</h4>
+          <ul>
+            <li>Banner <b>APK baru</b> hilang sesudah kamu ketuk Unduh — tidak muncul terus. Tinggal install file-nya dari folder Unduhan.</li>
+            <li>APK v2.0.9 membaca versinya sendiri dengan benar, jadi sesudah install pemberitahuan update benar-benar berhenti.</li>
+            <li>Teks panel Update ini jelas terbaca, tidak pudar lagi.</li>
+          </ul>
+          <h4 style="margin-top:14px">v2.7.8</h4>
           <ul>
             <li>Menu <b data-noi18n>Update Aplikasi</b> jelas di atas Profil, lengkap dengan versi sekarang.</li>
             <li>Pemberitahuan update muncul ke semua pengguna tiap versi baru, dengan tombol <b>Perbarui sekarang</b> — tidak menutupi tombol chat.</li>
-            <li>Titik merah di menu Profil bila ada versi baru menunggu.</li>
-          </ul>
-          <h4 style="margin-top:14px">v2.7.7</h4>
-          <ul>
-            <li>Tombol telepon, video call &amp; hadiah di chat bisa diketuk lagi.</li>
-            <li>Status video gampang dibuat dari tombol +.</li>
+            <li>Gulir layar diperbaiki.</li>
           </ul>
         </div>
       </div>
@@ -4952,6 +4989,11 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
     <div id="svContent"></div>
     <button class="sv-zone prev" id="svPrev" type="button" aria-label="Status sebelumnya"></button>
     <button class="sv-zone next" id="svNext" type="button" aria-label="Status berikutnya"></button>
+  </div>
+  <div class="sv-actions" id="svActions">
+    <button type="button" id="svChat">💬 Chat</button>
+    <button type="button" id="svLike" aria-pressed="false">🤍 Like</button>
+    <button type="button" id="svGift">🎁 Hadiah</button>
   </div>
   <div class="sv-reactions" id="svReactions">
     <button type="button" data-react="❤️" aria-label="Reaksi cinta">❤️</button>
@@ -8282,15 +8324,10 @@ function promptNotifOnOpen(){
   var shown=false;try{shown=sessionStorage.getItem("td62_notif_prompted")==="1"}catch(e){}
   if(shown)return; /* pengingat kuning di atas aplikasi tetap tampil */
   try{sessionStorage.setItem("td62_notif_prompted","1")}catch(e){}
-  openSheet('<h3>🔔 Aktifkan notifikasi</h3>'+
-    '<p>Supaya kamu tidak melewatkan <b>pesan dan telepon masuk</b>, izinkan notifikasi TTM. '+
-    'Pesan masuk akan memunculkan pemberitahuan, bunyi, getar, dan badge angka; telepon masuk akan berdering di layar.</p>'+
-    (state==="denied"?'<p style="margin-top:8px">Izin sebelumnya ditolak. Kalau tombol di bawah tidak memunculkan pilihan, aktifkan manual: <b>Pengaturan HP → Aplikasi → TTM → Notifikasi → Izinkan</b>.</p>':"")+
-    '<button class="btn" id="notifPromptBtn">🔔 Aktifkan notifikasi</button>'+
-    '<button class="btn ghost" id="notifPromptLater">Nanti saja</button>');
-  $("notifPromptBtn").onclick=function(){closeSheet();enableNotif()};
-  $("notifPromptLater").onclick=function(){closeSheet();renderNotifBtn();
-    toast("Notifikasi belum aktif — tombol Aktifkan ada di bagian atas aplikasi 🔔")};
+  /* v2.7.9: JANGAN modal sheet — menutupi seluruh beranda, semua fitur
+     terasa tidak bisa diklik (laporan Heri). Banner kuning Aktifkan
+     di atas aplikasi sudah cukup dan tidak menghalangi ketukan. */
+  renderNotifBtn();
 }
 
 function tickHtml(m){
@@ -8823,14 +8860,20 @@ function renderUpdatePanel(msg){
   var badge=$("profUpdateBadge"),sub=$("profUpdateSub"),cv=$("updCurVer"),
       ab=$("applyUpdateBtn");
   if(cv)cv.textContent=window.TD_VERSION;
-  if(badge)badge.classList.toggle("hidden",!_upd.kind);
-  if(sub)sub.textContent=_upd.kind
+  if(badge)badge.classList.toggle("hidden",!_upd.kind||_upd.downloaded);
+  if(sub)sub.textContent=_upd.kind==="apk"&&_upd.downloaded
+    ?t("✅ APK v"+_upd.version+" sudah diunduh — install dari folder Unduhan",
+       "✅ APK v"+_upd.version+" downloaded — install it from Downloads")
+    :_upd.kind
     ?t("🔄 Versi baru v"+_upd.version+" tersedia — ketuk untuk perbarui",
        "🔄 New version v"+_upd.version+" available — tap to update")
     :t("Versi sekarang "+window.TD_VERSION+" • ketuk untuk cek update",
        "Current version "+window.TD_VERSION+" • tap to check for updates");
   if(ab){ab.classList.toggle("hidden",!_upd.kind);
-    ab.textContent=_upd.kind==="apk"
+    ab.textContent=_upd.kind==="apk"&&_upd.downloaded
+      ?t("✅ APK v"+_upd.version+" sudah diunduh — ketuk untuk unduh ulang",
+         "✅ APK v"+_upd.version+" downloaded — tap to download again")
+      :_upd.kind==="apk"
       ?t("⬇️ Unduh APK v"+_upd.version+" sekarang","⬇️ Download APK v"+_upd.version+" now")
       :t("⬇️ Perbarui sekarang ke v"+_upd.version,"⬇️ Update now to v"+_upd.version)}
   var apk=apkVersion();
@@ -8847,6 +8890,7 @@ function syncEarlyUpdate(){
   var e=TDEarlyUpdate.state;
   _upd.serverWeb=e.serverWeb;_upd.serverApk=e.serverApk;
   _upd.kind=e.kind;_upd.version=e.version;_upd.ok=e.ok;
+  _upd.downloaded=!!e.downloaded;
   _upd.lastCheck=e.lastCheck;
   return true;
 }
@@ -8854,7 +8898,7 @@ function renderUpdateBar(){
   if(syncEarlyUpdate()){TDEarlyUpdate.render();return}
   var bar=$("updateBar"),tx=$("updateBarTx"),btn=$("updateBarBtn");
   if(!bar)return;
-  if(!_upd.kind||updDismissed(_upd.kind,_upd.version)){
+  if(!_upd.kind||_upd.downloaded||updDismissed(_upd.kind,_upd.version)){
     bar.classList.add("hidden");document.body.classList.remove("upd-on");return}
   if(tx)tx.textContent=_upd.kind==="apk"
     ?t("📱 APK baru v"+_upd.version+" tersedia — ketuk untuk unduh",
@@ -8865,11 +8909,21 @@ function renderUpdateBar(){
   bar.classList.remove("hidden");document.body.classList.add("upd-on");
 }
 function applyUpdate(){
-  if(window.TDEarlyUpdate){TDEarlyUpdate.apply();return}
+  if(window.TDEarlyUpdate){
+    var wasApk=_upd.kind==="apk",ver=_upd.version;
+    TDEarlyUpdate.apply();syncEarlyUpdate();renderUpdatePanel(
+      wasApk?t("✅ APK v"+ver+" diunduh. Buka folder Unduhan, ketuk temandekat62.apk, lalu Install. Banner tidak akan muncul lagi.",
+               "✅ APK v"+ver+" downloaded. Open Downloads, tap temandekat62.apk, then Install. The banner will not show again.")
+            :undefined);
+    if(wasApk)toast(t("Mengunduh APK… sesudah selesai install dari folder Unduhan 📱",
+                      "Downloading APK… install it from Downloads when done 📱"));
+    return}
   if(_upd.kind==="apk"){
     var a=document.createElement("a");
     a.href="temandekat62.apk?ts="+Date.now();a.download="temandekat62.apk";
     document.body.appendChild(a);a.click();a.remove();
+    try{localStorage.setItem("td62_apk_dl_"+_upd.version,String(Date.now()))}catch(e){}
+    _upd.downloaded=true;renderUpdateBar();renderUpdatePanel();
     toast(t("Mengunduh APK baru… sesudah selesai, install untuk memperbarui 📱",
             "Downloading the new APK… install it when done to update 📱"));
     return;
@@ -8905,8 +8959,11 @@ function checkForUpdate(manual){
           renderUpdatePanel(t("🔄 Versi baru v"+_upd.version+" tersedia — ketuk Perbarui sekarang di bawah ini.",
             "🔄 New version v"+_upd.version+" available — tap Update now below."));
         else if(_upd.kind==="apk")
-          renderUpdatePanel(t("📱 APK baru v"+_upd.version+" tersedia — ketuk Unduh sekarang di bawah ini.",
-            "📱 New APK v"+_upd.version+" available — tap Download now below."));
+          renderUpdatePanel(_upd.downloaded
+            ?t("✅ APK v"+_upd.version+" sudah diunduh — install dari folder Unduhan. Banner tidak muncul lagi.",
+               "✅ APK v"+_upd.version+" already downloaded — install it from Downloads. The banner will not show again.")
+            :t("📱 APK baru v"+_upd.version+" tersedia — ketuk Unduh sekarang di bawah ini.",
+              "📱 New APK v"+_upd.version+" available — tap Download now below."));
         else if(_upd.ok){
           var msg=t("✅ Sudah versi terbaru "+window.TD_VERSION,
                     "✅ Already on the latest version "+window.TD_VERSION);
@@ -8938,6 +8995,8 @@ function checkForUpdate(manual){
     var installed=apkVersion();
     var apkNew=!!window.TDAndroid&&_upd.serverApk&&
       (!installed||cmpVer(_upd.serverApk,installed)>0);
+    _upd.downloaded=apkNew&&(()=>{try{return !!localStorage.getItem(
+      "td62_apk_dl_"+_upd.serverApk)}catch(e){return false}})();
     if(webNew){_upd.kind="web";_upd.version=_upd.serverWeb}
     else if(apkNew){_upd.kind="apk";_upd.version=_upd.serverApk}
     else{_upd.kind="";_upd.version=""}
@@ -8950,8 +9009,11 @@ function checkForUpdate(manual){
         renderUpdatePanel(t("🔄 Versi baru v"+_upd.version+" tersedia — ketuk Perbarui sekarang di bawah ini.",
           "🔄 New version v"+_upd.version+" available — tap Update now below."));
       else if(_upd.kind==="apk")
-        renderUpdatePanel(t("📱 APK baru v"+_upd.version+" tersedia — ketuk Unduh sekarang di bawah ini.",
-          "📱 New APK v"+_upd.version+" available — tap Download now below."));
+        renderUpdatePanel(_upd.downloaded
+          ?t("✅ APK v"+_upd.version+" sudah diunduh — install dari folder Unduhan. Banner tidak muncul lagi.",
+             "✅ APK v"+_upd.version+" already downloaded — install it from Downloads. The banner will not show again.")
+          :t("📱 APK baru v"+_upd.version+" tersedia — ketuk Unduh sekarang di bawah ini.",
+            "📱 New APK v"+_upd.version+" available — tap Download now below."));
       else if(_upd.ok){
         var msg=t("✅ Sudah versi terbaru "+window.TD_VERSION,
                   "✅ Already on the latest version "+window.TD_VERSION);
@@ -10640,7 +10702,9 @@ function fetchStatusesNostr(force){
       changed=true;
       if(r.pub!==me.pub&&!people[r.pub]){/* profil menyusul dari fetchProfiles */}
     });
-    if(changed){renderStatus();renderStats()}
+    if(changed){renderStatus();renderStats();
+      var vn=document.getElementById("view-near");
+      if(vn&&vn.classList.contains("on")&&typeof renderNear==="function")renderNear(true)}
   }).catch(function(){});
 }
 
@@ -11810,6 +11874,7 @@ function renderNear(){
       (p.gender?'<span class="gbadge '+p.gender+'"><span class="gicon">'+genderIcon(p.gender,13)+'</span>'+(p.age?esc(p.age)+" th":genderLabel(p.gender))+'</span>':"")+
       ((p.city||p.country)?'<div class="meta">📍 '+esc([p.city,countryLabel(p)].filter(Boolean).join(", "))+'</div>':"")+
       ttmTagsHtml(p)+'<span class="ttm-match">♥ Cocok '+ttmMatch(p)+'%</span>'+
+      (liveStatuses(p.pub).length?'<button type="button" class="ttm-statusbadge" data-statuspub="'+esc(p.pub)+'">● Status publik • ketuk lihat</button>':"")+
       '</div>'+
       '<div class="nearright"><div class="neardist">'+(p._dl?'<b>'+esc(p._dl)+'</b> | ':"")+esc(agoShort)+'</div>'+
       (p.bio?'<div class="biobubble'+(p.gender==="f"?" f":"")+'">'+esc(p.bio)+'</div>':"")+
@@ -11826,6 +11891,9 @@ function renderNear(){
   Array.prototype.forEach.call(box.querySelectorAll("[data-menu]"),function(b){
     b.onclick=function(){personMenu(b.getAttribute("data-menu"))};
   });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-statuspub]"),function(b){
+    b.onclick=function(ev){ev.stopPropagation();openStatusViewer(b.getAttribute("data-statuspub"))};
+  });
   Array.prototype.forEach.call(box.querySelectorAll("[data-card-pub]"),function(el){
     el.onclick=function(){openPersonCard(el.getAttribute("data-card-pub"))};
   });
@@ -11838,6 +11906,7 @@ function ttmZodiac(p){
   return "";
 }
 function openPersonCard(pub){
+  fetchStatusesNostr();
   var p=people[pub]||{name:(chats[pub]&&chats[pub].name)||"Teman"};
   var d=people[pub]?distLabel(p):null;
   var on=isOnline(p);
@@ -12753,19 +12822,11 @@ function statusAgo(ts){
   return "kemarin";
 }
 function statusPersonVisible(pub){
+  /* v2.7.9 perintah Heri: status PUBLIK, terlihat semua pengguna
+     di Status/Jelajah/profil. Hanya yang diblokir yang disembunyikan. */
   if(pub===me.pub)return true;
   if(blocked[pub])return false;
-  /* Status hanya untuk teman: berteman lewat Scroll, atau sudah berbalas chat.
-     Bukan semua pengguna yang tampil di sekitar/direktori. */
-  try{if(typeof scrollFriends==="function"&&scrollFriends()[pub])return true}catch(e){}
-  if(chats[pub]){
-    try{
-      var msgs=loadMsgs(pub),mine=false,theirs=false;
-      msgs.forEach(function(m){if(m.from===me.pub)mine=true;else if(m.from===pub)theirs=true});
-      if(mine&&theirs)return true;
-    }catch(e){}
-  }
-  return false;
+  return true;
 }
 function statusRowHtml(pub,items,isMine){
   var p=isMine?myProfile:(people[pub]||{name:(chats[pub]&&chats[pub].name)||"Teman"});
@@ -12791,7 +12852,7 @@ function renderStatus(){
     return ((ttmFollowing(b)?1:0)-(ttmFollowing(a)?1:0))||(lb[lb.length-1].ts-la[la.length-1].ts);
   });
   box.innerHTML=pubs.length?pubs.map(function(pub){return statusRowHtml(pub,liveStatuses(pub),false)}).join("")
-    :'<div class="statusempty"><div class="big"><span class="tdpair" role="img" aria-label="Ilustrasi pengguna perempuan dan laki-laki TTM"><span class="tdava f"></span><span class="tdava m"></span></span></div><b>Belum ada status teman</b><br>Status dari teman yang pernah chat atau tampil di sekitarmu akan muncul di sini selama 24 jam.</div>';
+    :'<div class="statusempty"><div class="big"><span class="tdpair" role="img" aria-label="Ilustrasi pengguna perempuan dan laki-laki TTM"><span class="tdava f"></span><span class="tdava m"></span></span></div><b>Belum ada status</b><br>Status publik dari semua pengguna akan muncul di sini selama 24 jam.</div>';
   Array.prototype.forEach.call(document.querySelectorAll("[data-status]"),function(b){
     b.onclick=function(){
       var pub=b.getAttribute("data-status");
@@ -12801,7 +12862,7 @@ function renderStatus(){
   });
 }
 function openStatusChoices(){
-  openSheet('<h3>Pasang status</h3><p>Bisa pasang banyak status foto, video & tulisan. Tiap status terlihat teman selama 24 jam, lalu hilang otomatis.</p>'+
+  openSheet('<h3>Pasang status</h3><p>Bisa pasang banyak status foto, video & tulisan. Tiap status terlihat <b>semua pengguna</b> selama 24 jam, lalu hilang otomatis.</p>'+
     '<button class="btn" id="stChoosePhoto">Status foto</button>'+
     '<button class="btn" id="stChooseVideo">Status video (galeri)</button>'+
     '<button class="btn ghost" id="stChooseVideoCam">Status video (rekam kamera)</button>'+
@@ -13025,6 +13086,8 @@ function renderStatusViewer(){
   $("svDelete").classList.toggle("hidden",!isMine);
   $("svReplyForm").style.display=isMine?"none":"flex";
   $("svReactions").style.display=isMine?"none":"flex";
+  $("svActions").style.display=isMine?"none":"flex";
+  if(!isMine)renderSvLike();
   $("svViewers").classList.toggle("hidden",!isMine);
   $("svViewerList").classList.remove("on");
   if(isMine)renderSvViewers();
@@ -13059,6 +13122,35 @@ Array.prototype.forEach.call(document.querySelectorAll("#svReactions button"),fu
     sendDm(c.pub,msg,function(){toast("Reaksi "+b.getAttribute("data-react")+" terkirim (gratis)")});
   };
 });
+function statusLikes(){try{return JSON.parse(localStorage.getItem("td62_status_likes")||"{}")}catch(e){return{}}}
+function renderSvLike(){
+  var c=currentSv(),b=$("svLike");if(!b||!c.st)return;
+  var on=!!statusLikes()[c.pub+"|"+c.st.id];
+  b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");
+  b.textContent=on?"❤️ Disukai":"🤍 Like";
+}
+$("svLike").onclick=function(){
+  var c=currentSv();if(!c.pub||c.pub===me.pub||!c.st)return;
+  var likes=statusLikes(),k=c.pub+"|"+c.st.id;
+  if(likes[k]){delete likes[k];toast("Like dibatalkan")}
+  else{likes[k]=Date.now();
+    var quote=c.st.type==="photo"?(c.st.overlay||c.st.text||"foto status"):(c.st.type==="video"?(c.st.text||"video status"):c.st.text);
+    sendDm(c.pub,"❤️ Menyukai statusmu: \""+String(quote).slice(0,80)+"\"",
+      function(){toast("❤️ Like terkirim ke pembuat status (gratis)")});}
+  try{localStorage.setItem("td62_status_likes",JSON.stringify(likes))}catch(e){}
+  renderSvLike();
+};
+$("svChat").onclick=function(){
+  var c=currentSv();if(!c.pub||c.pub===me.pub)return;
+  closeStatusViewer();tryOpenChat(c.pub);
+};
+$("svGift").onclick=function(){
+  var c=currentSv();if(!c.pub||c.pub===me.pub)return;
+  var p=people[c.pub]||{};
+  clearTimeout(svTimer);
+  if(typeof ttmGiftSheet==="function")ttmGiftSheet(p.username||p.name||c.pub,"status");
+  else toast("Hadiah belum siap, coba lagi sebentar");
+};
 $("svClose").onclick=closeStatusViewer;
 $("svNext").onclick=function(){svItem++;renderStatusViewer()};
 $("svPrev").onclick=function(){svItem--;renderStatusViewer()};
@@ -13760,7 +13852,7 @@ function ttmSaveInterests(a){try{localStorage.setItem("td62_interests",JSON.stri
 function ttmDirHidden(){try{return localStorage.getItem("td62_dir_hidden")==="1"}catch(e){return false}}
 function ttmTagsOf(p){
   var txt=((p&&p.bio)||"")+" "+((p&&p.city)||"");
-  var out=TTM_VIBES.filter(function(v){return txt.toLowerCase().indexOf(v[0].toLowerCase())>-1});
+  var out=(window.TTM_VIBES||[]).filter(function(v){return txt.toLowerCase().indexOf(v[0].toLowerCase())>-1});
   if(!out.length&&p&&p.city)out=[[p.city,"#64748b"]];
   return out.slice(0,3);
 }
@@ -15765,12 +15857,12 @@ if(window.TTM){window.TTM.chatMenu=ttmChatMenu;window.TTM.renderChats=renderChat
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
       var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
       b.innerHTML="<span>"+(en
-        ?"TTM TemanDekat62 "+window.TD_VERSION+" — Clear Update App menu at the top of Profile with your current version, update notices for everyone on every new version with an Update now button that never covers chat buttons. Account, coins and chats stay the same. 18+ only."
-        :"TTM TemanDekat62 "+window.TD_VERSION+" — Menu Update Aplikasi jelas di atas Profil lengkap versi sekarang, pemberitahuan update ke semua pengguna tiap versi baru dengan tombol Perbarui sekarang, tidak menutupi tombol chat. Akun, coin & chat tetap sama. Khusus 18+ saja.")
+        ?"TTM "+window.TD_VERSION+" — Home buttons fixed, APK banner stops after download, public statuses with Chat, Like & gifts. 18+ only."
+        :"TTM "+window.TD_VERSION+" — Tombol beranda beres, banner APK berhenti sesudah unduh, status publik bisa Chat, Like & kirim hadiah. Khusus 18+.")
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
       document.getElementById("whatsNewOk").onclick=function(){b.remove()};
-      setTimeout(function(){if(b.parentNode)b.remove()},20000);
+      setTimeout(function(){if(b.parentNode)b.remove()},12000);
     }catch(e){}
   }
   if(document.readyState==="loading")
