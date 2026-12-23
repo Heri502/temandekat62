@@ -34,8 +34,8 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.21";
-window.TD_WHATSNEW="video postingan kini lewat server TTM sendiri supaya lengkap dan bisa play otomatis di HP; pemberitahuan update tampil untuk semua pengguna.";
+window.TD_VERSION="v2.8.22";
+window.TD_WHATSNEW="live sekarang bisa ditonton orang lain: daftar live tampil di depan dengan tombol Tonton, video host disiarkan langsung ke penonton.";
 window.TD_APK_LATEST_FALLBACK="2.1.3";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -16139,22 +16139,280 @@ function ttmReadLiveAccess(prefix){
     toast("Harga masuk live isi 1–100.000 coin topup ya.");return null}
   return {access_mode:mode,entry_price_coin:price};
 }
+/* ===== v2.8.22 penonton live bisa lihat + masuk room host =====
+   Akar cacat 23 Des 20:51 (Heri live, 0 penonton, orang lain malah
+   ke fitur buat live):
+   1) daftar live wajib token sesi server -> penonton belum
+      tersambung kena 401, daftar gagal, yang terlihat form buat live;
+   2) form buat live selalu terbuka mendominasi sheet;
+   3) video host tidak pernah disiarkan: penonton yang masuk pun
+      melihat layar hitam (tidak ada WebRTC live sama sekali).
+   Perbaikan: daftar publik (backend-23) tampil paling depan dengan
+   tombol Tonton besar, form buat live dilipat, ketuk Tonton menyambung
+   sesi sekali lalu langsung masuk room, dan video+suara host
+   disiarkan WebRTC ke tiap penonton (sinyal lewat server TTM). */
+function ttmLiveRtcStat(txt){
+  var el=document.getElementById("ttmLiveRtcStat");
+  if(el)el.textContent=txt;
+}
+function ttmLiveSignalSend(roomId,to,kind,payload){
+  return apiFetch("/api/live/signal",{method:"POST",body:{
+    room_id:roomId,to:to,kind:kind,
+    payload:typeof payload==="string"?payload:JSON.stringify(payload||{})}});
+}
+function ttmLiveGather(pc){
+  return new Promise(function(resolve){
+    if(pc.iceGatheringState==="complete")return resolve();
+    var done=false,t0=Date.now(),relay=false,srflx=false;
+    function fin(){if(!done){done=true;clearInterval(iv);clearTimeout(to);resolve()}}
+    var to=setTimeout(fin,6000);
+    pc.addEventListener("icecandidate",function(ev){
+      var c=ev.candidate&&ev.candidate.candidate||"";
+      if(/ typ relay/.test(c))relay=true;
+      if(/ typ srflx/.test(c))srflx=true;
+    });
+    var iv=setInterval(function(){
+      if(pc.iceGatheringState==="complete")return fin();
+      if(relay&&Date.now()-t0>2000)fin();
+      else if(srflx&&Date.now()-t0>3000)fin();
+    },200);
+    pc.addEventListener("icegatheringstatechange",function(){
+      if(pc.iceGatheringState==="complete")fin();
+    });
+  });
+}
+function ttmLiveRtcStop(sendLeave){
+  var st=window._ttmLiveRTC;if(!st)return;
+  window._ttmLiveRTC=null;
+  if(st.timer)clearInterval(st.timer);
+  if(st.joinTimer)clearInterval(st.joinTimer);
+  if(sendLeave&&!st.isHost)
+    ttmLiveSignalSend(st.roomId,st.host,"leave",{}).catch(function(){});
+  Object.keys(st.pcs||{}).forEach(function(k){
+    try{st.pcs[k].close()}catch(e){}});
+  if(st.pc)try{st.pc.close()}catch(e){}
+}
+function ttmLiveRtcStart(roomId,host,isHost){
+  ttmLiveRtcStop(false);
+  var st=window._ttmLiveRTC={roomId:roomId,host:host,isHost:!!isHost,
+    pcs:{},pc:null,lastId:0,timer:null,joinTimer:null,stream:null,
+    joined:false,offerSeen:false,connected:{},sdpSent:{}};
+  function statusHost(){
+    var n=Object.keys(st.connected).filter(function(k){return st.connected[k]}).length;
+    var joining=Object.keys(st.pcs||{}).length;
+    ttmLiveRtcStat(n?("🔴 Siaran terkirim ke "+n+" penonton")
+      :joining?"🔴 Penonton menyambung ke live kamu…"
+      :"🔴 Kamu live — menunggu penonton masuk…");
+  }
+  function peerFor(viewer){
+    if(st.pcs[viewer])return st.pcs[viewer];
+    return rtcConfig("all").then(function(cfg){
+      if(window._ttmLiveRTC!==st||!st.stream)return null;
+      var pc=new RTCPeerConnection(cfg);
+      st.pcs[viewer]=pc;st.sdpSent[viewer]=false;statusHost();
+      st.stream.getTracks().forEach(function(t){
+        var sender=pc.addTrack(t,st.stream);
+        if(t.kind==="video"&&sender.getParameters){
+          try{var prm=sender.getParameters();
+            if(!prm.encodings||!prm.encodings.length)prm.encodings=[{}];
+            prm.encodings[0].maxBitrate=700000;
+            prm.encodings[0].maxFramerate=24;
+            sender.setParameters(prm).catch(function(){});
+          }catch(e){}
+        }
+      });
+      pc.onicecandidate=function(ev){
+        if(ev.candidate&&st.sdpSent[viewer])
+          ttmLiveSignalSend(roomId,viewer,"ice",
+            ev.candidate.toJSON?ev.candidate.toJSON():ev.candidate)
+            .catch(function(){});
+      };
+      pc.onconnectionstatechange=function(){
+        if(window._ttmLiveRTC!==st)return;
+        if(pc.connectionState==="connected"||pc.connectionState==="completed"){
+          st.connected[viewer]=true;statusHost();
+        }else if(pc.connectionState==="failed"||pc.connectionState==="closed"){
+          st.connected[viewer]=false;
+          try{pc.close()}catch(e){}
+          if(st.pcs[viewer]===pc)delete st.pcs[viewer];
+          statusHost();
+        }
+      };
+      return pc.createOffer().then(function(offer){
+        return pc.setLocalDescription(offer);
+      }).then(function(){return ttmLiveGather(pc)}).then(function(){
+        if(window._ttmLiveRTC!==st)return null;
+        st.sdpSent[viewer]=true;
+        return ttmLiveSignalSend(roomId,viewer,"offer",
+          {type:pc.localDescription.type,sdp:pc.localDescription.sdp});
+      }).then(function(){return pc});
+    }).catch(function(){return null});
+  }
+  function viewerOffer(payload){
+    st.offerSeen=true;
+    if(st.joinTimer){clearInterval(st.joinTimer);st.joinTimer=null}
+    if(st.pc)try{st.pc.close()}catch(e){}
+    ttmLiveRtcStat("Menghubungkan ke live @"+host+"…");
+    return rtcConfig("all").then(function(cfg){
+      if(window._ttmLiveRTC!==st)return;
+      var pc=new RTCPeerConnection(cfg);st.pc=pc;st.sdpSent.viewer=false;
+      pc.onicecandidate=function(ev){
+        if(ev.candidate&&st.sdpSent.viewer)
+          ttmLiveSignalSend(roomId,host,"ice",
+            ev.candidate.toJSON?ev.candidate.toJSON():ev.candidate)
+            .catch(function(){});
+      };
+      pc.ontrack=function(ev){
+        var v=document.getElementById("ttmLiveVideo");if(!v)return;
+        if(!st.remoteStream)st.remoteStream=new MediaStream();
+        if(ev.track&&!st.remoteStream.getTracks().some(function(t){return t.id===ev.track.id}))
+          st.remoteStream.addTrack(ev.track);
+        if(v.srcObject!==st.remoteStream)v.srcObject=st.remoteStream;
+        v.muted=true;v.setAttribute("playsinline","");
+        var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){});
+        var sb=document.getElementById("ttmLiveSound");
+        if(sb)sb.style.display="";
+        ttmLiveRtcStat("🔴 Terhubung — menonton live @"+host);
+      };
+      pc.onconnectionstatechange=function(){
+        if(window._ttmLiveRTC!==st||st.pc!==pc)return;
+        if(pc.connectionState==="connected"||pc.connectionState==="completed")
+          ttmLiveRtcStat("🔴 Terhubung — menonton live @"+host);
+        else if(pc.connectionState==="failed"){
+          ttmLiveRtcStat("Siaran terputus, menyambung ulang…");
+          try{pc.close()}catch(e){}
+          if(st.pc===pc)st.pc=null;
+          st.offerSeen=false;sendJoin();startJoinRetry();
+        }
+      };
+      return pc.setRemoteDescription(new RTCSessionDescription(payload))
+      .then(function(){return pc.createAnswer()})
+      .then(function(answer){return pc.setLocalDescription(answer)})
+      .then(function(){return ttmLiveGather(pc)})
+      .then(function(){
+        if(window._ttmLiveRTC!==st)return;
+        st.sdpSent.viewer=true;
+        return ttmLiveSignalSend(roomId,host,"answer",
+          {type:pc.localDescription.type,sdp:pc.localDescription.sdp});
+      });
+    }).catch(function(){
+      ttmLiveRtcStat("Siaran belum tersambung, mencoba lagi…");
+      st.offerSeen=false;sendJoin();startJoinRetry();
+    });
+  }
+  function handleSignal(sig){
+    if(!sig||Date.now()-(sig.created_at||0)>180000)return;
+    var payload={};
+    try{payload=JSON.parse(sig.payload||"{}")}catch(e){}
+    if(st.isHost){
+      if(sig.kind==="join"){
+        if(!st.stream){st.pendingJoin=st.pendingJoin||{};st.pendingJoin[sig.from]=1;return}
+        peerFor(sig.from);
+      }else if(sig.kind==="answer"){
+        var pc=st.pcs[sig.from];
+        if(pc&&pc.signalingState==="have-local-offer")
+          pc.setRemoteDescription(new RTCSessionDescription(payload)).catch(function(){});
+      }else if(sig.kind==="ice"){
+        var pc2=st.pcs[sig.from];
+        if(pc2&&pc2.remoteDescription)
+          pc2.addIceCandidate(new RTCIceCandidate(payload)).catch(function(){});
+      }else if(sig.kind==="leave"){
+        var pc3=st.pcs[sig.from];
+        if(pc3){try{pc3.close()}catch(e){}delete st.pcs[sig.from]}
+        st.connected[sig.from]=false;statusHost();
+      }
+    }else{
+      if(sig.kind==="offer")viewerOffer(payload);
+      else if(sig.kind==="ice"&&st.pc&&st.pc.remoteDescription)
+        st.pc.addIceCandidate(new RTCIceCandidate(payload)).catch(function(){});
+    }
+  }
+  function poll(){
+    if(window._ttmLiveRTC!==st)return;
+    apiFetch("/api/live/signals?room_id="+roomId+"&since="+st.lastId)
+    .then(function(x){
+      var r=x&&x.data;
+      if(window._ttmLiveRTC!==st||!r||!r.ok)return;
+      (r.signals||[]).forEach(handleSignal);
+      if(r.last_id)st.lastId=r.last_id;
+    }).catch(function(){});
+  }
+  function sendJoin(){
+    if(window._ttmLiveRTC!==st||st.isHost||!st.joined)return;
+    ttmLiveSignalSend(roomId,host,"join",{username:myAlias()}).catch(function(){});
+  }
+  function startJoinRetry(){
+    if(st.joinTimer||st.isHost)return;
+    st.joinTimer=setInterval(function(){
+      if(window._ttmLiveRTC!==st||st.offerSeen){
+        clearInterval(st.joinTimer);st.joinTimer=null;return}
+      sendJoin();
+    },12000);
+  }
+  st.poll=poll;st.sendJoin=sendJoin;st.startJoinRetry=startJoinRetry;
+  st.statusHost=statusHost;st.peerFor=peerFor;
+  st.timer=setInterval(poll,1500);
+  poll();
+  return st;
+}
+function ttmLiveHomeBadge(){
+  if(typeof apiFetch!=="function"||!document.querySelector(".ttm-live-card"))return;
+  apiFetch("/api/live/list").then(function(x){
+    var r=x&&x.data;if(!r||!r.ok||!Array.isArray(r.rooms))return;
+    var live=r.rooms.filter(function(z){return z.status==="live"});
+    var card=document.querySelector(".ttm-live-card");if(!card)return;
+    card.style.position="relative";
+    var badge=document.getElementById("ttmLiveHomeBadge");
+    if(!live.length){if(badge)badge.remove();return}
+    if(!badge){
+      badge=document.createElement("span");badge.id="ttmLiveHomeBadge";
+      badge.style.cssText="position:absolute;bottom:8px;right:10px;z-index:5;background:#ff2e63;color:#fff;font-weight:900;font-size:11px;padding:4px 9px;border-radius:999px;box-shadow:0 6px 16px rgba(255,46,99,.5)";
+      card.appendChild(badge);
+    }
+    badge.textContent="🔴 "+live.length+" LIVE — @"+live[0].host;
+  }).catch(function(){});
+}
+setTimeout(ttmLiveHomeBadge,3500);
+setInterval(function(){if(!document.hidden)ttmLiveHomeBadge()},30000);
+
 function ttmLive(){
   if(window._ttmLiveTimer)clearInterval(window._ttmLiveTimer);
-  openSheet('<h3>🔴 Live TTM</h3><p>Kreator live, penonton chat + sawer topup. Room bisa gratis, khusus pelanggan, atau terkunci berbayar coin topup — harga masuk jelas sebelum gabung.</p>'+
-   '<div id="ttmLiveMyMon"></div><div id="ttmLiveList">Memuat live…</div>'+
+  if(window._ttmLiveListTimer)clearInterval(window._ttmLiveListTimer);
+  openSheet('<h3>🔴 Live TTM</h3>'+
+   '<p><b>Sedang live — ketuk Tonton untuk masuk room host.</b> Penonton bisa chat + sawer. Room bisa gratis, khusus pelanggan, atau terkunci berbayar coin topup.</p>'+
+   '<div id="ttmLiveList">Memuat live…</div>'+
+   '<button class="btn ghost" id="ttmLiveCreateToggle" type="button">🔴 Buat live saya</button>'+
+   '<div id="ttmLiveCreate" style="display:none">'+
+   '<div id="ttmLiveMyMon"></div>'+
    '<p style="font-size:12.5px;color:#b91c1c;font-weight:700">🚫 Larangan keras live asusila/pornografi/prostitusi. Khusus 18+. Admin bisa menutup live, membisukan, membekukan, dan membanned pelanggar.</p><label>Judul live kamu</label><input id="ttmLiveTitle" maxlength="80" placeholder="mis. Ngobrol santai malam ini">'+
    ttmLiveAccessFields("ttmLive","free",200)+
    '<label>Jadwal (boleh kosong = mulai sekarang)</label><input id="ttmLiveWhen" type="datetime-local">'+
    '<button class="btn" id="ttmLiveStart">🔴 Mulai / Jadwalkan Live</button>'+
-   '<button class="btn ghost" id="ttmLiveClose">Tutup</button>'+
-   '<p style="font-size:12px;color:#6b7280">Video live gratis mesh puluhan penonton. Ribuan penonton bersamaan butuh server streaming berbayar, arsitektur siap naik kelas.</p>');
-  ttmWireLiveAccess("ttmLive");ttmGateLiveAccess("ttmLive");
-  document.getElementById("ttmLiveClose").onclick=closeSheet;
+   '<p style="font-size:12px;color:#6b7280">Video live disiarkan langsung ke penonton (mesh antar HP, paling lancar puluhan penonton). Ribuan penonton bersamaan butuh server streaming berbayar.</p></div>'+
+   '<button class="btn ghost" id="ttmLiveClose">Tutup</button>');
+  ttmWireLiveAccess("ttmLive");
+  document.getElementById("ttmLiveCreateToggle").onclick=function(){
+    var box=document.getElementById("ttmLiveCreate");
+    var open=box.style.display==="none";
+    box.style.display=open?"":"none";
+    this.textContent=open?"Tutup form buat live":"🔴 Buat live saya";
+    if(open)ttmGateLiveAccess("ttmLive");
+  };
+  document.getElementById("ttmLiveClose").onclick=function(){
+    if(window._ttmLiveListTimer)clearInterval(window._ttmLiveListTimer);
+    closeSheet();
+  };
   function loadLiveList(){
   apiFetch("/api/live/list").then(function(x){var r=x&&x.data;
     var el=document.getElementById("ttmLiveList");if(!el)return;
     if(!x||!r||!Array.isArray(r.rooms)){
+      if(x&&x.status===401){
+        el.innerHTML='<p><b>Sesi servermu belum tersambung.</b> Sambungkan sekali dengan kata sandimu, daftar live langsung tampil dan kamu bisa menonton.</p>'+
+         '<button class="btn" id="ttmLiveConnect" type="button">Sambungkan &amp; lihat live</button>';
+        document.getElementById("ttmLiveConnect").onclick=function(){
+          ttmEnsureServerSession(function(){loadLiveList()})};
+        return;
+      }
       el.innerHTML='<p><b>Daftar live belum termuat.</b> Koneksi atau server sedang bermasalah. Periksa internetmu, lalu coba lagi.</p>'+
        '<button class="btn ghost" id="ttmLiveRetry" type="button">Coba lagi</button>';
       var _lr=document.getElementById("ttmLiveRetry");if(_lr)_lr.onclick=function(){el.innerHTML="Memuat live…";loadLiveList()};
@@ -16164,7 +16422,8 @@ function ttmLive(){
       var btn="";
       if(x.status==="live"){
         if(x.is_banned)btn='<button class="chatbtn" disabled>Dikeluarkan</button>';
-        else if(x.can_join)btn='<button class="chatbtn" data-join-live="'+x.id+'">Tonton</button>';
+        else if(x.is_host)btn='<button class="chatbtn" data-join-live="'+x.id+'">Masuk room saya</button>';
+        else if(x.can_join)btn='<button class="chatbtn" data-join-live="'+x.id+'" style="background:#ff2e63;color:#fff;font-weight:900">▶ Tonton</button>';
         else if(x.access_mode==="paid")btn='<button class="chatbtn" data-join-live="'+x.id+'">🔒 Masuk '+Number(x.entry_price_coin).toLocaleString("id-ID")+' coin</button>';
         else btn='<button class="chatbtn" data-join-live="'+x.id+'">⭐ Khusus pelanggan</button>';
       }
@@ -16172,15 +16431,21 @@ function ttmLive(){
       (x.status==="live"?"🔴 ":"🗓 ")+esc(x.title)+'</b><div style="font-size:12.5px;color:#6b7280">@'+
       esc(x.host)+(x.host_badge?' '+esc(x.host_badge):(x.host_progress?' • 🔒 '+esc(x.host_progress):''))+' • '+x.viewers+' penonton nyata'+(x.status==="scheduled"&&x.scheduled_at?" • "+new Date(x.scheduled_at).toLocaleString("id-ID"):"")+
       '</div><div style="font-size:12.5px;font-weight:700;margin-top:3px">'+esc(ttmLiveBadge(x))+'</div></div>'+btn+'</div>'}).join("")
-      :'<p>Belum ada live. Jadilah kreator pertama!</p>';
+      :'<p>Belum ada yang live sekarang. Daftar ini menyegarkan sendiri — atau buat live pertamamu lewat tombol di bawah.</p>';
     Array.prototype.forEach.call(el.querySelectorAll("[data-join-live]"),function(b){
       b.onclick=function(){var room=(window._ttmLiveRooms||{})[Number(b.getAttribute("data-join-live"))];
+        if(window._ttmLiveListTimer)clearInterval(window._ttmLiveListTimer);
         if(room)ttmLiveGate(room)}});
   }).catch(function(){var el=document.getElementById("ttmLiveList");
     if(el){el.innerHTML='<p><b>Daftar live belum termuat.</b> Koneksi atau server sedang bermasalah. Periksa internetmu, lalu coba lagi.</p><button class="btn ghost" id="ttmLiveRetry" type="button">Coba lagi</button>';
       var _lr2=document.getElementById("ttmLiveRetry");if(_lr2)_lr2.onclick=function(){el.innerHTML="Memuat live…";loadLiveList()}}});
   }
   loadLiveList();
+  window._ttmLiveListTimer=setInterval(function(){
+    if(!document.getElementById("ttmLiveList")){
+      clearInterval(window._ttmLiveListTimer);return}
+    loadLiveList();
+  },5000);
   document.getElementById("ttmLiveStart").onclick=function(){
     var acc=ttmReadLiveAccess("ttmLive");if(!acc)return;
     if(ttmModTolak(document.getElementById("ttmLiveTitle").value))return toast(TTM_MOD_PESAN);
@@ -16195,7 +16460,6 @@ function ttmLive(){
         if(r&&r.ok&&r.status==="live"){toast("Live dimulai 🔴 "+ttmLiveBadge(r));ttmLiveRoom(r.room_id,myAlias(),r)}
         else if(r&&r.ok){toast("Live terjadwal 🗓 "+ttmLiveBadge(r));ttmLive()}
         else if(x&&x.status===401&&myAlias()&&!sudahRetry){
-          /* sudah login di aplikasi, sesi server saja yang hilang */
           srvSaveToken("");_srvOn=false;btn.disabled=false;
           toast("Sesi servermu belum tersambung. Masukkan kata sandi sekali, live langsung dimulai.");
           srvConnectPrompt(function(){btn.disabled=true;mulaiLive(true)});
@@ -16208,6 +16472,15 @@ function ttmLive(){
 function ttmLiveGate(x){
   if(!x)return;
   if(x.is_banned)return toast("Kamu dikeluarkan host dari room live ini.");
+  /* penonton tanpa sesi server: sambungkan sekali, lalu LANGSUNG
+     masuk room host — bukan dilempar ke form buat live */
+  if(!_srvToken&&typeof srvLoadToken==="function")srvLoadToken();
+  if(!_srvToken&&!x._sessionTried){
+    x._sessionTried=true;
+    toast("Sambungkan sesi sekali, kamu langsung masuk live @"+(x.host||"host")+".");
+    ttmEnsureServerSession(function(){ttmLiveGate(x)});
+    return;
+  }
   if(x.can_join||x.is_host||x.access_mode==="free"||x.has_paid_entry||x.is_viewer||
      (x.access_mode==="subscribers"&&x.has_subscription))
     return ttmLiveRoom(x.id||x.room_id,x.host,x);
@@ -16256,11 +16529,14 @@ function ttmLiveGate(x){
 }
 function ttmLiveRoom(roomId,host,meta){
   meta=meta||{};
+  if(window._ttmLiveListTimer)clearInterval(window._ttmLiveListTimer);
   var isHost=!!meta.is_host||(host&&myAlias()&&String(host).toLowerCase()===myAlias());
   openSheet('<h3>🔴 Live @'+esc(host||"kreator")+'</h3>'+
    '<p id="ttmLiveBadge" style="font-weight:800">'+esc(ttmLiveBadge(meta))+'</p>'+
-   '<div style="background:#0a1020;border-radius:18px;min-height:200px;display:flex;align-items:center;justify-content:center;color:#fff">'+
-   '<video id="ttmLiveVideo" autoplay playsinline muted style="width:100%;max-height:300px;border-radius:18px"></video></div>'+
+   '<div style="background:#0a1020;border-radius:18px;min-height:200px;display:flex;align-items:center;justify-content:center;color:#fff;position:relative">'+
+   '<video id="ttmLiveVideo" autoplay playsinline muted style="width:100%;max-height:340px;border-radius:18px"></video>'+
+   '<button id="ttmLiveSound" type="button" style="display:none;position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:800">🔊 Suara</button></div>'+
+   '<p id="ttmLiveRtcStat" style="font-weight:700">'+(isHost?"Menyiapkan kamera…":"Menghubungkan ke live @"+esc(host||"host")+"…")+'</p>'+
    '<p id="ttmLiveViewers">Penonton: …</p><div id="ttmLiveChat" style="max-height:180px;overflow:auto"></div>'+
    '<div style="display:flex;gap:8px"><input id="ttmLiveInput" placeholder="Chat live…" style="flex:1">'+
    '<button class="chatbtn" id="ttmLiveSend">Kirim</button></div>'+
@@ -16272,12 +16548,35 @@ function ttmLiveRoom(roomId,host,meta){
      '<h4>👀 Penonton di room</h4><div id="ttmLiveViewerList">Memuat penonton…</div>'+
      '<button class="btn ghost" id="ttmLiveCloseRoom">Tutup room live</button>'):""));
   if(isHost)ttmWireLiveAccess("ttmLock");ttmGateLiveAccess("ttmLock");
+  var rtc=ttmLiveRtcStart(roomId,host,isHost);
+  var soundBtn=document.getElementById("ttmLiveSound");
+  if(soundBtn)soundBtn.onclick=function(){
+    var v=document.getElementById("ttmLiveVideo");if(!v)return;
+    v.muted=!v.muted;
+    this.textContent=v.muted?"🔊 Suara":"🔇 Bisu";
+    var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){});
+  };
   if(navigator.mediaDevices&&isHost){
-    navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(st){
-      var v=document.getElementById("ttmLiveVideo");if(v)v.srcObject=st;window._ttmLiveStream=st;
-    }).catch(function(){toast("Izin kamera/mic ditolak.")});
+    var tries=[
+      {video:{width:{ideal:640},height:{ideal:960},frameRate:{ideal:24},facingMode:"user"},
+       audio:{echoCancellation:true,noiseSuppression:true}},
+      {video:true,audio:true},{video:true},{audio:true}];
+    (function coba(i){
+      if(i>=tries.length){toast("Izin kamera/mic ditolak.");ttmLiveRtcStat("Kamera/mic belum diizinkan — penonton belum bisa melihatmu.");return}
+      navigator.mediaDevices.getUserMedia(tries[i]).then(function(st){
+        if(window._ttmLiveRTC!==rtc){st.getTracks().forEach(function(t){t.stop()});return}
+        var v=document.getElementById("ttmLiveVideo");
+        if(v){v.srcObject=st;v.muted=true}
+        window._ttmLiveStream=st;rtc.stream=st;
+        rtc.statusHost();
+        Object.keys(rtc.pendingJoin||{}).forEach(function(u){rtc.peerFor(u)});
+        rtc.pendingJoin={};
+        rtc.poll();
+      }).catch(function(){coba(i+1)});
+    })(0);
   }
   function cleanup(){clearInterval(window._ttmLiveTimer);
+    ttmLiveRtcStop(true);
     if(window._ttmLiveStream)window._ttmLiveStream.getTracks().forEach(function(t){t.stop()});
     window._ttmLiveStream=null}
   var lastViewers="";
@@ -16299,14 +16598,29 @@ function ttmLiveRoom(roomId,host,meta){
           else{b.disabled=false;toast((r&&r.error)||"Gagal mengeluarkan penonton.")}});
       }});
   }
+  var sessionPrompted=false;
   function refresh(){
     apiFetch("/api/live/join",{method:"POST",body:{room_id:roomId}}).then(function(x){var r=x&&x.data;
       if(!r||!r.ok){
-        cleanup();toast((r&&r.error)||"Live selesai.");
         if(r&&(r.code==="subscribers_only"||r.code==="paid_coin_kurang"||
-                r.code==="live_entry_confirmation_required"))
-          ttmLiveGate(Object.assign({},meta,r,{id:roomId,host:host,can_join:false,has_paid_entry:false,is_viewer:false}));
-        else ttmLive();
+                r.code==="live_entry_confirmation_required")){
+          cleanup();
+          ttmLiveGate(Object.assign({},meta,r,{id:roomId,host:host,can_join:false,has_paid_entry:false,is_viewer:false,_sessionTried:true}));
+          return;
+        }
+        if(r&&(r.code==="live_selesai"||r.code==="dikeluarkan_host"||r.code==="live_tidak_ditemukan")){
+          cleanup();toast((r&&r.error)||"Live selesai.");ttmLive();return;
+        }
+        /* gangguan sesaat / sesi hilang: TETAP di room, coba lagi —
+           dulu penonton dilempar keluar ke daftar+form buat live */
+        if(x&&x.status===401&&!sessionPrompted){
+          sessionPrompted=true;
+          srvSaveToken("");_srvOn=false;
+          toast("Sesi servermu belum tersambung. Masukkan kata sandi sekali, kamu tetap di live ini.");
+          srvConnectPrompt(function(){sessionPrompted=false;refresh()});
+          return;
+        }
+        ttmLiveRtcStat("Koneksi terganggu, menyambung ulang…");
         return;
       }
       meta=Object.assign({},meta,r);
@@ -16315,7 +16629,12 @@ function ttmLiveRoom(roomId,host,meta){
       var c=document.getElementById("ttmLiveChat");
       if(c)c.innerHTML=(r.chat||[]).map(function(m){return '<div><b>@'+esc(m.username)+':</b> '+esc(m.text)+'</div>'}).join("");
       if(isHost)renderViewers(r.viewers_list||[]);
-    }).catch(function(){});
+      if(!rtc.joined){
+        rtc.joined=true;
+        if(!isHost){rtc.sendJoin();rtc.startJoinRetry()}
+        rtc.poll();
+      }
+    }).catch(function(){ttmLiveRtcStat("Koneksi terganggu, menyambung ulang…")});
   }
   refresh();window._ttmLiveTimer=setInterval(refresh,4000);
   document.getElementById("ttmLiveSend").onclick=function(){
@@ -16329,7 +16648,7 @@ function ttmLiveRoom(roomId,host,meta){
   document.getElementById("ttmLiveSub").onclick=function(){ttmSubscribe(host)};
   document.getElementById("ttmLiveLeave").onclick=function(){cleanup();
     apiFetch("/api/live/leave",{method:"POST",body:{room_id:roomId}}).catch(function(){});
-    closeSheet()};
+    closeSheet();ttmLiveHomeBadge()};
   if(isHost){
     document.getElementById("ttmLiveLockBtn").onclick=function(){
       var acc=ttmReadLiveAccess("ttmLock");if(!acc)return;
@@ -16344,12 +16663,11 @@ function ttmLiveRoom(roomId,host,meta){
       if(!confirm("Tutup room live ini sekarang? Penonton tidak bisa masuk/chat lagi."))return;
       apiFetch("/api/live/close",{method:"POST",body:{room_id:roomId}})
       .then(function(x){var r=x&&x.data;
-        if(r&&r.ok){cleanup();toast("Room live ditutup.");ttmLive()}
+        if(r&&r.ok){cleanup();toast("Room live ditutup.");ttmLive();ttmLiveHomeBadge()}
         else toast((r&&r.error)||"Gagal menutup room.")});
     };
   }
 }
-
 
 
 /* ===== v2.7.0 Radar Mesra peta + pilih jenis kelamin/avatar karakter ===== */
