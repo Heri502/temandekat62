@@ -34,8 +34,8 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.22";
-window.TD_WHATSNEW="live sekarang bisa ditonton orang lain: daftar live tampil di depan dengan tombol Tonton, video host disiarkan langsung ke penonton.";
+window.TD_VERSION="v2.8.23";
+window.TD_WHATSNEW="layar live sekarang besar full layar seperti TikTok: video memenuhi layar, chat dan tombol Sawer melayang di atasnya.";
 window.TD_APK_LATEST_FALLBACK="2.1.3";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -16272,6 +16272,8 @@ function ttmLiveRtcStart(roomId,host,isHost){
         var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){});
         var sb=document.getElementById("ttmLiveSound");
         if(sb)sb.style.display="";
+        var sl=document.getElementById("ttmLiveSoundLbl");
+        if(sl)sl.style.display="";
         ttmLiveRtcStat("🔴 Terhubung — menonton live @"+host);
       };
       pc.onconnectionstatechange=function(){
@@ -16531,29 +16533,43 @@ function ttmLiveRoom(roomId,host,meta){
   meta=meta||{};
   if(window._ttmLiveListTimer)clearInterval(window._ttmLiveListTimer);
   var isHost=!!meta.is_host||(host&&myAlias()&&String(host).toLowerCase()===myAlias());
-  openSheet('<h3>🔴 Live @'+esc(host||"kreator")+'</h3>'+
-   '<p id="ttmLiveBadge" style="font-weight:800">'+esc(ttmLiveBadge(meta))+'</p>'+
-   '<div style="background:#0a1020;border-radius:18px;min-height:200px;display:flex;align-items:center;justify-content:center;color:#fff;position:relative">'+
-   '<video id="ttmLiveVideo" autoplay playsinline muted style="width:100%;max-height:340px;border-radius:18px"></video>'+
-   '<button id="ttmLiveSound" type="button" style="display:none;position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:800">🔊 Suara</button></div>'+
-   '<p id="ttmLiveRtcStat" style="font-weight:700">'+(isHost?"Menyiapkan kamera…":"Menghubungkan ke live @"+esc(host||"host")+"…")+'</p>'+
-   '<p id="ttmLiveViewers">Penonton: …</p><div id="ttmLiveChat" style="max-height:180px;overflow:auto"></div>'+
-   '<div style="display:flex;gap:8px"><input id="ttmLiveInput" placeholder="Chat live…" style="flex:1">'+
-   '<button class="chatbtn" id="ttmLiveSend">Kirim</button></div>'+
-   '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="ttmLiveSawer" style="flex:1">🎁 Sawer</button>'+
-   '<button class="btn ghost" id="ttmLiveSub" style="flex:1">⭐ Langganan</button>'+
-   '<button class="btn ghost" id="ttmLiveLeave" style="flex:1">Keluar</button></div>'+
-   (isHost?('<h4>🔐 Kunci room (host)</h4><div id="ttmLiveMyMon"></div>'+ttmLiveAccessFields("ttmLock",meta.access_mode,meta.entry_price_coin)+
+  /* v2.8.23: full layar ala TikTok — video memenuhi layar,
+     chat/tombol melayang di atasnya, panel host dilipat */
+  openSheet('<div class="ttm-livefs" id="ttmLiveFs">'+
+   '<video id="ttmLiveVideo" autoplay playsinline muted></video>'+
+   '<div class="lf-grad-t"></div><div class="lf-grad-b"></div>'+
+   '<div class="lf-top"><div class="lf-host"><div class="lf-ava">'+esc(String(host||"?").charAt(0).toUpperCase())+'</div>'+
+   '<div style="min-width:0"><b>@'+esc(host||"kreator")+'</b><small>'+esc(meta.title||"Live TTM")+'</small></div></div>'+
+   '<span class="lf-livepill">LIVE</span>'+
+   '<span class="lf-viewers" id="ttmLiveViewers">👀 …</span>'+
+   '<button class="lf-x" id="ttmLiveLeave" type="button" aria-label="Keluar live">✕</button></div>'+
+   '<div class="lf-stat" id="ttmLiveRtcStat">'+(isHost?"Menyiapkan kamera…":"Menghubungkan ke live @"+esc(host||"host")+"…")+'</div>'+
+   '<div class="lf-rail">'+
+   '<button class="lf-gift" id="ttmLiveSawer" type="button" aria-label="Sawer">🎁</button><span>Sawer</span>'+
+   '<button id="ttmLiveSub" type="button" aria-label="Langganan">⭐</button><span>Langganan</span>'+
+   '<button id="ttmLiveSound" type="button" style="display:none" aria-label="Suara">🔊</button><span id="ttmLiveSoundLbl" style="display:none">Suara</span>'+
+   (isHost?'<button id="ttmLivePanelBtn" type="button" aria-label="Pengaturan host">⚙️</button><span>Host</span>':"")+
+   '</div>'+
+   '<div class="lf-bottom"><div class="lf-title">'+esc(meta.title||"")+'</div>'+
+   '<p id="ttmLiveBadge">'+esc(ttmLiveBadge(meta))+'</p>'+
+   '<div id="ttmLiveChat"></div>'+
+   '<div class="lf-inputrow"><input id="ttmLiveInput" placeholder="Chat live…" enterkeyhint="send">'+
+   '<button id="ttmLiveSend" type="button">Kirim</button></div></div>'+
+   (isHost?('<div class="lf-panel" id="ttmLivePanel" style="display:none">'+
+     '<h4 style="margin-top:0">🔐 Kunci room (host)</h4><div id="ttmLiveMyMon"></div>'+ttmLiveAccessFields("ttmLock",meta.access_mode,meta.entry_price_coin)+
      '<button class="btn" id="ttmLiveLockBtn">Kunci / ubah akses room</button>'+
      '<h4>👀 Penonton di room</h4><div id="ttmLiveViewerList">Memuat penonton…</div>'+
-     '<button class="btn ghost" id="ttmLiveCloseRoom">Tutup room live</button>'):""));
+     '<button class="btn ghost" id="ttmLiveCloseRoom">Tutup room live</button>'+
+     '<button class="btn ghost" id="ttmLivePanelClose">Tutup panel</button></div>'):"")+
+   '</div>');
   if(isHost)ttmWireLiveAccess("ttmLock");ttmGateLiveAccess("ttmLock");
   var rtc=ttmLiveRtcStart(roomId,host,isHost);
   var soundBtn=document.getElementById("ttmLiveSound");
   if(soundBtn)soundBtn.onclick=function(){
     var v=document.getElementById("ttmLiveVideo");if(!v)return;
     v.muted=!v.muted;
-    this.textContent=v.muted?"🔊 Suara":"🔇 Bisu";
+    this.textContent=v.muted?"🔊":"🔇";
+    var _sl=document.getElementById("ttmLiveSoundLbl");if(_sl)_sl.textContent=v.muted?"Suara":"Bisu";
     var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){});
   };
   if(navigator.mediaDevices&&isHost){
@@ -16627,7 +16643,7 @@ function ttmLiveRoom(roomId,host,meta){
       var bd=document.getElementById("ttmLiveBadge");if(bd)bd.textContent=ttmLiveBadge(r);
       var v=document.getElementById("ttmLiveViewers");if(v)v.textContent="👀 "+r.viewers+" penonton nyata";
       var c=document.getElementById("ttmLiveChat");
-      if(c)c.innerHTML=(r.chat||[]).map(function(m){return '<div><b>@'+esc(m.username)+':</b> '+esc(m.text)+'</div>'}).join("");
+      if(c){c.innerHTML=(r.chat||[]).map(function(m){return '<div><b>@'+esc(m.username)+':</b> '+esc(m.text)+'</div>'}).join("");c.scrollTop=c.scrollHeight}
       if(isHost)renderViewers(r.viewers_list||[]);
       if(!rtc.joined){
         rtc.joined=true;
@@ -16644,6 +16660,12 @@ function ttmLiveRoom(roomId,host,meta){
       if(r&&r.ok){inp.value="";refresh()}
       else{toast((r&&r.error)||"Chat gagal terkirim.");refresh()}});
   };
+  document.getElementById("ttmLiveInput").addEventListener("keydown",function(ev){
+    if(ev.key==="Enter"){ev.preventDefault();document.getElementById("ttmLiveSend").click()}});
+  var _pb=document.getElementById("ttmLivePanelBtn"),_pn=document.getElementById("ttmLivePanel");
+  if(_pb&&_pn)_pb.onclick=function(){_pn.style.display=_pn.style.display==="none"?"":"none"};
+  var _pc=document.getElementById("ttmLivePanelClose");
+  if(_pc&&_pn)_pc.onclick=function(){_pn.style.display="none"};
   document.getElementById("ttmLiveSawer").onclick=function(){ttmSawer(host,"live")};
   document.getElementById("ttmLiveSub").onclick=function(){ttmSubscribe(host)};
   document.getElementById("ttmLiveLeave").onclick=function(){cleanup();
@@ -20164,6 +20186,38 @@ header.top{background:linear-gradient(180deg,#fff7f3 92%,rgba(255,247,243,0))!im
 .statusempty,.empty,.emptybox{background:#fff!important;color:#7a7f9a!important;border-radius:24px!important;border:1px solid #ffe0ec!important}
 #view-status .statusrow{background:#fff!important}
 .sheet{background:#fffaf6!important;border-radius:32px 32px 0 0!important;color:#16264d!important}
+/* ===== v2.8.23 live full layar ala TikTok ===== */
+.ttm-livefs{position:fixed;inset:0;z-index:220;background:#000;color:#fff;overflow:hidden;font-family:inherit}
+.ttm-livefs video#ttmLiveVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.ttm-livefs .lf-grad-t{position:absolute;top:0;left:0;right:0;height:130px;background:linear-gradient(rgba(0,0,0,.55),transparent);pointer-events:none}
+.ttm-livefs .lf-grad-b{position:absolute;bottom:0;left:0;right:0;height:300px;background:linear-gradient(transparent,rgba(0,0,0,.62));pointer-events:none}
+.ttm-livefs .lf-top{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:flex-start;gap:8px}
+.ttm-livefs .lf-host{background:rgba(0,0,0,.42);border-radius:999px;padding:6px 12px 6px 8px;display:flex;align-items:center;gap:8px;max-width:62%}
+.ttm-livefs .lf-ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff2e63,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex:none}
+.ttm-livefs .lf-host b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttm-livefs .lf-host small{display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttm-livefs .lf-livepill{background:#ff2e63;border-radius:6px;padding:3px 8px;font-weight:900;font-size:11.5px;letter-spacing:.4px;flex:none;margin-top:8px}
+.ttm-livefs .lf-viewers{background:rgba(0,0,0,.42);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;flex:none;margin-top:4px}
+.ttm-livefs .lf-x{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.42);color:#fff;font-size:19px;font-weight:800;flex:none;cursor:pointer}
+.ttm-livefs .lf-stat{position:absolute;top:calc(64px + env(safe-area-inset-top));left:14px;right:14px;text-align:center;font-weight:800;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.8);pointer-events:none}
+.ttm-livefs .lf-rail{position:absolute;right:10px;bottom:calc(118px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;align-items:center}
+.ttm-livefs .lf-rail button{width:52px;height:52px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;font-size:23px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ttm-livefs .lf-rail button.lf-gift{background:linear-gradient(135deg,#ff2e63,#8b5cf6);box-shadow:0 6px 18px rgba(255,46,99,.55)}
+.ttm-livefs .lf-rail span{font-size:11px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.9);margin-top:-11px}
+.ttm-livefs .lf-bottom{position:absolute;left:12px;right:76px;bottom:calc(12px + env(safe-area-inset-bottom))}
+.ttm-livefs .lf-title{font-weight:800;font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.85);margin-bottom:2px}
+.ttm-livefs #ttmLiveBadge{font-size:12px;font-weight:700;opacity:.92;text-shadow:0 1px 6px rgba(0,0,0,.85);margin:0 0 8px}
+.ttm-livefs #ttmLiveChat{max-height:30dvh;overflow-y:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 34px);mask-image:linear-gradient(transparent,#000 34px);margin-bottom:10px}
+.ttm-livefs #ttmLiveChat::-webkit-scrollbar{display:none}
+.ttm-livefs #ttmLiveChat div{font-size:13.5px;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.9);padding:2px 0;word-break:break-word}
+.ttm-livefs #ttmLiveChat b{color:#ffd7e4}
+.ttm-livefs .lf-inputrow{display:flex;gap:8px;align-items:center}
+.ttm-livefs #ttmLiveInput{flex:1;min-width:0;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;padding:11px 16px;font-size:14px;outline:none}
+.ttm-livefs #ttmLiveInput::placeholder{color:rgba(255,255,255,.75)}
+.ttm-livefs #ttmLiveSend{background:#ff2e63;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:900;font-size:14px;cursor:pointer;flex:none}
+.ttm-livefs .lf-panel{position:absolute;left:0;right:0;bottom:0;max-height:72dvh;overflow-y:auto;background:#fffaf6;color:#16264d;border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.5)}
+.ttm-livefs .lf-panel h4{margin:14px 0 8px}
+
 .sheet input,.sheet select,.sheet textarea{background:#fff!important;color:#16264d!important;border:1.5px solid #ffd3e6!important;border-radius:18px!important}
 .sheet .note,.sheet p{color:#7a7f9a}
 .profrow{background:#fff!important;border:1px solid #ffe9f2!important;border-radius:22px!important;color:#16264d!important}
