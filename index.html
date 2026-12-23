@@ -34,8 +34,8 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.25";
-window.TD_WHATSNEW="kualitas video tidak ditahan lagi: postingan video sampai 10 menit / 100 MB tanpa dikompres, live lebih jernih full layar seperti TikTok.";
+window.TD_VERSION="v2.8.26";
+window.TD_WHATSNEW="suara video postingan diperbaiki: hanya video yang sedang kamu tonton yang bersuara, video lain otomatis berhenti dan bisu.";
 window.TD_APK_LATEST_FALLBACK="2.1.3";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -13935,6 +13935,81 @@ function feedCardHtml(pub,st){
 /* v2.8.16 perintah Heri: video postingan play OTOMATIS saat terlihat
    (seperti Facebook), berhenti saat digulir lewat. Coba dengan suara
    (APK mengizinkan), bila ditolak browser putar tanpa suara. */
+
+/* v2.8.26 bug Heri: suara video lain terdengar. SATU pengatur:
+   hanya SATU video postingan yang boleh play, dan hanya video aktif
+   yang ditonton yang boleh bersuara. Video lain wajib pause+mute. */
+var _feedVidRatio=(typeof WeakMap!=="undefined")?new WeakMap():null;
+var _feedVidActive=null;      /* elemen video feed yang sedang aktif */
+var _feedVidSoundEl=null;     /* elemen yang diizinkan bersuara (gesture user) */
+function ttmVidMuteBtnSync(v){
+  var card=v&&v.closest?v.closest(".feedcard"):null;
+  var b=card?card.querySelector("[data-feedmute]"):null;
+  if(b)b.textContent=v.muted?"🔇":"🔊";
+}
+function ttmVidStop(v,lepasSrc){
+  if(!v)return;
+  try{v.pause()}catch(e){}
+  v.muted=true;delete v.dataset.userSound;
+  if(_feedVidSoundEl===v)_feedVidSoundEl=null;
+  if(_feedVidActive===v)_feedVidActive=null;
+  ttmVidMuteBtnSync(v);
+  if(lepasSrc){try{v.removeAttribute("src");v.load()}catch(e){}}
+}
+function ttmFeedVideos(){
+  return Array.prototype.slice.call(
+    document.querySelectorAll(".feedcard .feedmedia video"));
+}
+/* Bisukan+pause semua video postingan kecuali `kecuali` (boleh null).
+   Termasuk video viewer bila kecuali bukan dia. */
+function ttmSilencePostVideos(kecuali){
+  ttmFeedVideos().forEach(function(v){if(v!==kecuali)ttmVidStop(v,false)});
+  var sv=document.getElementById("svVideo");
+  if(sv&&sv!==kecuali)ttmVidStop(sv,false);
+  if(kecuali&&kecuali.id!=="svVideo")_feedVidActive=kecuali;
+}
+/* Jadikan v satu-satunya yang play. sound=true hanya dari ketukan
+   user pada video itu sendiri; autoplay selalu bisu. */
+function ttmFeedVideoPlay(v,sound){
+  if(!v||!v.isConnected)return;
+  var viewerOn=document.getElementById("statusViewer")&&
+    document.getElementById("statusViewer").classList.contains("on");
+  if(viewerOn){ttmVidStop(v,false);return} /* viewer terbuka: feed diam */
+  ttmSilencePostVideos(v);
+  _feedVidActive=v;
+  if(sound){_feedVidSoundEl=v;v.dataset.userSound="1";v.muted=false}
+  else if(_feedVidSoundEl!==v){v.muted=true;delete v.dataset.userSound}
+  ttmVidMuteBtnSync(v);
+  var pr=v.play();
+  if(pr&&pr.catch)pr.catch(function(){
+    if(_feedVidActive!==v)return; /* sudah diganti video lain */
+    v.muted=true;delete v.dataset.userSound;
+    if(_feedVidSoundEl===v)_feedVidSoundEl=null;
+    ttmVidMuteBtnSync(v);v.play().catch(function(){})});
+}
+/* Pilih video paling terlihat sebagai satu-satunya yang play (bisu,
+   kecuali dia memang yang dinyalakan user dan masih paling terlihat). */
+function ttmFeedVideoReeval(){
+  var viewerOn=document.getElementById("statusViewer")&&
+    document.getElementById("statusViewer").classList.contains("on");
+  if(viewerOn){ttmFeedVideos().forEach(function(v){ttmVidStop(v,false)});return}
+  if(document.hidden){ttmSilencePostVideos(null);return}
+  var best=null,bestR=0;
+  ttmFeedVideos().forEach(function(v){
+    var r=_feedVidRatio?(_feedVidRatio.get(v)||0):0;
+    if(r>bestR){bestR=r;best=v}});
+  if(!best||bestR<0.35){ttmSilencePostVideos(null);return}
+  if(best===_feedVidActive&&!best.paused){
+    ttmFeedVideos().forEach(function(v){if(v!==best)ttmVidStop(v,false)});
+    return}
+  ttmFeedVideoPlay(best,_feedVidSoundEl===best);
+}
+if(!window.__ttmVidVisBound){window.__ttmVidVisBound=1;
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden)ttmSilencePostVideos(null);
+    else ttmFeedVideoReeval()});
+  window.addEventListener("pagehide",function(){ttmSilencePostVideos(null)});
+}
 var _feedVidObs=null;
 function feedVideoWatch(vid,pub,st){
   if(pub&&st&&!vid.dataset.viewBound){
@@ -13944,8 +14019,7 @@ function feedVideoWatch(vid,pub,st){
       /* Blob URL gagal di WebView tertentu: coba data URL aslinya */
       if(!vid.dataset.errRetry&&st.video&&vid.src!==st.video){
         vid.dataset.errRetry="1";vid.src=st.video;
-        if(!vid.dataset.userSound)vid.muted=true;
-        vid.play().catch(function(){});
+        ttmFeedVideoPlay(vid,_feedVidSoundEl===vid);
         return;
       }
       /* Tetap gagal (codec HP): tampilkan poster + ketuk untuk coba
@@ -13955,32 +14029,26 @@ function feedVideoWatch(vid,pub,st){
         var ov=document.createElement("div");ov.className="feedviderr";
         ov.textContent="▶ Ketuk untuk putar video";
         ov.onclick=function(ev){ev.stopPropagation();ov.remove();
-          vid.muted=false;vid.dataset.userSound="1";
-          vid.load();vid.play().catch(function(){
-            vid.muted=true;vid.play().catch(function(){})})};
+          vid.load();ttmFeedVideoPlay(vid,true)};
         wrap.appendChild(ov);
       }
     },true);
     if(!vid.dataset.tapBound){vid.dataset.tapBound="1";
       vid.addEventListener("click",function(){
-        if(vid.paused){vid.muted=false;vid.dataset.userSound="1";
-          vid.play().catch(function(){vid.muted=true;vid.play().catch(function(){})})}
-        else vid.pause();
+        if(vid.paused||vid.muted)ttmFeedVideoPlay(vid,true);
+        else ttmVidStop(vid,false);
       });}
   }
-  if(!window.IntersectionObserver){vid.muted=true;vid.play().catch(function(){});return}
+  if(!window.IntersectionObserver){ttmFeedVideoPlay(vid,false);return}
   if(!_feedVidObs)_feedVidObs=new IntersectionObserver(function(es){
     es.forEach(function(en){
-      var v=en.target;
-      if(en.intersectionRatio>=0.35){
-        /* autoplay bisu seperti Facebook: paling pasti jalan di
-           WebView Android; suara lewat tombol 🔇 / buka layar penuh */
-        if(!v.dataset.userSound)v.muted=true;
-        if(v.paused){var pr=v.play();
-          if(pr&&pr.catch)pr.catch(function(){v.muted=true;v.play().catch(function(){})});}
-      }else if(!v.paused)v.pause();
+      if(_feedVidRatio)_feedVidRatio.set(en.target,en.intersectionRatio);
     });
-  },{threshold:[0,0.35,0.55,0.9]});
+    /* v2.8.26: bukan tiap video >=35% play sendiri-sendiri (itu yang
+       membuat suara video lain terdengar) - hanya yang paling
+       terlihat yang play, sisanya pause+mute. */
+    ttmFeedVideoReeval();
+  },{threshold:[0,0.2,0.35,0.5,0.65,0.8,0.95]});
   _feedVidObs.observe(vid);
 }
 function renderFeedInto(box,posts,emptyHtml){
@@ -13994,6 +14062,12 @@ function renderFeedInto(box,posts,emptyHtml){
     var v=c.querySelector(".feedmedia video");
     if(v&&v.src)keepVid[c.getAttribute("data-feedpub")+"|"+c.getAttribute("data-feedsid")]=v;
   });
+  /* v2.8.26: video lama yang tidak dipakai lagi di-pause+mute dulu,
+     jangan sampai suaranya lanjut dari elemen terlepas di WebView. */
+  Array.prototype.forEach.call(box.querySelectorAll(".feedcard .feedmedia video"),function(v){
+    var card=v.closest?v.closest(".feedcard"):null;
+    var k=card?card.getAttribute("data-feedpub")+"|"+card.getAttribute("data-feedsid"):"";
+    if(keepVid[k]!==v)ttmVidStop(v,true)});
   box.innerHTML=posts.length?posts.map(function(x){return feedCardHtml(x.pub,x.st)}).join(""):emptyHtml;
   Array.prototype.forEach.call(box.querySelectorAll(".feedcard"),function(card,i){
     var pub=card.getAttribute("data-feedpub"),sid=card.getAttribute("data-feedsid");
@@ -14003,15 +14077,15 @@ function renderFeedInto(box,posts,emptyHtml){
     var vid=card.querySelector(".feedmedia video");
     if(vid){var old=keepVid[pub+"|"+sid];
       var vsrc=statusVideoUrl(pub,st);
-      if(old&&vsrc&&old.src===vsrc){vid.parentNode.replaceChild(old,vid);vid=old;feedVideoWatch(vid,pub,st)}
+      if(old&&vsrc&&old.src===new URL(vsrc,location.href).href){vid.parentNode.replaceChild(old,vid);vid=old;feedVideoWatch(vid,pub,st)}
       else{if(st.poster)vid.poster=st.poster;vid.muted=true;vid.src=vsrc;feedVideoWatch(vid,pub,st)}
       var muteBtn=card.querySelector("[data-feedmute]");
       if(muteBtn){muteBtn.textContent=vid.muted?"🔇":"🔊";
         muteBtn.onclick=function(ev){ev.stopPropagation();
-          vid.muted=!vid.muted;
-          if(!vid.muted){vid.dataset.userSound="1";vid.play().catch(function(){})}
-          else delete vid.dataset.userSound;
-          muteBtn.textContent=vid.muted?"🔇":"🔊";};}}
+          if(vid.muted)ttmFeedVideoPlay(vid,true);
+          else{vid.muted=true;delete vid.dataset.userSound;
+            if(_feedVidSoundEl===vid)_feedVidSoundEl=null;
+            muteBtn.textContent="🔇"}};}}
     var who=card.querySelector("[data-feedwho]");
     if(who)who.onclick=function(){if(pub===me.pub)openStatusViewer(pub,sid);else openPersonCard(pub)};
     var open=card.querySelector("[data-feedopen]");
@@ -14376,6 +14450,7 @@ function openStatusViewer(pub,itemId){
   }).sort(function(a,b){
     var la=liveStatuses(a),lb=liveStatuses(b);return ((b===me.pub?1:0)-(a===me.pub?1:0))||((ttmFollowing(b)?1:0)-(ttmFollowing(a)?1:0))||(lb[lb.length-1].ts-la[la.length-1].ts);
   }).forEach(function(p){pubs.push(p)});
+  ttmSilencePostVideos(null); /* v2.8.26 feed diam selama viewer */
   svQueue=pubs;svPerson=Math.max(0,pubs.indexOf(pub));svItem=0;
   if(itemId){var _idx=liveStatuses(pub).map(function(x){return x.id}).indexOf(itemId);if(_idx>=0)svItem=_idx}
   $("statusViewer").classList.add("on");
@@ -14385,11 +14460,21 @@ function closeStatusViewer(){
   var pub=svQueue[svPerson],items=pub?liveStatuses(pub):[];
   if(pub&&pub!==me.pub&&items.length){statusSeen[pub]=Math.max(statusSeen[pub]||0,items[Math.min(svItem,items.length-1)].ts);saveStatusSeen()}
   clearTimeout(svTimer);svTimer=null;
+  /* v2.8.26: tutup viewer WAJIB menghentikan suara video viewer
+     (dulu elemennya tinggal play di belakang -> suara tidak sesuai) */
+  var _svOld=document.getElementById("svVideo");
+  if(_svOld)ttmVidStop(_svOld,true);
   $("statusViewer").classList.remove("on");
   renderStatus();
+  setTimeout(ttmFeedVideoReeval,60); /* feed lanjut bisu, satu saja */
 }
 function renderStatusViewer(){
   clearTimeout(svTimer);
+  /* v2.8.26 ganti postingan di viewer: video sebelumnya berhenti
+     total sebelum yang baru tampil, suara ikut postingan baru. */
+  var _svPrev=document.getElementById("svVideo");
+  if(_svPrev)ttmVidStop(_svPrev,true);
+  ttmFeedVideos().forEach(function(v){ttmVidStop(v,false)});
   var pub=svQueue[svPerson];
   if(!pub)return closeStatusViewer();
   var items=liveStatuses(pub);
@@ -14422,7 +14507,7 @@ function renderStatusViewer(){
     if(typeof fetchStatusesNostr==="function")fetchStatusesNostr(true);
   }
   if(st.type==="photo"&&st.photo)$("svContent").querySelector("img").src=st.photo;
-  if(st.type==="video"&&(st.video||st.mediaBin)){var svv=$("svVideo");if(st.poster)svv.poster=st.poster;svv.src=statusVideoUrl(pub,st);
+  if(st.type==="video"&&(st.video||st.mediaBin)){var svv=$("svVideo");if(st.poster)svv.poster=st.poster;svv.muted=false;svv.src=statusVideoUrl(pub,st);
     svv.addEventListener("error",function(){
       if(!svv.dataset.errRetry&&st.video&&svv.src!==st.video){
         svv.dataset.errRetry="1";svv.src=st.video;svv.muted=true;
