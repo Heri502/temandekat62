@@ -34,8 +34,8 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.24";
-window.TD_WHATSNEW="kualitas video tidak ditahan lagi: postingan video sampai 10 menit / 200 MB tanpa dikompres, live lebih jernih full layar seperti TikTok.";
+window.TD_VERSION="v2.8.25";
+window.TD_WHATSNEW="kualitas video tidak ditahan lagi: postingan video sampai 10 menit / 100 MB tanpa dikompres, live lebih jernih full layar seperti TikTok.";
 window.TD_APK_LATEST_FALLBACK="2.1.3";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -13402,7 +13402,7 @@ function cleanStatus(d,id){
   var font=parseInt(d.font,10);if(!(font>=0&&font<STATUS_FONTS.length))font=1;
   return {id:id,type:type,text:String(d.text||"").slice(0,280),photo:photo,video:video,
     mediaBin:mediaBin,videoMime:mediaBin?String(d.videoMime||"video/mp4").slice(0,40):"",
-    videoSize:mediaBin?Math.max(0,Math.min(200*1024*1024,parseInt(d.videoSize,10)||0)):0,
+    videoSize:mediaBin?Math.max(0,Math.min(100*1024*1024,parseInt(d.videoSize,10)||0)):0,
     poster:poster,dur:vdur,color:color,font:font,
     overlay:String(d.overlay||"").slice(0,80),overlayPos:d.overlayPos?1:0,ts:d.ts,
     incomplete:(d.incomplete&&(type==="photo"||type==="video")&&!photo&&!video&&!mediaBin)?1:0,
@@ -14188,13 +14188,13 @@ $("statusAddVideo").onclick=function(){
   openSheet('<h3>Status video</h3><div class="attmenu">'+
    '<button class="attrow" id="stVidGallery" type="button"><span>Pilih dari galeri</span></button>'+
    '<button class="attrow" id="stVidRecord" type="button"><span>Rekam dengan kamera</span></button></div>'+
-   '<p class="attnote">Maksimal 10 menit / 200 MB, kualitas asli tidak dikompres.</p>'+
+   '<p class="attnote">Maksimal 10 menit / 100 MB, kualitas asli tidak dikompres.</p>'+
    '<button class="btn ghost" id="stVidMenuCancel">Batal</button>');
   $("stVidMenuCancel").onclick=closeSheet;
   $("stVidGallery").onclick=function(){closeSheet();$("statusVideoInput").click()};
   $("stVidRecord").onclick=function(){closeSheet();$("statusVideoCamInput").click()};
 };
-var STATUS_VID_MAX=200*1024*1024; /* v2.8.24 Heri: 50MB+ boleh */
+var STATUS_VID_MAX=100*1024*1024; /* v2.8.25 Heri: maks 100MB persis */
 var STATUS_VID_DUR_MAX=600; /* 10 menit, >1 menit boleh */
 function pickStatusVideo(file){
   if(!file)return;
@@ -14202,7 +14202,7 @@ function pickStatusVideo(file){
   if(!ext&&file.type)ext={"video/mp4":"mp4","video/webm":"webm","video/quicktime":"mov","video/3gpp":"3gp","video/x-matroska":"mkv","video/x-msvideo":"avi"}[file.type]||(file.type.indexOf("video/")===0?"mp4":"");
   if(!ext)return toast("File ini bukan video. Pilih video dari galeri ya.");
   if(!file.size)return toast("Video kosong, pilih video lain ya.");
-  if(file.size>STATUS_VID_MAX)return toast("Video terlalu besar ("+fmtSize(file.size)+"). Maksimal 200 MB ya.");
+  if(file.size>STATUS_VID_MAX)return toast("Video terlalu besar ("+fmtSize(file.size)+"). Maksimal 100 MB ya.");
   var url=URL.createObjectURL(file);
   openSheet('<h3>Status video</h3>'+
    '<video class="vidprev" id="stVidPrev" controls playsinline preload="auto" src="'+url+'"></video>'+
@@ -14245,7 +14245,7 @@ function pickStatusVideo(file){
     ).then(function(out){
       if(out.blob.size>STATUS_VID_MAX){
         closeSheet();URL.revokeObjectURL(url);
-        return toast("Sesudah diubah formatnya video masih "+fmtSize(out.blob.size)+". Maksimal 200 MB ya.");
+        return toast("Sesudah diubah formatnya video masih "+fmtSize(out.blob.size)+". Maksimal 100 MB ya.");
       }
       deliver(out.blob,out.mime);
     }).catch(function(){
