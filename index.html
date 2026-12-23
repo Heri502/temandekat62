@@ -34,13 +34,13 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.19";
-window.TD_WHATSNEW="video postingan kini benar-benar terkirim lengkap, play otomatis, dan bisa dibuka; jumlah penontonnya terlihat seperti Facebook (\uD83D\uDC41 X tayangan).";
+window.TD_VERSION="v2.8.20";
+window.TD_WHATSNEW="video postingan kini lewat server TTM sendiri supaya lengkap dan bisa play otomatis di HP; pemberitahuan update tampil untuk semua pengguna.";
 window.TD_APK_LATEST_FALLBACK="2.1.3";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
          version:"",ok:false,failedReload:false,downloaded:false,
-         dismissMs:30*60*1000};
+         dismissMs:10*60*1000};
   /* v2.7.9: APK yang sudah diketuk Unduh tidak dimunculkan lagi
      bannernya (Heri: "Udh unduh masih muncul begitu"). Flag per versi:
      versi APK yang lebih baru tetap memunculkan banner. Panel Update
@@ -101,7 +101,7 @@ window.TD_APK_LATEST_FALLBACK="2.1.3";
       :S.failedReload?t("Coba lagi","Try again"):t("Perbarui sekarang","Update now");
     var cls=document.getElementById("updateBarClose");
     if(cls){cls.textContent=t("Nanti","Later");cls.setAttribute("aria-label",
-      t("Ingatkan lagi 30 menit","Remind me in 30 minutes"))}
+      t("Ingatkan lagi 10 menit","Remind me in 10 minutes"))}
     b.classList.remove("hidden");
     if(document.body){document.body.classList.add("upd-on");
       var h=b.offsetHeight+20;
@@ -161,6 +161,7 @@ window.TD_APK_LATEST_FALLBACK="2.1.3";
           "td62_upd_dismiss_until_"+S.kind+"_"+S.version)}catch(e){}
       }
       render();
+      if(!S.ok)setTimeout(function(){if(!document.hidden)check(false)},15000);
       try{document.dispatchEvent(new CustomEvent("td-update",{detail:S}))}
       catch(e){}
       return S;
@@ -230,8 +231,8 @@ window.TD_APK_LATEST_FALLBACK="2.1.3";
     dismiss:dismiss,render:render,
     setDismissMs:function(ms){S.dismissMs=ms}};
   check(false); /* segera, sebelum login */
-  setInterval(function(){if(!document.hidden)check(false)},60*1000);
-  setInterval(render,15*1000); /* banner yang ditutup tampil lagi */
+  setInterval(function(){if(!document.hidden)check(false)},30*1000);
+  setInterval(render,5*1000); /* banner yang ditutup tampil lagi */
 })();
 </script>
 <style>
@@ -4755,7 +4756,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
         <h2 id="myName">—</h2>
         <p class="meta" id="myMeta">—</p>
         <p style="margin-top:8px"><span id="myGenderBadge"></span> <span class="badge hidden" id="ownerBadge">Pemilik</span></p>
-      <button id="profUpdateCard" type="button" data-profpage="update"><span class="uico" aria-hidden="true">🔄</span><span class="utx"><b data-noi18n>Update Aplikasi</b><small id="profUpdateSub">Versi sekarang v2.8.16 • ketuk untuk cek update</small></span><span id="profUpdateBadge" class="hidden">Baru!</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button id="profUpdateCard" type="button" data-profpage="update"><span class="uico" aria-hidden="true">🔄</span><span class="utx"><b data-noi18n>Update Aplikasi</b><small id="profUpdateSub">Versi sekarang v2.8.20 • ketuk untuk cek update</small></span><span id="profUpdateBadge" class="hidden">Baru!</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
               <p><span class="profcoin"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg><span id="profCoinHead">0</span> coin</span></p>
       </div>
       <div class="profgroup">
@@ -4938,14 +4939,14 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
 <div class="panel" id="updatePanel">
         <h3 data-noi18n>🔄 Update Aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Versi yang sedang kamu pakai:</p>
-        <p class="updver" id="updCurVer">v2.8.16</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.8.16</p>
+        <p class="updver" id="updCurVer">v2.8.20</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.8.20</p>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Tiap ada versi baru, pemberitahuan update muncul otomatis di bagian atas aplikasi untuk semua pengguna. Ketuk <b>Perbarui sekarang</b> — sesi login, coin, dan chat tidak hilang.</p>
         <button class="btn" id="checkUpdateBtn" type="button">🔄 Cek update</button>
         <button class="btn hidden" id="applyUpdateBtn" type="button">⬇️ Perbarui sekarang</button>
         <p class="note" id="updateCheckStat"></p>
         <div class="updwhats">
-          <h4>✨ Yang baru di v2.8.19</h4><ul><li><b>Komentar publik di setiap postingan</b> — tombol Komentar kini membuka kolom komentar di bawah postingan (bukan chat pribadi): semua orang bisa berkomentar dan semua komentar terlihat semua pengguna, lengkap dengan jumlah komentar seperti Facebook.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.18</h4><ul><li><b>Jumlah penonton video terlihat</b> — tiap postingan video kini menampilkan jumlah tayangan seperti Facebook (👁 X tayangan) di bawah videonya, terhitung dari orang yang benar-benar menontonnya.</li><li><b>Video benar-benar bisa diputar</b> — potongan video diterbitkan lewat koneksi relay yang dipakai ulang sampai lengkap (dulu mati di tengah), video play otomatis dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update tampil lagi</b> — banner versi baru dan banner sesudah update kini tampil untuk semua pengguna dan tidak hilang sebelum diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.17</h4><ul><li><b>Video status tampil benar</b> — membuka video Cake dan teman tidak lagi menampilkan ikon play abu-abu raksasa: video tampil utuh dan play otomatis, dan sambil dimuat tampil gambarnya dengan rapi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.16</h4><ul><li><b>Video postingan bisa diputar lagi</b> — video Cake dan teman tidak stuck "sedang dimuat": potongan video diminta langsung sampai lengkap dan video play otomatis saat terlihat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.15</h4><ul><li><b>Postingan teman tampil lagi</b> — status/postingan Cake dan pengguna lain tidak hilang dari feed: potongan foto/video diterbitkan bergiliran sampai lengkap, postingan lama tetap diambil, dan kartu tetap tampil sambil medianya dimuat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.14</h4><ul><li><b>Loading depan diperbaiki</b> — splash tidak loncat ukuran, judul dan tulisan tampil utuh, logo tidak kosong, dan layar masuk tidak kedip sebelum aplikasi siap (perlu install APK 2.1.3 sekali agar loading native ikut bersih).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.13</h4><ul><li><b>Tulis postingan di menu Post tengah</b> — menu bawah sejajar rapi, satu jalur buat postingan saja.</li><li><b>Upload video postingan benar</b> — tombol Video kini membuka galeri video dan tombol Foto membuka galeri foto (perlu install APK 2.1.2 sekali, karena pemilih file ada di aplikasi).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.12</h4><ul><li><b>Tombol postingan ringkas</b> — Chat, Like, Hadiah, Retweet, Posting Ulang, dan Bagikan kini kecil rapi seperti Facebook. Jumlah Like dan Retweet terlihat di tombolnya sesudah dipencet, retweet bisa dibatalkan dengan memencet lagi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.11</h4><ul><li><b>Logo baru TTM bubble hati</b> — ikon aplikasi dan depan aplikasi memakai logo baru. <b>Admin/Heri62 tampil</b> — Admin dan semua pengguna terdaftar tampil di pencarian, Online Sekarang, dan Jelajah Teman dengan foto asli; manusia online paling depan, Teman AI berlabel AI mengisi sesudahnya. Nomor HP dan data pribadi tidak ditampilkan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.10</h4><ul><li><b>Telepon &amp; video call AI jalan lagi</b> — layar panggilan AI tidak lagi terkubur di bawah layar chat, tombol Mic/Kamera/Tutup bisa diketuk, banner update tidak menutupi tombol telepon/video. Notifikasi chat &amp; telepon masuk hidup untuk semua pengguna: banner tampil di semua layar, status izin Android asli (yang menolak diingatkan + diminta lagi), pengirim baru tetap ternotifikasi. Menu <b>Status Publik</b> tampil jelas di menu bawah.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.9</h4><ul><li><b>Foto orang tampil di semua tempat</b> — foto asli Heri, Cake, dan pengguna lain tidak lagi tertutup avatar generik di Online, Jelajah, chat, profil, status, Scroll, dan Radar.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.8</h4><ul><li><b>Audit total</b> — header chat 360px, kartu Update, bilah cari, status sendiri, admin & dompet diperbaiki.</li></ul><h4>✨ Yang baru di v2.8.7</h4><ul><li><b>Chat Teman AI bisa ketik lagi</b> — kolom pesan selalu tampil di atas menu bawah</li></ul><h4>✨ Yang baru di v2.8.6</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
+          <h4>✨ Yang baru di v2.8.20</h4><ul><li><b>Video postingan bisa play</b> — video kini dikirim lewat server TTM sendiri sampai lengkap (tidak lagi hilang di tengah jalan), play otomatis seperti Facebook, dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update untuk semua</b> — tiap ada versi baru, pemberitahuannya tampil di atas aplikasi di semua layar sampai diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.19</h4><ul><li><b>Komentar publik di setiap postingan</b> — tombol Komentar kini membuka kolom komentar di bawah postingan (bukan chat pribadi): semua orang bisa berkomentar dan semua komentar terlihat semua pengguna, lengkap dengan jumlah komentar seperti Facebook.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.18</h4><ul><li><b>Jumlah penonton video terlihat</b> — tiap postingan video kini menampilkan jumlah tayangan seperti Facebook (👁 X tayangan) di bawah videonya, terhitung dari orang yang benar-benar menontonnya.</li><li><b>Video benar-benar bisa diputar</b> — potongan video diterbitkan lewat koneksi relay yang dipakai ulang sampai lengkap (dulu mati di tengah), video play otomatis dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update tampil lagi</b> — banner versi baru dan banner sesudah update kini tampil untuk semua pengguna dan tidak hilang sebelum diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.17</h4><ul><li><b>Video status tampil benar</b> — membuka video Cake dan teman tidak lagi menampilkan ikon play abu-abu raksasa: video tampil utuh dan play otomatis, dan sambil dimuat tampil gambarnya dengan rapi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.16</h4><ul><li><b>Video postingan bisa diputar lagi</b> — video Cake dan teman tidak stuck "sedang dimuat": potongan video diminta langsung sampai lengkap dan video play otomatis saat terlihat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.15</h4><ul><li><b>Postingan teman tampil lagi</b> — status/postingan Cake dan pengguna lain tidak hilang dari feed: potongan foto/video diterbitkan bergiliran sampai lengkap, postingan lama tetap diambil, dan kartu tetap tampil sambil medianya dimuat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.14</h4><ul><li><b>Loading depan diperbaiki</b> — splash tidak loncat ukuran, judul dan tulisan tampil utuh, logo tidak kosong, dan layar masuk tidak kedip sebelum aplikasi siap (perlu install APK 2.1.3 sekali agar loading native ikut bersih).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.13</h4><ul><li><b>Tulis postingan di menu Post tengah</b> — menu bawah sejajar rapi, satu jalur buat postingan saja.</li><li><b>Upload video postingan benar</b> — tombol Video kini membuka galeri video dan tombol Foto membuka galeri foto (perlu install APK 2.1.2 sekali, karena pemilih file ada di aplikasi).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.12</h4><ul><li><b>Tombol postingan ringkas</b> — Chat, Like, Hadiah, Retweet, Posting Ulang, dan Bagikan kini kecil rapi seperti Facebook. Jumlah Like dan Retweet terlihat di tombolnya sesudah dipencet, retweet bisa dibatalkan dengan memencet lagi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.11</h4><ul><li><b>Logo baru TTM bubble hati</b> — ikon aplikasi dan depan aplikasi memakai logo baru. <b>Admin/Heri62 tampil</b> — Admin dan semua pengguna terdaftar tampil di pencarian, Online Sekarang, dan Jelajah Teman dengan foto asli; manusia online paling depan, Teman AI berlabel AI mengisi sesudahnya. Nomor HP dan data pribadi tidak ditampilkan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.10</h4><ul><li><b>Telepon &amp; video call AI jalan lagi</b> — layar panggilan AI tidak lagi terkubur di bawah layar chat, tombol Mic/Kamera/Tutup bisa diketuk, banner update tidak menutupi tombol telepon/video. Notifikasi chat &amp; telepon masuk hidup untuk semua pengguna: banner tampil di semua layar, status izin Android asli (yang menolak diingatkan + diminta lagi), pengirim baru tetap ternotifikasi. Menu <b>Status Publik</b> tampil jelas di menu bawah.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.9</h4><ul><li><b>Foto orang tampil di semua tempat</b> — foto asli Heri, Cake, dan pengguna lain tidak lagi tertutup avatar generik di Online, Jelajah, chat, profil, status, Scroll, dan Radar.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.8</h4><ul><li><b>Audit total</b> — header chat 360px, kartu Update, bilah cari, status sendiri, admin & dompet diperbaiki.</li></ul><h4>✨ Yang baru di v2.8.7</h4><ul><li><b>Chat Teman AI bisa ketik lagi</b> — kolom pesan selalu tampil di atas menu bawah</li></ul><h4>✨ Yang baru di v2.8.6</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
           <h4 style="margin-top:14px">v2.7.8</h4>
           <ul>
             <li>Menu <b data-noi18n>Update Aplikasi</b> jelas di atas Profil, lengkap dengan versi sekarang.</li>
@@ -10700,7 +10701,7 @@ function compressVideo(file,dur,onProg,maxBytes){
           vs.getAudioTracks().forEach(function(tr){stream.addTrack(tr)});
         }
       }catch(e){}
-      var mimes=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4"];
+      var mimes=["video/mp4","video/webm;codecs=vp8,opus","video/webm","video/webm;codecs=vp9,opus"]; /* v2.8.20: MP4 H.264 paling pasti play di WebView HP; VP9 berat/tidak ada decoder di HP murah */
       var mime="";
       for(var i=0;i<mimes.length;i++)
         if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(mimes[i])){mime=mimes[i];break}
@@ -10913,6 +10914,80 @@ function pickVideo(file){
    BERGILIRAN. Dulu semua potongan ditembak serentak (video 1,2MB = ~67
    potongan x 8 WebSocket = ratusan koneksi), banyak gagal diam-diam;
    di HP pembuat tampil dari cache, di HP orang lain kartu hilang total. */
+/* v2.8.20 perintah Heri: video tidak bisa play di HP-nya.
+   Akar masalah: potongan video lewat relay Nostr publik banyak
+   ditolak rate-limit (hanya 4/57 potongan video Cake sampai), jadi
+   video tidak pernah lengkap di HP teman. Sekarang potongan
+   video/foto postingan diupload ke server TTM sendiri (backend-21,
+   D1) dan diambil dari sana; relay tetap cadangan bila server
+   gagal. Postingan lama pemilik diterbitkan ulang ke server saat
+   pemilik membuka aplikasi versi baru, jadi video lama lengkap lagi. */
+function statusMediaMime(data){
+  var m=String(data||"").match(/^data:([a-z]+\/[a-z0-9.+-]+);base64,/i);
+  return m?m[1].toLowerCase():"";
+}
+function uploadStatusMediaBackend(id,item){
+  var data=item.type==="video"?(item.video||""):(item.photo||"");
+  if(!data||data.length<=28000||typeof apiFetch!=="function"||!_srvToken)
+    return Promise.resolve(null);
+  var CH=48000,chunks=[];
+  for(var i=0;i<data.length;i+=CH)chunks.push(data.slice(i,i+CH));
+  var mime=statusMediaMime(data);
+  var flag="td62_media_up_"+id+"_"+chunks.length+"_"+data.length;
+  try{if(localStorage.getItem(flag))return Promise.resolve({complete:true,skipped:true})}catch(e){}
+  var q="/api/status/media?pub="+encodeURIComponent(me.pub)+"&sid="+encodeURIComponent(id);
+  return apiFetch(q+"&meta=1",{},12000).then(function(r){
+    if(r&&r.ok&&r.data&&r.data.complete&&r.data.n===chunks.length){
+      try{localStorage.setItem(flag,"1")}catch(e){}
+      return {complete:true,skipped:true};
+    }
+    var next=0,failed=0;
+    function attempt(idx,tries){
+      return apiFetch("/api/status/media",{method:"POST",body:{
+        pub:me.pub,sid:id,idx:idx,n:chunks.length,mime:mime,data:chunks[idx]}},20000)
+      .then(function(rr){
+        if(rr&&rr.ok)return;
+        if(tries<3)return new Promise(function(res){setTimeout(res,tries*1200)})
+          .then(function(){return attempt(idx,tries+1)});
+        failed++;
+      }).catch(function(){
+        if(tries<3)return new Promise(function(res){setTimeout(res,tries*1200)})
+          .then(function(){return attempt(idx,tries+1)});
+        failed++;
+      });
+    }
+    function worker(){
+      if(next>=chunks.length)return Promise.resolve();
+      var idx=next++;
+      return attempt(idx,1).then(worker);
+    }
+    return Promise.all([worker(),worker(),worker(),worker()]).then(function(){
+      var complete=failed===0;
+      if(complete)try{localStorage.setItem(flag,"1")}catch(e){}
+      return {complete:complete,failed:failed,jobs:chunks.length};
+    });
+  }).catch(function(){return null});
+}
+function fetchStatusMediaBackend(pub,sid){
+  if(typeof apiFetch!=="function"||!_srvToken)return Promise.resolve("");
+  var q="/api/status/media?pub="+encodeURIComponent(pub)+"&sid="+encodeURIComponent(sid);
+  return apiFetch(q+"&meta=1",{},12000).then(function(r){
+    if(!r||!r.ok||!r.data||!r.data.complete||!r.data.n)return "";
+    var n=r.data.n,parts=new Array(n),from=0;
+    function batch(){
+      if(from>=n)return Promise.resolve(parts.join(""));
+      return apiFetch(q+"&from="+from+"&count=8",{},20000).then(function(rr){
+        if(!rr||!rr.ok||!rr.data||!rr.data.chunks||!rr.data.chunks.length)return "";
+        rr.data.chunks.forEach(function(c){parts[c.idx]=c.data});
+        from+=rr.data.chunks.length;
+        return batch();
+      });
+    }
+    return batch().then(function(data){
+      return /^data:(video\/(mp4|webm)|image\/(jpeg|png|webp));base64,/.test(data)?data:"";
+    });
+  }).catch(function(){return ""});
+}
 function publishStatusNostr(id,item){
   return nostrKey().then(function(key){
     if(!key)return 0;
@@ -10934,10 +11009,12 @@ function publishStatusNostr(id,item){
       deleted:item.deleted?1:0,ts:item.ts||Date.now()};
     var jobs=[function(){return publishBoth(key,[["d","td62-status-"+me.pub+"-"+id],["t","td62status"]],
       JSON.stringify(body))}];
-    chunks.forEach(function(data,idx){
+    var relayChunks=chunks;
+    chunks=[]; /* potongan relay diisi hanya bila server gagal (di bawah) */
+    relayChunks.forEach(function(data,idx){
       jobs.push(function(){
         var tags=[["d","td62-statuschunk-"+me.pub+"-"+id+"-"+idx],["t","td62status"]];
-        var json=JSON.stringify({v:1,kind:"status-chunk",pub:me.pub,sid:id,idx:idx,n:chunks.length,data:data,ts:body.ts});
+        var json=JSON.stringify({v:1,kind:"status-chunk",pub:me.pub,sid:id,idx:idx,n:relayChunks.length,data:data,ts:body.ts});
         /* potongan cukup 1 kind (30078), kind 1 hanya cadangan bila
            ditolak semua relay: separuh beban rate-limit relay */
         return nostrEvent(key,30078,tags,json).then(nostrPublish)
@@ -10964,11 +11041,24 @@ function publishStatusNostr(id,item){
       if(next>=jobs.length)return Promise.resolve();
       var job=jobs[next++];
       return attempt(job,1)
-        .then(function(){return new Promise(function(r){setTimeout(r,90)})})
+        .then(function(){return new Promise(function(r){setTimeout(r,250)})})
         .then(worker);
     }
-    return Promise.all([worker(),worker(),worker()])
-      .then(function(){return {ok:total,jobs:jobs.length,failed:failed}});
+    return uploadStatusMediaBackend(id,item).then(function(up){
+      var backendComplete=!!(up&&up.complete);
+      /* Server lengkap = potongan relay tidak perlu (menghindari
+         rate-limit relay yang merusak event lain). Aplikasi lama
+         yang belum update melihat "sedang dimuat" sampai update —
+         pemberitahuan update tampil untuk semua. */
+      var runJobs=backendComplete?jobs.slice(0,1):jobs;
+      var savedJobs=jobs; jobs=runJobs;
+      return Promise.all([worker(),worker()]).then(function(){
+        jobs=savedJobs;
+        var done=backendComplete||failed===0;
+        return {ok:total,jobs:jobs.length,failed:done?0:Math.max(1,failed),
+          backendComplete:backendComplete};
+      });
+    });
   }).catch(function(){return {ok:0,jobs:0,failed:1}});
 }
 /* v2.8.16: terbitkan ulang postingan sendiri (maks 10 terbaru) supaya
@@ -11106,6 +11196,29 @@ function fetchStatusesNostr(force){
     }
     var inc=applyMains();
     if(!inc.length)return null;
+    /* v2.8.20: media belum lengkap diambil dari server TTM dulu
+       (lengkap sekali jalan), relay hanya cadangan. */
+    var incSorted=inc.slice().sort(function(a,b){
+      return ((mains[b.pub+"|"+b.sid]||{}).ts||0)-((mains[a.pub+"|"+a.sid]||{}).ts||0)});
+    var backendChain=Promise.resolve(),filled={};
+    incSorted.slice(0,8).forEach(function(x){
+      backendChain=backendChain.then(function(){
+        return fetchStatusMediaBackend(x.pub,x.sid).then(function(data){
+          if(!data)return;
+          var r=mains[x.pub+"|"+x.sid];if(!r)return;
+          var part=_statusChunks[x.pub+"|"+x.sid]||
+            (_statusChunks[x.pub+"|"+x.sid]={n:1,chunks:{},got:0});
+          part.n=1;part.chunks={0:data};part.got=1;
+          r.photoChunks=1;filled[x.pub+"|"+x.sid]=1;
+        });
+      });
+    });
+    return backendChain.then(function(){
+      var incB=Object.keys(filled).length?applyMains():inc;
+      if(!incB.length)return null;
+      return relayChunksFetch(incB);
+    });
+    function relayChunksFetch(inc){
     /* v2.8.16 (kasus video Cake stuck "sedang dimuat"): potongan yang
        kurang diminta LANGSUNG ke relay per tag d-nya, tidak menunggu
        query umum yang kepotong limit/paging. */
@@ -11127,6 +11240,7 @@ function fetchStatusesNostr(force){
           _statusRetryTimer=0;fetchStatusesNostr(true)},12000);
       }
     });
+    }
   }).catch(function(){}).then(function(){_statusFetching=false;
     if(_statusFetchQueued){_statusFetchQueued=false;fetchStatusesNostr(true)}});
 }
@@ -13757,14 +13871,33 @@ function feedVideoWatch(vid,pub,st){
         vid.dataset.errRetry="1";vid.src=st.video;
         if(!vid.dataset.userSound)vid.muted=true;
         vid.play().catch(function(){});
+        return;
+      }
+      /* Tetap gagal (codec HP): tampilkan poster + ketuk untuk coba
+         putar lagi, jangan layar hitam diam. */
+      var wrap=vid.parentNode;
+      if(wrap&&!wrap.querySelector(".feedviderr")){
+        var ov=document.createElement("div");ov.className="feedviderr";
+        ov.textContent="▶ Ketuk untuk putar video";
+        ov.onclick=function(ev){ev.stopPropagation();ov.remove();
+          vid.muted=false;vid.dataset.userSound="1";
+          vid.load();vid.play().catch(function(){
+            vid.muted=true;vid.play().catch(function(){})})};
+        wrap.appendChild(ov);
       }
     },true);
+    if(!vid.dataset.tapBound){vid.dataset.tapBound="1";
+      vid.addEventListener("click",function(){
+        if(vid.paused){vid.muted=false;vid.dataset.userSound="1";
+          vid.play().catch(function(){vid.muted=true;vid.play().catch(function(){})})}
+        else vid.pause();
+      });}
   }
   if(!window.IntersectionObserver){vid.muted=true;vid.play().catch(function(){});return}
   if(!_feedVidObs)_feedVidObs=new IntersectionObserver(function(es){
     es.forEach(function(en){
       var v=en.target;
-      if(en.intersectionRatio>=0.55){
+      if(en.intersectionRatio>=0.35){
         /* autoplay bisu seperti Facebook: paling pasti jalan di
            WebView Android; suara lewat tombol 🔇 / buka layar penuh */
         if(!v.dataset.userSound)v.muted=true;
@@ -13772,7 +13905,7 @@ function feedVideoWatch(vid,pub,st){
           if(pr&&pr.catch)pr.catch(function(){v.muted=true;v.play().catch(function(){})});}
       }else if(!v.paused)v.pause();
     });
-  },{threshold:[0,0.55,0.9]});
+  },{threshold:[0,0.35,0.55,0.9]});
   _feedVidObs.observe(vid);
 }
 function renderFeedInto(box,posts,emptyHtml){
@@ -14001,7 +14134,10 @@ function pickStatusVideo(file){
    '<label>Keterangan (boleh kosong)</label><input id="stVidCaption" maxlength="140" placeholder="Tulis keterangan…">'+
    '<button class="btn" id="stPostVideo">Kirim status video</button>'+
    '<button class="btn ghost" id="stCancelVideo">Batal</button>');
-  var prev=$("stVidPrev"),dur=0,poster="";
+  var prev=$("stVidPrev"),dur=0,poster="",prevFailed=false;
+  prev.onerror=function(){prevFailed=true;
+    var inf=$("stVidInfo");if(inf)inf.textContent=file.name+" • "+fmtSize(file.size)+
+      " • akan dikompres supaya bisa diputar di semua HP";};
   prev.onloadedmetadata=function(){
     dur=isFinite(prev.duration)?prev.duration:0;
     $("stVidInfo").textContent=file.name+" • "+fmtSize(file.size)+(dur?" • "+fmtDur(dur):"");
@@ -14012,7 +14148,7 @@ function pickStatusVideo(file){
   $("stPostVideo").onclick=function(){
     var cap=$("stVidCaption").value.trim();
     if(!poster)poster=vidPosterOf(prev);
-    var need=file.size>STATUS_VID_MAX||(ext!=="mp4"&&ext!=="webm");
+    var need=file.size>STATUS_VID_MAX||(ext!=="mp4"&&ext!=="webm")||prevFailed||!prev.videoWidth;
     if(dur>65)return toast("Video status maksimal sekitar 1 menit ("+fmtDur(dur)+"). Potong dulu ya.");
     function deliver(blob,mime){
       var rd=new FileReader();
@@ -14143,7 +14279,10 @@ function postStatus(st){
 function deleteMyStatus(id){
   if(id==="legacy"){user.get("td62").get("status").put({deleted:1});delete legacyStatus[me.pub]}
   else{user.get("td62").get("status").get(id).put({deleted:1,ts:Date.now()});
-    publishStatusNostr(id,{deleted:1,ts:Date.now()});}
+    publishStatusNostr(id,{deleted:1,ts:Date.now()});
+    if(typeof apiFetch==="function"&&_srvToken)apiFetch(
+      "/api/status/media?pub="+encodeURIComponent(me.pub)+"&sid="+encodeURIComponent(id),
+      {method:"DELETE"},12000).catch(function(){});}
   statuses[me.pub]=(statuses[me.pub]||[]).filter(function(x){return x.id!==id});
   cacheMyStatuses();
   renderStatus(true);toast("Postingan dihapus");
@@ -16984,27 +17123,46 @@ if(window.TTM){window.TTM.chatMenu=ttmChatMenu;window.TTM.renderChats=renderChat
    melihat pemberitahuan apa pun. Sekarang banner tetap tampil
    (termasuk sesudah aplikasi dibuka lagi) sampai diketuk Siap. */
 (function(){
+  /* v2.8.20 perintah Heri: pemberitahuan update tampil ke SEMUA.
+     Dulu banner di bawah, disembunyikan CSS di layar chat/grup/AI/
+     modal, dan hanya dicoba sekali 600ms sesudah DOMContentLoaded
+     (masih tertutup splash / sudah pindah layar = tidak terlihat).
+     Sekarang: di ATAS, di atas splash, tampil di semua layar, dan
+     dicoba lagi tiap 2 detik + saat kembali ke depan sampai diketuk
+     Siap. Versi baru berikutnya memunculkannya lagi untuk semua. */
+  function seenVer(){
+    try{return localStorage.getItem("td62_whatsnew_seen_version")||
+      localStorage.getItem("td62_seen_version")||""}catch(e){return ""}}
   function show(){
     try{
-      var seen=localStorage.getItem("td62_whatsnew_seen_version")||localStorage.getItem("td62_seen_version")||"";
-      if(seen===window.TD_VERSION||!document.body)return;
+      if(seenVer()===window.TD_VERSION||!document.body)return;
       if(document.getElementById("whatsNew"))return;
       var en=false;try{en=localStorage.getItem("td62_lang")==="en"}catch(e){}
-      var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","status");
+      var b=document.createElement("div");b.id="whatsNew";b.setAttribute("role","alert");
       b.innerHTML="<span>"+(en
-        ?"\uD83C\uDF89 TTM updated to "+window.TD_VERSION+" — tap OK to continue."
+        ?"\uD83C\uDF89 TTM updated to "+window.TD_VERSION+" — video posts now play automatically and update notices show for everyone."
         :"\uD83C\uDF89 TTM diperbarui ke "+window.TD_VERSION+" — "+(window.TD_WHATSNEW||"ada perbaikan baru."))
         +'</span><button type="button" id="whatsNewOk">'+(en?"OK":"Siap")+"</button>";
       document.body.appendChild(b);
+      document.body.classList.add("whats-on");
+      document.body.style.setProperty("--whatsH",(b.offsetHeight+20)+"px");
       document.getElementById("whatsNewOk").onclick=function(){
         try{localStorage.setItem("td62_seen_version",window.TD_VERSION);
           localStorage.setItem("td62_whatsnew_seen_version",window.TD_VERSION)}catch(e){}
-        b.remove()};
+        document.body.classList.remove("whats-on");
+        document.body.style.setProperty("--whatsH","0px");b.remove()};
     }catch(e){}
   }
+  function kick(){show();setTimeout(show,900);setTimeout(show,2500)}
   if(document.readyState==="loading")
-    document.addEventListener("DOMContentLoaded",function(){setTimeout(show,600)});
-  else setTimeout(show,600);
+    document.addEventListener("DOMContentLoaded",kick);
+  else kick();
+  setInterval(show,2000);
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden)kick()});
+  window.addEventListener("focus",kick);
+  window.addEventListener("online",kick);
+  window.TDWhatsNew={show:show};
 })();
 </script>
 
@@ -20410,6 +20568,31 @@ nav.bottom #ttmPlus svg{box-sizing:border-box!important;width:40px!important;hei
 .feedcommentform input:focus{border-color:#ff7eb0;background:#fff}
 .feedcommentform button{flex:0 0 auto;height:40px;border:0;border-radius:999px;padding:0 18px;background:linear-gradient(135deg,#ff7eb0,#ff4f6d);color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 @media(max-width:380px){.feedcommentform button{padding:0 14px}.feedcommentform input{font-size:14px;padding:0 12px}}
+</style>
+<style id="ttm-banner-video-v2820">
+/* v2.8.20: pemberitahuan update di atas semua layar untuk semua */
+#updateBar{z-index:10006!important}
+#whatsNew{position:fixed!important;left:10px!important;right:10px!important;
+ top:calc(10px + env(safe-area-inset-top))!important;bottom:auto!important;
+ z-index:10005!important;display:flex!important;pointer-events:auto!important;
+ background:linear-gradient(120deg,#ff7eb0,#b18cff)!important;color:#fff!important;
+ border-radius:18px!important;box-shadow:0 14px 34px rgba(177,140,255,.5)!important;
+ padding:12px 12px 12px 16px!important;font-size:14.5px!important;font-weight:800!important;
+ line-height:1.4!important;border:1.5px solid rgba(255,255,255,.65)!important}
+body.upd-on #whatsNew{top:calc(var(--updH,88px) + 10px + env(safe-area-inset-top))!important}
+#whatsNew span{flex:1!important;min-width:0!important}
+#whatsNewOk{background:#fff!important;color:#d6336c!important;border:0!important;
+ border-radius:999px!important;padding:11px 18px!important;font-weight:900!important;
+ min-height:44px!important;flex:none!important;pointer-events:auto!important}
+body.whats-on header.top{top:calc(var(--whatsH,150px) + env(safe-area-inset-top))!important}
+body.whats-on main{padding-top:calc(var(--whatsH,150px) + 8px)!important}
+body.whats-on #auth{padding-top:calc(var(--whatsH,150px) + 10px)!important}
+body:has(#chatscreen.on) #whatsNew,body:has(#groupscreen.on) #whatsNew,
+body:has(#aiscreen.on) #whatsNew,body:has(.modal.on) #whatsNew{display:flex!important}
+.feedviderr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ background:rgba(10,5,20,.45);color:#fff;font-weight:900;font-size:15px;text-align:center;
+ padding:16px;cursor:pointer;z-index:3}
+.feedvidwrap{position:relative}
 </style>
 </body>
 </html>
