@@ -34,7 +34,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.14";
+window.TD_VERSION="v2.8.15";
 window.TD_APK_LATEST_FALLBACK="2.1.3";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -4750,7 +4750,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
         <h2 id="myName">—</h2>
         <p class="meta" id="myMeta">—</p>
         <p style="margin-top:8px"><span id="myGenderBadge"></span> <span class="badge hidden" id="ownerBadge">Pemilik</span></p>
-      <button id="profUpdateCard" type="button" data-profpage="update"><span class="uico" aria-hidden="true">🔄</span><span class="utx"><b data-noi18n>Update Aplikasi</b><small id="profUpdateSub">Versi sekarang v2.8.14 • ketuk untuk cek update</small></span><span id="profUpdateBadge" class="hidden">Baru!</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button id="profUpdateCard" type="button" data-profpage="update"><span class="uico" aria-hidden="true">🔄</span><span class="utx"><b data-noi18n>Update Aplikasi</b><small id="profUpdateSub">Versi sekarang v2.8.15 • ketuk untuk cek update</small></span><span id="profUpdateBadge" class="hidden">Baru!</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
               <p><span class="profcoin"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg><span id="profCoinHead">0</span> coin</span></p>
       </div>
       <div class="profgroup">
@@ -4933,14 +4933,14 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
 <div class="panel" id="updatePanel">
         <h3 data-noi18n>🔄 Update Aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Versi yang sedang kamu pakai:</p>
-        <p class="updver" id="updCurVer">v2.8.14</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.8.14</p>
+        <p class="updver" id="updCurVer">v2.8.15</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.8.15</p>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Tiap ada versi baru, pemberitahuan update muncul otomatis di bagian atas aplikasi untuk semua pengguna. Ketuk <b>Perbarui sekarang</b> — sesi login, coin, dan chat tidak hilang.</p>
         <button class="btn" id="checkUpdateBtn" type="button">🔄 Cek update</button>
         <button class="btn hidden" id="applyUpdateBtn" type="button">⬇️ Perbarui sekarang</button>
         <p class="note" id="updateCheckStat"></p>
         <div class="updwhats">
-          <h4>✨ Yang baru di v2.8.14</h4><ul><li><b>Loading depan diperbaiki</b> — splash tidak loncat ukuran, judul dan tulisan tampil utuh, logo tidak kosong, dan layar masuk tidak kedip sebelum aplikasi siap (perlu install APK 2.1.3 sekali agar loading native ikut bersih).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.13</h4><ul><li><b>Tulis postingan di menu Post tengah</b> — menu bawah sejajar rapi, satu jalur buat postingan saja.</li><li><b>Upload video postingan benar</b> — tombol Video kini membuka galeri video dan tombol Foto membuka galeri foto (perlu install APK 2.1.2 sekali, karena pemilih file ada di aplikasi).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.12</h4><ul><li><b>Tombol postingan ringkas</b> — Chat, Like, Hadiah, Retweet, Posting Ulang, dan Bagikan kini kecil rapi seperti Facebook. Jumlah Like dan Retweet terlihat di tombolnya sesudah dipencet, retweet bisa dibatalkan dengan memencet lagi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.11</h4><ul><li><b>Logo baru TTM bubble hati</b> — ikon aplikasi dan depan aplikasi memakai logo baru. <b>Admin/Heri62 tampil</b> — Admin dan semua pengguna terdaftar tampil di pencarian, Online Sekarang, dan Jelajah Teman dengan foto asli; manusia online paling depan, Teman AI berlabel AI mengisi sesudahnya. Nomor HP dan data pribadi tidak ditampilkan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.10</h4><ul><li><b>Telepon &amp; video call AI jalan lagi</b> — layar panggilan AI tidak lagi terkubur di bawah layar chat, tombol Mic/Kamera/Tutup bisa diketuk, banner update tidak menutupi tombol telepon/video. Notifikasi chat &amp; telepon masuk hidup untuk semua pengguna: banner tampil di semua layar, status izin Android asli (yang menolak diingatkan + diminta lagi), pengirim baru tetap ternotifikasi. Menu <b>Status Publik</b> tampil jelas di menu bawah.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.9</h4><ul><li><b>Foto orang tampil di semua tempat</b> — foto asli Heri, Cake, dan pengguna lain tidak lagi tertutup avatar generik di Online, Jelajah, chat, profil, status, Scroll, dan Radar.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.8</h4><ul><li><b>Audit total</b> — header chat 360px, kartu Update, bilah cari, status sendiri, admin & dompet diperbaiki.</li></ul><h4>✨ Yang baru di v2.8.7</h4><ul><li><b>Chat Teman AI bisa ketik lagi</b> — kolom pesan selalu tampil di atas menu bawah</li></ul><h4>✨ Yang baru di v2.8.6</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
+          <h4>✨ Yang baru di v2.8.15</h4><ul><li><b>Postingan teman tampil lagi</b> — status/postingan Cake dan pengguna lain tidak hilang dari feed: potongan foto/video diterbitkan bergiliran sampai lengkap, postingan lama tetap diambil, dan kartu tetap tampil sambil medianya dimuat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.14</h4><ul><li><b>Loading depan diperbaiki</b> — splash tidak loncat ukuran, judul dan tulisan tampil utuh, logo tidak kosong, dan layar masuk tidak kedip sebelum aplikasi siap (perlu install APK 2.1.3 sekali agar loading native ikut bersih).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.13</h4><ul><li><b>Tulis postingan di menu Post tengah</b> — menu bawah sejajar rapi, satu jalur buat postingan saja.</li><li><b>Upload video postingan benar</b> — tombol Video kini membuka galeri video dan tombol Foto membuka galeri foto (perlu install APK 2.1.2 sekali, karena pemilih file ada di aplikasi).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.12</h4><ul><li><b>Tombol postingan ringkas</b> — Chat, Like, Hadiah, Retweet, Posting Ulang, dan Bagikan kini kecil rapi seperti Facebook. Jumlah Like dan Retweet terlihat di tombolnya sesudah dipencet, retweet bisa dibatalkan dengan memencet lagi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.11</h4><ul><li><b>Logo baru TTM bubble hati</b> — ikon aplikasi dan depan aplikasi memakai logo baru. <b>Admin/Heri62 tampil</b> — Admin dan semua pengguna terdaftar tampil di pencarian, Online Sekarang, dan Jelajah Teman dengan foto asli; manusia online paling depan, Teman AI berlabel AI mengisi sesudahnya. Nomor HP dan data pribadi tidak ditampilkan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.10</h4><ul><li><b>Telepon &amp; video call AI jalan lagi</b> — layar panggilan AI tidak lagi terkubur di bawah layar chat, tombol Mic/Kamera/Tutup bisa diketuk, banner update tidak menutupi tombol telepon/video. Notifikasi chat &amp; telepon masuk hidup untuk semua pengguna: banner tampil di semua layar, status izin Android asli (yang menolak diingatkan + diminta lagi), pengirim baru tetap ternotifikasi. Menu <b>Status Publik</b> tampil jelas di menu bawah.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.9</h4><ul><li><b>Foto orang tampil di semua tempat</b> — foto asli Heri, Cake, dan pengguna lain tidak lagi tertutup avatar generik di Online, Jelajah, chat, profil, status, Scroll, dan Radar.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.8</h4><ul><li><b>Audit total</b> — header chat 360px, kartu Update, bilah cari, status sendiri, admin & dompet diperbaiki.</li></ul><h4>✨ Yang baru di v2.8.7</h4><ul><li><b>Chat Teman AI bisa ketik lagi</b> — kolom pesan selalu tampil di atas menu bawah</li></ul><h4>✨ Yang baru di v2.8.6</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
           <h4 style="margin-top:14px">v2.7.8</h4>
           <ul>
             <li>Menu <b data-noi18n>Update Aplikasi</b> jelas di atas Profil, lengkap dengan versi sekarang.</li>
@@ -10852,6 +10852,10 @@ function pickVideo(file){
 })();
 
 /* ----- status lewat relay Nostr (v1.8) ----- */
+/* v2.8.15 (kasus status Cake tidak muncul): potongan foto/video diterbitkan
+   BERGILIRAN. Dulu semua potongan ditembak serentak (video 1,2MB = ~67
+   potongan x 8 WebSocket = ratusan koneksi), banyak gagal diam-diam;
+   di HP pembuat tampil dari cache, di HP orang lain kartu hilang total. */
 function publishStatusNostr(id,item){
   return nostrKey().then(function(key){
     if(!key)return 0;
@@ -10864,24 +10868,79 @@ function publishStatusNostr(id,item){
       photo:chunks.length?"":photo,photoChunks:chunks.length,
       poster:(item.poster&&item.poster.length<28000)?item.poster:"",dur:item.dur||0,color:item.color||0,
       font:item.font||0,overlay:item.overlay||"",overlayPos:item.overlayPos?1:0,
+      authorName:String(item.authorName||(myProfile&&myProfile.name)||"").slice(0,60),
+      authorUsername:String(item.authorUsername||myAlias()||"").slice(0,30),
+      repostName:String(item.repostName||"").slice(0,60),
+      repostText:String(item.repostText||"").slice(0,280),
+      repostKind:String(item.repostKind||"").slice(0,20),
+      repostOf:String(item.repostOf||"").slice(0,160),
       deleted:item.deleted?1:0,ts:item.ts||Date.now()};
-    var jobs=[publishBoth(key,[["d","td62-status-"+me.pub+"-"+id],["t","td62status"]],
-      JSON.stringify(body))];
+    var jobs=[function(){return publishBoth(key,[["d","td62-status-"+me.pub+"-"+id],["t","td62status"]],
+      JSON.stringify(body))}];
     chunks.forEach(function(data,idx){
-      jobs.push(publishBoth(key,
+      jobs.push(function(){return publishBoth(key,
         [["d","td62-statuschunk-"+me.pub+"-"+id+"-"+idx],["t","td62status"]],
-        JSON.stringify({v:1,kind:"status-chunk",pub:me.pub,sid:id,idx:idx,n:chunks.length,data:data,ts:body.ts})));
+        JSON.stringify({v:1,kind:"status-chunk",pub:me.pub,sid:id,idx:idx,n:chunks.length,data:data,ts:body.ts}))});
     });
-    return Promise.all(jobs).then(function(r){return r.reduce(function(a,b){return a+b},0)});
+    /* pool 3 + coba ulang sekali bila tidak ada relay yang menerima */
+    var total=0,next=0;
+    function worker(){
+      if(next>=jobs.length)return Promise.resolve();
+      var job=jobs[next++];
+      return job().then(function(ok){
+        if(ok){total+=ok;return}
+        return job().then(function(ok2){total+=ok2||0});
+      }).catch(function(){}).then(worker);
+    }
+    return Promise.all([worker(),worker(),worker()]).then(function(){return total});
   }).catch(function(){return 0});
 }
-var _statusFetchLast=0,_statusChunks={};
+/* v2.8.15: terbitkan ulang postingan sendiri (maks 10 terbaru) supaya
+   postingan lama yang potongannya dulu gagal terbit bisa lengkap di HP
+   teman saat pemiliknya membuka aplikasi lagi. Jeda 10 menit. */
+var _repubBusy=false;
+function republishMyStatuses(){
+  if(!me||_repubBusy)return;
+  try{
+    var last=Number(localStorage.getItem("td62_repub_"+myAlias())||0);
+    if(Date.now()-last<600000)return;
+    localStorage.setItem("td62_repub_"+myAlias(),String(Date.now()));
+  }catch(e){}
+  var mine=liveStatuses(me.pub).filter(function(st){return !st.incomplete}).slice(-10);
+  if(!mine.length)return;
+  _repubBusy=true;
+  var chain=Promise.resolve();
+  mine.forEach(function(st){
+    chain=chain.then(function(){return publishStatusNostr(st.id,st)});
+  });
+  chain.then(function(){_repubBusy=false},function(){_repubBusy=false});
+}
+var _statusFetchLast=0,_statusChunks={},_statusRetryN=0;
 function fetchStatusesNostr(force){
   if(!me)return Promise.resolve();
   if(!force&&Date.now()-_statusFetchLast<20000)return Promise.resolve();
   _statusFetchLast=Date.now();
-  return nostrQuery({kinds:[30078,1],"#t":["td62status"],limit:1000},9000).then(function(events){
-    var mains={},changed=false;
+  /* v2.8.15: ambil BERHALAMAN. Satu query limit 1000 hanya memuat event
+     terbaru; potongan video terbaru memenuhi kuota dan postingan teman
+     yang lebih lama (Cake) tidak pernah terambil. */
+  var seenEv={},events=[],until=0,pages=0;
+  function page(){
+    var filter={kinds:[30078,1],"#t":["td62status"],limit:1000};
+    if(until)filter.until=until;
+    return nostrQuery(filter,7000).then(function(evs){
+      var fresh=0,oldest=0;
+      evs.forEach(function(ev){
+        if(!oldest||ev.created_at<oldest)oldest=ev.created_at;
+        if(!seenEv[ev.id]){seenEv[ev.id]=1;events.push(ev);fresh++}
+      });
+      pages++;
+      if(fresh&&oldest&&pages<4&&evs.length>=200){
+        until=oldest;return page();
+      }
+    });
+  }
+  return page().then(function(){
+    var mains={},changed=false,incompleteN=0;
     events.forEach(function(ev){
       var r;try{r=JSON.parse(ev.content)}catch(e){return}
       if(!r||!r.pub||!r.sid)return;
@@ -10903,16 +10962,27 @@ function fetchStatusesNostr(force){
         if(statuses[r.pub].length!==before)changed=true;
         return;
       }
-      var photo=r.photo||"";
+      var photo=r.photo||"",incomplete=0;
       if(r.photoChunks){
         var part=_statusChunks[mk];
-        if(!part||part.got<r.photoChunks)return; /* potongan foto belum lengkap */
-        photo="";for(var i=0;i<r.photoChunks;i++)photo+=part.chunks[i]||"";
+        if(!part||part.got<r.photoChunks){
+          /* v2.8.15: potongan belum lengkap -> kartu TETAP tampil dengan
+             poster/keterangan, jangan dibuang (itulah sebab status Cake
+             hilang). Media menyusul saat potongan lengkap. */
+          incomplete=1;incompleteN++;photo="";
+        }else{
+          photo="";for(var i=0;i<r.photoChunks;i++)photo+=part.chunks[i]||"";
+        }
       }
+      var prev=(statuses[r.pub]||[]).filter(function(x){return x.id===r.sid})[0];
+      if(incomplete&&prev&&!prev.incomplete&&(prev.photo||prev.video))return;
       var st=cleanStatus({type:r.type,text:r.text,
         photo:r.type==="video"?"":photo,video:r.type==="video"?photo:"",
         poster:r.poster,dur:r.dur,color:r.color,font:r.font,
-        overlay:r.overlay,overlayPos:r.overlayPos,ts:r.ts},r.sid);
+        overlay:r.overlay,overlayPos:r.overlayPos,ts:r.ts,incomplete:incomplete,
+        authorName:r.authorName,authorUsername:r.authorUsername,
+        repostName:r.repostName,repostText:r.repostText,
+        repostKind:r.repostKind,repostOf:r.repostOf},r.sid);
       if(!st)return;
       var arr=(statuses[r.pub]||[]).filter(function(x){return x.id!==r.sid});
       arr.push(st);arr.sort(function(a,b){return a.ts-b.ts});
@@ -10923,6 +10993,10 @@ function fetchStatusesNostr(force){
     if(changed){renderStatus();renderStats();
       var vn=document.getElementById("view-near");
       if(vn&&vn.classList.contains("on")&&typeof renderNear==="function")renderNear(true)}
+    if(incompleteN&&_statusRetryN<6){
+      _statusRetryN++;
+      setTimeout(function(){fetchStatusesNostr(true)},5000);
+    }else if(!incompleteN)_statusRetryN=0;
   }).catch(function(){});
 }
 
@@ -11709,7 +11783,7 @@ function cleanProfile(d){
 }
 function afterProfile(){
   visible=!!myProfile.visible;
-  idleRun(function(){publishSync(true);nostrFetchProfiles();startDmRelay();fetchStatusesNostr(true);renderNotifBtn()},3000);
+  idleRun(function(){publishSync(true);nostrFetchProfiles();startDmRelay();fetchStatusesNostr(true);republishMyStatuses();renderNotifBtn()},3000);
   try{var _oc=sessionStorage.getItem("td62_open_chat");if(_oc){sessionStorage.removeItem("td62_open_chat");setTimeout(function(){openChat(_oc)},1200)}}catch(e){}
   if(!window._nostrIv)window._nostrIv=setInterval(function(){nostrFetchProfiles();fetchStatusesNostr()},30000);
   setTimeout(function(){publishSync(true)},20000);
@@ -13011,16 +13085,23 @@ function cleanStatus(d,id){
   if(d.ts>Date.now())d=Object.assign({},d,{ts:Date.now()});
   var type=d.type==="photo"?"photo":(d.type==="video"?"video":"text");
   var photo=(typeof d.photo==="string"&&/^data:image\//.test(d.photo)&&d.photo.length<900*1024)?d.photo:"";
-  if(type==="photo"&&!photo)return null;
+  if(type==="photo"&&!photo&&!d.incomplete)return null;
   var video=(typeof d.video==="string"&&/^data:video\/(mp4|webm);base64,/.test(d.video)&&d.video.length<2300*1024)?d.video:"";
-  if(type==="video"&&!video)return null;
+  if(type==="video"&&!video&&!d.incomplete)return null;
   var poster=(typeof d.poster==="string"&&/^data:image\//.test(d.poster)&&d.poster.length<200*1024)?d.poster:"";
   var vdur=Math.max(0,Math.min(600,parseInt(d.dur,10)||0));
   var color=parseInt(d.color,10);if(!(color>=0&&color<STATUS_COLORS.length))color=0;
   var font=parseInt(d.font,10);if(!(font>=0&&font<STATUS_FONTS.length))font=1;
   return {id:id,type:type,text:String(d.text||"").slice(0,280),photo:photo,video:video,
     poster:poster,dur:vdur,color:color,font:font,
-    overlay:String(d.overlay||"").slice(0,80),overlayPos:d.overlayPos?1:0,ts:d.ts};
+    overlay:String(d.overlay||"").slice(0,80),overlayPos:d.overlayPos?1:0,ts:d.ts,
+    incomplete:(d.incomplete&&(type==="photo"||type==="video")&&!photo&&!video)?1:0,
+    authorName:String(d.authorName||"").slice(0,60),
+    authorUsername:String(d.authorUsername||"").slice(0,30),
+    repostName:String(d.repostName||"").slice(0,60),
+    repostText:String(d.repostText||"").slice(0,280),
+    repostKind:String(d.repostKind||"").slice(0,20),
+    repostOf:String(d.repostOf||"").slice(0,160)};
 }
 function watchStatus(pub){
   if(!pub||statusWatched[pub])return;statusWatched[pub]=1;
@@ -13028,6 +13109,9 @@ function watchStatus(pub){
     var prev=(statuses[pub]||[]).filter(function(x){return x.id===id})[0];
     var arr=(statuses[pub]||[]).filter(function(x){return x.id!==id});
     var st=cleanStatus(d,id);
+    if(!st&&d&&(d.type==="video"||d.type==="photo")&&!d.deleted&&d.ts)
+      st=cleanStatus(Object.assign({},d,{photo:"",video:"",incomplete:1}),id);
+    if(st&&st.incomplete&&prev&&!prev.incomplete&&(prev.photo||prev.video))st=prev;
     if(st)arr.push(st);
     else if(prev&&d&&d.type==="video"&&!d.deleted)arr.push(prev);
     arr.sort(function(a,b){return a.ts-b.ts});
@@ -13111,8 +13195,8 @@ function statusPersonVisible(pub){
   return true;
 }
 function statusRowHtml(pub,items,isMine){
-  var p=isMine?myProfile:(people[pub]||{name:(chats[pub]&&chats[pub].name)||"Teman"});
   var latest=items[items.length-1];
+  var p=isMine?myProfile:(people[pub]||{name:(latest&&latest.authorName)||(chats[pub]&&chats[pub].name)||"Teman",username:(latest&&latest.authorUsername)||""});
   var unseen=!isMine&&latest&&(statusSeen[pub]||0)<latest.ts;
   var sub=isMine?(items.length?statusAgo(latest.ts)+" • "+items.length+" status • ketuk untuk melihat":"Ketuk untuk menambah pembaruan status")
     :statusAgo(latest.ts)+(items.length>1?" • "+items.length+" status":"");
@@ -13134,12 +13218,13 @@ function allFeedPosts(followOnly){
 }
 function feedCardHtml(pub,st){
   var isMine=pub===me.pub;
-  var p=isMine?myProfile:(people[pub]||{name:(chats[pub]&&chats[pub].name)||"Teman"});
+  var p=isMine?myProfile:(people[pub]&&people[pub].name?people[pub]:{name:st.authorName||(chats[pub]&&chats[pub].name)||"Teman",username:st.authorUsername||(people[pub]&&people[pub].username)||"",photo:(people[pub]&&people[pub].photo)||""});
   var liked=!!statusLikes()[pub+"|"+st.id];
   var likeN=feedLikeCount(pub,st,liked),rtN=feedRetweetCount(pub,st);
   var rtOn=!!retweetedSet()[pub+"|"+st.id];
   var media="";
-  if(st.type==="photo")media='<div class="feedmedia" data-feedopen="1"><img alt="Foto postingan">'+(st.overlay?'<div class="feedoverlay">'+esc(st.overlay)+'</div>':"")+'</div>';
+  if(st.incomplete)media='<div class="feedmedia" data-feedopen="1">'+(st.poster?'<img alt="Postingan '+esc(p.name||"teman")+'">':"")+'<div class="feedoverlay">'+(st.type==="video"?"🎬 Video":"📷 Foto")+' '+esc(p.name||"teman")+' sedang dimuat…</div></div>';
+  else if(st.type==="photo")media='<div class="feedmedia" data-feedopen="1"><img alt="Foto postingan">'+(st.overlay?'<div class="feedoverlay">'+esc(st.overlay)+'</div>':"")+'</div>';
   else if(st.type==="video")media='<div class="feedmedia"><video controls playsinline preload="metadata"></video></div>';
   else media='<p class="feedbody feedtext">'+esc(st.text)+'</p>';
   var body=(st.type!=="text"&&st.text)?'<p class="feedbody">'+esc(st.text)+'</p>':"";
@@ -13180,7 +13265,7 @@ function renderFeedInto(box,posts,emptyHtml){
     var pub=card.getAttribute("data-feedpub"),sid=card.getAttribute("data-feedsid");
     var st=liveStatuses(pub).filter(function(x){return x.id===sid})[0];
     if(!st)return;
-    var img=card.querySelector(".feedmedia img");if(img)img.src=st.photo;
+    var img=card.querySelector(".feedmedia img");if(img)img.src=st.photo||st.poster||"";
     var vid=card.querySelector(".feedmedia video");
     if(vid){if(st.poster)vid.poster=st.poster;vid.src=st.video}
     var who=card.querySelector("[data-feedwho]");
@@ -13492,7 +13577,9 @@ function postStatus(st){
     repostName:String(st.repostName||"").slice(0,60),
     repostText:String(st.repostText||"").slice(0,280),
     repostKind:String(st.repostKind||"").slice(0,20),
-    repostOf:String(st.repostOf||"").slice(0,160)};
+    repostOf:String(st.repostOf||"").slice(0,160),
+    authorName:String((myProfile&&myProfile.name)||"").slice(0,60),
+    authorUsername:String(myAlias()||"").slice(0,30)};
   var gunItem=Object.assign({},item);
   if(gunItem.video.length>28000)gunItem.video="";
   user.get("td62").get("status").get(id).put(gunItem);
@@ -13877,7 +13964,7 @@ Array.prototype.forEach.call(document.querySelectorAll("nav.bottom button"),func
     if(b.getAttribute("data-view")==="near"){renderNear();renderStatus()}
     if(b.getAttribute("data-view")==="scroll")enterScroll();
     if(b.getAttribute("data-view")==="chats")renderChats();
-    if(b.getAttribute("data-view")==="status"){enableStatusWatch();fetchStatusesNostr(true);renderStatus(true)}
+    if(b.getAttribute("data-view")==="status"){enableStatusWatch();fetchStatusesNostr(true);republishMyStatuses();renderStatus(true)}
     if(b.getAttribute("data-view")==="calls")renderCalls();
     if(b.getAttribute("data-view")==="profile"){closeProfPage();paintProfileFallback(me&&me.alias);try{renderMyProfile()}catch(e){paintProfileFallback(me&&me.alias)}renderCoins();renderTx();renderBlocked();enableStats()}
   };
@@ -15844,7 +15931,7 @@ document.addEventListener("DOMContentLoaded",function(){
 window.TTM={radar:window.TTM_RADAR.open,onboard270:window.ttmOnboard,sawer:ttmSawer,monetization:ttmMonFetch,monHtml:ttmMonHtml,notifications:ttmNotifications,notifBadge:ttmNotifBadge,followUser:ttmFollowUser,unfollowUser:ttmUnfollowUser,syncFollows:ttmSyncFollows,myMonCard:ttmMyMonCard,shop:ttmTopUp,gifts:TTM_GIFTS,admin:ttmAdmin,adminBadge:ttmAdminBadge,wallet:ttmWallet,subscribe:ttmSubscribe,live:ttmLive,liveRoom:ttmLiveRoom,liveGate:ttmLiveGate,ensureSession:ttmEnsureServerSession,isAdminMe:ttmIsAdminMe,match:ttmMatch,interests:ttmInterests,vibeMatch:ttmVibeMatch,voiceMatch:ttmVoiceMatch,party:ttmParty,voiceRoom:ttmVoiceRoom,onboard:ttmOnboard,following:ttmFollowing,renderOnline:ttmRenderOnline,renderNear:renderNear,renderMyProfile:renderMyProfile,earlyProfile:earlyProfile,nearPeople:nearPeople,nearRetry:ttmNearRetry,nearCacheLoad:nearCacheLoad,nearState:function(){return _nearState},srvNearby:srvNearby,enterScroll:enterScroll,nextScroll:nextScroll,scrollCandidates:scrollCandidates,_state:function(o){if(o){if(o.me)me=o.me;if(o.myProfile)myProfile=o.myProfile;if(o.people)people=o.people;if(o.statuses)statuses=o.statuses;if(o.chats)chats=o.chats;myLoc=o.myLoc||null;if(o.resetScroll){scrollQueue=[];scrollIdx=-1;scrollFreeUsed=false};if(o.srvToken)_srvToken=o.srvToken;if(o.nearBoot)_nearBootAt=o.nearBoot}return{me:me,people:people,scrollQueue:scrollQueue,scrollIdx:scrollIdx,nearGender:nearGender,nearOnlineOnly:nearOnlineOnly}}};
 
 
-window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,current:(scrollCurrent()||{}).pub||null,liked:scrollLiked(),friends:scrollFriends(),pending:scrollPendingIn()}},call:function(){return _call},callDiag:callDiag,coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,groups:function(){return myGroups},curGroup:function(){return curGroup},referral:function(){return{link:refLinkOf(myAlias()),stats:refStatsLoad(),pending:pendingRef()}},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats,$:$,openSheet:openSheet,closeSheet:closeSheet,spendCoin:spendCoin,getCoins:getCoins,setCoins:setCoins,isOwner:isOwner,openShop:openShop,toast:toast,lang:function(){return LANG},myName:function(){return (myProfile&&myProfile.name)||""},apiFetch:apiFetch,sendSticker:function(url,label){if(!curChat)return false;sendImage(curChat,url,label);return true},curChat:function(){return curChat},srvOn:function(){return _srvOn&&!!_srvToken}};
+window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,current:(scrollCurrent()||{}).pub||null,liked:scrollLiked(),friends:scrollFriends(),pending:scrollPendingIn()}},call:function(){return _call},callDiag:callDiag,coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,groups:function(){return myGroups},curGroup:function(){return curGroup},referral:function(){return{link:refLinkOf(myAlias()),stats:refStatsLoad(),pending:pendingRef()}},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,fetchStatusesNostr:fetchStatusesNostr,publishStatusNostr:publishStatusNostr,cleanStatus:cleanStatus,republishMyStatuses:republishMyStatuses,statusViews:function(){return statusViews},directory:function(){return directory},renderStats:renderStats,$:$,openSheet:openSheet,closeSheet:closeSheet,spendCoin:spendCoin,getCoins:getCoins,setCoins:setCoins,isOwner:isOwner,openShop:openShop,toast:toast,lang:function(){return LANG},myName:function(){return (myProfile&&myProfile.name)||""},apiFetch:apiFetch,sendSticker:function(url,label){if(!curChat)return false;sendImage(curChat,url,label);return true},curChat:function(){return curChat},srvOn:function(){return _srvOn&&!!_srvToken}};
 /* ---------- v2.3.2 tombol Back bertahap seperti WhatsApp ----------
    Akar keluhan Heri 18 Des 00:06: web tidak punya entri history,
    jadi Back HP langsung keluar aplikasi. Sekarang satu entri
