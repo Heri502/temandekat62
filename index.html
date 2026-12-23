@@ -34,7 +34,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.16";
+window.TD_VERSION="v2.8.17";
 window.TD_APK_LATEST_FALLBACK="2.1.3";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2889,6 +2889,9 @@ color:#fff;font-size:10.5px;font-weight:900;line-height:1.25;
 @keyframes aivBlink{0%,91%,100%{opacity:0;transform:scaleY(.2)}94%,96%{opacity:.8;transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.aivimg,.aivbg,.aivlid,.aivmouth,.aivsmile{animation-duration:14s}}
 .sv-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.sv-loading{position:absolute;inset:0;background:#000;display:flex;align-items:center;justify-content:center}
+.sv-loading img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.sv-loading .pill{position:relative;z-index:2;background:rgba(0,0,0,.78);color:#fff;font-weight:700;font-size:16px;padding:13px 20px;border-radius:999px;text-align:center;max-width:86%}
 
 /* ===== v2.3.2 back WhatsApp + ikon kecil + gambar chat kecil + judul utuh ===== */
 header.top{gap:4px;padding:9px 10px}
@@ -4940,7 +4943,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
         <button class="btn hidden" id="applyUpdateBtn" type="button">⬇️ Perbarui sekarang</button>
         <p class="note" id="updateCheckStat"></p>
         <div class="updwhats">
-          <h4>✨ Yang baru di v2.8.16</h4><ul><li><b>Video postingan bisa diputar lagi</b> — video Cake dan teman tidak stuck "sedang dimuat": potongan video diminta langsung sampai lengkap dan video play otomatis saat terlihat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.15</h4><ul><li><b>Postingan teman tampil lagi</b> — status/postingan Cake dan pengguna lain tidak hilang dari feed: potongan foto/video diterbitkan bergiliran sampai lengkap, postingan lama tetap diambil, dan kartu tetap tampil sambil medianya dimuat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.14</h4><ul><li><b>Loading depan diperbaiki</b> — splash tidak loncat ukuran, judul dan tulisan tampil utuh, logo tidak kosong, dan layar masuk tidak kedip sebelum aplikasi siap (perlu install APK 2.1.3 sekali agar loading native ikut bersih).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.13</h4><ul><li><b>Tulis postingan di menu Post tengah</b> — menu bawah sejajar rapi, satu jalur buat postingan saja.</li><li><b>Upload video postingan benar</b> — tombol Video kini membuka galeri video dan tombol Foto membuka galeri foto (perlu install APK 2.1.2 sekali, karena pemilih file ada di aplikasi).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.12</h4><ul><li><b>Tombol postingan ringkas</b> — Chat, Like, Hadiah, Retweet, Posting Ulang, dan Bagikan kini kecil rapi seperti Facebook. Jumlah Like dan Retweet terlihat di tombolnya sesudah dipencet, retweet bisa dibatalkan dengan memencet lagi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.11</h4><ul><li><b>Logo baru TTM bubble hati</b> — ikon aplikasi dan depan aplikasi memakai logo baru. <b>Admin/Heri62 tampil</b> — Admin dan semua pengguna terdaftar tampil di pencarian, Online Sekarang, dan Jelajah Teman dengan foto asli; manusia online paling depan, Teman AI berlabel AI mengisi sesudahnya. Nomor HP dan data pribadi tidak ditampilkan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.10</h4><ul><li><b>Telepon &amp; video call AI jalan lagi</b> — layar panggilan AI tidak lagi terkubur di bawah layar chat, tombol Mic/Kamera/Tutup bisa diketuk, banner update tidak menutupi tombol telepon/video. Notifikasi chat &amp; telepon masuk hidup untuk semua pengguna: banner tampil di semua layar, status izin Android asli (yang menolak diingatkan + diminta lagi), pengirim baru tetap ternotifikasi. Menu <b>Status Publik</b> tampil jelas di menu bawah.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.9</h4><ul><li><b>Foto orang tampil di semua tempat</b> — foto asli Heri, Cake, dan pengguna lain tidak lagi tertutup avatar generik di Online, Jelajah, chat, profil, status, Scroll, dan Radar.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.8</h4><ul><li><b>Audit total</b> — header chat 360px, kartu Update, bilah cari, status sendiri, admin & dompet diperbaiki.</li></ul><h4>✨ Yang baru di v2.8.7</h4><ul><li><b>Chat Teman AI bisa ketik lagi</b> — kolom pesan selalu tampil di atas menu bawah</li></ul><h4>✨ Yang baru di v2.8.6</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
+          <h4>✨ Yang baru di v2.8.17</h4><ul><li><b>Video status tampil benar</b> — membuka video Cake dan teman tidak lagi menampilkan ikon play abu-abu raksasa: video tampil utuh dan play otomatis, dan sambil dimuat tampil gambarnya dengan rapi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.16</h4><ul><li><b>Video postingan bisa diputar lagi</b> — video Cake dan teman tidak stuck "sedang dimuat": potongan video diminta langsung sampai lengkap dan video play otomatis saat terlihat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.15</h4><ul><li><b>Postingan teman tampil lagi</b> — status/postingan Cake dan pengguna lain tidak hilang dari feed: potongan foto/video diterbitkan bergiliran sampai lengkap, postingan lama tetap diambil, dan kartu tetap tampil sambil medianya dimuat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.14</h4><ul><li><b>Loading depan diperbaiki</b> — splash tidak loncat ukuran, judul dan tulisan tampil utuh, logo tidak kosong, dan layar masuk tidak kedip sebelum aplikasi siap (perlu install APK 2.1.3 sekali agar loading native ikut bersih).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.13</h4><ul><li><b>Tulis postingan di menu Post tengah</b> — menu bawah sejajar rapi, satu jalur buat postingan saja.</li><li><b>Upload video postingan benar</b> — tombol Video kini membuka galeri video dan tombol Foto membuka galeri foto (perlu install APK 2.1.2 sekali, karena pemilih file ada di aplikasi).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.12</h4><ul><li><b>Tombol postingan ringkas</b> — Chat, Like, Hadiah, Retweet, Posting Ulang, dan Bagikan kini kecil rapi seperti Facebook. Jumlah Like dan Retweet terlihat di tombolnya sesudah dipencet, retweet bisa dibatalkan dengan memencet lagi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.11</h4><ul><li><b>Logo baru TTM bubble hati</b> — ikon aplikasi dan depan aplikasi memakai logo baru. <b>Admin/Heri62 tampil</b> — Admin dan semua pengguna terdaftar tampil di pencarian, Online Sekarang, dan Jelajah Teman dengan foto asli; manusia online paling depan, Teman AI berlabel AI mengisi sesudahnya. Nomor HP dan data pribadi tidak ditampilkan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.10</h4><ul><li><b>Telepon &amp; video call AI jalan lagi</b> — layar panggilan AI tidak lagi terkubur di bawah layar chat, tombol Mic/Kamera/Tutup bisa diketuk, banner update tidak menutupi tombol telepon/video. Notifikasi chat &amp; telepon masuk hidup untuk semua pengguna: banner tampil di semua layar, status izin Android asli (yang menolak diingatkan + diminta lagi), pengirim baru tetap ternotifikasi. Menu <b>Status Publik</b> tampil jelas di menu bawah.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.9</h4><ul><li><b>Foto orang tampil di semua tempat</b> — foto asli Heri, Cake, dan pengguna lain tidak lagi tertutup avatar generik di Online, Jelajah, chat, profil, status, Scroll, dan Radar.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.8</h4><ul><li><b>Audit total</b> — header chat 360px, kartu Update, bilah cari, status sendiri, admin & dompet diperbaiki.</li></ul><h4>✨ Yang baru di v2.8.7</h4><ul><li><b>Chat Teman AI bisa ketik lagi</b> — kolom pesan selalu tampil di atas menu bawah</li></ul><h4>✨ Yang baru di v2.8.6</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
           <h4 style="margin-top:14px">v2.7.8</h4>
           <ul>
             <li>Menu <b data-noi18n>Update Aplikasi</b> jelas di atas Profil, lengkap dengan versi sekarang.</li>
@@ -11029,7 +11032,18 @@ function fetchStatusesNostr(force){
       });
       if(changed){renderStatus();renderStats();
         var vn=document.getElementById("view-near");
-        if(vn&&vn.classList.contains("on")&&typeof renderNear==="function")renderNear(true)}
+        if(vn&&vn.classList.contains("on")&&typeof renderNear==="function")renderNear(true);
+        /* v2.8.17: viewer status terbuka ikut berubah begitu potongan
+           lengkap, tanpa me-restart video yang sudah jalan. */
+        var _sv=document.getElementById("statusViewer");
+        if(_sv&&_sv.classList.contains("on")&&typeof currentSv==="function"){
+          var _c=currentSv();
+          if(_c&&_c.st){
+            var _inc=(_c.st.type==="video"&&!_c.st.video)||(_c.st.type==="photo"&&!_c.st.photo);
+            var _key=_c.pub+"|"+_c.st.id+"|"+(_inc?"inc":"ok")+"|"+((_c.st.video||_c.st.photo||"").length);
+            if(_key!==window._svShownKey)renderStatusViewer();
+          }
+        }}
       return inc;
     }
     var inc=applyMains();
@@ -13711,7 +13725,7 @@ function renderStatusViewer(){
   if(svItem>=items.length){svPerson++;svItem=0;return renderStatusViewer()}
   if(svItem<0){svPerson--;if(svPerson<0)return closeStatusViewer();svItem=liveStatuses(svQueue[svPerson]).length-1;return renderStatusViewer()}
   var st=items[svItem],isMine=pub===me.pub;
-  var p=isMine?myProfile:(people[pub]||{name:(chats[pub]&&chats[pub].name)||"Teman"});
+  var p=isMine?myProfile:(people[pub]&&people[pub].name?people[pub]:{name:st.authorName||(chats[pub]&&chats[pub].name)||"Teman",username:st.authorUsername||"",photo:(people[pub]&&people[pub].photo)||""});
   $("svAva").textContent=p.photo?"":initials(p.name);
   $("svAva").setAttribute("style",avaBg(p));
   $("svName").textContent=isMine?"Postingan saya":p.name;
@@ -13719,14 +13733,26 @@ function renderStatusViewer(){
   $("svProgress").innerHTML=items.map(function(_,i){
     return '<span class="'+(i<svItem?"done":i===svItem?"active":"")+'"><i></i></span>';
   }).join("");
-  $("svContent").innerHTML=st.type==="photo"
+  var svIncomplete=(st.type==="video"&&!st.video)||(st.type==="photo"&&!st.photo);
+  window._svShownKey=pub+"|"+st.id+"|"+(svIncomplete?"inc":"ok")+"|"+((st.video||st.photo||"").length);
+  $("svContent").innerHTML=svIncomplete
+    ?'<div class="sv-loading" data-svloading="1">'+(st.poster?'<img alt="Video '+(isMine?"saya":esc(p.name||"teman"))+'">':"")
+      +'<div class="pill">'+(st.type==="video"?"🎬 Video ":"📷 Foto ")+(isMine?"saya":esc(p.name||"teman"))+' sedang dimuat…</div></div>'
+      +(st.text?'<div class="sv-caption">'+esc(st.text)+'</div>':"")
+    :st.type==="photo"
     ?'<img class="sv-photo" alt="Foto status">'+(st.overlay?'<div class="sv-overlay '+(st.overlayPos?"pos-center":"pos-bottom")+'">'+esc(st.overlay)+'</div>':"")+(st.text?'<div class="sv-caption">'+esc(st.text)+'</div>':"")
     :(st.type==="video"
-      ?'<video class="sv-video" id="svVideo" controls autoplay playsinline preload="auto"></video>'+(st.text?'<div class="sv-caption">'+esc(st.text)+'</div>':"")
+      ?'<video class="sv-video" id="svVideo" controls autoplay loop playsinline preload="auto"></video>'+(st.text?'<div class="sv-caption">'+esc(st.text)+'</div>':"")
       :'<div class="sv-text" style="background:'+STATUS_COLORS[st.color]+';color:'+statusTextColor(st.color)+';'+STATUS_FONTS[st.font||1].css+'">'+esc(st.text)+'</div>');
-  if(st.type==="photo")$("svContent").querySelector("img").src=st.photo;
-  if(st.type==="video"){var svv=$("svVideo");if(st.poster)svv.poster=st.poster;svv.src=st.video;
-    svv.play&&svv.play().catch(function(){});}
+  if(svIncomplete){
+    var _svi=$("svContent").querySelector(".sv-loading img");
+    if(_svi&&st.poster)_svi.src=st.poster;
+    if(typeof fetchStatusesNostr==="function")fetchStatusesNostr(true);
+  }
+  if(st.type==="photo"&&st.photo)$("svContent").querySelector("img").src=st.photo;
+  if(st.type==="video"&&st.video){var svv=$("svVideo");if(st.poster)svv.poster=st.poster;svv.src=st.video;
+    var _svp=svv.play&&svv.play();
+    if(_svp&&_svp.catch)_svp.catch(function(){svv.muted=true;svv.play().catch(function(){})});}
   $("svDelete").classList.toggle("hidden",!isMine);
   $("svReplyForm").style.display=isMine?"none":"flex";
   $("svReactions").style.display=isMine?"none":"flex";
@@ -13736,7 +13762,7 @@ function renderStatusViewer(){
   $("svViewerList").classList.remove("on");
   if(isMine)renderSvViewers();
   if(!isMine){statusSeen[pub]=Math.max(statusSeen[pub]||0,st.ts);saveStatusSeen();recordStatusView(pub,st)}
-  var svWait=st.type==="video"?Math.max(5000,Math.min(65000,(st.dur||15)*1000+800)):5000;
+  var svWait=svIncomplete?45000:(st.type==="video"?Math.max(5000,Math.min(65000,(st.dur||15)*1000+800)):5000);
   var svBar=$("svProgress").querySelector("span.active i");
   if(svBar)svBar.style.animationDuration=(svWait/1000)+"s";
   svTimer=setTimeout(function(){svItem++;renderStatusViewer()},svWait);
