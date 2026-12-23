@@ -33,7 +33,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.7";
+window.TD_VERSION="v2.8.8";
 window.TD_APK_LATEST_FALLBACK="2.0.9";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -4380,7 +4380,34 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
 </style>
 <link rel="preconnect" href="https://temandekat62.temandekat62.workers.dev" crossorigin>
 <link rel="dns-prefetch" href="https://temandekat62.temandekat62.workers.dev">
-</head>
+<style id="ttm-audit-v288">
+/* v2.8.8 audit total */
+#auth h1{color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+#auth .langrow button,#auth [id^="lang"]{color:#312e81!important;background:rgba(255,255,255,.92)!important;font-weight:800}
+#view-near{padding-top:12px!important}
+.ttm-jsearch{order:7!important}#genderChips{order:8!important}
+#view-near>.ttm-sect~.ttm-sect{order:9!important}#nearList{order:10!important}
+.view,#view-ai,#view-scroll,#view-profile{padding-bottom:118px!important}
+[class*="profpage"],.profpage{padding-bottom:118px!important}
+#ttmSeeAll,.ttm-jsee,#updateBarClose{min-height:36px!important}
+.chathead{gap:6px!important;padding:8px 8px!important;max-width:100vw;box-sizing:border-box}
+.chathead .headbtn,.chathead .menubtn{width:38px!important;height:38px!important;min-width:38px!important;flex:none!important}
+.chathead .chatava,#chatAva{width:42px!important;height:42px!important;min-width:42px!important;flex:none!important}
+#chatFollowBtn{padding:8px 12px!important;flex:none!important}
+.chathead .who,.chathead .chatwho{min-width:0!important;flex:1 1 auto!important}
+#chatName,#chatStatus{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cmx-row{gap:8px!important}.cmx-ava{width:40px!important;height:40px!important}
+.cmx-title{font-size:17px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmx-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#profUpdateCard{display:flex!important;align-items:center!important;gap:12px!important}
+#profUpdateCard .utx{flex:1 1 auto!important;min-width:0!important}
+#profUpdateCard .utx b{white-space:normal!important}
+#profUpdateBadge{flex:none!important}
+.emojirow,#emojiRow{max-width:100vw!important;overflow-x:auto!important;flex-wrap:nowrap!important;box-sizing:border-box}
+.sheet h3,.sheet .monhead,.ttm-mon h3{color:#16264d!important}
+#ttmLiveList .ttm-mon,#modal .ttm-mon{color:#16264d!important}
+@media(max-width:380px){.chathead .vctag{display:none!important}#chatFollowBtn{padding:7px 9px!important;font-size:13px!important}}
+</style></head>
 <body>
 <div id="ttmSplash" aria-hidden="true"><svg class="ttm-bubble-logo" viewBox="0 0 120 92" aria-hidden="true"><defs><linearGradient id="lgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ec2"/><stop offset="1" stop-color="#ff5f9e"/></linearGradient><linearGradient id="lgv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient><linearGradient id="lgt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ee8d8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs><rect x="34" y="4" width="52" height="42" rx="16" fill="#a78bfa"/><path d="M48 44l-4 14 18-12z" fill="#8b5cf6"/><rect x="4" y="26" width="54" height="44" rx="17" fill="#ff7eb0"/><path d="M20 68l-3 15 19-13z" fill="#ff5f9e"/><rect x="62" y="30" width="54" height="44" rx="17" fill="#2dd4bf"/><path d="M96 72l4 14-19-12z" fill="#2dd4bf"/><path d="M60 18c-3-6-14-5-14 2 0 6 8 9 14 14 6-5 14-8 14-14 0-7-11-8-14-2z" fill="#fff"/><path d="M31 40c-3-6-13-5-13 2 0 6 7 8 13 13 6-5 13-7 13-13 0-7-10-8-13-2z" fill="#fff"/><path d="M89 44c-3-6-13-5-13 2 0 6 7 8 13 13 6-5 13-7 13-13 0-7-10-8-13-2z" fill="#fff"/></svg><b>TTM <span class="splash62">TemanDekat62</span></b><span>Teman Tapi Mesra 💗 Pengguna baru dapat 500 coin gratis</span></div><script>setTimeout(function(){var e=document.getElementById("ttmSplash");if(e){e.classList.add("hide");setTimeout(function(){e.remove()},250)}},600)</script>
 <div id="updateBar" class="hidden" role="alert"><span id="updateBarTx">🔄 Versi baru tersedia</span><button id="updateBarBtn" type="button">Perbarui</button><button id="updateBarClose" type="button" aria-label="Tutup pemberitahuan update">✕</button></div>
@@ -4602,7 +4629,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
         <h2 id="myName">—</h2>
         <p class="meta" id="myMeta">—</p>
         <p style="margin-top:8px"><span id="myGenderBadge"></span> <span class="badge hidden" id="ownerBadge">Pemilik</span></p>
-      <button id="profUpdateCard" type="button" data-profpage="update"><span class="uico" aria-hidden="true">🔄</span><span class="utx"><b data-noi18n>Update Aplikasi</b><small id="profUpdateSub">Versi sekarang v2.8.7 • ketuk untuk cek update</small></span><span id="profUpdateBadge" class="hidden">Baru!</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button id="profUpdateCard" type="button" data-profpage="update"><span class="uico" aria-hidden="true">🔄</span><span class="utx"><b data-noi18n>Update Aplikasi</b><small id="profUpdateSub">Versi sekarang v2.8.8 • ketuk untuk cek update</small></span><span id="profUpdateBadge" class="hidden">Baru!</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
               <p><span class="profcoin"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg><span id="profCoinHead">0</span> coin</span></p>
       </div>
       <div class="profgroup">
@@ -4785,14 +4812,14 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
 <div class="panel" id="updatePanel">
         <h3 data-noi18n>🔄 Update Aplikasi</h3>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Versi yang sedang kamu pakai:</p>
-        <p class="updver" id="updCurVer">v2.8.7</p>
-        <p class="note" id="updateStat">Versi berjalan: web v2.8.7</p>
+        <p class="updver" id="updCurVer">v2.8.8</p>
+        <p class="note" id="updateStat">Versi berjalan: web v2.8.8</p>
         <p style="color:var(--mut);font-size:13.5px;line-height:1.55">Tiap ada versi baru, pemberitahuan update muncul otomatis di bagian atas aplikasi untuk semua pengguna. Ketuk <b>Perbarui sekarang</b> — sesi login, coin, dan chat tidak hilang.</p>
         <button class="btn" id="checkUpdateBtn" type="button">🔄 Cek update</button>
         <button class="btn hidden" id="applyUpdateBtn" type="button">⬇️ Perbarui sekarang</button>
         <p class="note" id="updateCheckStat"></p>
         <div class="updwhats">
-          <h4>✨ Yang baru di v2.8.7</h4><ul><li><b>Chat Teman AI bisa ketik lagi</b> — kolom pesan selalu tampil di atas menu bawah</li></ul><h4>✨ Yang baru di v2.8.6</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
+          <h4>✨ Yang baru di v2.8.8</h4><ul><li><b>Audit total</b> — header chat 360px, kartu Update, bilah cari, status sendiri, admin & dompet diperbaiki.</li></ul><h4>✨ Yang baru di v2.8.7</h4><ul><li><b>Chat Teman AI bisa ketik lagi</b> — kolom pesan selalu tampil di atas menu bawah</li></ul><h4>✨ Yang baru di v2.8.6</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
           <h4 style="margin-top:14px">v2.7.8</h4>
           <ul>
             <li>Menu <b data-noi18n>Update Aplikasi</b> jelas di atas Profil, lengkap dengan versi sekarang.</li>
@@ -4869,7 +4896,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
     <button class="backbtn" id="chatBack" type="button" aria-label="Kembali"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
     <div class="ava" id="chatAva">?</div>
     <div class="inf"><div class="nm" id="chatName">—</div><div class="st" id="chatStatus">—</div></div>
-    <button class="chatfollow" id="chatFollowBtn" type="button">Ikuti</button><button class="headbtn" id="chatCallVoice" type="button" aria-label="Panggilan suara"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg></button><button class="headbtn vc" id="chatCallVideo" type="button" aria-label="Video call • 20¢/menit" title="Video call • 20¢/menit"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg><span class="vctag">20¢/mnt</span></button><button class="menubtn" id="chatMenu" type="button"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg></button>
+    <button class="chatfollow" id="chatFollowBtn" type="button">Ikuti</button><button class="headbtn" id="chatCallVoice" type="button" aria-label="Panggilan suara"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg></button><button class="headbtn vc" id="chatCallVideo" type="button" aria-label="Video call • 20¢/menit" title="Video call • 20¢/menit"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg><span class="vctag">20¢/mnt</span></button><button class="menubtn" id="chatMenu" type="button" aria-label="Menu chat" title="Menu chat"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg></button>
   </div>
   <div id="friendBar"><span id="friendBarTx"></span><button id="friendAcceptBtn" type="button">Terima &amp; berteman</button></div>
   <div id="chatMatch" class="hidden"></div>
@@ -7788,12 +7815,11 @@ $("edPhoto").addEventListener("change",function(){
   });
 });
 function avaBg(p){
-  if(p&&!p.photo&&p.gender==="m")return "background:linear-gradient(135deg,#33507f,#1d3460)";
-  if(p&&!p.photo&&p.gender==="f")return "background:linear-gradient(135deg,#8a4666,#5e2a44)";
+  if(p&&!p.photo&&p.gender&&typeof avatarSvg==="function"){try{var sd=0,nm=String(p.name||p.username||"");for(var i=0;i<nm.length;i++)sd+=nm.charCodeAt(i);return "background-image:url("+avatarSvg(p.gender,(p.gender==="f"?100:200)+sd)+");background-size:cover;background-position:center"}catch(e){}}
   if(p&&p.photo&&/^(data:image\/|https:\/\/)/.test(p.photo))return "background-image:url("+p.photo+");background-size:cover;background-position:center";
   return avaStyle(p?p.name:"?");
 }
-function avaTxt(p){return p&&p.photo?"":esc(initials(p?p.name:"?"))}
+function avaTxt(p){return p&&(p.photo||p.gender)?"":esc(initials(p?p.name:"?"))}
 
 
 /* ---------- sinkron akun & profil lewat relay Nostr publik (v1.5) ----------
@@ -12339,7 +12365,7 @@ $("chatMenu").onclick=function(){if(curChat)personMenu(curChat)};
 function sendDm(pub,text,after){
   listenDm(pub);
   sharedSecret(pub).then(function(sec){
-    if(!sec){toast("Profil teman belum termuat, coba lagi sebentar.");return}
+    if(!sec){toast("Profil teman belum termuat, coba lagi sebentar.");var _i=$("msgInput");if(_i&&!_i.value&&curChat===pub)_i.value=text;return}
     return SEA.encrypt(text,sec).then(function(enc){
       var id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
       var m={from:me.pub,enc:enc,ts:Date.now()};
@@ -12355,7 +12381,7 @@ function sendDm(pub,text,after){
       noteChat(pub,"Kamu: "+text.split("\n").pop().slice(0,60));
       if(after)after();
     });
-  }).catch(function(){toast("Gagal mengirim, periksa internetmu.")});
+  }).catch(function(){toast("Gagal mengirim, periksa internetmu.");var _i=$("msgInput");if(_i&&!_i.value&&curChat===pub)_i.value=text});
 }
 $("composer").addEventListener("submit",function(ev){
   ev.preventDefault();
@@ -12841,13 +12867,13 @@ function renderStatus(){
   var mine=liveStatuses(me.pub);
   mineBox.innerHTML=statusRowHtml(me.pub,mine,true);
   var pubs=Object.keys(statuses).filter(function(pub){
-    return pub!==me.pub&&liveStatuses(pub).length&&!blocked[pub]&&(!window.__ttmFeedFollow||ttmFollowing(pub));
+    return liveStatuses(pub).length&&!blocked[pub]&&(!window.__ttmFeedFollow||ttmFollowing(pub));
   });
   pubs.sort(function(a,b){
     var la=liveStatuses(a),lb=liveStatuses(b);
-    return ((ttmFollowing(b)?1:0)-(ttmFollowing(a)?1:0))||(lb[lb.length-1].ts-la[la.length-1].ts);
+    return ((b===me.pub?1:0)-(a===me.pub?1:0))||((ttmFollowing(b)?1:0)-(ttmFollowing(a)?1:0))||(lb[lb.length-1].ts-la[la.length-1].ts);
   });
-  box.innerHTML=pubs.length?pubs.map(function(pub){return statusRowHtml(pub,liveStatuses(pub),false)}).join("")
+  box.innerHTML=pubs.length?pubs.map(function(pub){return statusRowHtml(pub,liveStatuses(pub),pub===me.pub)}).join("")
     :'<div class="statusempty"><div class="big"><span class="tdpair" role="img" aria-label="Ilustrasi pengguna perempuan dan laki-laki TTM"><span class="tdava f"></span><span class="tdava m"></span></span></div><b>Belum ada status</b><br>Status publik dari semua pengguna akan muncul di sini selama 24 jam.</div>';
   Array.prototype.forEach.call(document.querySelectorAll("[data-status]"),function(b){
     b.onclick=function(){
@@ -13041,7 +13067,7 @@ function openStatusViewer(pub){
   Object.keys(statuses).filter(function(p){
     return p!==me.pub&&liveStatuses(p).length&&statusPersonVisible(p);
   }).sort(function(a,b){
-    var la=liveStatuses(a),lb=liveStatuses(b);return ((ttmFollowing(b)?1:0)-(ttmFollowing(a)?1:0))||(lb[lb.length-1].ts-la[la.length-1].ts);
+    var la=liveStatuses(a),lb=liveStatuses(b);return ((b===me.pub?1:0)-(a===me.pub?1:0))||((ttmFollowing(b)?1:0)-(ttmFollowing(a)?1:0))||(lb[lb.length-1].ts-la[la.length-1].ts);
   }).forEach(function(p){pubs.push(p)});
   svQueue=pubs;svPerson=Math.max(0,pubs.indexOf(pub));svItem=0;
   $("statusViewer").classList.add("on");
@@ -13344,7 +13370,7 @@ function renderScroll(){
   }
   var sisa=scrollQueue.slice(scrollIdx+1).filter(function(pub){
     return !scrollLiked()[pub]&&!scrollFriends()[pub]}).length;
-  var photoHtml=(p.photo&&/^data:image\//.test(p.photo))?'<img class="scrollimg" alt="Foto profil '+esc(p.name)+'" src="'+p.photo+'">':avaTxt(p);
+  var photoHtml=(p.photo&&/^data:image\//.test(p.photo))?'<img class="scrollimg" alt="Foto profil '+esc(p.name)+'" src="'+p.photo+'">':(p.gender&&typeof avatarSvg==="function"?'<img class="scrollimg" alt="Avatar '+esc(p.name)+'" src="'+avatarSvg(p.gender,(p.gender==="f"?100:200)+String(p.name||"").length*7)+'">':avaTxt(p));
   box.innerHTML='<div class="scrollcard"><div class="scrollphoto" id="scrollPhoto" style="'+avaBg(p)+'">'+photoHtml+
     (p.gender?'<span class="gcorner">'+genderIcon(p.gender,22)+'</span>':"")+
     '<span class="dot'+(ttmIsOnline(p)?" on":"")+'"></span>'+
@@ -14440,7 +14466,7 @@ function ttmAdmin(){
       window._ttmRole=meR.role;window._ttmRoleAt=Date.now();
       var h='<p>'+(isOwner
         ?'<b>👑 Heri62 — pemilik utama.</b> Semua hak: ubah peran admin, keuangan penuh, audit log.'
-        :'<b>🛡️ @'+esc(meR.username)+' — admin.</b> Bisa lihat pengguna/laporan antrean dan bantu ACC topup/WD. '+
+        :'<b>🛡️ @'+esc(meR.username||(typeof myProfile!=="undefined"&&myProfile&&myProfile.username)||"heri62")+' — admin.</b> Bisa lihat pengguna/laporan antrean dan bantu ACC topup/WD. '+
          'Ubah peran + keuangan penuh khusus pemilik Heri62.')+'</p>';
       if(isOwner&&st&&!st.error){
         h+='<p><b>'+st.total_pengguna+'</b> pengguna terdaftar • <b>'+st.online_sekarang+'</b> online • +'+
@@ -18782,13 +18808,13 @@ function renderCompact(){
    ea.style.backgroundImage=spritePeer;ea.style.backgroundSize=
      (oldAvas[0]&&oldAvas[0].style.backgroundSize)||"cover";
    ea.style.backgroundPosition=(oldAvas[0]&&oldAvas[0].style.backgroundPosition)||"center";
- }else ensureNotEmpty(ea,p.name,p.gender!=="m");
+ }else if(typeof avatarSvg==="function"){ea.style.backgroundImage="url("+avatarSvg(p.gender||"f",(p.gender==="m"?200:100)+String(p.name||"").length*7)+")";ea.style.backgroundSize="cover";ea.style.backgroundPosition="center";ea.textContent=""}else ensureNotEmpty(ea,p.name,p.gender!=="m");
  if(mine)setPhotoBg(eb,mine);
  else if(spriteMe&&spriteMe.indexOf("gradient")===-1){
    eb.style.backgroundImage=spriteMe;eb.style.backgroundSize=
      (oldAvas[1]&&oldAvas[1].style.backgroundSize)||"cover";
    eb.style.backgroundPosition=(oldAvas[1]&&oldAvas[1].style.backgroundPosition)||"center";
- }else ensureNotEmpty(eb,myNameSafe(),false);
+ }else if(typeof avatarSvg==="function"){eb.style.backgroundImage="url("+avatarSvg("m",207)+")";eb.style.backgroundSize="cover";eb.style.backgroundPosition="center";eb.textContent=""}else ensureNotEmpty(eb,myNameSafe(),false);
  document.getElementById("cmProf").onclick=function(ev){
    ev.stopPropagation();
    var ib=document.getElementById("chatInfoBtn");if(ib)ib.click();};
