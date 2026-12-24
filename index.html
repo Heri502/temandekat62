@@ -34,8 +34,8 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.26";
-window.TD_WHATSNEW="suara video postingan diperbaiki: hanya video yang sedang kamu tonton yang bersuara, video lain otomatis berhenti dan bisu.";
+window.TD_VERSION="v2.8.27";
+window.TD_WHATSNEW="pemberitahuan telepon, video call, dan live diperbaiki: panggilan saat aplikasi tertutup tetap berdering saat dibuka, dan live kreator yang kamu ikuti muncul sebagai banner — ketuk langsung masuk room-nya.";
 window.TD_APK_LATEST_FALLBACK="2.1.3";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -8369,14 +8369,22 @@ function handleDmEvent(ev,live,tries){
   if(!other||blocked[other])return;
   if(loadMsgs(other).some(function(x){return x.id===m.id})){msgSeen[m.id]=1;return}
   if(!people[other]||!people[other].epub){
-    if((tries||0)<12){_profFetchLast=0;nostrFetchProfiles();
+    /* v2.8.27: dulu penerima diam 12x3 detik menunggu profil
+       pengirim, lalu hanya notif umum — panggilan keburu habis.
+       Sekarang banner langsung tampil sekali, profil tetap dicari
+       cepat, dan begitu ketemu pesan/panggilan diproses normal. */
+    if(m.from!==me.pub&&m.to===me.pub&&(tries||0)===0&&
+       (Date.now()-(m.ts||0))<120000&&shouldNotifyIncoming(m.ts,live,m.id))
+      notifyMsg(other,"Pesan/panggilan baru masuk — membuka…",null,
+        {bannerOnly:true,tag:"td62-unknown-"+m.id});
+    if((tries||0)<24){_profFetchLast=0;nostrFetchProfiles();
       /* v2.8.10: pengirim baru/belum di direktori — ambil profilnya
          langsung supaya pesan+teleponnya tetap ternotifikasi,
          tidak menunggu daftar 400 profil relay. */
       try{gun.user(other).get("td62").get("profile").once(function(pr){
         if(pr&&pr.name){people[other]=cleanProfile(pr);people[other].pub=other;
           if(people[other].epub)listenDm(other);}})}catch(e){}
-      setTimeout(function(){handleDmEvent(ev,live,(tries||0)+1)},3000);}
+      setTimeout(function(){handleDmEvent(ev,live,(tries||0)+1)},1500);}
     else if(m.from!==me.pub&&m.to===me.pub&&shouldNotifyIncoming(m.ts,live,m.id)){
       /* profil pengirim tetap tidak ketemu: tetap beri tahu ada
          pesan/panggilan masuk, jangan diam saja. */
@@ -8505,22 +8513,26 @@ function notifySound(){
   }catch(e){}
 }
 function notifyMsg(pub,text,msgId,opts){opts=opts||{};
-  var p=people[pub],name=(p&&p.name)||(chats[pub]&&chats[pub].name)||"Teman";
+  var p=people[pub],name=opts.title||(p&&p.name)||(chats[pub]&&chats[pub].name)||"Teman";
   var b=$("notifBanner");
   if(b){
     $("notifName").textContent=name;
     $("notifText").textContent=text;
     var av=$("notifAva");
-    av.textContent=(p&&p.photo)?"":initials(name);
+    av.textContent=(p&&p.photo)?"":initials(name.replace(/^@/,""));
     av.setAttribute("style",avaBg(p||{name:name}));
     b.classList.add("on");
-    b.onclick=function(){b.classList.remove("on");openChat(pub)};
+    b.onclick=function(){b.classList.remove("on");
+      if(opts.onClick)opts.onClick();else openChat(pub)};
     clearTimeout(_notifTimer);
-    _notifTimer=setTimeout(function(){b.classList.remove("on")},6000);
+    _notifTimer=setTimeout(function(){b.classList.remove("on")},opts.stayMs||6000);
   }
   notifySound();
   try{if(navigator.vibrate)navigator.vibrate([120,60,120])}catch(e){}
+  if(opts.bannerOnly)return;
   try{
+    if(opts.liveRoom!=null&&window.TDAndroid&&TDAndroid.notifyLive){
+      TDAndroid.notifyLive(name,text,String(opts.liveRoom));return}
     if(window.TDAndroid&&TDAndroid.notifyMsg){TDAndroid.notifyMsg(name,text,pub,msgId||"");return}
     if(window.TDAndroid&&TDAndroid.notify){TDAndroid.notify(name,text,pub);return}
   }catch(e){}
@@ -8528,7 +8540,8 @@ function notifyMsg(pub,text,msgId,opts){opts=opts||{};
     if((document.hidden||!document.hasFocus())&&"Notification" in window&&Notification.permission==="granted"){
       var n=new Notification(name,{body:text,tag:opts.tag||("td62-"+(msgId||pub)),
         requireInteraction:!!opts.requireInteraction,renotify:true});
-      n.onclick=function(){window.focus();openChat(pub);n.close()};
+      n.onclick=function(){window.focus();
+        if(opts.onClick)opts.onClick();else openChat(pub);n.close()};
     }
   }catch(e){}
 }
@@ -8647,6 +8660,22 @@ function sendReadAcks(pub){
 window.TDOpenChat=function(pub){
   if(me&&pub){openChat(pub)}
   else{try{sessionStorage.setItem("td62_open_chat",pub||"")}catch(e){}}
+};
+/* v2.8.27: ketuk notifikasi panggilan membuka layar panggilan
+   (bukan chat), ketuk notifikasi live membuka room host. */
+window.TDOpenCall=function(pub){
+  if(_call&&_call.dir==="in"){$("callscreen").classList.add("on");return}
+  if(pub)window.TDOpenChat(pub);
+};
+window.TDOpenLive=function(roomId){
+  var id=Number(roomId);
+  if(!id)return;
+  apiFetch("/api/live/list").then(function(x){var r=x&&x.data;
+    var room=r&&r.rooms&&r.rooms.filter(function(z){
+      return Number(z.id||z.room_id)===id&&z.status==="live"})[0];
+    if(room)ttmLiveGate(room);
+    else toast("Live itu sudah selesai. Buka menu Live untuk yang sedang jalan.");
+  }).catch(function(){toast("Live belum bisa dibuka, cek koneksi lalu coba lagi.")});
 };
 
 /* ---------- v1.8: VN, panggilan suara/video, status lewat relay Nostr ---------- */
@@ -9319,6 +9348,8 @@ function startUpdateChecker(){
    menunggu izin, lanjutkan sendiri tanpa ketuk apa pun. */
 window.TDOnResume=function(){
   renderPermPanel();renderMicBar();
+  try{if(typeof ttmCheckLiveNotif==="function")ttmCheckLiveNotif()}catch(e){}
+  try{if(typeof ttmNotifBadge==="function")ttmNotifBadge(true)}catch(e){}
   if(Date.now()-_upd.lastCheck>5000)checkForUpdate(false);
   if(_call&&_call.waitingPerm){
     var st=permState();
@@ -9786,6 +9817,8 @@ function callFailed(msg,diag){
 }
 function cleanupCall(){
   ringStop();hideCallBanner();
+  try{if(window.TDAndroid&&TDAndroid.cancelCall&&_call)
+    TDAndroid.cancelCall(_call.pub)}catch(e){}
   if(_call){
     clearTimeout(_call.failTimer);clearTimeout(_call.discTimer);
     clearTimeout(_call.attemptTimer);clearInterval(_call.durTimer);clearVcTimers(_call);
@@ -10083,11 +10116,24 @@ function showCallBanner(pub,video){
   b.onclick=function(){b.classList.remove("on");$("callscreen").classList.add("on")};
 }
 function hideCallBanner(){var b=$("notifBanner");if(b)b.classList.remove("on")}
+function _callSeen(id){
+  try{return (JSON.parse(localStorage.getItem(ck("call_seen"))||"[]"))
+    .indexOf(id)>=0}catch(e){return false}}
+function _markCallSeen(id){
+  try{var a=JSON.parse(localStorage.getItem(ck("call_seen"))||"[]");
+    if(a.indexOf(id)<0)a.push(id);
+    localStorage.setItem(ck("call_seen"),JSON.stringify(a.slice(-60)))}catch(e){}}
 function handleCallSignal(other,payload){
   if(!payload.callId)return;
   if(payload.act==="offer"){
     if(Date.now()-(payload.ts||0)>90000)return;
-    if((payload.ts||0)<_dmStart-5000)return; /* tawaran lama hasil putar-ulang relay setelah muat ulang */
+    /* v2.8.27 AKAR CACAT: dulu offer yang ts-nya sebelum aplikasi
+       dibuka dibuang diam-diam, jadi A menelepon saat aplikasi B
+       tertutup/latar lama = B membuka aplikasi, panggilan tidak
+       pernah berdering. Sekarang offer segar (<90 dtk) tetap
+       berdering; putar-ulang relay dicegah daftar callId yang
+       sudah ditangani (persisten), bukan jam buka aplikasi. */
+    if(_callSeen(payload.callId)&&!(_call&&_call.id===payload.callId))return;
     if(_call&&_call.id===payload.callId){
       _call.peerVer=payload.ver||"lama";
       if(_call.dir==="in"&&_call.accepted&&(payload.attempt||1)>(_call.attempt||1)){
@@ -10104,6 +10150,7 @@ function handleCallSignal(other,payload){
         ver:window.TD_VERSION,ts:Date.now()}).catch(function(){});
       return;
     }
+    _markCallSeen(payload.callId);
     _call={id:payload.callId,pub:other,video:!!payload.video,dir:"in",muted:false,
       camOff:false,speaker:true,facing:"user",pendingIce:[],offer:payload,
       attempt:payload.attempt||1,cand:{},iceState:"-",peerVer:payload.ver||"lama"};
@@ -10174,6 +10221,7 @@ function acceptCall(){
   if(!_call||_call.dir!=="in")return;
   var pub=_call.pub,video=_call.video,id=_call.id,offer=_call.offer;
   ringStop();hideCallBanner();
+  try{if(window.TDAndroid&&TDAndroid.cancelCall)TDAndroid.cancelCall(pub)}catch(e){}
   _call.accepted=true;
   callLog(pub,"terjawab",video);
   $("callStat").textContent="Menghubungkan…";
@@ -15396,7 +15444,11 @@ function ttmToggleFollow(pub,done){
 }
 function ttmSyncFollows(){
   apiFetch("/api/follows").then(function(x){var r=x&&x.data;if(!r||!r.ok)return;
-    var fu={};(r.following||[]).forEach(function(u){fu[String(u.username).toLowerCase()]=Date.now()});
+    /* v2.8.27: gabung, jangan timpa — follow lokal saat sesi server
+       belum tersambung dulu hilang tertimpa daftar server kosong,
+       notifikasi live kreator itu tidak pernah masuk. */
+    var fu=ttmFollowsUser();
+    (r.following||[]).forEach(function(u){fu[String(u.username).toLowerCase()]=Date.now()});
     try{localStorage.setItem("td62_follows_user",JSON.stringify(fu))}catch(e){}
     if(typeof renderStatus==="function")renderStatus();
   }).catch(function(){});
@@ -16173,8 +16225,21 @@ function ttmNotifBadge(poll){
     var badge=document.getElementById("ttmBellBadge");
     if(badge){badge.textContent=r.unread>99?"99+":String(r.unread);
       badge.style.display=r.unread?"grid":"none"}
-    if(poll&&_ttmNotifUnread>=0&&r.unread>_ttmNotifUnread&&r.notifications&&r.notifications[0])
-      toast(ttmNotifIcon(r.notifications[0].kind)+" "+r.notifications[0].title);
+    if(poll&&_ttmNotifUnread>=0&&r.unread>_ttmNotifUnread&&r.notifications&&r.notifications[0]){
+      var n0=r.notifications[0];
+      if(n0.kind==="live_dimulai"){
+        var rid=Number(String(n0.ref||"").replace("live:",""))||0;
+        /* dedupe dengan cek daftar live: satu banner per room */
+        if(rid&&!_liveNotifiedSet()[rid]){
+          _markLiveNotified(rid);
+          notifyMsg("",n0.body||"Ketuk untuk menonton",null,{
+            title:"@"+(n0.actor_username||"teman")+" mulai live",
+            liveRoom:rid,stayMs:15000,tag:"td62-live-"+rid,
+            requireInteraction:true,
+            onClick:function(){window.TDOpenLive(rid)}});
+        }
+      }else toast(ttmNotifIcon(n0.kind)+" "+n0.title);
+    }
     _ttmNotifUnread=r.unread;
   }).catch(function(){});
 }
@@ -16194,7 +16259,7 @@ function ttmNotifications(){
     var badge=document.getElementById("ttmBellBadge");
     if(badge){badge.textContent=r.unread>99?"99+":String(r.unread);badge.style.display=r.unread?"grid":"none"}
     el.innerHTML=(r.notifications&&r.notifications.length)?r.notifications.map(function(n){
-      return '<div class="ttm-notif'+(n.is_read?"":" unread")+'" data-notif-id="'+n.id+'">'+
+      return '<div class="ttm-notif'+(n.is_read?"":" unread")+'" data-notif-id="'+n.id+'" data-notif-ref="'+esc(n.ref||"")+'">'+
        '<span class="n-ico">'+ttmNotifIcon(n.kind)+'</span><div style="flex:1"><b>'+esc(n.title)+'</b>'+
        '<p>'+esc(n.body)+'</p><small>'+new Date(n.created_at).toLocaleString("id-ID")+
        (n.is_read?"":" • belum dibaca, ketuk untuk tandai")+'</small></div></div>'}).join("")
@@ -16202,7 +16267,11 @@ function ttmNotifications(){
     Array.prototype.forEach.call(el.querySelectorAll("[data-notif-id]"),function(row){
       row.onclick=function(){
         apiFetch("/api/notifications/read",{method:"POST",body:{id:Number(row.getAttribute("data-notif-id"))}})
-        .then(function(){row.classList.remove("unread");ttmNotifBadge(false)})}});
+        .then(function(){row.classList.remove("unread");ttmNotifBadge(false)});
+        var ref=row.getAttribute("data-notif-ref")||"";
+        if(ref.indexOf("live:")===0){
+          closeSheet();window.TDOpenLive(Number(ref.slice(5))||0);
+        }}});
   }).catch(function(){
     var el=document.getElementById("ttmNotifList");
     if(el)el.innerHTML='<p>Notifikasi belum bisa dimuat, cek koneksi/server.</p>'});
@@ -16219,7 +16288,14 @@ function ttmInitNotifications(){
     if(coin)head.insertBefore(bell,coin);else head.appendChild(bell);
   }
   setTimeout(function(){ttmNotifBadge(false)},3000);
-  setInterval(function(){if(!document.hidden){ttmNotifBadge(true);ttmSyncFollows();ttmMyMonCard()}},45000);
+  /* v2.8.27: dulu poll 45 dtk dan dilewati total di latar, jadi
+     notifikasi live/pesan server terlewat. Sekarang 15 dtk dan
+     tetap jalan di latar (timer WebView bisa melambat, cek ulang
+     langsung saat kembali ke depan). */
+  setInterval(function(){ttmNotifBadge(true);
+    if(!document.hidden){ttmSyncFollows();ttmMyMonCard()}},15000);
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden)setTimeout(function(){ttmNotifBadge(true)},600)});
 }
 function ttmInitStatusMon(){
   var reactions=document.getElementById("svReactions");
@@ -16597,6 +16673,58 @@ function ttmLiveRtcStart(roomId,host,isHost){
   poll();
   return st;
 }
+/* v2.8.27 AKAR CACAT live: notifikasi live hanya toast kecil dari
+   poll /api/notifications 45 dtk yang (a) dilewati saat aplikasi
+   di latar, (b) gagal diam-diam tanpa token sesi server, dan
+   (c) tidak bisa diketuk masuk room. Sekarang daftar live publik
+   dicek berkala + saat kembali ke depan; host yang diikuti (daftar
+   lokal, tanpa token pun jalan) memicu banner+bunyi+getar+notif
+   sistem sekali per room, ketuk langsung masuk room host. */
+var _liveNotifBusy=false;
+function _liveNotifiedSet(){
+  try{return JSON.parse(localStorage.getItem("td62_live_notified")||"{}")}
+  catch(e){return{}}}
+function _markLiveNotified(id){
+  try{var o=_liveNotifiedSet();o[id]=Date.now();
+    var ks=Object.keys(o).sort(function(a,b){return o[b]-o[a]}).slice(0,60);
+    var n={};ks.forEach(function(k){n[k]=o[k]});
+    localStorage.setItem("td62_live_notified",JSON.stringify(n))}catch(e){}}
+function ttmLiveNotifyRoom(room){
+  if(!room)return;
+  var id=room.id||room.room_id;if(!id)return;
+  if(_liveNotifiedSet()[id])return;
+  _markLiveNotified(id);
+  var host=String(room.host||"teman");
+  notifyMsg("",("🔴 Sedang live: "+(room.title||"Live TTM")+
+    " — ketuk untuk menonton"),null,{
+    title:"@"+host+" mulai live",liveRoom:id,stayMs:15000,
+    tag:"td62-live-"+id,requireInteraction:true,
+    onClick:function(){ttmLiveGate(room)}});
+}
+function ttmCheckLiveNotif(){
+  if(_liveNotifBusy||typeof apiFetch!=="function")return;
+  if(window._ttmLiveRTC)return; /* sedang di room live */
+  _liveNotifBusy=true;
+  apiFetch("/api/live/list").then(function(x){var r=x&&x.data;
+    _liveNotifBusy=false;
+    if(!r||!r.ok||!Array.isArray(r.rooms))return;
+    var fu={};try{fu=JSON.parse(
+      localStorage.getItem("td62_follows_user")||"{}")}catch(e){}
+    var mine=(typeof myAlias==="function")?myAlias():"";
+    r.rooms.forEach(function(z){
+      if(z.status!=="live"||z.is_host)return;
+      var host=String(z.host||"").toLowerCase();
+      if(!host||host===mine)return;
+      if(fu[host])ttmLiveNotifyRoom(z);
+    });
+  }).catch(function(){_liveNotifBusy=false});
+}
+setTimeout(ttmCheckLiveNotif,5000);
+setInterval(ttmCheckLiveNotif,10000);
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden)setTimeout(ttmCheckLiveNotif,600)});
+window.addEventListener("online",function(){
+  setTimeout(ttmCheckLiveNotif,600)});
 function ttmLiveHomeBadge(){
   if(typeof apiFetch!=="function"||!document.querySelector(".ttm-live-card"))return;
   apiFetch("/api/live/list").then(function(x){
