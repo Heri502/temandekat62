@@ -34,7 +34,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.27";
+window.TD_VERSION="v2.8.28";
 window.TD_WHATSNEW="pemberitahuan telepon, video call, dan live diperbaiki: panggilan saat aplikasi tertutup tetap berdering saat dibuka, dan live kreator yang kamu ikuti muncul sebagai banner — ketuk langsung masuk room-nya.";
 window.TD_APK_LATEST_FALLBACK="2.1.3";
 (function(){
@@ -8369,7 +8369,7 @@ function handleDmEvent(ev,live,tries){
   if(!other||blocked[other])return;
   if(loadMsgs(other).some(function(x){return x.id===m.id})){msgSeen[m.id]=1;return}
   if(!people[other]||!people[other].epub){
-    /* v2.8.27: dulu penerima diam 12x3 detik menunggu profil
+    /* v2.8.28: dulu penerima diam 12x3 detik menunggu profil
        pengirim, lalu hanya notif umum — panggilan keburu habis.
        Sekarang banner langsung tampil sekali, profil tetap dicari
        cepat, dan begitu ketemu pesan/panggilan diproses normal. */
@@ -8661,8 +8661,14 @@ window.TDOpenChat=function(pub){
   if(me&&pub){openChat(pub)}
   else{try{sessionStorage.setItem("td62_open_chat",pub||"")}catch(e){}}
 };
-/* v2.8.27: ketuk notifikasi panggilan membuka layar panggilan
+/* v2.8.28: ketuk notifikasi panggilan membuka layar panggilan
    (bukan chat), ketuk notifikasi live membuka room host. */
+window.TDOpenChatUser=function(username){
+  var u=String(username||"").toLowerCase();
+  for(var pub in people){if((people[pub].username||"").toLowerCase()===u){window.TDOpenChat(pub);return}}
+  toast("Membuka chat @"+u+"…");
+};
+function _usernameOfPub(pub){try{return (people[pub]&&people[pub].username)||""}catch(e){return ""}}
 window.TDOpenCall=function(pub){
   if(_call&&_call.dir==="in"){$("callscreen").classList.add("on");return}
   if(pub)window.TDOpenChat(pub);
@@ -9952,6 +9958,8 @@ function startCallNow(pub,video){
   _call={id:id,pub:pub,video:!!video,dir:"out",muted:false,camOff:false,speaker:true,
     facing:"user",pendingIce:[],attempt:0,cand:{},iceState:"-",peerVer:""};
   showCallScreen(pub,video?"Video call • 20¢/menit • memanggil…":"Panggilan suara • gratis • memanggil…");
+  if(window.TTMNotifyEvent&&_usernameOfPub(pub))
+    TTMNotifyEvent("panggilan_masuk",{to_username:_usernameOfPub(pub),video:!!video,call_id:id});
   callLog(pub,"keluar",video);
   $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
   requestMediaPermAuto(function(granted){
@@ -10127,7 +10135,7 @@ function handleCallSignal(other,payload){
   if(!payload.callId)return;
   if(payload.act==="offer"){
     if(Date.now()-(payload.ts||0)>90000)return;
-    /* v2.8.27 AKAR CACAT: dulu offer yang ts-nya sebelum aplikasi
+    /* v2.8.28 AKAR CACAT: dulu offer yang ts-nya sebelum aplikasi
        dibuka dibuang diam-diam, jadi A menelepon saat aplikasi B
        tertutup/latar lama = B membuka aplikasi, panggilan tidak
        pernah berdering. Sekarang offer segar (<90 dtk) tetap
@@ -11095,6 +11103,7 @@ function uploadStatusMediaBinBackend(id,item){
   }).catch(function(){return null});
 }
 function publishStatusNostr(id,item){
+  if(window.TTMNotifyEvent)TTMNotifyEvent("postingan_baru",{status_id:String(id)});
   return nostrKey().then(function(key){
     if(!key)return 0;
     var photo=(item.type==="video"?(item.video||""):(item.photo||"")),chunks=[];
@@ -13054,6 +13063,8 @@ function sendDm(pub,text,after){
       dmRef(pub).get(id).put(m);
       msgSeen[id]=1;
       var msg={id:id,from:me.pub,text:text,ts:m.ts,state:"sending"};
+      if(window.TTMNotifyEvent&&_usernameOfPub(pub))
+        TTMNotifyEvent("chat_baru",{to_username:_usernameOfPub(pub)});
       publishDmNostr(pub,id,m).then(function(oks){
         updateMsgState(pub,id,oks>0?"relay":"sending");
         if(!oks)toast("Pesan belum diterima server, periksa internetmu.");
@@ -15444,7 +15455,7 @@ function ttmToggleFollow(pub,done){
 }
 function ttmSyncFollows(){
   apiFetch("/api/follows").then(function(x){var r=x&&x.data;if(!r||!r.ok)return;
-    /* v2.8.27: gabung, jangan timpa — follow lokal saat sesi server
+    /* v2.8.28: gabung, jangan timpa — follow lokal saat sesi server
        belum tersambung dulu hilang tertimpa daftar server kosong,
        notifikasi live kreator itu tidak pernah masuk. */
     var fu=ttmFollowsUser();
@@ -16216,7 +16227,7 @@ function ttmGateLiveAccess(prefix){
 }
 var _ttmNotifUnread=-1;
 function ttmNotifIcon(kind){
-  return {follow:"👤",like:"❤️",sawer:"🎁",langganan:"⭐",live_dimulai:"🔴",
+  return {follow:"👤",like:"❤️",sawer:"🎁",langganan:"⭐",live_dimulai:"🔴",postingan_baru:"📝",chat_baru:"💬",panggilan_masuk:"📞",
     monetisasi_terbuka:"🎉",wd_admin:"💸",wd_acc:"✅",wd_ditolak:"↩️",
     topup_admin:"🪙",topup_acc:"✅",topup_ditolak:"↩️"}[kind]||"🔔";
 }
@@ -16238,6 +16249,15 @@ function ttmNotifBadge(poll){
             requireInteraction:true,
             onClick:function(){window.TDOpenLive(rid)}});
         }
+      }else if(n0.kind==="postingan_baru"||n0.kind==="chat_baru"||n0.kind==="panggilan_masuk"){
+        /* v2.8.28: banner + notifikasi sistem untuk postingan/chat/
+           panggilan dari antrean server; ketuk membuka tujuan benar. */
+        notifyMsg("",n0.body||n0.title,null,{title:n0.title,
+          tag:"td62-notif-"+n0.id,stayMs:15000,requireInteraction:n0.kind==="panggilan_masuk",
+          onClick:function(){
+            if(n0.kind==="postingan_baru"){if(window.TDOpenPost)window.TDOpenPost()}
+            else if(n0.actor_username&&window.TDOpenChatUser)window.TDOpenChatUser(n0.actor_username);
+          }});
       }else toast(ttmNotifIcon(n0.kind)+" "+n0.title);
     }
     _ttmNotifUnread=r.unread;
@@ -16259,7 +16279,7 @@ function ttmNotifications(){
     var badge=document.getElementById("ttmBellBadge");
     if(badge){badge.textContent=r.unread>99?"99+":String(r.unread);badge.style.display=r.unread?"grid":"none"}
     el.innerHTML=(r.notifications&&r.notifications.length)?r.notifications.map(function(n){
-      return '<div class="ttm-notif'+(n.is_read?"":" unread")+'" data-notif-id="'+n.id+'" data-notif-ref="'+esc(n.ref||"")+'">'+
+      return '<div class="ttm-notif'+(n.is_read?"":" unread")+'" data-notif-id="'+n.id+'" data-notif-ref="'+esc(n.ref||"")+'" data-notif-actor="'+esc(n.actor_username||"")+'">'+
        '<span class="n-ico">'+ttmNotifIcon(n.kind)+'</span><div style="flex:1"><b>'+esc(n.title)+'</b>'+
        '<p>'+esc(n.body)+'</p><small>'+new Date(n.created_at).toLocaleString("id-ID")+
        (n.is_read?"":" • belum dibaca, ketuk untuk tandai")+'</small></div></div>'}).join("")
@@ -16271,11 +16291,48 @@ function ttmNotifications(){
         var ref=row.getAttribute("data-notif-ref")||"";
         if(ref.indexOf("live:")===0){
           closeSheet();window.TDOpenLive(Number(ref.slice(5))||0);
+        }else if(ref.indexOf("status:")===0){
+          closeSheet();if(window.TDOpenPost)window.TDOpenPost();
+        }else if(ref.indexOf("chat:")===0||ref.indexOf("call:")===0){
+          closeSheet();
+          var au=row.getAttribute("data-notif-actor")||"";
+          if(au&&window.TDOpenChatUser)window.TDOpenChatUser(au);
         }}});
   }).catch(function(){
     var el=document.getElementById("ttmNotifList");
     if(el)el.innerHTML='<p>Notifikasi belum bisa dimuat, cek koneksi/server.</p>'});
 }
+
+/* v2.8.28: daftarkan token push (bila APK punya FCM) + beri sesi ke
+   layanan latar APK agar ia bisa poll antrean notifikasi server saat
+   WebView mati/digeser. Tanpa FCM ini jalur gratis terbaik; aplikasi
+   force-stop tetap tidak menerima apa pun sampai dibuka lagi. */
+function ttmRegisterPush(){
+  try{
+    if(window.TDAndroid&&TDAndroid.setPushSession&&_srvToken)
+      TDAndroid.setPushSession(_srvToken,(myProfile&&myProfile.username)||"");
+    if(window.TDAndroid&&TDAndroid.getPushToken){
+      var t=TDAndroid.getPushToken();
+      if(t&&t.length>=20)apiFetch("/api/push/register",{method:"POST",
+        body:{token:t,platform:"android"}}).catch(function(){});
+    }
+  }catch(e){}
+}
+window.TDOnPushToken=function(t){
+  if(t&&t.length>=20)apiFetch("/api/push/register",{method:"POST",
+    body:{token:String(t),platform:"android"}}).catch(function(){});
+};
+function ttmNotifyEvent(kind,extra){
+  try{
+    var b={kind:kind};for(var k in (extra||{}))b[k]=extra[k];
+    apiFetch("/api/notify/event",{method:"POST",body:b}).catch(function(){});
+  }catch(e){}
+}
+window.TTMNotifyEvent=ttmNotifyEvent;
+window.TDOpenPost=function(){
+  var b=document.querySelector('[data-nav="post"]')||document.getElementById("navPost");
+  if(b)b.click();
+};
 function ttmInitNotifications(){
   var head=document.querySelector("header.top");
   if(head&&!document.getElementById("ttmBell")){
@@ -16287,8 +16344,9 @@ function ttmInitNotifications(){
     var coin=document.getElementById("coinPill");
     if(coin)head.insertBefore(bell,coin);else head.appendChild(bell);
   }
-  setTimeout(function(){ttmNotifBadge(false)},3000);
-  /* v2.8.27: dulu poll 45 dtk dan dilewati total di latar, jadi
+  setTimeout(function(){ttmNotifBadge(false);ttmRegisterPush()},3000);
+  setInterval(ttmRegisterPush,300000);
+  /* v2.8.28: dulu poll 45 dtk dan dilewati total di latar, jadi
      notifikasi live/pesan server terlewat. Sekarang 15 dtk dan
      tetap jalan di latar (timer WebView bisa melambat, cek ulang
      langsung saat kembali ke depan). */
@@ -16673,7 +16731,7 @@ function ttmLiveRtcStart(roomId,host,isHost){
   poll();
   return st;
 }
-/* v2.8.27 AKAR CACAT live: notifikasi live hanya toast kecil dari
+/* v2.8.28 AKAR CACAT live: notifikasi live hanya toast kecil dari
    poll /api/notifications 45 dtk yang (a) dilewati saat aplikasi
    di latar, (b) gagal diam-diam tanpa token sesi server, dan
    (c) tidak bisa diketuk masuk room. Sekarang daftar live publik
