@@ -8,7 +8,7 @@
 <!-- v2.3.7 logo boneka api resmi + v2.3.6 + v2.3.5 keamanan: CSP membatasi skrip/koneksi hanya ke asal yang
      memang dipakai aplikasi (relay Nostr, server Cloudflare Heri,
      MediaPipe jsDelivr). GitHub Pages tidak bisa header khusus. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://pagead2.googlesyndication.com; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://temandekat62.temandekat62.workers.dev https://cdn.jsdelivr.net wss://relay.damus.io wss://nos.lol wss://relay.primal.net wss://relay.nostr.band; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://pagead2.googlesyndication.com; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://temandekat62.temandekat62.workers.dev wss://temandekat62.temandekat62.workers.dev https://cdn.jsdelivr.net wss://relay.damus.io wss://nos.lol wss://relay.primal.net wss://relay.nostr.band; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TTM">
@@ -34,7 +34,7 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.36";
+window.TD_VERSION="v2.8.37";
 window.TD_WHATSNEW="perbaikan panggilan & pemberitahuan: sesi server sekarang tersambung otomatis supaya telepon, video call, chat, live, dan postingan berdering/muncul walau aplikasi tujuan tidak dibuka. Fitur dasar tetap GRATIS dan sawer tetap.";
 window.TD_APK_LATEST_FALLBACK="2.1.7";
 (function(){
@@ -1341,6 +1341,8 @@ html,body{overflow-x:clip;max-width:100vw}
 .composer input{min-width:0}
 #callRemote{display:none}
 #callRemote.on{display:block}
+#callRemoteImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0a4a73;display:none}
+#callRemoteImg.on{display:block}
 #callLocal.on{display:block}
 #callscreen video::-webkit-media-controls{display:none!important}
 #callscreen video::-webkit-media-controls-enclosure{display:none!important}
@@ -4517,9 +4519,10 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
   setTimeout(function(){if(e.parentNode)e.remove()},280);
  }
  function maybeHide(){
-  if(!domReady||!logoReady)return;
-  var wait=Math.max(0,900-(Date.now()-started));
-  setTimeout(hide,wait);
+  /* v2.8.37 loading langsung masuk: splash hilang begitu DOM
+     siap, tidak menunggu logo dan tidak ada minimum 900ms. */
+  if(!domReady)return;
+  hide();
  }
  function markDom(){domReady=true;maybeHide()}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",markDom,{once:true});
@@ -4534,7 +4537,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
   setTimeout(markLogo,2500);
  }
  /* Pengaman terakhir: splash tidak pernah menutupi aplikasi permanen. */
- setTimeout(hide,6000);
+ setTimeout(hide,3000);
 })();
 </script>
 <div id="updateBar" class="hidden" role="alert"><span id="updateBarTx">🔄 Versi baru tersedia</span><button id="updateBarBtn" type="button">Perbarui</button><button id="updateBarClose" type="button" aria-label="Tutup pemberitahuan update">✕</button></div>
@@ -4947,7 +4950,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
         <button class="btn hidden" id="applyUpdateBtn" type="button">⬇️ Perbarui sekarang</button>
         <p class="note" id="updateCheckStat"></p>
         <div class="updwhats">
-          <h4>✨ Yang baru di v2.8.36</h4><ul><li><b>Telepon & video call tersambung lewat relay server TTM</b> — bila jalur langsung/TURN publik gagal di jaringan seluler, suara & gambar otomatis lewat relay server TTM sendiri. Pemberitahuan panggilan hilang begitu diangkat, video lawan tidak lagi tanda play raksasa, aplikasi dibuka lebih ringan (APK 2.2.0).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.34</h4><ul><li><b>Panggilan bisa diangkat dari notifikasi</b> — ketuk notifikasi telepon/video call (atau tombol Angkat di notifikasi, APK 2.1.9) langsung membuka layar panggilan masuk dengan tombol Angkat hijau dan Tolak merah, seperti WhatsApp. Tidak lagi membuka chat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.33</h4><ul><li><b>Tidak ada lagi popup minta kata sandi</b> — aplikasi tersambung ke server otomatis memakai kunci akun yang sudah login di HP-mu, supaya telepon, chat, live, dan postingan masuk sebagai pemberitahuan walau aplikasi tidak dibuka. Kamu tidak perlu mengisi apa pun.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.32</h4><ul><li><b>Fitur dasar GRATIS</b> — buka chat baru, Scroll, video call, dan chat/telepon/video Teman AI tanpa potongan coin.</li><li><b>Iklan gambar ringan</b> — hanya di slot rapi beranda & feed, berlabel Iklan, tidak menutup aplikasi.</li><li><b>Sawer tetap</b> — hadiah, langganan kreator, dan bingkai tetap coin topup.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.21</h4><ul><li><b>Video bisa ditonton semua orang</b> — video postingan kini bisa dibuka dan diputar oleh semua pengguna, bukan hanya pembuatnya.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.20</h4><ul><li><b>Video postingan bisa play</b> — video kini dikirim lewat server TTM sendiri sampai lengkap (tidak lagi hilang di tengah jalan), play otomatis seperti Facebook, dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update untuk semua</b> — tiap ada versi baru, pemberitahuannya tampil di atas aplikasi di semua layar sampai diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.19</h4><ul><li><b>Komentar publik di setiap postingan</b> — tombol Komentar kini membuka kolom komentar di bawah postingan (bukan chat pribadi): semua orang bisa berkomentar dan semua komentar terlihat semua pengguna, lengkap dengan jumlah komentar seperti Facebook.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.18</h4><ul><li><b>Jumlah penonton video terlihat</b> — tiap postingan video kini menampilkan jumlah tayangan seperti Facebook (👁 X tayangan) di bawah videonya, terhitung dari orang yang benar-benar menontonnya.</li><li><b>Video benar-benar bisa diputar</b> — potongan video diterbitkan lewat koneksi relay yang dipakai ulang sampai lengkap (dulu mati di tengah), video play otomatis dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update tampil lagi</b> — banner versi baru dan banner sesudah update kini tampil untuk semua pengguna dan tidak hilang sebelum diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.17</h4><ul><li><b>Video status tampil benar</b> — membuka video Cake dan teman tidak lagi menampilkan ikon play abu-abu raksasa: video tampil utuh dan play otomatis, dan sambil dimuat tampil gambarnya dengan rapi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.16</h4><ul><li><b>Video postingan bisa diputar lagi</b> — video Cake dan teman tidak stuck "sedang dimuat": potongan video diminta langsung sampai lengkap dan video play otomatis saat terlihat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.15</h4><ul><li><b>Postingan teman tampil lagi</b> — status/postingan Cake dan pengguna lain tidak hilang dari feed: potongan foto/video diterbitkan bergiliran sampai lengkap, postingan lama tetap diambil, dan kartu tetap tampil sambil medianya dimuat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.14</h4><ul><li><b>Loading depan diperbaiki</b> — splash tidak loncat ukuran, judul dan tulisan tampil utuh, logo tidak kosong, dan layar masuk tidak kedip sebelum aplikasi siap (perlu install APK 2.1.3 sekali agar loading native ikut bersih).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.13</h4><ul><li><b>Tulis postingan di menu Post tengah</b> — menu bawah sejajar rapi, satu jalur buat postingan saja.</li><li><b>Upload video postingan benar</b> — tombol Video kini membuka galeri video dan tombol Foto membuka galeri foto (perlu install APK 2.1.2 sekali, karena pemilih file ada di aplikasi).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.12</h4><ul><li><b>Tombol postingan ringkas</b> — Chat, Like, Hadiah, Retweet, Posting Ulang, dan Bagikan kini kecil rapi seperti Facebook. Jumlah Like dan Retweet terlihat di tombolnya sesudah dipencet, retweet bisa dibatalkan dengan memencet lagi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.11</h4><ul><li><b>Logo baru TTM bubble hati</b> — ikon aplikasi dan depan aplikasi memakai logo baru. <b>Admin/Heri62 tampil</b> — Admin dan semua pengguna terdaftar tampil di pencarian, Online Sekarang, dan Jelajah Teman dengan foto asli; manusia online paling depan, Teman AI berlabel AI mengisi sesudahnya. Nomor HP dan data pribadi tidak ditampilkan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.10</h4><ul><li><b>Telepon &amp; video call AI jalan lagi</b> — layar panggilan AI tidak lagi terkubur di bawah layar chat, tombol Mic/Kamera/Tutup bisa diketuk, banner update tidak menutupi tombol telepon/video. Notifikasi chat &amp; telepon masuk hidup untuk semua pengguna: banner tampil di semua layar, status izin Android asli (yang menolak diingatkan + diminta lagi), pengirim baru tetap ternotifikasi. Menu <b>Status Publik</b> tampil jelas di menu bawah.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.9</h4><ul><li><b>Foto orang tampil di semua tempat</b> — foto asli Heri, Cake, dan pengguna lain tidak lagi tertutup avatar generik di Online, Jelajah, chat, profil, status, Scroll, dan Radar.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.8</h4><ul><li><b>Audit total</b> — header chat 360px, kartu Update, bilah cari, status sendiri, admin & dompet diperbaiki.</li></ul><h4>✨ Yang baru di v2.8.7</h4><ul><li><b>Chat Teman AI bisa ketik lagi</b> — kolom pesan selalu tampil di atas menu bawah</li></ul><h4>✨ Yang baru di v2.8.6</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
+          <h4>✨ Yang baru di v2.8.37</h4><ul><li><b>Gambar & suara lawan tampil di relay</b> — penerima kini bergabung relay otomatis saat mengangkat, format media menyesuaikan HP, dan bila pemutar bawaan tidak jalan gambar tampil lewat jalur cadangan. Status Terhubung hanya sesudah media lawan benar-benar tampil.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.36</h4><ul><li><b>Telepon & video call tersambung lewat relay server TTM</b> — bila jalur langsung/TURN publik gagal di jaringan seluler, suara & gambar otomatis lewat relay server TTM sendiri. Pemberitahuan panggilan hilang begitu diangkat, video lawan tidak lagi tanda play raksasa, aplikasi dibuka lebih ringan (APK 2.2.0).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.34</h4><ul><li><b>Panggilan bisa diangkat dari notifikasi</b> — ketuk notifikasi telepon/video call (atau tombol Angkat di notifikasi, APK 2.1.9) langsung membuka layar panggilan masuk dengan tombol Angkat hijau dan Tolak merah, seperti WhatsApp. Tidak lagi membuka chat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.33</h4><ul><li><b>Tidak ada lagi popup minta kata sandi</b> — aplikasi tersambung ke server otomatis memakai kunci akun yang sudah login di HP-mu, supaya telepon, chat, live, dan postingan masuk sebagai pemberitahuan walau aplikasi tidak dibuka. Kamu tidak perlu mengisi apa pun.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.32</h4><ul><li><b>Fitur dasar GRATIS</b> — buka chat baru, Scroll, video call, dan chat/telepon/video Teman AI tanpa potongan coin.</li><li><b>Iklan gambar ringan</b> — hanya di slot rapi beranda & feed, berlabel Iklan, tidak menutup aplikasi.</li><li><b>Sawer tetap</b> — hadiah, langganan kreator, dan bingkai tetap coin topup.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.21</h4><ul><li><b>Video bisa ditonton semua orang</b> — video postingan kini bisa dibuka dan diputar oleh semua pengguna, bukan hanya pembuatnya.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.20</h4><ul><li><b>Video postingan bisa play</b> — video kini dikirim lewat server TTM sendiri sampai lengkap (tidak lagi hilang di tengah jalan), play otomatis seperti Facebook, dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update untuk semua</b> — tiap ada versi baru, pemberitahuannya tampil di atas aplikasi di semua layar sampai diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.19</h4><ul><li><b>Komentar publik di setiap postingan</b> — tombol Komentar kini membuka kolom komentar di bawah postingan (bukan chat pribadi): semua orang bisa berkomentar dan semua komentar terlihat semua pengguna, lengkap dengan jumlah komentar seperti Facebook.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.18</h4><ul><li><b>Jumlah penonton video terlihat</b> — tiap postingan video kini menampilkan jumlah tayangan seperti Facebook (👁 X tayangan) di bawah videonya, terhitung dari orang yang benar-benar menontonnya.</li><li><b>Video benar-benar bisa diputar</b> — potongan video diterbitkan lewat koneksi relay yang dipakai ulang sampai lengkap (dulu mati di tengah), video play otomatis dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update tampil lagi</b> — banner versi baru dan banner sesudah update kini tampil untuk semua pengguna dan tidak hilang sebelum diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.17</h4><ul><li><b>Video status tampil benar</b> — membuka video Cake dan teman tidak lagi menampilkan ikon play abu-abu raksasa: video tampil utuh dan play otomatis, dan sambil dimuat tampil gambarnya dengan rapi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.16</h4><ul><li><b>Video postingan bisa diputar lagi</b> — video Cake dan teman tidak stuck "sedang dimuat": potongan video diminta langsung sampai lengkap dan video play otomatis saat terlihat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.15</h4><ul><li><b>Postingan teman tampil lagi</b> — status/postingan Cake dan pengguna lain tidak hilang dari feed: potongan foto/video diterbitkan bergiliran sampai lengkap, postingan lama tetap diambil, dan kartu tetap tampil sambil medianya dimuat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.14</h4><ul><li><b>Loading depan diperbaiki</b> — splash tidak loncat ukuran, judul dan tulisan tampil utuh, logo tidak kosong, dan layar masuk tidak kedip sebelum aplikasi siap (perlu install APK 2.1.3 sekali agar loading native ikut bersih).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.13</h4><ul><li><b>Tulis postingan di menu Post tengah</b> — menu bawah sejajar rapi, satu jalur buat postingan saja.</li><li><b>Upload video postingan benar</b> — tombol Video kini membuka galeri video dan tombol Foto membuka galeri foto (perlu install APK 2.1.2 sekali, karena pemilih file ada di aplikasi).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.12</h4><ul><li><b>Tombol postingan ringkas</b> — Chat, Like, Hadiah, Retweet, Posting Ulang, dan Bagikan kini kecil rapi seperti Facebook. Jumlah Like dan Retweet terlihat di tombolnya sesudah dipencet, retweet bisa dibatalkan dengan memencet lagi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.11</h4><ul><li><b>Logo baru TTM bubble hati</b> — ikon aplikasi dan depan aplikasi memakai logo baru. <b>Admin/Heri62 tampil</b> — Admin dan semua pengguna terdaftar tampil di pencarian, Online Sekarang, dan Jelajah Teman dengan foto asli; manusia online paling depan, Teman AI berlabel AI mengisi sesudahnya. Nomor HP dan data pribadi tidak ditampilkan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.10</h4><ul><li><b>Telepon &amp; video call AI jalan lagi</b> — layar panggilan AI tidak lagi terkubur di bawah layar chat, tombol Mic/Kamera/Tutup bisa diketuk, banner update tidak menutupi tombol telepon/video. Notifikasi chat &amp; telepon masuk hidup untuk semua pengguna: banner tampil di semua layar, status izin Android asli (yang menolak diingatkan + diminta lagi), pengirim baru tetap ternotifikasi. Menu <b>Status Publik</b> tampil jelas di menu bawah.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.9</h4><ul><li><b>Foto orang tampil di semua tempat</b> — foto asli Heri, Cake, dan pengguna lain tidak lagi tertutup avatar generik di Online, Jelajah, chat, profil, status, Scroll, dan Radar.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.8</h4><ul><li><b>Audit total</b> — header chat 360px, kartu Update, bilah cari, status sendiri, admin & dompet diperbaiki.</li></ul><h4>✨ Yang baru di v2.8.7</h4><ul><li><b>Chat Teman AI bisa ketik lagi</b> — kolom pesan selalu tampil di atas menu bawah</li></ul><h4>✨ Yang baru di v2.8.6</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
           <h4 style="margin-top:14px">v2.7.8</h4>
           <ul>
             <li>Menu <b data-noi18n>Update Aplikasi</b> jelas di atas Profil, lengkap dengan versi sekarang.</li>
@@ -5098,6 +5101,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
 <section id="callscreen" aria-label="Panggilan">
   <button id="callInfoBtn" type="button" aria-label="Info diagnosis panggilan"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg></button>
   <video id="callRemote" autoplay playsinline disablepictureinpicture></video>
+  <canvas id="callRemoteImg" width="360" height="640"></canvas>
   <video id="callLocal" autoplay playsinline muted></video>
   <div id="callInfo">
     <div id="callAva">?</div>
@@ -9493,6 +9497,9 @@ function showCallScreen(pub,stat){
   $("callRemote").classList.remove("on");$("callLocal").classList.remove("on");
   $("callAva").style.display="";$("callTap").classList.remove("on");
   $("callscreen").classList.add("on");
+  /* v2.8.37: modal apa pun (onboarding dll) tidak boleh menutupi
+     layar panggilan. */
+  document.querySelectorAll(".modal.on").forEach(function(m){m.classList.remove("on")});
   callDiag();
 }
 function callDiag(extra,force){
@@ -9873,18 +9880,30 @@ function armRelayTimer(){
 }
 function relayMime(){
   var cands=_call&&_call.video
-    ?["video/webm;codecs=vp8,opus","video/webm;codecs=vp9,opus","video/webm","video/mp4"]
-    :["audio/webm;codecs=opus","audio/webm","audio/mp4"];
+    ?["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/mp4","video/webm;codecs=vp8,opus","video/webm;codecs=vp9,opus","video/webm"]
+    :["audio/mp4;codecs=mp4a.40.2","audio/mp4","audio/webm;codecs=opus","audio/webm"];
   for(var i=0;i<cands.length;i++)
     if(window.MediaRecorder&&MediaRecorder.isTypeSupported(cands[i]))return cands[i];
   return "";
 }
 function relayStart(why){
-  if(!_call||_call.relayOn||!_call.stream)return;
-  if(typeof SRV_BASE==="undefined"||!SRV_BASE||!_srvToken){
-    callDiag("Relay server belum bisa: sesi server belum tersambung.");return;
+  if(!_call||_call.connectedAt)return;
+  if(_call.relayOn&&_call.relayWs&&_call.relayWs.readyState<2)return;
+  if(typeof SRV_BASE==="undefined"||!SRV_BASE)return;
+  if(!_call.stream||!_srvToken){
+    /* penerima dari notifikasi: stream/sesi bisa belum siap.
+       Jangan menyerah diam-diam (bug 25 Des: HP penerima tidak
+       pernah masuk room relay) — sambungkan sesi lalu coba lagi. */
+    _call.relayRetry=(_call.relayRetry||0)+1;
+    if(_call.relayRetry>40){callDiag("Relay belum bisa: sesi/media belum siap.");return}
+    try{if(!_srvToken&&window.TDSrvKeyLogin)TDSrvKeyLogin()}catch(e){}
+    clearTimeout(_call.relayTimer);
+    _call.relayTimer=setTimeout(function(){
+      if(_call&&!_call.connectedAt)relayStart("coba-lagi");
+    },1500);
+    return;
   }
-  _call.relayOn=true;
+  _call.relayOn=true;_call.relayRetry=0;
   var id=_call.id,pub=_call.pub;
   sendPayloadDm(pub,{t:"call",callId:id,act:"relay",ver:window.TD_VERSION,
     ts:Date.now()}).catch(function(){});
@@ -9893,45 +9912,64 @@ function relayStart(why){
   var ws;try{ws=new WebSocket(wsUrl)}catch(e){_call.relayOn=false;return}
   ws.binaryType="arraybuffer";_call.relayWs=ws;
   var mime=relayMime();_call.relayMime=mime;
-  var rv=$("callRemote"),ms=null,sb=null,queue=[],msUrl=null;
+  var rv=$("callRemote"),rimg=$("callRemoteImg"),ms=null,sb=null,queue=[],msUrl=null;
+  var frameMode=false,frameTimer=null,frameUrl=null,mediaShown=false,mseWatch=null;
+  function sendBin(kind,buf){
+    if(ws.readyState!==1)return;
+    var out=new Uint8Array(buf.byteLength+1);
+    out[0]=kind;out.set(new Uint8Array(buf),1);ws.send(out.buffer);
+  }
+  function showMedia(){
+    if(mediaShown)return;mediaShown=true;
+    markCallConnected("relay");
+  }
+  function askFrameMode(){
+    if(frameMode||!_call.video)return;frameMode=true;
+    callDiag("Relay: pindah jalur gambar dari lawan.");
+    if(ws.readyState===1)
+      ws.send(JSON.stringify({t:"frame-mode"}));
+  }
   function setupMse(peerMime){
-    if(ms||!window.MediaSource||!peerMime)return;
+    
+    if(ms||!peerMime)return;
+    if(!window.MediaSource||(MediaSource.isTypeSupported&&
+        !MediaSource.isTypeSupported(peerMime))){
+      callDiag("Relay: pemutar HP ini tidak mendukung format lawan, pindah jalur gambar.");
+      askFrameMode();return;
+    }
     try{
       ms=new MediaSource();msUrl=URL.createObjectURL(ms);
       rv.srcObject=null;rv.src=msUrl;rv.muted=false;rv.volume=1;try{rv.load()}catch(e){}
       ms.addEventListener("sourceopen",function(){
         try{sb=ms.addSourceBuffer(peerMime);sb.mode="sequence";
           sb.addEventListener("updateend",pump);pump();
-        }catch(e){callDiag("Relay: format media lawan tidak didukung HP ini.")}
+        }catch(e){askFrameMode()}
       });
       rv.addEventListener("playing",function(){
         if(rv.videoWidth>0||!_call.video){rv.classList.add("on");
-          $("callAva").style.display="none"}
+          $("callAva").style.display="none";showMedia()}
       });
       var pr=rv.play&&rv.play();
       if(pr&&pr.catch)pr.catch(function(){rv.muted=true;
         rv.play&&rv.play().catch(function(){});
         $("callTap").classList.add("on")});
-    }catch(e){}
+      /* byte masuk tapi tidak pernah tampil (MSE WebView macet):
+         minta jalur gambar JPEG dari lawan */
+      clearTimeout(mseWatch);
+      mseWatch=setTimeout(function(){
+        if(_call&&_call.id===id&&!mediaShown&&_call.video)askFrameMode();
+      },3500);
+    }catch(e){askFrameMode()}
   }
   function pump(){
     if(!sb||sb.updating||!queue.length)return;
-    try{sb.appendBuffer(queue.shift())}catch(e){queue=[]}
-    /* jaga latensi: lompat ke dekat ujung buffer */
+    try{sb.appendBuffer(queue.shift())}catch(e){queue=[];askFrameMode()}
     try{
       if(rv.buffered.length&&rv.buffered.end(0)-rv.currentTime>2.5)
         rv.currentTime=rv.buffered.end(0)-0.4;
     }catch(e){}
   }
-  _call.relayCleanup=function(){
-    try{if(_call.relayRec&&_call.relayRec.state!=="inactive")_call.relayRec.stop()}catch(e){}
-    try{ws.close()}catch(e){}
-    if(msUrl)try{URL.revokeObjectURL(msUrl)}catch(e){}
-    try{rv.removeAttribute("src")}catch(e){}
-  };
-  ws.onopen=function(){
-    if(!_call||_call.id!==id)return;
-    ws.send(JSON.stringify({t:"mime",mime:mime,video:!!_call.video}));
+  function startRecorder(){
     if(!mime||!window.MediaRecorder){
       callDiag("Relay: perekam media tidak didukung HP ini.");return;
     }
@@ -9941,17 +9979,89 @@ function relayStart(why){
       _call.relayRec=rec;
       rec.ondataavailable=function(ev){
         if(ev.data&&ev.data.size&&ws.readyState===1)
-          ev.data.arrayBuffer().then(function(buf){
-            if(ws.readyState===1)ws.send(buf)}).catch(function(){});
+          ev.data.arrayBuffer().then(function(buf){sendBin(1,buf)})
+            .catch(function(){});
       };
       rec.start(250);
     }catch(e){callDiag("Relay: gagal mulai kirim media ("+((e&&e.name)||e)+").")}
+  }
+  function startFrameSend(){
+    if(frameTimer||!_call.video)return;
+    /* lawan tidak bisa memutar codec kita: kirim gambar JPEG
+       bergerak + suara terpisah, tampil di semua WebView */
+    try{if(_call.relayRec&&_call.relayRec.state!=="inactive")_call.relayRec.stop()}catch(e){}
+    var aTracks=_call.stream.getAudioTracks();
+    if(aTracks.length){
+      var aMime="",ac=["audio/mp4;codecs=mp4a.40.2","audio/mp4",
+        "audio/webm;codecs=opus","audio/webm"];
+      for(var i=0;i<ac.length;i++)
+        if(window.MediaRecorder&&MediaRecorder.isTypeSupported(ac[i])){aMime=ac[i];break}
+      if(aMime){
+        ws.send(JSON.stringify({t:"mime",mime:aMime,video:false,frame:true}));
+        try{
+          var arec=new MediaRecorder(new MediaStream(aTracks),
+            {mimeType:aMime,audioBitsPerSecond:32000});
+          _call.relayRec=arec;
+          arec.ondataavailable=function(ev){
+            if(ev.data&&ev.data.size&&ws.readyState===1)
+              ev.data.arrayBuffer().then(function(buf){sendBin(1,buf)})
+                .catch(function(){});
+          };
+          arec.start(250);
+        }catch(e){}
+      }
+    }
+    var v=document.createElement("video");
+    v.muted=true;v.playsInline=true;v.srcObject=_call.stream;
+    v.play&&v.play().catch(function(){});
+    var cv=document.createElement("canvas");cv.width=320;cv.height=480;
+    var ctx=cv.getContext("2d");
+    frameTimer=setInterval(function(){
+      if(!_call||_call.id!==id||ws.readyState!==1)return;
+      if(v.videoWidth>0){
+        var sw=v.videoWidth,sh=v.videoHeight,sc=Math.max(320/sw,480/sh);
+        var dw=sw*sc,dh=sh*sc;
+        ctx.drawImage(v,(320-dw)/2,(480-dh)/2,dw,dh);
+      }else{ctx.fillStyle="#0a4a73";ctx.fillRect(0,0,320,480)}
+      cv.toBlob(function(b){
+        if(b)b.arrayBuffer().then(function(buf){sendBin(2,buf)})
+          .catch(function(){});
+      },"image/jpeg",0.55);
+    },160);
+    _call.relayFrameTimer=frameTimer;
+  }
+  _call.relayCleanup=function(){
+    clearTimeout(mseWatch);clearInterval(frameTimer);clearInterval(_call.relayMimeTimer);
+    try{if(_call.relayRec&&_call.relayRec.state!=="inactive")_call.relayRec.stop()}catch(e){}
+    try{ws.close()}catch(e){}
+    if(msUrl)try{URL.revokeObjectURL(msUrl)}catch(e){}
+    if(frameUrl)try{URL.revokeObjectURL(frameUrl)}catch(e){}
+    try{rv.removeAttribute("src")}catch(e){}
+    rimg.classList.remove("on");
+  };
+  ws.onopen=function(){
+    if(!_call||_call.id!==id)return;
+    ws.send(JSON.stringify({t:"mime",mime:mime,video:!!_call.video}));
+    /* mime bisa hilang bila lawan belum masuk room: ulangi berkala
+       sampai media lawan tampil di sini */
+    _call.relayMimeTimer=setInterval(function(){
+      if(!_call||_call.id!==id||ws.readyState!==1||mediaShown){
+        clearInterval(_call&&_call.relayMimeTimer);return}
+      ws.send(JSON.stringify({t:"mime",mime:mime,video:!!_call.video}));
+    },3000);
+    startRecorder();
+    /* jalur gambar cadangan proaktif: bila 8 dtk media lawan belum
+       tampil di sini, kirim gambar JPEG bergerak juga */
+    setTimeout(function(){
+      if(_call&&_call.id===id&&_call.video)startFrameSend();
+    },8000);
   };
   ws.onmessage=function(ev){
     if(!_call||_call.id!==id)return;
     if(typeof ev.data==="string"){
       try{var m=JSON.parse(ev.data);
-        if(m.t==="mime")setupMse(m.mime);
+        if(m.t==="mime")setupMse(m.mime);(window.__relayLog=window.__relayLog||[]).push('ws:'+m.t);
+        if(m.t==="frame-mode")startFrameSend();
         if(m.t==="peer-joined"&&ws.readyState===1)
           ws.send(JSON.stringify({t:"mime",mime:mime,video:!!_call.video}));
         if(m.t==="peer-left"&&_call.connectedAt)
@@ -9959,14 +10069,49 @@ function relayStart(why){
       }catch(e){}
       return;
     }
-    markCallConnected("relay");
-    queue.push(new Uint8Array(ev.data));
+    var u8=new Uint8Array(ev.data);
+    if(u8.length<2)return;
+    if(u8[0]===123){ /* teks JSON yang datang sebagai biner */
+      try{var m2=JSON.parse(new TextDecoder().decode(u8));
+        if(m2.t==="mime")setupMse(m2.mime);
+        if(m2.t==="frame-mode")startFrameSend();
+      }catch(e){}
+      return;
+    }
+    var kind=u8[0],body=u8.slice(1);
+    if(kind===2){
+      var blob=new Blob([body],{type:"image/jpeg"});
+      var draw=function(bmp){
+        try{
+          var ctx=rimg.getContext("2d");
+          ctx.drawImage(bmp,0,0,rimg.width,rimg.height);
+          rimg.classList.add("on");$("callAva").style.display="none";
+          showMedia();
+        }catch(e){}
+      };
+      if(window.createImageBitmap)createImageBitmap(blob).then(draw)
+        .catch(function(){callDiag("Relay: gambar lawan gagal dimuat.")});
+      else{
+        var url=URL.createObjectURL(blob),im=new Image();
+        im.onload=function(){draw(im);URL.revokeObjectURL(url)};
+        im.src=url;
+      }
+      return;
+    }
+    queue.push(body);
     if(queue.length>40)queue.splice(0,queue.length-40);
     pump();
   };
   ws.onclose=function(){
-    if(_call&&_call.id===id&&_call.relayOn&&!_call.connectedAt)
-      callDiag("Relay server terputus sebelum tersambung.");
+    if(!_call||_call.id!==id)return;
+    _call.relayOn=false;
+    if(!_call.connectedAt&&_call.accepted!==false){
+      callDiag("Relay server terputus, menyambung lagi…");
+      clearTimeout(_call.relayTimer);
+      _call.relayTimer=setTimeout(function(){
+        if(_call&&_call.id===id&&!_call.connectedAt)relayStart("sambung-lagi");
+      },2000);
+    }
   };
   $("callStat").textContent="Menghubungkan lewat relay server…";
   callDiag();
@@ -10073,6 +10218,7 @@ function cleanupCall(){
   }
   _call=null;
   $("callRemote").srcObject=null;$("callLocal").srcObject=null;
+  $("callRemoteImg").classList.remove("on");
   $("callRemote").classList.remove("on");$("callLocal").classList.remove("on");
   $("callTap").classList.remove("on");$("callAva").style.display="";
   $("callscreen").classList.remove("on");
@@ -10485,7 +10631,9 @@ function acceptCall(){
   if(_call.waitingOffer||!_call.offer){
     /* v2.8.34: Angkat diketuk dari notifikasi sebelum offer relay
        tiba: tandai, offer masuk langsung dijawab (handleCallSignal). */
-    _call.pendingAccept=true;
+    _call.pendingAccept=true;_call.accepted=true;_call.answeredAt=Date.now();
+    startCallTimer();armRelayTimer();
+    try{if(window.TDSrvKeyLogin)TDSrvKeyLogin()}catch(e){}
     ringStop();hideCallBanner();
     try{if(window.TDAndroid&&TDAndroid.cancelCallById)TDAndroid.cancelCallById(_call.id)}catch(e){}
     $("callStat").textContent="Menghubungkan…";
@@ -10496,7 +10644,9 @@ function acceptCall(){
   ringStop();hideCallBanner();
   try{if(window.TDAndroid&&TDAndroid.cancelCall)TDAndroid.cancelCall(pub)}catch(e){}
   try{if(window.TDAndroid&&TDAndroid.cancelCallById)TDAndroid.cancelCallById(id)}catch(e){}
-  _call.accepted=true;
+  _call.accepted=true;_call.answeredAt=Date.now();
+  startCallTimer();armRelayTimer();
+  try{if(window.TDSrvKeyLogin)TDSrvKeyLogin()}catch(e){}
   callLog(pub,"terjawab",video);
   $("callStat").textContent="Menghubungkan…";
   $("callBtns").innerHTML=callBtnsHtml("active");bindCallBtns();
@@ -17751,7 +17901,7 @@ document.addEventListener("DOMContentLoaded",function(){
 window.TTM={radar:window.TTM_RADAR.open,onboard270:window.ttmOnboard,sawer:ttmSawer,monetization:ttmMonFetch,monHtml:ttmMonHtml,notifications:ttmNotifications,notifBadge:ttmNotifBadge,followUser:ttmFollowUser,unfollowUser:ttmUnfollowUser,syncFollows:ttmSyncFollows,myMonCard:ttmMyMonCard,shop:ttmTopUp,gifts:TTM_GIFTS,admin:ttmAdmin,adminBadge:ttmAdminBadge,wallet:ttmWallet,subscribe:ttmSubscribe,live:ttmLive,liveRoom:ttmLiveRoom,liveGate:ttmLiveGate,ensureSession:ttmEnsureServerSession,isAdminMe:ttmIsAdminMe,match:ttmMatch,interests:ttmInterests,vibeMatch:ttmVibeMatch,voiceMatch:ttmVoiceMatch,party:ttmParty,voiceRoom:ttmVoiceRoom,onboard:ttmOnboard,following:ttmFollowing,renderOnline:ttmRenderOnline,renderNear:renderNear,renderMyProfile:renderMyProfile,earlyProfile:earlyProfile,nearPeople:nearPeople,nearRetry:ttmNearRetry,nearCacheLoad:nearCacheLoad,nearState:function(){return _nearState},srvNearby:srvNearby,enterScroll:enterScroll,nextScroll:nextScroll,scrollCandidates:scrollCandidates,_state:function(o){if(o){if(o.me)me=o.me;if(o.myProfile)myProfile=o.myProfile;if(o.people)people=o.people;if(o.statuses)statuses=o.statuses;if(o.chats)chats=o.chats;myLoc=o.myLoc||null;if(o.resetScroll){scrollQueue=[];scrollIdx=-1;scrollFreeUsed=false};if(o.srvToken)_srvToken=o.srvToken;if(o.nearBoot)_nearBootAt=o.nearBoot}return{me:me,people:people,scrollQueue:scrollQueue,scrollIdx:scrollIdx,nearGender:nearGender,nearOnlineOnly:nearOnlineOnly}}};
 
 
-window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,current:(scrollCurrent()||{}).pub||null,liked:scrollLiked(),friends:scrollFriends(),pending:scrollPendingIn()}},call:function(){return _call},callDiag:callDiag,coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,groups:function(){return myGroups},curGroup:function(){return curGroup},referral:function(){return{link:refLinkOf(myAlias()),stats:refStatsLoad(),pending:pendingRef()}},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,fetchStatusesNostr:fetchStatusesNostr,publishStatusNostr:publishStatusNostr,cleanStatus:cleanStatus,republishMyStatuses:republishMyStatuses,statusViews:function(){return statusViews},feedViewers:function(){return feedViewers},feedViewCount:feedViewCount,fmtViewCount:fmtViewCount,fetchStatusViewsNostr:fetchStatusViewsNostr,feedComments:function(){loadFeedCommentsCache();return feedComments},feedCommentsFor:feedCommentsFor,feedCommentCount:feedCommentCount,fetchStatusCommentsNostr:fetchStatusCommentsNostr,sendFeedComment:sendFeedComment,directory:function(){return directory},renderStats:renderStats,$:$,openSheet:openSheet,closeSheet:closeSheet,spendCoin:spendCoin,getCoins:getCoins,setCoins:setCoins,isOwner:isOwner,openShop:openShop,toast:toast,lang:function(){return LANG},myName:function(){return (myProfile&&myProfile.name)||""},apiFetch:apiFetch,sendSticker:function(url,label){if(!curChat)return false;sendImage(curChat,url,label);return true},curChat:function(){return curChat},srvOn:function(){return _srvOn&&!!_srvToken}};
+window.__td62={scroll:function(){return{queue:scrollQueue.slice(),idx:scrollIdx,current:(scrollCurrent()||{}).pub||null,liked:scrollLiked(),friends:scrollFriends(),pending:scrollPendingIn()}},call:function(){return _call},relayStart:relayStart,callDiag:callDiag,coins:function(){return getCoins()},setVcMinuteMs:function(ms){_vcMinuteMs=ms},notifState:notifState,groups:function(){return myGroups},curGroup:function(){return curGroup},referral:function(){return{link:refLinkOf(myAlias()),stats:refStatsLoad(),pending:pendingRef()}},gun:gun,user:user,people:function(){return people},me:function(){return me},statuses:function(){return statuses},chats:function(){return chats},liveStatuses:liveStatuses,fetchStatusesNostr:fetchStatusesNostr,publishStatusNostr:publishStatusNostr,cleanStatus:cleanStatus,republishMyStatuses:republishMyStatuses,statusViews:function(){return statusViews},feedViewers:function(){return feedViewers},feedViewCount:feedViewCount,fmtViewCount:fmtViewCount,fetchStatusViewsNostr:fetchStatusViewsNostr,feedComments:function(){loadFeedCommentsCache();return feedComments},feedCommentsFor:feedCommentsFor,feedCommentCount:feedCommentCount,fetchStatusCommentsNostr:fetchStatusCommentsNostr,sendFeedComment:sendFeedComment,directory:function(){return directory},renderStats:renderStats,$:$,openSheet:openSheet,closeSheet:closeSheet,spendCoin:spendCoin,getCoins:getCoins,setCoins:setCoins,isOwner:isOwner,openShop:openShop,toast:toast,lang:function(){return LANG},myName:function(){return (myProfile&&myProfile.name)||""},apiFetch:apiFetch,sendSticker:function(url,label){if(!curChat)return false;sendImage(curChat,url,label);return true},curChat:function(){return curChat},srvOn:function(){return _srvOn&&!!_srvToken}};
 /* ---------- v2.3.2 tombol Back bertahap seperti WhatsApp ----------
    Akar keluhan Heri 18 Des 00:06: web tidak punya entri history,
    jadi Back HP langsung keluar aplikasi. Sekarang satu entri
