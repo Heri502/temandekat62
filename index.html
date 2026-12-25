@@ -34,8 +34,8 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.31";
-window.TD_WHATSNEW="fitur dasar sekarang GRATIS: buka chat baru, Scroll, video call, dan chat/telepon/video Teman AI tanpa potongan coin. Ada iklan gambar ringan di slot khusus beranda & feed. Sawer, langganan, dan bingkai tetap coin topup.";
+window.TD_VERSION="v2.8.32";
+window.TD_WHATSNEW="perbaikan panggilan & pemberitahuan: sesi server sekarang tersambung otomatis supaya telepon, video call, chat, live, dan postingan berdering/muncul walau aplikasi tujuan tidak dibuka. Fitur dasar tetap GRATIS dan sawer tetap.";
 window.TD_APK_LATEST_FALLBACK="2.1.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -4947,7 +4947,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
         <button class="btn hidden" id="applyUpdateBtn" type="button">⬇️ Perbarui sekarang</button>
         <p class="note" id="updateCheckStat"></p>
         <div class="updwhats">
-          <h4>✨ Yang baru di v2.8.31</h4><ul><li><b>Fitur dasar GRATIS</b> — buka chat baru, Scroll, video call, dan chat/telepon/video Teman AI tanpa potongan coin.</li><li><b>Iklan gambar ringan</b> — hanya di slot rapi beranda & feed, berlabel Iklan, tidak menutup aplikasi.</li><li><b>Sawer tetap</b> — hadiah, langganan kreator, dan bingkai tetap coin topup.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.21</h4><ul><li><b>Video bisa ditonton semua orang</b> — video postingan kini bisa dibuka dan diputar oleh semua pengguna, bukan hanya pembuatnya.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.20</h4><ul><li><b>Video postingan bisa play</b> — video kini dikirim lewat server TTM sendiri sampai lengkap (tidak lagi hilang di tengah jalan), play otomatis seperti Facebook, dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update untuk semua</b> — tiap ada versi baru, pemberitahuannya tampil di atas aplikasi di semua layar sampai diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.19</h4><ul><li><b>Komentar publik di setiap postingan</b> — tombol Komentar kini membuka kolom komentar di bawah postingan (bukan chat pribadi): semua orang bisa berkomentar dan semua komentar terlihat semua pengguna, lengkap dengan jumlah komentar seperti Facebook.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.18</h4><ul><li><b>Jumlah penonton video terlihat</b> — tiap postingan video kini menampilkan jumlah tayangan seperti Facebook (👁 X tayangan) di bawah videonya, terhitung dari orang yang benar-benar menontonnya.</li><li><b>Video benar-benar bisa diputar</b> — potongan video diterbitkan lewat koneksi relay yang dipakai ulang sampai lengkap (dulu mati di tengah), video play otomatis dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update tampil lagi</b> — banner versi baru dan banner sesudah update kini tampil untuk semua pengguna dan tidak hilang sebelum diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.17</h4><ul><li><b>Video status tampil benar</b> — membuka video Cake dan teman tidak lagi menampilkan ikon play abu-abu raksasa: video tampil utuh dan play otomatis, dan sambil dimuat tampil gambarnya dengan rapi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.16</h4><ul><li><b>Video postingan bisa diputar lagi</b> — video Cake dan teman tidak stuck "sedang dimuat": potongan video diminta langsung sampai lengkap dan video play otomatis saat terlihat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.15</h4><ul><li><b>Postingan teman tampil lagi</b> — status/postingan Cake dan pengguna lain tidak hilang dari feed: potongan foto/video diterbitkan bergiliran sampai lengkap, postingan lama tetap diambil, dan kartu tetap tampil sambil medianya dimuat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.14</h4><ul><li><b>Loading depan diperbaiki</b> — splash tidak loncat ukuran, judul dan tulisan tampil utuh, logo tidak kosong, dan layar masuk tidak kedip sebelum aplikasi siap (perlu install APK 2.1.3 sekali agar loading native ikut bersih).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.13</h4><ul><li><b>Tulis postingan di menu Post tengah</b> — menu bawah sejajar rapi, satu jalur buat postingan saja.</li><li><b>Upload video postingan benar</b> — tombol Video kini membuka galeri video dan tombol Foto membuka galeri foto (perlu install APK 2.1.2 sekali, karena pemilih file ada di aplikasi).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.12</h4><ul><li><b>Tombol postingan ringkas</b> — Chat, Like, Hadiah, Retweet, Posting Ulang, dan Bagikan kini kecil rapi seperti Facebook. Jumlah Like dan Retweet terlihat di tombolnya sesudah dipencet, retweet bisa dibatalkan dengan memencet lagi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.11</h4><ul><li><b>Logo baru TTM bubble hati</b> — ikon aplikasi dan depan aplikasi memakai logo baru. <b>Admin/Heri62 tampil</b> — Admin dan semua pengguna terdaftar tampil di pencarian, Online Sekarang, dan Jelajah Teman dengan foto asli; manusia online paling depan, Teman AI berlabel AI mengisi sesudahnya. Nomor HP dan data pribadi tidak ditampilkan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.10</h4><ul><li><b>Telepon &amp; video call AI jalan lagi</b> — layar panggilan AI tidak lagi terkubur di bawah layar chat, tombol Mic/Kamera/Tutup bisa diketuk, banner update tidak menutupi tombol telepon/video. Notifikasi chat &amp; telepon masuk hidup untuk semua pengguna: banner tampil di semua layar, status izin Android asli (yang menolak diingatkan + diminta lagi), pengirim baru tetap ternotifikasi. Menu <b>Status Publik</b> tampil jelas di menu bawah.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.9</h4><ul><li><b>Foto orang tampil di semua tempat</b> — foto asli Heri, Cake, dan pengguna lain tidak lagi tertutup avatar generik di Online, Jelajah, chat, profil, status, Scroll, dan Radar.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.8</h4><ul><li><b>Audit total</b> — header chat 360px, kartu Update, bilah cari, status sendiri, admin & dompet diperbaiki.</li></ul><h4>✨ Yang baru di v2.8.7</h4><ul><li><b>Chat Teman AI bisa ketik lagi</b> — kolom pesan selalu tampil di atas menu bawah</li></ul><h4>✨ Yang baru di v2.8.6</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
+          <h4>✨ Yang baru di v2.8.32</h4><ul><li><b>Fitur dasar GRATIS</b> — buka chat baru, Scroll, video call, dan chat/telepon/video Teman AI tanpa potongan coin.</li><li><b>Iklan gambar ringan</b> — hanya di slot rapi beranda & feed, berlabel Iklan, tidak menutup aplikasi.</li><li><b>Sawer tetap</b> — hadiah, langganan kreator, dan bingkai tetap coin topup.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.21</h4><ul><li><b>Video bisa ditonton semua orang</b> — video postingan kini bisa dibuka dan diputar oleh semua pengguna, bukan hanya pembuatnya.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.20</h4><ul><li><b>Video postingan bisa play</b> — video kini dikirim lewat server TTM sendiri sampai lengkap (tidak lagi hilang di tengah jalan), play otomatis seperti Facebook, dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update untuk semua</b> — tiap ada versi baru, pemberitahuannya tampil di atas aplikasi di semua layar sampai diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.19</h4><ul><li><b>Komentar publik di setiap postingan</b> — tombol Komentar kini membuka kolom komentar di bawah postingan (bukan chat pribadi): semua orang bisa berkomentar dan semua komentar terlihat semua pengguna, lengkap dengan jumlah komentar seperti Facebook.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.18</h4><ul><li><b>Jumlah penonton video terlihat</b> — tiap postingan video kini menampilkan jumlah tayangan seperti Facebook (👁 X tayangan) di bawah videonya, terhitung dari orang yang benar-benar menontonnya.</li><li><b>Video benar-benar bisa diputar</b> — potongan video diterbitkan lewat koneksi relay yang dipakai ulang sampai lengkap (dulu mati di tengah), video play otomatis dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update tampil lagi</b> — banner versi baru dan banner sesudah update kini tampil untuk semua pengguna dan tidak hilang sebelum diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.17</h4><ul><li><b>Video status tampil benar</b> — membuka video Cake dan teman tidak lagi menampilkan ikon play abu-abu raksasa: video tampil utuh dan play otomatis, dan sambil dimuat tampil gambarnya dengan rapi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.16</h4><ul><li><b>Video postingan bisa diputar lagi</b> — video Cake dan teman tidak stuck "sedang dimuat": potongan video diminta langsung sampai lengkap dan video play otomatis saat terlihat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.15</h4><ul><li><b>Postingan teman tampil lagi</b> — status/postingan Cake dan pengguna lain tidak hilang dari feed: potongan foto/video diterbitkan bergiliran sampai lengkap, postingan lama tetap diambil, dan kartu tetap tampil sambil medianya dimuat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.14</h4><ul><li><b>Loading depan diperbaiki</b> — splash tidak loncat ukuran, judul dan tulisan tampil utuh, logo tidak kosong, dan layar masuk tidak kedip sebelum aplikasi siap (perlu install APK 2.1.3 sekali agar loading native ikut bersih).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.13</h4><ul><li><b>Tulis postingan di menu Post tengah</b> — menu bawah sejajar rapi, satu jalur buat postingan saja.</li><li><b>Upload video postingan benar</b> — tombol Video kini membuka galeri video dan tombol Foto membuka galeri foto (perlu install APK 2.1.2 sekali, karena pemilih file ada di aplikasi).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.12</h4><ul><li><b>Tombol postingan ringkas</b> — Chat, Like, Hadiah, Retweet, Posting Ulang, dan Bagikan kini kecil rapi seperti Facebook. Jumlah Like dan Retweet terlihat di tombolnya sesudah dipencet, retweet bisa dibatalkan dengan memencet lagi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.11</h4><ul><li><b>Logo baru TTM bubble hati</b> — ikon aplikasi dan depan aplikasi memakai logo baru. <b>Admin/Heri62 tampil</b> — Admin dan semua pengguna terdaftar tampil di pencarian, Online Sekarang, dan Jelajah Teman dengan foto asli; manusia online paling depan, Teman AI berlabel AI mengisi sesudahnya. Nomor HP dan data pribadi tidak ditampilkan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.10</h4><ul><li><b>Telepon &amp; video call AI jalan lagi</b> — layar panggilan AI tidak lagi terkubur di bawah layar chat, tombol Mic/Kamera/Tutup bisa diketuk, banner update tidak menutupi tombol telepon/video. Notifikasi chat &amp; telepon masuk hidup untuk semua pengguna: banner tampil di semua layar, status izin Android asli (yang menolak diingatkan + diminta lagi), pengirim baru tetap ternotifikasi. Menu <b>Status Publik</b> tampil jelas di menu bawah.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.9</h4><ul><li><b>Foto orang tampil di semua tempat</b> — foto asli Heri, Cake, dan pengguna lain tidak lagi tertutup avatar generik di Online, Jelajah, chat, profil, status, Scroll, dan Radar.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.8</h4><ul><li><b>Audit total</b> — header chat 360px, kartu Update, bilah cari, status sendiri, admin & dompet diperbaiki.</li></ul><h4>✨ Yang baru di v2.8.7</h4><ul><li><b>Chat Teman AI bisa ketik lagi</b> — kolom pesan selalu tampil di atas menu bawah</li></ul><h4>✨ Yang baru di v2.8.6</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
           <h4 style="margin-top:14px">v2.7.8</h4>
           <ul>
             <li>Menu <b data-noi18n>Update Aplikasi</b> jelas di atas Profil, lengkap dengan versi sekarang.</li>
@@ -7564,6 +7564,13 @@ function srvAfterConnect(data){
   srvFlushSpends().then(function(){return srvClaim()});
   if(data&&data.profile&&data.profile.photo_url&&typeof myProfile!=="undefined"&&myProfile&&(!myProfile.photo||/^data:image\/svg/.test(myProfile.photo))){myProfile.photo=data.profile.photo_url;try{photoCacheSet(myAlias(),myProfile.photo);cacheProfile();renderMyProfile()}catch(e){}}
   srvNearby(true);setTimeout(function(){srvProfileUp(true)},600);
+  /* v2.8.32: begitu sesi server tersambung, daftarkan token FCM dan
+     kirim antrean event panggilan/chat yang tertahan. Tanpa ini akun
+     relay lama tidak pernah menerima push walau APK terinstall. */
+  setTimeout(function(){try{
+    if(window.TTMRegisterPush)window.TTMRegisterPush();
+    if(window.TTMFlushNotifyQueue)window.TTMFlushNotifyQueue();
+  }catch(e){}},800);
   apiFetch("/api/moderation/removed").then(function(x){var r=x&&x.data;
     if(r&&r.ok){window._ttmRemovedStatus={};(r.removed||[]).forEach(function(z){window._ttmRemovedStatus[z.status_id]=1});
       if(typeof renderStatus==="function")renderStatus(true)}}).catch(function(){});
@@ -7634,15 +7641,29 @@ function srvOnLogin(){
     var pb=_pendingBridge;_pendingBridge=null;
     srvBridge(pb.pass,pb.fresh);
   }else{_nearState="error";_nearErr="sesi";_nearErrAt=Date.now();
-    if(typeof renderNear==="function")renderNear(true)}
+    if(typeof renderNear==="function")renderNear(true);
+    /* v2.8.32 akar bug panggilan Cake->Heri 25 Des: sesi pulih dari
+       penyimpanan tanpa kata sandi, _pendingBridge kosong, sesi server
+       tidak pernah tersambung, event panggilan ditolak 401 diam-diam,
+       token FCM tidak terdaftar. Sekarang minta kata sandi sekali
+       otomatis tiap aplikasi dibuka sampai tersambung. */
+    try{
+      if(!sessionStorage.getItem("td62_srv_prompted")){
+        sessionStorage.setItem("td62_srv_prompted","1");
+        setTimeout(function(){
+          if(me&&!_srvToken&&!_srvOn&&!_call)srvConnectPrompt();
+        },2500);
+      }
+    }catch(e){}
+  }
 }
 function srvConnectPrompt(afterOk){
   if(!me)return;
   if(_srvOn){srvProfileUp(true);srvNearby();
     return toast(t("Server tersambung ✓ profil & pencarian diperbarui.","Server connected ✓ profile & search refreshed."));}
   openSheet('<h3>'+t("Sambungkan ke server TTM","Connect to the TTM server")+'</h3>'+
-    '<p>'+t("Masukkan kata sandi akunmu sekali. Username dan kata sandi tetap sama, tidak daftar ulang. Profil, pencarian terdekat, dan coin jadi tercatat di server yang lebih kuat.",
-             "Enter your account password once. Same username and password, no re-registration. Your profile, nearby search and coins move to the stronger server.")+'</p>'+
+    '<p>'+t("Masukkan kata sandi akunmu sekali supaya telepon, video call, chat, live, dan postingan masuk sebagai pemberitahuan walau aplikasi tidak dibuka. Username dan kata sandi tetap sama, tidak daftar ulang.",
+             "Enter your account password once so calls, video calls, chats, live, and posts arrive as notifications even when the app is not open. Same username and password, no re-registration.")+'</p>'+
     '<label>'+t("Kata sandi","Password")+'</label><input id="srvPass" type="password" autocomplete="current-password">'+
     '<button class="btn" id="srvGo" type="button">'+t("Sambungkan","Connect")+'</button>'+
     '<button class="btn ghost" id="srvNo" type="button">'+t("Nanti saja","Later")+'</button>');
@@ -7659,7 +7680,7 @@ function srvConnectPrompt(afterOk){
     });
   };
 }
-window.TDSrv={on:function(){return _srvOn},bridge:srvBridge,nearby:srvNearby,
+window.TDSrv={on:function(){return _srvOn},bridge:srvBridge,nearby:srvNearby,prompt:srvConnectPrompt,token:function(){return _srvToken||""},
   profileUp:srvProfileUp,claim:srvClaim,base:function(){return SRV_BASE}};
 
 /* ---------- referral: ajak teman daftar, yang mengajak +50 coin ----------
@@ -8670,7 +8691,12 @@ window.TDOpenChatUser=function(username){
   for(var pub in people){if((people[pub].username||"").toLowerCase()===u){window.TDOpenChat(pub);return}}
   toast("Membuka chat @"+u+"…");
 };
-function _usernameOfPub(pub){try{return (people[pub]&&people[pub].username)||""}catch(e){return ""}}
+function _usernameOfPub(pub){try{
+  if(people[pub]&&people[pub].username)return people[pub].username;
+  if(typeof pub==="string"&&pub.indexOf("srv:")===0)return pub.slice(4);
+  var ks=Object.keys(people||{});
+  for(var i=0;i<ks.length;i++){if(people[ks[i]]&&people[ks[i]].pub===pub&&people[ks[i]].username)return people[ks[i]].username}
+  return ""}catch(e){return ""}}
 window.TDOpenCall=function(pub){
   if(_call&&_call.dir==="in"){$("callscreen").classList.add("on");return}
   if(pub)window.TDOpenChat(pub);
@@ -13816,6 +13842,12 @@ function sendFeedComment(pub,st,text){
   try{user.get("td62").get("statusComments").get(c.cid).put(
     {owner:pub,sid:st.id,cid:c.cid,name:c.name,username:c.username,
      text:c.text,ts:c.ts,deleted:0,deletedBy:""})}catch(e){}
+  try{
+    var _au=(typeof _usernameOfPub==="function"&&_usernameOfPub(pub))||
+      String((st&&st.authorUsername)||"").toLowerCase();
+    if(window.TTMNotifyEvent&&_au&&_au!==myAlias())
+      TTMNotifyEvent("komentar_baru",{to_username:_au,status_id:String(st.id)});
+  }catch(e){}
   publishFeedCommentNostr(c).then(function(n){
     toast(n>0?"💬 Komentar publik terkirim, terlihat semua pengguna":
       "Komentar tersimpan di HP-mu, belum sampai ke server. Periksa internetmu.");
@@ -16230,7 +16262,7 @@ function ttmGateLiveAccess(prefix){
 }
 var _ttmNotifUnread=-1;
 function ttmNotifIcon(kind){
-  return {follow:"👤",like:"❤️",sawer:"🎁",langganan:"⭐",live_dimulai:"🔴",postingan_baru:"📝",chat_baru:"💬",panggilan_masuk:"📞",
+  return {follow:"👤",like:"❤️",sawer:"🎁",langganan:"⭐",live_dimulai:"🔴",postingan_baru:"📝",chat_baru:"💬",panggilan_masuk:"📞",komentar_baru:"💬",
     monetisasi_terbuka:"🎉",wd_admin:"💸",wd_acc:"✅",wd_ditolak:"↩️",
     topup_admin:"🪙",topup_acc:"✅",topup_ditolak:"↩️"}[kind]||"🔔";
 }
@@ -16252,16 +16284,19 @@ function ttmNotifBadge(poll){
             requireInteraction:true,
             onClick:function(){window.TDOpenLive(rid)}});
         }
-      }else if(n0.kind==="postingan_baru"||n0.kind==="chat_baru"||n0.kind==="panggilan_masuk"){
-        /* v2.8.28: banner + notifikasi sistem untuk postingan/chat/
-           panggilan dari antrean server; ketuk membuka tujuan benar. */
+      }else{
+        /* v2.8.32: SEMUA jenis notifikasi server jadi banner +
+           notifikasi sistem; ketuk membuka tujuan yang benar. */
         notifyMsg("",n0.body||n0.title,null,{title:n0.title,
           tag:"td62-notif-"+n0.id,stayMs:15000,requireInteraction:n0.kind==="panggilan_masuk",
           onClick:function(){
-            if(n0.kind==="postingan_baru"){if(window.TDOpenPost)window.TDOpenPost()}
-            else if(n0.actor_username&&window.TDOpenChatUser)window.TDOpenChatUser(n0.actor_username);
+            if(n0.kind==="postingan_baru"||n0.kind==="komentar_baru"||n0.kind==="like"){
+              if(window.TDOpenPost)window.TDOpenPost();
+            }else if(n0.kind==="chat_baru"||n0.kind==="panggilan_masuk"){
+              if(n0.actor_username&&window.TDOpenChatUser)window.TDOpenChatUser(n0.actor_username);
+            }else if(window.TDOpenNotifications)window.TDOpenNotifications();
           }});
-      }else toast(ttmNotifIcon(n0.kind)+" "+n0.title);
+      }
     }
     _ttmNotifUnread=r.unread;
   }).catch(function(){});
@@ -16312,6 +16347,7 @@ function ttmNotifications(){
    force-stop tetap tidak menerima apa pun sampai dibuka lagi. */
 function ttmRegisterPush(){
   try{
+    if(!_srvToken)return; /* v2.8.32: tanpa sesi server pasti 401 */
     if(window.TDAndroid&&TDAndroid.setPushSession&&_srvToken)
       TDAndroid.setPushSession(_srvToken,(myProfile&&myProfile.username)||"");
     if(window.TDAndroid&&TDAndroid.getPushToken){
@@ -16321,17 +16357,57 @@ function ttmRegisterPush(){
     }
   }catch(e){}
 }
+window.TTMRegisterPush=ttmRegisterPush;
 window.TDOnPushToken=function(t){
-  if(t&&t.length>=20)apiFetch("/api/push/register",{method:"POST",
+  if(t&&t.length>=20&&_srvToken)apiFetch("/api/push/register",{method:"POST",
     body:{token:String(t),platform:"android"}}).catch(function(){});
 };
+function ttmNotifyQueueLoad(){
+  try{return JSON.parse(localStorage.getItem("td62_notify_queue")||"[]")}catch(e){return[]}
+}
+function ttmNotifyQueueSave(q){
+  try{localStorage.setItem("td62_notify_queue",JSON.stringify(q.slice(-20)))}catch(e){}
+}
+function ttmNotifySend(b){
+  return apiFetch("/api/notify/event",{method:"POST",body:b}).then(function(r){
+    if(r&&r.status===401){ /* sesi server putus: antre, jangan hilang diam */
+      var q=ttmNotifyQueueLoad();q.push({b:b,at:Date.now()});ttmNotifyQueueSave(q);
+      return r;
+    }
+    if(r&&r.ok&&r.data&&r.data.push&&(b.kind==="panggilan_masuk"||b.kind==="chat_baru")
+       &&!r.data.push.sent){
+      toast("Pemberitahuan belum aktif di HP @"+(b.to_username||"tujuan")+
+        " — aplikasi tujuan perlu dibuka, tersambung server, dan izin notifikasi diberikan.");
+    }
+    return r;
+  }).catch(function(){return null});
+}
+function ttmFlushNotifyQueue(){
+  if(!_srvToken)return;
+  var q=ttmNotifyQueueLoad();if(!q.length)return;
+  ttmNotifyQueueSave([]);
+  q.forEach(function(it){
+    if(!it||!it.b)return;
+    /* panggilan basi >90 dtk tidak dikirim lagi */
+    if(it.b.kind==="panggilan_masuk"&&Date.now()-(it.at||0)>90000)return;
+    ttmNotifySend(it.b);
+  });
+}
+window.TTMFlushNotifyQueue=ttmFlushNotifyQueue;
 function ttmNotifyEvent(kind,extra){
   try{
     var b={kind:kind};for(var k in (extra||{}))b[k]=extra[k];
-    apiFetch("/api/notify/event",{method:"POST",body:b}).catch(function(){});
+    if(!_srvToken){
+      var q=ttmNotifyQueueLoad();q.push({b:b,at:Date.now()});ttmNotifyQueueSave(q);
+      if(kind==="panggilan_masuk"||kind==="chat_baru")
+        toast("Sesi servermu belum tersambung, jadi pemberitahuan ke HP tujuan belum bisa dikirim. Sambungkan sekali di Profil.");
+      return;
+    }
+    ttmNotifySend(b);
   }catch(e){}
 }
 window.TTMNotifyEvent=ttmNotifyEvent;
+window.TDOpenNotifications=function(){ttmNotifications()};
 window.TDOpenPost=function(){
   var b=document.querySelector('[data-nav="post"]')||document.getElementById("navPost");
   if(b)b.click();
