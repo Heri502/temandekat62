@@ -34,8 +34,8 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.38";
-window.TD_WHATSNEW="perbaikan panggilan & pemberitahuan: sesi server sekarang tersambung otomatis supaya telepon, video call, chat, live, dan postingan berdering/muncul walau aplikasi tujuan tidak dibuka. Fitur dasar tetap GRATIS dan sawer tetap.";
+window.TD_VERSION="v2.8.39";
+window.TD_WHATSNEW="masuk Google tidak blank lagi: di aplikasi tombol Google membuka browser HP untuk menyelesaikan masuk lalu kembali ke TTM (install APK 2.2.1 sekali). Pengguna lama tetap bisa masuk username + kata sandi.";
 window.TD_APK_LATEST_FALLBACK="2.1.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2950,6 +2950,12 @@ nav.bottom button.navhidden{display:none!important}
 .gbox .gconsent{display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:12.5px;color:var(--mut);line-height:1.45;margin:10px 2px 0;cursor:pointer}
 .gbox .gconsent input{margin-top:2px;flex:0 0 auto;width:16px;height:16px}
 #gbtn{display:flex;justify-content:center;min-height:44px}
+.gcustom{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;padding:12px 16px;border:1px solid #dadce0;border-radius:999px;background:#fff;color:#1f1f1f;font-size:16px;font-weight:600;cursor:pointer;box-sizing:border-box}
+.gcustom svg{width:20px;height:20px;flex:none}
+#gWait,#gLinkWait{margin:10px 0;padding:12px;border:1px solid rgba(148,178,255,.35);border-radius:14px;text-align:left}
+#gWaitTx,#gLinkWaitTx{font-size:14px;line-height:1.55;margin:0 0 10px;word-break:break-all}
+.galt{display:block;width:100%;margin:10px 0 0;padding:10px;background:none;border:0;color:#8ea6e8;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:underline}
+.galt-strong{border:1px solid rgba(148,178,255,.5);border-radius:999px;text-decoration:none}
 .gdivider{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px;margin:14px 0 4px}
 .gdivider:before,.gdivider:after{content:"";flex:1;height:1px;background:rgba(120,90,160,.25)}
 </style>
@@ -4563,8 +4569,11 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
     </div>
     <div class="gbox" id="gbox">
       <div id="gbtn"></div>
+      <button id="gCustomBtn" class="gcustom hidden" type="button" data-noi18n><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>Lanjutkan dengan Google</button>
+      <div id="gWait" class="hidden" role="status"><p id="gWaitTx" data-noi18n></p><button id="gCancelWait" class="btn ghost" type="button">Batal</button></div>
       <p class="gnote">Daftar baru pakai <b>akun Google</b> saja. Email Google-mu <b>tersimpan di server TTM</b> untuk akunmu, tidak ditampilkan ke pengguna lain.</p>
       <label class="gconsent"><input type="checkbox" id="gTester"><span>Saya setuju email Google saya dipakai untuk <b>undangan penguji Play Store</b> TTM (boleh tidak dicentang, tetap bisa daftar).</span></label>
+      <button id="gAltBtn" class="galt" type="button" data-noi18n>Popup Google blank / tidak muncul? Masuk lewat halaman Google TTM</button>
       <div class="gdivider">atau masuk cara lama</div>
     </div>
     <form id="formGoogleNew" class="hidden">
@@ -4985,7 +4994,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
         <button class="btn hidden" id="applyUpdateBtn" type="button">⬇️ Perbarui sekarang</button>
         <p class="note" id="updateCheckStat"></p>
         <div class="updwhats">
-          <h4>✨ Yang baru di v2.8.38</h4><ul><li><b>Masuk dengan Google</b> — daftar baru cukup pakai akun Google, emailmu tersimpan untuk akunmu. Pengguna lama tetap bisa masuk username + kata sandi. Aplikasi juga dibuka lebih ringan, langsung masuk dari sesi tersimpan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.37</h4><ul><li><b>Gambar & suara lawan tampil di relay</b> — penerima kini bergabung relay otomatis saat mengangkat, format media menyesuaikan HP, dan bila pemutar bawaan tidak jalan gambar tampil lewat jalur cadangan. Status Terhubung hanya sesudah media lawan benar-benar tampil.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.36</h4><ul><li><b>Telepon & video call tersambung lewat relay server TTM</b> — bila jalur langsung/TURN publik gagal di jaringan seluler, suara & gambar otomatis lewat relay server TTM sendiri. Pemberitahuan panggilan hilang begitu diangkat, video lawan tidak lagi tanda play raksasa, aplikasi dibuka lebih ringan (APK 2.2.0).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.34</h4><ul><li><b>Panggilan bisa diangkat dari notifikasi</b> — ketuk notifikasi telepon/video call (atau tombol Angkat di notifikasi, APK 2.1.9) langsung membuka layar panggilan masuk dengan tombol Angkat hijau dan Tolak merah, seperti WhatsApp. Tidak lagi membuka chat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.33</h4><ul><li><b>Tidak ada lagi popup minta kata sandi</b> — aplikasi tersambung ke server otomatis memakai kunci akun yang sudah login di HP-mu, supaya telepon, chat, live, dan postingan masuk sebagai pemberitahuan walau aplikasi tidak dibuka. Kamu tidak perlu mengisi apa pun.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.32</h4><ul><li><b>Fitur dasar GRATIS</b> — buka chat baru, Scroll, video call, dan chat/telepon/video Teman AI tanpa potongan coin.</li><li><b>Iklan gambar ringan</b> — hanya di slot rapi beranda & feed, berlabel Iklan, tidak menutup aplikasi.</li><li><b>Sawer tetap</b> — hadiah, langganan kreator, dan bingkai tetap coin topup.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.21</h4><ul><li><b>Video bisa ditonton semua orang</b> — video postingan kini bisa dibuka dan diputar oleh semua pengguna, bukan hanya pembuatnya.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.20</h4><ul><li><b>Video postingan bisa play</b> — video kini dikirim lewat server TTM sendiri sampai lengkap (tidak lagi hilang di tengah jalan), play otomatis seperti Facebook, dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update untuk semua</b> — tiap ada versi baru, pemberitahuannya tampil di atas aplikasi di semua layar sampai diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.19</h4><ul><li><b>Komentar publik di setiap postingan</b> — tombol Komentar kini membuka kolom komentar di bawah postingan (bukan chat pribadi): semua orang bisa berkomentar dan semua komentar terlihat semua pengguna, lengkap dengan jumlah komentar seperti Facebook.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.18</h4><ul><li><b>Jumlah penonton video terlihat</b> — tiap postingan video kini menampilkan jumlah tayangan seperti Facebook (👁 X tayangan) di bawah videonya, terhitung dari orang yang benar-benar menontonnya.</li><li><b>Video benar-benar bisa diputar</b> — potongan video diterbitkan lewat koneksi relay yang dipakai ulang sampai lengkap (dulu mati di tengah), video play otomatis dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update tampil lagi</b> — banner versi baru dan banner sesudah update kini tampil untuk semua pengguna dan tidak hilang sebelum diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.17</h4><ul><li><b>Video status tampil benar</b> — membuka video Cake dan teman tidak lagi menampilkan ikon play abu-abu raksasa: video tampil utuh dan play otomatis, dan sambil dimuat tampil gambarnya dengan rapi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.16</h4><ul><li><b>Video postingan bisa diputar lagi</b> — video Cake dan teman tidak stuck "sedang dimuat": potongan video diminta langsung sampai lengkap dan video play otomatis saat terlihat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.15</h4><ul><li><b>Postingan teman tampil lagi</b> — status/postingan Cake dan pengguna lain tidak hilang dari feed: potongan foto/video diterbitkan bergiliran sampai lengkap, postingan lama tetap diambil, dan kartu tetap tampil sambil medianya dimuat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.14</h4><ul><li><b>Loading depan diperbaiki</b> — splash tidak loncat ukuran, judul dan tulisan tampil utuh, logo tidak kosong, dan layar masuk tidak kedip sebelum aplikasi siap (perlu install APK 2.1.3 sekali agar loading native ikut bersih).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.13</h4><ul><li><b>Tulis postingan di menu Post tengah</b> — menu bawah sejajar rapi, satu jalur buat postingan saja.</li><li><b>Upload video postingan benar</b> — tombol Video kini membuka galeri video dan tombol Foto membuka galeri foto (perlu install APK 2.1.2 sekali, karena pemilih file ada di aplikasi).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.12</h4><ul><li><b>Tombol postingan ringkas</b> — Chat, Like, Hadiah, Retweet, Posting Ulang, dan Bagikan kini kecil rapi seperti Facebook. Jumlah Like dan Retweet terlihat di tombolnya sesudah dipencet, retweet bisa dibatalkan dengan memencet lagi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.11</h4><ul><li><b>Logo baru TTM bubble hati</b> — ikon aplikasi dan depan aplikasi memakai logo baru. <b>Admin/Heri62 tampil</b> — Admin dan semua pengguna terdaftar tampil di pencarian, Online Sekarang, dan Jelajah Teman dengan foto asli; manusia online paling depan, Teman AI berlabel AI mengisi sesudahnya. Nomor HP dan data pribadi tidak ditampilkan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.10</h4><ul><li><b>Telepon &amp; video call AI jalan lagi</b> — layar panggilan AI tidak lagi terkubur di bawah layar chat, tombol Mic/Kamera/Tutup bisa diketuk, banner update tidak menutupi tombol telepon/video. Notifikasi chat &amp; telepon masuk hidup untuk semua pengguna: banner tampil di semua layar, status izin Android asli (yang menolak diingatkan + diminta lagi), pengirim baru tetap ternotifikasi. Menu <b>Status Publik</b> tampil jelas di menu bawah.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.9</h4><ul><li><b>Foto orang tampil di semua tempat</b> — foto asli Heri, Cake, dan pengguna lain tidak lagi tertutup avatar generik di Online, Jelajah, chat, profil, status, Scroll, dan Radar.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.8</h4><ul><li><b>Audit total</b> — header chat 360px, kartu Update, bilah cari, status sendiri, admin & dompet diperbaiki.</li></ul><h4>✨ Yang baru di v2.8.7</h4><ul><li><b>Chat Teman AI bisa ketik lagi</b> — kolom pesan selalu tampil di atas menu bawah</li></ul><h4>✨ Yang baru di v2.8.6</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
+          <h4>✨ Yang baru di v2.8.39</h4><ul><li><b>Masuk Google tidak blank lagi</b> — di aplikasi, tombol Google membuka browser HP untuk menyelesaikan masuk, lalu kembali ke TTM (perlu install APK 2.2.1 sekali). Pengguna lama tetap bisa masuk username + kata sandi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.38</h4><ul><li><b>Masuk dengan Google</b> — daftar baru cukup pakai akun Google, emailmu tersimpan untuk akunmu. Pengguna lama tetap bisa masuk username + kata sandi. Aplikasi juga dibuka lebih ringan, langsung masuk dari sesi tersimpan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.37</h4><ul><li><b>Gambar & suara lawan tampil di relay</b> — penerima kini bergabung relay otomatis saat mengangkat, format media menyesuaikan HP, dan bila pemutar bawaan tidak jalan gambar tampil lewat jalur cadangan. Status Terhubung hanya sesudah media lawan benar-benar tampil.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.36</h4><ul><li><b>Telepon & video call tersambung lewat relay server TTM</b> — bila jalur langsung/TURN publik gagal di jaringan seluler, suara & gambar otomatis lewat relay server TTM sendiri. Pemberitahuan panggilan hilang begitu diangkat, video lawan tidak lagi tanda play raksasa, aplikasi dibuka lebih ringan (APK 2.2.0).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.34</h4><ul><li><b>Panggilan bisa diangkat dari notifikasi</b> — ketuk notifikasi telepon/video call (atau tombol Angkat di notifikasi, APK 2.1.9) langsung membuka layar panggilan masuk dengan tombol Angkat hijau dan Tolak merah, seperti WhatsApp. Tidak lagi membuka chat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.33</h4><ul><li><b>Tidak ada lagi popup minta kata sandi</b> — aplikasi tersambung ke server otomatis memakai kunci akun yang sudah login di HP-mu, supaya telepon, chat, live, dan postingan masuk sebagai pemberitahuan walau aplikasi tidak dibuka. Kamu tidak perlu mengisi apa pun.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.32</h4><ul><li><b>Fitur dasar GRATIS</b> — buka chat baru, Scroll, video call, dan chat/telepon/video Teman AI tanpa potongan coin.</li><li><b>Iklan gambar ringan</b> — hanya di slot rapi beranda & feed, berlabel Iklan, tidak menutup aplikasi.</li><li><b>Sawer tetap</b> — hadiah, langganan kreator, dan bingkai tetap coin topup.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.21</h4><ul><li><b>Video bisa ditonton semua orang</b> — video postingan kini bisa dibuka dan diputar oleh semua pengguna, bukan hanya pembuatnya.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.20</h4><ul><li><b>Video postingan bisa play</b> — video kini dikirim lewat server TTM sendiri sampai lengkap (tidak lagi hilang di tengah jalan), play otomatis seperti Facebook, dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update untuk semua</b> — tiap ada versi baru, pemberitahuannya tampil di atas aplikasi di semua layar sampai diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.19</h4><ul><li><b>Komentar publik di setiap postingan</b> — tombol Komentar kini membuka kolom komentar di bawah postingan (bukan chat pribadi): semua orang bisa berkomentar dan semua komentar terlihat semua pengguna, lengkap dengan jumlah komentar seperti Facebook.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.18</h4><ul><li><b>Jumlah penonton video terlihat</b> — tiap postingan video kini menampilkan jumlah tayangan seperti Facebook (👁 X tayangan) di bawah videonya, terhitung dari orang yang benar-benar menontonnya.</li><li><b>Video benar-benar bisa diputar</b> — potongan video diterbitkan lewat koneksi relay yang dipakai ulang sampai lengkap (dulu mati di tengah), video play otomatis dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update tampil lagi</b> — banner versi baru dan banner sesudah update kini tampil untuk semua pengguna dan tidak hilang sebelum diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.17</h4><ul><li><b>Video status tampil benar</b> — membuka video Cake dan teman tidak lagi menampilkan ikon play abu-abu raksasa: video tampil utuh dan play otomatis, dan sambil dimuat tampil gambarnya dengan rapi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.16</h4><ul><li><b>Video postingan bisa diputar lagi</b> — video Cake dan teman tidak stuck "sedang dimuat": potongan video diminta langsung sampai lengkap dan video play otomatis saat terlihat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.15</h4><ul><li><b>Postingan teman tampil lagi</b> — status/postingan Cake dan pengguna lain tidak hilang dari feed: potongan foto/video diterbitkan bergiliran sampai lengkap, postingan lama tetap diambil, dan kartu tetap tampil sambil medianya dimuat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.14</h4><ul><li><b>Loading depan diperbaiki</b> — splash tidak loncat ukuran, judul dan tulisan tampil utuh, logo tidak kosong, dan layar masuk tidak kedip sebelum aplikasi siap (perlu install APK 2.1.3 sekali agar loading native ikut bersih).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.13</h4><ul><li><b>Tulis postingan di menu Post tengah</b> — menu bawah sejajar rapi, satu jalur buat postingan saja.</li><li><b>Upload video postingan benar</b> — tombol Video kini membuka galeri video dan tombol Foto membuka galeri foto (perlu install APK 2.1.2 sekali, karena pemilih file ada di aplikasi).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.12</h4><ul><li><b>Tombol postingan ringkas</b> — Chat, Like, Hadiah, Retweet, Posting Ulang, dan Bagikan kini kecil rapi seperti Facebook. Jumlah Like dan Retweet terlihat di tombolnya sesudah dipencet, retweet bisa dibatalkan dengan memencet lagi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.11</h4><ul><li><b>Logo baru TTM bubble hati</b> — ikon aplikasi dan depan aplikasi memakai logo baru. <b>Admin/Heri62 tampil</b> — Admin dan semua pengguna terdaftar tampil di pencarian, Online Sekarang, dan Jelajah Teman dengan foto asli; manusia online paling depan, Teman AI berlabel AI mengisi sesudahnya. Nomor HP dan data pribadi tidak ditampilkan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.10</h4><ul><li><b>Telepon &amp; video call AI jalan lagi</b> — layar panggilan AI tidak lagi terkubur di bawah layar chat, tombol Mic/Kamera/Tutup bisa diketuk, banner update tidak menutupi tombol telepon/video. Notifikasi chat &amp; telepon masuk hidup untuk semua pengguna: banner tampil di semua layar, status izin Android asli (yang menolak diingatkan + diminta lagi), pengirim baru tetap ternotifikasi. Menu <b>Status Publik</b> tampil jelas di menu bawah.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.9</h4><ul><li><b>Foto orang tampil di semua tempat</b> — foto asli Heri, Cake, dan pengguna lain tidak lagi tertutup avatar generik di Online, Jelajah, chat, profil, status, Scroll, dan Radar.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.8</h4><ul><li><b>Audit total</b> — header chat 360px, kartu Update, bilah cari, status sendiri, admin & dompet diperbaiki.</li></ul><h4>✨ Yang baru di v2.8.7</h4><ul><li><b>Chat Teman AI bisa ketik lagi</b> — kolom pesan selalu tampil di atas menu bawah</li></ul><h4>✨ Yang baru di v2.8.6</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
           <h4 style="margin-top:14px">v2.7.8</h4>
           <ul>
             <li>Menu <b data-noi18n>Update Aplikasi</b> jelas di atas Profil, lengkap dengan versi sekarang.</li>
@@ -7737,11 +7746,20 @@ function srvConnectPrompt(afterOk){
     '<button class="btn" id="srvGo" type="button">'+t("Sambungkan","Connect")+'</button>'+
     '<div class="gdivider">atau hubungkan Google</div>'+
     '<div id="gbtnLink" style="display:flex;justify-content:center;min-height:44px"></div>'+
+    '<button id="gCustomLinkBtn" class="gcustom hidden" type="button" data-noi18n><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>Lanjutkan dengan Google</button>'+
+    '<div id="gLinkWait" class="hidden" role="status"><p id="gLinkWaitTx" data-noi18n></p><button id="gLinkCancel" class="btn ghost" type="button">Batal</button></div>'+
     '<label class="gconsent" style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;margin:10px 2px"><input type="checkbox" id="gLinkTester"><span>Saya setuju email Google saya dipakai untuk undangan penguji Play Store TTM (boleh tidak dicentang).</span></label>'+
     '<button class="btn ghost" id="srvNo" type="button">'+t("Nanti saja","Later")+'</button>');
   $("srvNo").onclick=closeSheet;
   _gMode="link";
-  if(_gClientId&&window.google&&google.accounts){gRenderButton("gbtnLink")}
+  if(window.gInApp&&gInApp()){
+    /* v2.8.39: popup GIS blank di WebView — jalur browser HP + polling */
+    var gl=$("gbtnLink");if(gl)gl.classList.add("hidden");
+    var gc=$("gCustomLinkBtn");if(gc){gc.classList.remove("hidden");
+      gc.onclick=function(){_gMode="link";gStartBrowser()};}
+    var gx=$("gLinkCancel");if(gx)gx.onclick=function(){gPollStop("Menghubungkan Google dibatalkan.")};
+  }
+  else if(_gClientId&&window.google&&google.accounts){gRenderButton("gbtnLink")}
   else gInit(),setTimeout(function(){gRenderButton("gbtnLink")},1200);
   $("srvGo").onclick=function(){
     var pass=$("srvPass").value;
@@ -12578,7 +12596,9 @@ function gLinkSubmit(){
   }).catch(function(){toast("Menghubungkan Google gagal karena jaringan.");});
 }
 function gCallback(resp){
-  if(!resp||!resp.credential)return;
+  if(!resp||!resp.credential){
+    if(_gMode!=="link")authErr("Masuk Google belum selesai (jendela Google tertutup/ditolak). Ketuk tombol Google untuk coba lagi, atau masuk cara lama di bawah.");
+    return;}
   _gCred=resp.credential;
   if(_gMode==="link")gLinkSubmit();else gSubmit(null);
 }
@@ -12589,24 +12609,125 @@ function gRenderButton(elId){
   try{google.accounts.id.renderButton(el,{theme:"outline",size:"large",
     shape:"pill",text:"continue_with",locale:"id",width:w});}catch(e){}
 }
+/* ===== v2.8.39 perbaikan blank Google di APK =====
+   Akar: GIS ux_mode popup di WebView (tanpa onCreateWindow) tampil
+   blank/ditolak Google (disallowed_useragent) dan callback tidak
+   pernah datang, layar masuk diam tanpa pesan. Di aplikasi tombol
+   Google sekarang custom: buka google-masuk.html di browser HP lewat
+   TDAndroid.openExternal (APK 2.2.1), aplikasi polling nonce ke
+   backend-37 tiap 2 dtk maks 5 menit. Browser biasa tetap GIS popup
+   + tautan jalur halaman yang sama bila popup blank/diblokir. */
+function gInApp(){try{return !!window.TDAndroid||
+  navigator.userAgent.indexOf("TemanDekat62App")>-1}catch(e){return false}}
+var _gPoll={timer:null,nonce:"",deadline:0,fails:0};
+function gNonceGen(){
+  try{var a=new Uint8Array(32);crypto.getRandomValues(a);var s="";
+    a.forEach(function(b){s+=("0"+b.toString(16)).slice(-2)});return s}catch(e){}
+  return (Date.now().toString(36)+Math.random().toString(36).slice(2)+
+    Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g,"").slice(0,48);
+}
+function gWaitShow(tx){
+  var w=$("gWait"),t=$("gWaitTx");
+  if(w&&t){t.textContent=tx;w.classList.remove("hidden")}
+  var w2=$("gLinkWait"),t2=$("gLinkWaitTx");
+  if(w2&&t2){t2.textContent=tx;w2.classList.remove("hidden")}
+}
+function gWaitHide(){
+  var w=$("gWait");if(w)w.classList.add("hidden");
+  var w2=$("gLinkWait");if(w2)w2.classList.add("hidden");
+}
+function gPollStop(msg){
+  if(_gPoll.timer)clearInterval(_gPoll.timer);
+  _gPoll={timer:null,nonce:"",deadline:0,fails:0};
+  gWaitHide();
+  if(msg){if(_gMode==="link")toast(msg);else authErr(msg)}
+}
+function gPollTick(){
+  if(!_gPoll.nonce)return;
+  if(Date.now()>_gPoll.deadline){
+    gPollStop("Menunggu masuk Google terlalu lama (5 menit) dan belum selesai. Ketuk tombol Google untuk coba lagi, atau masuk cara lama di bawah.");
+    return;}
+  apiFetch("/api/auth/google/browser?nonce="+encodeURIComponent(_gPoll.nonce),
+    {noAuth:true},6000).then(function(r){
+    if(!_gPoll.nonce)return;
+    if(r&&r.ok&&r.data&&r.data.credential){
+      var cred=r.data.credential;gPollStop(null);gCallback({credential:cred});return;}
+    if(r&&r.status===404){_gPoll.fails=0;return}
+    if(r&&r.status===400){
+      gPollStop("Tautan masuk Google tidak valid. Ketuk tombol Google untuk membuat tautan baru, atau masuk cara lama.");
+      return;}
+    _gPoll.fails++;
+    if(_gPoll.fails===5)
+      gWaitShow("Menunggu masuk Google di browser… Jaringan sedang lambat, aplikasi tetap menunggu. Selesaikan di browser lalu kembali ke sini.");
+  });
+}
+function gStartBrowser(){
+  if(_gPoll.timer)return;
+  var nonce=gNonceGen();
+  _gPoll={timer:null,nonce:nonce,deadline:Date.now()+5*60*1000,fails:0};
+  var url="https://heri502.github.io/temandekat62/google-masuk.html?nonce="+
+    encodeURIComponent(nonce);
+  var opened=false,manual=false;
+  try{
+    if(window.TDAndroid&&TDAndroid.openExternal)
+      opened=String(TDAndroid.openExternal(url)||"").indexOf("ok")===0;
+    else if(gInApp())manual=true; /* APK lama belum punya openExternal */
+    else{var w=window.open(url,"_blank");opened=!!w;if(!w)manual=true;}
+  }catch(e){manual=true}
+  var tx;
+  if(manual)
+    tx="Buka tautan ini di browser Chrome HP-mu, selesaikan masuk Google, lalu kembali ke aplikasi ini: "+url+
+      (gInApp()?" (Perbarui APK TTM ke 2.2.1 supaya browser terbuka otomatis.)":"");
+  else if(!opened)
+    tx="Browser belum terbuka. Ketuk lagi tombol Google, atau buka tautan ini di Chrome: "+url;
+  else
+    tx="Menunggu masuk Google di browser… Selesaikan di browser HP-mu, lalu kembali ke aplikasi ini. Jangan tutup aplikasi.";
+  gWaitShow(tx);
+  var ae=$("authErr");if(ae&&_gMode!=="link")ae.style.display="none";
+  _gPoll.timer=setInterval(gPollTick,2000);
+  gPollTick();
+}
+function gGisFail(){
+  var b=$("gbtn");
+  if(b&&!b.querySelector("iframe"))
+    b.innerHTML='<p class="note">Tombol Google belum termuat (jaringan atau popup diblokir). Pakai tautan masuk lewat halaman Google di bawah, atau masuk cara lama.</p>';
+  var a=$("gAltBtn");if(a)a.classList.add("galt-strong");
+}
 function gInit(){
   if(typeof apiFetch!=="function")return;
+  var inApp=gInApp();
+  if(inApp){
+    var gb=$("gbtn");if(gb)gb.classList.add("hidden");
+    var cb=$("gCustomBtn");if(cb)cb.classList.remove("hidden");
+    var ab=$("gAltBtn");if(ab)ab.classList.add("hidden");
+  }
   apiFetch("/api/auth/config",{noAuth:true},8000).then(function(r){
     var cfg=r&&r.data&&r.data.google;
     if(!cfg||!cfg.configured||!cfg.client_id){
-      var b=$("gbtn");if(b)b.innerHTML='<p class="note">Masuk Google belum aktif.</p>';return;
+      var cb2=$("gCustomBtn");if(cb2)cb2.classList.add("hidden");
+      var b=$("gbtn");if(b){b.classList.remove("hidden");
+        b.innerHTML='<p class="note">Masuk Google belum aktif. Masuk cara lama tetap bisa.</p>';}
+      return;
     }
     _gClientId=cfg.client_id;
+    if(inApp)return; /* GIS popup tidak dimuat di WebView: blank */
     return gLoadScript("https://accounts.google.com/gsi/client").then(function(){
       google.accounts.id.initialize({client_id:_gClientId,callback:gCallback,
-        ux_mode:"popup",auto_select:false});
+        ux_mode:"popup",auto_select:false,
+        error_callback:function(){gGisFail()}});
       gRenderButton("gbtn");
-    });
-  }).catch(function(){
-    var b=$("gbtn");if(b&&!b.children.length)
-      b.innerHTML='<p class="note">Tombol Google belum termuat (jaringan). Masuk cara lama tetap bisa.</p>';
-  });
+      setTimeout(function(){
+        var b=$("gbtn");if(b&&!b.querySelector("iframe"))gGisFail();
+      },8000);
+    }).catch(function(){gGisFail()});
+  }).catch(function(){if(!inApp)gGisFail()});
 }
+try{
+  $("gCustomBtn").onclick=function(){_gMode="login";gStartBrowser()};
+  $("gAltBtn").onclick=function(){_gMode="login";gStartBrowser()};
+  $("gCancelWait").onclick=function(){
+    gPollStop("Masuk Google dibatalkan. Kamu bisa ketuk tombol Google untuk coba lagi, atau masuk cara lama di bawah.");};
+}catch(e){}
 $("formGoogleNew").addEventListener("submit",function(ev){
   ev.preventDefault();$("authErr").style.display="none";
   var up=usernameProblem($("gUser").value);

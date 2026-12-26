@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; frame-src https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://accounts.google.com https://temandekat62.temandekat62.workers.dev; object-src 'none'; base-uri 'self'">
+<title>Masuk Google — TTM TemanDekat62</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#071228,#050d1f);color:#f4f7ff;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:18px}
+  .card{width:100%;max-width:420px;background:#0b1a36;border:1px solid rgba(148,178,255,.25);
+    border-radius:22px;padding:26px 22px;text-align:center}
+  .card img{width:72px;height:72px;border-radius:18px;object-fit:cover}
+  h1{font-size:21px;margin:14px 0 6px}
+  p{color:#b9c8e8;line-height:1.55;font-size:15px;margin:8px 0}
+  #gbtn{display:flex;justify-content:center;min-height:48px;margin:18px 0 6px}
+  #status{font-size:15px;line-height:1.55;margin:14px 0 0;min-height:24px}
+  #status.ok{color:#7dffb0;font-weight:700}
+  #status.err{color:#ffb3c2}
+  .btn{display:block;width:100%;margin:14px 0 0;padding:14px 16px;border:0;border-radius:999px;
+    background:linear-gradient(135deg,#5b7fe0,#d96b8f);color:#fff;font-size:16px;font-weight:800;
+    cursor:pointer;text-decoration:none;text-align:center}
+  .btn.ghost{background:#10254d;color:#dbe6ff}
+  .hidden{display:none!important}
+  .small{font-size:13px;color:#93a7cf}
+</style>
+</head>
+<body>
+<main class="card">
+  <img src="logo-ttm.png" alt="Logo TTM">
+  <h1>Masuk TTM dengan Google</h1>
+  <p id="intro">Ketuk tombol Google di bawah, pilih akun Google-mu, lalu kembali ke aplikasi TTM. Email Google-mu tersimpan di server TTM untuk akunmu, tidak ditampilkan ke pengguna lain.</p>
+  <div id="gbtn"></div>
+  <p class="small" id="hint">Jendela Google tertutup, blank, atau kamu menolak? Ketuk tombol Google lagi. Tautan ini berlaku 5 menit.</p>
+  <p id="status" role="status"></p>
+  <button id="retryBtn" class="btn hidden" type="button">Coba lagi</button>
+  <a id="backBtn" class="btn hidden" href="./">Kembali ke aplikasi TTM</a>
+  <p class="small">Pengguna lama tetap bisa masuk pakai username + kata sandi di aplikasi TTM.</p>
+</main>
+<script>
+(function(){
+  "use strict";
+  var API="https://temandekat62.temandekat62.workers.dev";
+  var FALLBACK_CLIENT_ID="625353721498-o0dk3hdv0g8s6e2gutaivehhs12cvkvj.apps.googleusercontent.com";
+  var statusEl=document.getElementById("status");
+  var retryBtn=document.getElementById("retryBtn");
+  var backBtn=document.getElementById("backBtn");
+  var done=false, gisReady=false;
+  var nonce="";
+  try{nonce=new URLSearchParams(location.search).get("nonce")||"";}catch(e){}
+
+  function show(msg,kind){
+    statusEl.textContent=msg;
+    statusEl.className=kind||"";
+  }
+  function fail(msg){
+    show(msg,"err");
+    retryBtn.classList.remove("hidden");
+    backBtn.classList.remove("hidden");
+  }
+  retryBtn.onclick=function(){location.reload();};
+  backBtn.onclick=function(ev){
+    // Tab dari aplikasi: coba tutup tab ini supaya kembali ke TTM.
+    // Bila browser menolak, tautan ./ tetap membuka TTM versi web.
+    try{window.close();}catch(e){}
+  };
+
+  if(!/^[A-Za-z0-9_-]{32,128}$/.test(nonce)){
+    document.getElementById("gbtn").style.display="none";
+    document.getElementById("hint").style.display="none";
+    fail("Tautan masuk Google ini tidak valid atau sudah kedaluwarsa. Kembali ke aplikasi TTM, lalu ketuk tombol Lanjutkan dengan Google lagi untuk membuat tautan baru.");
+    return;
+  }
+
+  function onCredential(resp){
+    if(done)return;
+    if(!resp||!resp.credential){
+      fail("Masuk Google belum selesai (jendela Google tertutup/ditolak). Ketuk Coba lagi, lalu pilih akun Google-mu.");
+      return;
+    }
+    done=true;
+    show("Google terverifikasi, mengirim ke aplikasi TTM…","");
+    fetch(API+"/api/auth/google/browser",{method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({nonce:nonce,credential:resp.credential})})
+    .then(function(r){return r.json().catch(function(){return null}).then(function(d){
+      return {ok:r.ok,data:d};});})
+    .then(function(r){
+      if(r.ok&&r.data&&r.data.ok){
+        document.getElementById("gbtn").style.display="none";
+        document.getElementById("hint").style.display="none";
+        document.getElementById("intro").style.display="none";
+        show("Berhasil, kembali ke aplikasi TTM. Aplikasi akan masuk sendiri; bila diminta, pilih username TTM-mu di aplikasi.","ok");
+        retryBtn.classList.add("hidden");
+        backBtn.classList.remove("hidden");
+      }else{
+        done=false;
+        fail((r.data&&r.data.error)||"Mengirim hasil Google ke aplikasi gagal. Ketuk Coba lagi, atau kembali ke aplikasi dan masuk cara lama.");
+      }
+    })
+    .catch(function(){
+      done=false;
+      fail("Jaringan gagal saat mengirim hasil Google. Periksa internetmu, lalu ketuk Coba lagi.");
+    });
+  }
+
+  function initGis(clientId){
+    var sc=document.createElement("script");
+    sc.src="https://accounts.google.com/gsi/client";
+    sc.async=true;sc.defer=true;
+    var timer=setTimeout(function(){
+      if(!gisReady)fail("Tombol Google belum termuat (jaringan lambat/diblokir). Ketuk Coba lagi, atau kembali ke aplikasi dan masuk cara lama.");
+    },10000);
+    sc.onload=function(){
+      try{
+        google.accounts.id.initialize({client_id:clientId,callback:onCredential,
+          ux_mode:"popup",auto_select:false,
+          error_callback:function(){
+            if(!done)fail("Jendela Google gagal dibuka. Ketuk Coba lagi, atau kembali ke aplikasi dan masuk cara lama.");
+          }});
+        var el=document.getElementById("gbtn");
+        var w=Math.min(340,Math.max(240,el.parentElement.clientWidth-44));
+        google.accounts.id.renderButton(el,{theme:"outline",size:"large",
+          shape:"pill",text:"continue_with",locale:"id",width:w});
+        gisReady=true;clearTimeout(timer);
+      }catch(e){
+        clearTimeout(timer);
+        fail("Tombol Google gagal dimuat. Ketuk Coba lagi, atau kembali ke aplikasi dan masuk cara lama.");
+      }
+    };
+    sc.onerror=function(){
+      clearTimeout(timer);
+      fail("Tombol Google belum termuat (jaringan). Ketuk Coba lagi, atau kembali ke aplikasi dan masuk cara lama.");
+    };
+    document.head.appendChild(sc);
+  }
+
+  show("Memuat tombol Google…","");
+  fetch(API+"/api/auth/config",{cache:"no-store"})
+    .then(function(r){return r.json();})
+    .then(function(d){
+      var id=d&&d.google&&d.google.client_id;
+      show("","");
+      initGis(id||FALLBACK_CLIENT_ID);
+    })
+    .catch(function(){show("","");initGis(FALLBACK_CLIENT_ID);});
+})();
+</script>
+</body>
+</html>
