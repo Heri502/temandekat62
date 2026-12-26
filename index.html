@@ -34,8 +34,8 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.39";
-window.TD_WHATSNEW="masuk Google tidak blank lagi: di aplikasi tombol Google membuka browser HP untuk menyelesaikan masuk lalu kembali ke TTM (install APK 2.2.1 sekali). Pengguna lama tetap bisa masuk username + kata sandi.";
+window.TD_VERSION="v2.8.40";
+window.TD_WHATSNEW="tombol Lanjutkan dengan Google diperbaiki supaya benar-benar bisa diketuk di aplikasi dan browser. Pengguna lama tetap bisa masuk username + kata sandi.";
 window.TD_APK_LATEST_FALLBACK="2.1.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -2945,12 +2945,14 @@ nav.bottom button.navhidden{display:none!important}
 .ttm-quick button{flex:1;background:rgba(14,33,69,.72);border:1px solid var(--ttm-line);color:#dbe6ff;border-radius:999px;padding:9px 4px;font-weight:700;font-size:12.5px;cursor:pointer}
 @media(max-width:380px){.ttltx{font-size:14.5px!important}.coinpill{padding:5px 8px!important}}
 
-.gbox{margin:0 0 14px;text-align:center}
+.gbox{margin:0 0 14px;text-align:center;position:relative;z-index:5}
 .gbox .gnote{font-size:12.5px;color:var(--mut);line-height:1.5;margin:8px 2px 0;text-align:left}
 .gbox .gconsent{display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:12.5px;color:var(--mut);line-height:1.45;margin:10px 2px 0;cursor:pointer}
 .gbox .gconsent input{margin-top:2px;flex:0 0 auto;width:16px;height:16px}
-#gbtn{display:flex;justify-content:center;min-height:44px}
-.gcustom{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;padding:12px 16px;border:1px solid #dadce0;border-radius:999px;background:#fff;color:#1f1f1f;font-size:16px;font-weight:600;cursor:pointer;box-sizing:border-box}
+#gbtn{display:none}
+.gcustom{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:14px 16px;border:1.5px solid #dadce0;border-radius:999px;background:#fff;color:#1f1f1f;font-size:16.5px;font-weight:700;cursor:pointer;box-sizing:border-box;position:relative;z-index:6;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(219,39,119,.25);user-select:none;-webkit-user-select:none}
+.gcustom:active{transform:scale(.98);background:#fdf2f8;border-color:#f9a8d4}
+.gcustom.gbusy{opacity:.75}
 .gcustom svg{width:20px;height:20px;flex:none}
 #gWait,#gLinkWait{margin:10px 0;padding:12px;border:1px solid rgba(148,178,255,.35);border-radius:14px;text-align:left}
 #gWaitTx,#gLinkWaitTx{font-size:14px;line-height:1.55;margin:0 0 10px;word-break:break-all}
@@ -4568,12 +4570,12 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
       <button id="langEn" type="button">🇬🇧 English</button>
     </div>
     <div class="gbox" id="gbox">
-      <div id="gbtn"></div>
-      <button id="gCustomBtn" class="gcustom hidden" type="button" data-noi18n><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>Lanjutkan dengan Google</button>
+      <div id="gbtn" class="hidden"></div>
+      <button id="gCustomBtn" class="gcustom" type="button" data-noi18n><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>Lanjutkan dengan Google</button>
       <div id="gWait" class="hidden" role="status"><p id="gWaitTx" data-noi18n></p><button id="gCancelWait" class="btn ghost" type="button">Batal</button></div>
       <p class="gnote">Daftar baru pakai <b>akun Google</b> saja. Email Google-mu <b>tersimpan di server TTM</b> untuk akunmu, tidak ditampilkan ke pengguna lain.</p>
       <label class="gconsent"><input type="checkbox" id="gTester"><span>Saya setuju email Google saya dipakai untuk <b>undangan penguji Play Store</b> TTM (boleh tidak dicentang, tetap bisa daftar).</span></label>
-      <button id="gAltBtn" class="galt" type="button" data-noi18n>Popup Google blank / tidak muncul? Masuk lewat halaman Google TTM</button>
+      <button id="gAltBtn" class="galt hidden" type="button" data-noi18n>Popup Google blank / tidak muncul? Masuk lewat halaman Google TTM</button>
       <div class="gdivider">atau masuk cara lama</div>
     </div>
     <form id="formGoogleNew" class="hidden">
@@ -7752,15 +7754,11 @@ function srvConnectPrompt(afterOk){
     '<button class="btn ghost" id="srvNo" type="button">'+t("Nanti saja","Later")+'</button>');
   $("srvNo").onclick=closeSheet;
   _gMode="link";
-  if(window.gInApp&&gInApp()){
-    /* v2.8.39: popup GIS blank di WebView — jalur browser HP + polling */
-    var gl=$("gbtnLink");if(gl)gl.classList.add("hidden");
-    var gc=$("gCustomLinkBtn");if(gc){gc.classList.remove("hidden");
-      gc.onclick=function(){_gMode="link";gStartBrowser()};}
-    var gx=$("gLinkCancel");if(gx)gx.onclick=function(){gPollStop("Menghubungkan Google dibatalkan.")};
-  }
-  else if(_gClientId&&window.google&&google.accounts){gRenderButton("gbtnLink")}
-  else gInit(),setTimeout(function(){gRenderButton("gbtnLink")},1200);
+  /* v2.8.40: tombol custom bisa diketuk di aplikasi dan browser */
+  var gl=$("gbtnLink");if(gl)gl.classList.add("hidden");
+  var gc=$("gCustomLinkBtn");if(gc){gc.classList.remove("hidden");
+    gc.onclick=function(){_gMode="link";gStartBrowser()};}
+  var gx=$("gLinkCancel");if(gx)gx.onclick=function(){gPollStop("Menghubungkan Google dibatalkan.")};
   $("srvGo").onclick=function(){
     var pass=$("srvPass").value;
     if(!pass)return toast(t("Isi kata sandi dulu.","Enter your password first."));
@@ -12628,7 +12626,8 @@ function gNonceGen(){
 }
 function gWaitShow(tx){
   var w=$("gWait"),t=$("gWaitTx");
-  if(w&&t){t.textContent=tx;w.classList.remove("hidden")}
+  if(w&&t){t.textContent=tx;w.classList.remove("hidden");
+    try{w.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}}
   var w2=$("gLinkWait"),t2=$("gLinkWaitTx");
   if(w2&&t2){t2.textContent=tx;w2.classList.remove("hidden")}
 }
@@ -12662,9 +12661,15 @@ function gPollTick(){
   });
 }
 function gStartBrowser(){
-  if(_gPoll.timer)return;
-  var nonce=gNonceGen();
-  _gPoll={timer:null,nonce:nonce,deadline:Date.now()+5*60*1000,fails:0};
+  /* v2.8.40: ketuk ulang saat menunggu = buka lagi browser dengan nonce
+     yang sama, bukan diam seperti tombol mati (laporan Heri 26 Des). */
+  var btn=$(_gMode==="link"?"gCustomLinkBtn":"gCustomBtn");
+  if(btn){btn.classList.add("gbusy");
+    setTimeout(function(){btn.classList.remove("gbusy")},1200);}
+  var nonce=_gPoll.timer&&_gPoll.nonce?_gPoll.nonce:gNonceGen();
+  if(!_gPoll.timer)
+    _gPoll={timer:null,nonce:nonce,deadline:Date.now()+5*60*1000,fails:0};
+  else _gPoll.deadline=Date.now()+5*60*1000;
   var url="https://heri502.github.io/temandekat62/google-masuk.html?nonce="+
     encodeURIComponent(nonce);
   var opened=false,manual=false;
@@ -12684,7 +12689,7 @@ function gStartBrowser(){
     tx="Menunggu masuk Google di browser… Selesaikan di browser HP-mu, lalu kembali ke aplikasi ini. Jangan tutup aplikasi.";
   gWaitShow(tx);
   var ae=$("authErr");if(ae&&_gMode!=="link")ae.style.display="none";
-  _gPoll.timer=setInterval(gPollTick,2000);
+  if(!_gPoll.timer)_gPoll.timer=setInterval(gPollTick,2000);
   gPollTick();
 }
 function gGisFail(){
@@ -12694,33 +12699,19 @@ function gGisFail(){
   var a=$("gAltBtn");if(a)a.classList.add("galt-strong");
 }
 function gInit(){
+  /* v2.8.40: tombol Google custom SELALU tampil dan bisa diketuk, di
+     aplikasi maupun browser. Iframe GIS (yang di HP Heri terasa tidak
+     bisa dipencet / blank) tidak dipakai lagi di layar masuk; alur
+     masuk lewat google-masuk.html di browser + polling nonce.
+     Config gagal/lambat tidak menyembunyikan tombol. */
+  var gb=$("gbtn");if(gb)gb.classList.add("hidden");
+  var cb=$("gCustomBtn");if(cb)cb.classList.remove("hidden");
+  var ab=$("gAltBtn");if(ab)ab.classList.add("hidden");
   if(typeof apiFetch!=="function")return;
-  var inApp=gInApp();
-  if(inApp){
-    var gb=$("gbtn");if(gb)gb.classList.add("hidden");
-    var cb=$("gCustomBtn");if(cb)cb.classList.remove("hidden");
-    var ab=$("gAltBtn");if(ab)ab.classList.add("hidden");
-  }
   apiFetch("/api/auth/config",{noAuth:true},8000).then(function(r){
     var cfg=r&&r.data&&r.data.google;
-    if(!cfg||!cfg.configured||!cfg.client_id){
-      var cb2=$("gCustomBtn");if(cb2)cb2.classList.add("hidden");
-      var b=$("gbtn");if(b){b.classList.remove("hidden");
-        b.innerHTML='<p class="note">Masuk Google belum aktif. Masuk cara lama tetap bisa.</p>';}
-      return;
-    }
-    _gClientId=cfg.client_id;
-    if(inApp)return; /* GIS popup tidak dimuat di WebView: blank */
-    return gLoadScript("https://accounts.google.com/gsi/client").then(function(){
-      google.accounts.id.initialize({client_id:_gClientId,callback:gCallback,
-        ux_mode:"popup",auto_select:false,
-        error_callback:function(){gGisFail()}});
-      gRenderButton("gbtn");
-      setTimeout(function(){
-        var b=$("gbtn");if(b&&!b.querySelector("iframe"))gGisFail();
-      },8000);
-    }).catch(function(){gGisFail()});
-  }).catch(function(){if(!inApp)gGisFail()});
+    if(cfg&&cfg.client_id)_gClientId=cfg.client_id;
+  }).catch(function(){});
 }
 try{
   $("gCustomBtn").onclick=function(){_gMode="login";gStartBrowser()};
@@ -12749,7 +12740,7 @@ $("gCancel").onclick=function(){
   document.querySelector(".tabs").classList.remove("hidden");
   setMode("login");$("transferLoginBox").classList.remove("hidden");};
 /* tombol Google hanya dimuat bila belum ada sesi tersimpan (loading ringan) */
-try{if(!sessRead())setTimeout(gInit,300);}catch(e){setTimeout(gInit,300)}
+try{gInit();}catch(e){}
 
 /* ---------- after login ---------- */
 /* v2.6.5: profil tidak boleh kosong — nama/alias dicat seketika dari sesi,
