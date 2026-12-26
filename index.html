@@ -34,8 +34,8 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.40";
-window.TD_WHATSNEW="tombol Lanjutkan dengan Google diperbaiki supaya benar-benar bisa diketuk di aplikasi dan browser. Pengguna lama tetap bisa masuk username + kata sandi.";
+window.TD_VERSION="v2.8.41";
+window.TD_WHATSNEW="login akun lama diperbaiki: username + kata sandi lama tidak lagi terkunci, langsung masuk seperti dulu.";
 window.TD_APK_LATEST_FALLBACK="2.1.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -7653,20 +7653,30 @@ function srvBridge(pass,fresh){
         return done(false);
       }
       if(r&&r.status===409){
-        /* akun server sudah ada tapi kata sandi beda dari akun lama:
-           jangan ditimpa, aplikasi tetap jalan jalur relay. */
-        srvStatus(t("Akun server username ini kata sandinya beda — tetap jalan jalur relay. Hubungi Admin bila perlu.","The server account for this username has a different password — staying on the relay path. Contact Admin if needed."));
-        return done(false);
+        /* v2.8.41 akun jembatan: bukti kunci lalu sinkron sandi lama */
+        return keyThenSync();
       }
       return done(false); /* server gagal: diam, jalur relay tetap jalan */
     });
+  }
+  /* v2.8.41: akun lama relay sandi servernya acak (jembatan kunci).
+     Bukti kunci akun di HP -> sesi server -> sinkron kata sandi lama
+     yang sama (tidak diganti) supaya login berikutnya langsung bisa. */
+  function keyThenSync(){
+    return srvKeyLogin().then(function(ok){
+      if(!ok)return done(false);
+      return apiFetch("/api/login/sync-password",{method:"POST",body:{password:pass}})
+      .then(function(){return done(true)}).catch(function(){return done(true)});
+    }).catch(function(){return done(false)});
   }
   return apiFetch("/api/login",{method:"POST",body:{username:alias,password:pass},noAuth:true})
   .then(function(r){
     if(r&&r.ok&&r.data&&r.data.token){
       srvSaveToken(r.data.token);srvAfterConnect(r.data);return done(true);
     }
+    if(r&&r.status===409&&r.data&&r.data.code==="relay_account")return keyThenSync();
     if(r&&(r.status===401||r.status===400))return register();
+    if(r&&r.status===429)return keyThenSync();
     return done(false);
   }).catch(function(){return done(false)});
 }
@@ -12465,10 +12475,9 @@ $("formLogin").addEventListener("submit",function(ev){
   srvLoginCheck(raw,pass).then(function(r){
     var serverOk=!!(r&&r.ok&&r.data&&r.data.token);
     var serverWrong=!!(r&&r.status===401);
-    if(r&&r.status===429){
-      done();
-      return authErr((r.data&&r.data.error)||"Terlalu banyak percobaan masuk. Tunggu sebentar, lalu coba lagi.");
-    }
+    /* v2.8.41: 429 kunci server / 409 akun relay lama TIDAK menghentikan
+       login. Akun lama (mis. Heri62) sandi servernya acak jembatan,
+       kata sandi aslinya hanya terbukti di relay. Lanjut jalur lama. */
     if(serverOk){
       /* kata sandi BENAR: simpan sesi server sekarang, jangan batal */
       var uname=String(r.data.username||raw.trim()).toLowerCase();
@@ -12478,7 +12487,7 @@ $("formLogin").addEventListener("submit",function(ev){
       _pendingBridge=null; /* sesi server sudah ada, tidak perlu jembatan */
       var cs1=$("connStat");if(cs1)cs1.textContent="✓ Kata sandi benar, memuat akunmu…";
       raw=r.data.username||raw.trim();
-    }else if(serverWrong){
+    }else if(serverWrong||(r&&(r.status===429||r.status===409))){
       var cs2=$("connStat");if(cs2)cs2.textContent="⏳ Mengecek akun lama…";
     }else{
       var cs3=$("connStat");if(cs3)cs3.textContent="🐢 Server lambat, mencoba jalur akun lama…";
