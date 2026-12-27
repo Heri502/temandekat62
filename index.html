@@ -34,8 +34,8 @@
    - tombol tutup hanya menyembunyikan 10 menit, lalu tampil lagi;
    - sesudah ketuk Perbarui, bila versi lama masih termuat, banner jujur
      "muat ulang belum berhasil" + Coba lagi cache-bust lebih kuat. */
-window.TD_VERSION="v2.8.44";
-window.TD_WHATSNEW="login akun lama diperbaiki: username + kata sandi lama tidak lagi terkunci, langsung masuk seperti dulu.";
+window.TD_VERSION="v2.8.45";
+window.TD_WHATSNEW="jumlah penonton live tampil benar, tombol Retweet aktif sesudah diketuk, hadiah ke postingan sendiri dicegah, Monetisasi Kreator ada di Profil, dan pesan live/topup/upload lebih jelas.";
 window.TD_APK_LATEST_FALLBACK="2.1.7";
 (function(){
   var S={checking:false,lastCheck:0,serverWeb:"",serverApk:"",kind:"",
@@ -4830,6 +4830,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
           <button class="profrow" type="button" data-profpage="coin"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-2 0-3.5 1.8-3.5 4s1.5 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg></span><span class="pl">Coin saya<small>Beli coin &amp; tukar kode</small></span><span class="pv" id="profCoinMenu"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
           <button class="profrow" type="button" data-profpage="tx"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><span class="pl">Riwayat coin</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
           <button class="profrow" type="button" id="profWalletRow"><span class="pic">👛</span><span class="pl">Dompet Kreator<small>Saldo sawer &amp; langganan, tarik dana</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+          <button class="profrow" type="button" id="profMonRow"><span class="pic">⭐</span><span class="pl">Monetisasi Kreator<small>Progres 500 pengikut, sawer &amp; langganan</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
           <button class="profrow" type="button" id="profRanselRow"><span class="pic">🎒</span><span class="pl">Ransel &amp; Bingkai<small>Bingkai avatar milikmu</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
           <button class="profrow" type="button" data-profpage="ref"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v8.5h13V12M12 8v12.5M12 8s-4.5.2-4.5-2.3C7.5 3.6 12 3.8 12 8Zm0 0s4.5.2 4.5-2.3C16.5 3.6 12 3.8 12 8Z"/></svg></span><span class="pl">Ajak teman, dapat 50 coin</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
           <button class="profrow" type="button" id="profAdminBtn"><span class="pic"><svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg></span><span class="pl">Chat Admin<small>Beli coin GoPay / PayPal</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -5003,7 +5004,7 @@ body.perf-hidden *,body.perf-hidden *::before,body.perf-hidden *::after{animatio
         <button class="btn hidden" id="applyUpdateBtn" type="button">⬇️ Perbarui sekarang</button>
         <p class="note" id="updateCheckStat"></p>
         <div class="updwhats">
-          <h4>✨ Yang baru di v2.8.44</h4><ul><li><b>Masuk Google lebih jelas</b> — layar menunggu kini tombol besar “Buka Chrome untuk masuk Google”, tidak ada tautan panjang membingungkan. APK lama juga bisa membuka Chrome dari tombol itu, plus ada tombol Perbarui Aplikasi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.43</h4><ul><li><b>Audit semua menu + Dompet Kreator</b> — riwayat penghasilan sawer/langganan tampil di dompet, tarik dana anti klik dobel, langganan ulang memperpanjang masa, Suara Mesra tidak lagi menelepon diri sendiri, kartu Jelajah bisa diketuk, Dompet &amp; Ransel ada di Profil.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.39</h4><ul><li><b>Masuk Google tidak blank lagi</b> — di aplikasi, tombol Google membuka browser HP untuk menyelesaikan masuk, lalu kembali ke TTM (perlu install APK 2.2.1 sekali). Pengguna lama tetap bisa masuk username + kata sandi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.38</h4><ul><li><b>Masuk dengan Google</b> — daftar baru cukup pakai akun Google, emailmu tersimpan untuk akunmu. Pengguna lama tetap bisa masuk username + kata sandi. Aplikasi juga dibuka lebih ringan, langsung masuk dari sesi tersimpan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.37</h4><ul><li><b>Gambar & suara lawan tampil di relay</b> — penerima kini bergabung relay otomatis saat mengangkat, format media menyesuaikan HP, dan bila pemutar bawaan tidak jalan gambar tampil lewat jalur cadangan. Status Terhubung hanya sesudah media lawan benar-benar tampil.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.36</h4><ul><li><b>Telepon & video call tersambung lewat relay server TTM</b> — bila jalur langsung/TURN publik gagal di jaringan seluler, suara & gambar otomatis lewat relay server TTM sendiri. Pemberitahuan panggilan hilang begitu diangkat, video lawan tidak lagi tanda play raksasa, aplikasi dibuka lebih ringan (APK 2.2.0).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.34</h4><ul><li><b>Panggilan bisa diangkat dari notifikasi</b> — ketuk notifikasi telepon/video call (atau tombol Angkat di notifikasi, APK 2.1.9) langsung membuka layar panggilan masuk dengan tombol Angkat hijau dan Tolak merah, seperti WhatsApp. Tidak lagi membuka chat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.33</h4><ul><li><b>Tidak ada lagi popup minta kata sandi</b> — aplikasi tersambung ke server otomatis memakai kunci akun yang sudah login di HP-mu, supaya telepon, chat, live, dan postingan masuk sebagai pemberitahuan walau aplikasi tidak dibuka. Kamu tidak perlu mengisi apa pun.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.32</h4><ul><li><b>Fitur dasar GRATIS</b> — buka chat baru, Scroll, video call, dan chat/telepon/video Teman AI tanpa potongan coin.</li><li><b>Iklan gambar ringan</b> — hanya di slot rapi beranda & feed, berlabel Iklan, tidak menutup aplikasi.</li><li><b>Sawer tetap</b> — hadiah, langganan kreator, dan bingkai tetap coin topup.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.21</h4><ul><li><b>Video bisa ditonton semua orang</b> — video postingan kini bisa dibuka dan diputar oleh semua pengguna, bukan hanya pembuatnya.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.20</h4><ul><li><b>Video postingan bisa play</b> — video kini dikirim lewat server TTM sendiri sampai lengkap (tidak lagi hilang di tengah jalan), play otomatis seperti Facebook, dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update untuk semua</b> — tiap ada versi baru, pemberitahuannya tampil di atas aplikasi di semua layar sampai diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.19</h4><ul><li><b>Komentar publik di setiap postingan</b> — tombol Komentar kini membuka kolom komentar di bawah postingan (bukan chat pribadi): semua orang bisa berkomentar dan semua komentar terlihat semua pengguna, lengkap dengan jumlah komentar seperti Facebook.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.18</h4><ul><li><b>Jumlah penonton video terlihat</b> — tiap postingan video kini menampilkan jumlah tayangan seperti Facebook (👁 X tayangan) di bawah videonya, terhitung dari orang yang benar-benar menontonnya.</li><li><b>Video benar-benar bisa diputar</b> — potongan video diterbitkan lewat koneksi relay yang dipakai ulang sampai lengkap (dulu mati di tengah), video play otomatis dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update tampil lagi</b> — banner versi baru dan banner sesudah update kini tampil untuk semua pengguna dan tidak hilang sebelum diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.17</h4><ul><li><b>Video status tampil benar</b> — membuka video Cake dan teman tidak lagi menampilkan ikon play abu-abu raksasa: video tampil utuh dan play otomatis, dan sambil dimuat tampil gambarnya dengan rapi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.16</h4><ul><li><b>Video postingan bisa diputar lagi</b> — video Cake dan teman tidak stuck "sedang dimuat": potongan video diminta langsung sampai lengkap dan video play otomatis saat terlihat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.15</h4><ul><li><b>Postingan teman tampil lagi</b> — status/postingan Cake dan pengguna lain tidak hilang dari feed: potongan foto/video diterbitkan bergiliran sampai lengkap, postingan lama tetap diambil, dan kartu tetap tampil sambil medianya dimuat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.14</h4><ul><li><b>Loading depan diperbaiki</b> — splash tidak loncat ukuran, judul dan tulisan tampil utuh, logo tidak kosong, dan layar masuk tidak kedip sebelum aplikasi siap (perlu install APK 2.1.3 sekali agar loading native ikut bersih).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.13</h4><ul><li><b>Tulis postingan di menu Post tengah</b> — menu bawah sejajar rapi, satu jalur buat postingan saja.</li><li><b>Upload video postingan benar</b> — tombol Video kini membuka galeri video dan tombol Foto membuka galeri foto (perlu install APK 2.1.2 sekali, karena pemilih file ada di aplikasi).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.12</h4><ul><li><b>Tombol postingan ringkas</b> — Chat, Like, Hadiah, Retweet, Posting Ulang, dan Bagikan kini kecil rapi seperti Facebook. Jumlah Like dan Retweet terlihat di tombolnya sesudah dipencet, retweet bisa dibatalkan dengan memencet lagi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.11</h4><ul><li><b>Logo baru TTM bubble hati</b> — ikon aplikasi dan depan aplikasi memakai logo baru. <b>Admin/Heri62 tampil</b> — Admin dan semua pengguna terdaftar tampil di pencarian, Online Sekarang, dan Jelajah Teman dengan foto asli; manusia online paling depan, Teman AI berlabel AI mengisi sesudahnya. Nomor HP dan data pribadi tidak ditampilkan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.10</h4><ul><li><b>Telepon &amp; video call AI jalan lagi</b> — layar panggilan AI tidak lagi terkubur di bawah layar chat, tombol Mic/Kamera/Tutup bisa diketuk, banner update tidak menutupi tombol telepon/video. Notifikasi chat &amp; telepon masuk hidup untuk semua pengguna: banner tampil di semua layar, status izin Android asli (yang menolak diingatkan + diminta lagi), pengirim baru tetap ternotifikasi. Menu <b>Status Publik</b> tampil jelas di menu bawah.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.9</h4><ul><li><b>Foto orang tampil di semua tempat</b> — foto asli Heri, Cake, dan pengguna lain tidak lagi tertutup avatar generik di Online, Jelajah, chat, profil, status, Scroll, dan Radar.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.8</h4><ul><li><b>Audit total</b> — header chat 360px, kartu Update, bilah cari, status sendiri, admin & dompet diperbaiki.</li></ul><h4>✨ Yang baru di v2.8.7</h4><ul><li><b>Chat Teman AI bisa ketik lagi</b> — kolom pesan selalu tampil di atas menu bawah</li></ul><h4>✨ Yang baru di v2.8.6</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
+          <h4>✨ Yang baru di v2.8.45</h4><ul><li><b>Perbaikan kecil, pesan lebih jelas</b> — jumlah penonton live tampil benar dan tidak terpotong, tombol Retweet tetap aktif sesudah diketuk, hadiah ke postingan sendiri dicegah, <b>Monetisasi Kreator</b> kini ada di menu Profil, room live lama bisa ditutup/dimasuki dari pilihan jelas, dan topup/upload yang harus menunggu diberi pesan tunggu.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.44</h4><ul><li><b>Masuk Google lebih jelas</b> — layar menunggu kini tombol besar “Buka Chrome untuk masuk Google”, tidak ada tautan panjang membingungkan. APK lama juga bisa membuka Chrome dari tombol itu, plus ada tombol Perbarui Aplikasi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.43</h4><ul><li><b>Audit semua menu + Dompet Kreator</b> — riwayat penghasilan sawer/langganan tampil di dompet, tarik dana anti klik dobel, langganan ulang memperpanjang masa, Suara Mesra tidak lagi menelepon diri sendiri, kartu Jelajah bisa diketuk, Dompet &amp; Ransel ada di Profil.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.39</h4><ul><li><b>Masuk Google tidak blank lagi</b> — di aplikasi, tombol Google membuka browser HP untuk menyelesaikan masuk, lalu kembali ke TTM (perlu install APK 2.2.1 sekali). Pengguna lama tetap bisa masuk username + kata sandi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.38</h4><ul><li><b>Masuk dengan Google</b> — daftar baru cukup pakai akun Google, emailmu tersimpan untuk akunmu. Pengguna lama tetap bisa masuk username + kata sandi. Aplikasi juga dibuka lebih ringan, langsung masuk dari sesi tersimpan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.37</h4><ul><li><b>Gambar & suara lawan tampil di relay</b> — penerima kini bergabung relay otomatis saat mengangkat, format media menyesuaikan HP, dan bila pemutar bawaan tidak jalan gambar tampil lewat jalur cadangan. Status Terhubung hanya sesudah media lawan benar-benar tampil.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.36</h4><ul><li><b>Telepon & video call tersambung lewat relay server TTM</b> — bila jalur langsung/TURN publik gagal di jaringan seluler, suara & gambar otomatis lewat relay server TTM sendiri. Pemberitahuan panggilan hilang begitu diangkat, video lawan tidak lagi tanda play raksasa, aplikasi dibuka lebih ringan (APK 2.2.0).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.34</h4><ul><li><b>Panggilan bisa diangkat dari notifikasi</b> — ketuk notifikasi telepon/video call (atau tombol Angkat di notifikasi, APK 2.1.9) langsung membuka layar panggilan masuk dengan tombol Angkat hijau dan Tolak merah, seperti WhatsApp. Tidak lagi membuka chat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.33</h4><ul><li><b>Tidak ada lagi popup minta kata sandi</b> — aplikasi tersambung ke server otomatis memakai kunci akun yang sudah login di HP-mu, supaya telepon, chat, live, dan postingan masuk sebagai pemberitahuan walau aplikasi tidak dibuka. Kamu tidak perlu mengisi apa pun.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.32</h4><ul><li><b>Fitur dasar GRATIS</b> — buka chat baru, Scroll, video call, dan chat/telepon/video Teman AI tanpa potongan coin.</li><li><b>Iklan gambar ringan</b> — hanya di slot rapi beranda & feed, berlabel Iklan, tidak menutup aplikasi.</li><li><b>Sawer tetap</b> — hadiah, langganan kreator, dan bingkai tetap coin topup.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.21</h4><ul><li><b>Video bisa ditonton semua orang</b> — video postingan kini bisa dibuka dan diputar oleh semua pengguna, bukan hanya pembuatnya.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.20</h4><ul><li><b>Video postingan bisa play</b> — video kini dikirim lewat server TTM sendiri sampai lengkap (tidak lagi hilang di tengah jalan), play otomatis seperti Facebook, dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update untuk semua</b> — tiap ada versi baru, pemberitahuannya tampil di atas aplikasi di semua layar sampai diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.19</h4><ul><li><b>Komentar publik di setiap postingan</b> — tombol Komentar kini membuka kolom komentar di bawah postingan (bukan chat pribadi): semua orang bisa berkomentar dan semua komentar terlihat semua pengguna, lengkap dengan jumlah komentar seperti Facebook.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.18</h4><ul><li><b>Jumlah penonton video terlihat</b> — tiap postingan video kini menampilkan jumlah tayangan seperti Facebook (👁 X tayangan) di bawah videonya, terhitung dari orang yang benar-benar menontonnya.</li><li><b>Video benar-benar bisa diputar</b> — potongan video diterbitkan lewat koneksi relay yang dipakai ulang sampai lengkap (dulu mati di tengah), video play otomatis dan bisa dibuka layar penuh.</li><li><b>Pemberitahuan update tampil lagi</b> — banner versi baru dan banner sesudah update kini tampil untuk semua pengguna dan tidak hilang sebelum diketuk.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.17</h4><ul><li><b>Video status tampil benar</b> — membuka video Cake dan teman tidak lagi menampilkan ikon play abu-abu raksasa: video tampil utuh dan play otomatis, dan sambil dimuat tampil gambarnya dengan rapi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.16</h4><ul><li><b>Video postingan bisa diputar lagi</b> — video Cake dan teman tidak stuck "sedang dimuat": potongan video diminta langsung sampai lengkap dan video play otomatis saat terlihat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.15</h4><ul><li><b>Postingan teman tampil lagi</b> — status/postingan Cake dan pengguna lain tidak hilang dari feed: potongan foto/video diterbitkan bergiliran sampai lengkap, postingan lama tetap diambil, dan kartu tetap tampil sambil medianya dimuat.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.14</h4><ul><li><b>Loading depan diperbaiki</b> — splash tidak loncat ukuran, judul dan tulisan tampil utuh, logo tidak kosong, dan layar masuk tidak kedip sebelum aplikasi siap (perlu install APK 2.1.3 sekali agar loading native ikut bersih).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.13</h4><ul><li><b>Tulis postingan di menu Post tengah</b> — menu bawah sejajar rapi, satu jalur buat postingan saja.</li><li><b>Upload video postingan benar</b> — tombol Video kini membuka galeri video dan tombol Foto membuka galeri foto (perlu install APK 2.1.2 sekali, karena pemilih file ada di aplikasi).</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.12</h4><ul><li><b>Tombol postingan ringkas</b> — Chat, Like, Hadiah, Retweet, Posting Ulang, dan Bagikan kini kecil rapi seperti Facebook. Jumlah Like dan Retweet terlihat di tombolnya sesudah dipencet, retweet bisa dibatalkan dengan memencet lagi.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.11</h4><ul><li><b>Logo baru TTM bubble hati</b> — ikon aplikasi dan depan aplikasi memakai logo baru. <b>Admin/Heri62 tampil</b> — Admin dan semua pengguna terdaftar tampil di pencarian, Online Sekarang, dan Jelajah Teman dengan foto asli; manusia online paling depan, Teman AI berlabel AI mengisi sesudahnya. Nomor HP dan data pribadi tidak ditampilkan.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.10</h4><ul><li><b>Telepon &amp; video call AI jalan lagi</b> — layar panggilan AI tidak lagi terkubur di bawah layar chat, tombol Mic/Kamera/Tutup bisa diketuk, banner update tidak menutupi tombol telepon/video. Notifikasi chat &amp; telepon masuk hidup untuk semua pengguna: banner tampil di semua layar, status izin Android asli (yang menolak diingatkan + diminta lagi), pengirim baru tetap ternotifikasi. Menu <b>Status Publik</b> tampil jelas di menu bawah.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.9</h4><ul><li><b>Foto orang tampil di semua tempat</b> — foto asli Heri, Cake, dan pengguna lain tidak lagi tertutup avatar generik di Online, Jelajah, chat, profil, status, Scroll, dan Radar.</li></ul><h4 style="margin-top:14px">✨ Yang baru di v2.8.8</h4><ul><li><b>Audit total</b> — header chat 360px, kartu Update, bilah cari, status sendiri, admin & dompet diperbaiki.</li></ul><h4>✨ Yang baru di v2.8.7</h4><ul><li><b>Chat Teman AI bisa ketik lagi</b> — kolom pesan selalu tampil di atas menu bawah</li></ul><h4>✨ Yang baru di v2.8.6</h4><ul><li><b>Kartu Kecocokan ringkas</b> di chat, bisa ditutup — chat tidak tertutup lagi.</li><li><b>Foto profil tampil</b> di kepala chat, kartu Kecocokan, dan profil.</li></ul><h4 style="margin-top:14px">v2.8.4</h4><ul><li>32 stiker bubble 3D glossy di chat, semua menu bubble friendly pastel.</li></ul>
           <h4 style="margin-top:14px">v2.7.8</h4>
           <ul>
             <li>Menu <b data-noi18n>Update Aplikasi</b> jelas di atas Profil, lengkap dengan versi sekarang.</li>
@@ -7444,7 +7445,7 @@ function srvShrinkPhoto(photo,cb){
   img.src=photo;
 }
 function srvProfileUp(force){
-  if(!_srvOn||!_srvToken||!me||!myProfile)return Promise.resolve();
+  if(!_srvToken||!me||!myProfile)return Promise.resolve(false);
   var now=Date.now();
   if(!force&&now-_srvLastProfile<5*60*1000)return Promise.resolve();
   _srvLastProfile=now;
@@ -7461,10 +7462,12 @@ function srvProfileUp(force){
     if(photo)body.photo_url=photo;
     else if(window._ttmServerPhotoEmpty)body.photo_url="";
     return apiFetch("/api/profile",{method:"PUT",body:body}).then(function(r){
+      if(r&&r.ok)_srvOn=true;
       if(r&&r.ok&&r.data){srvSyncCoin(r.data.coin);
         if(r.data.profile&&r.data.profile.photo_url){window._ttmServerPhotoEmpty=false;
           if(myProfile.photo!==r.data.profile.photo_url){myProfile.photo=r.data.profile.photo_url;try{photoCacheSet(myAlias(),myProfile.photo);cacheProfile();renderMyProfile()}catch(e){}}}}
       else if(r&&r.status===401){_srvOn=false;srvRenderStatus()}
+      return r;
     });
   }
   var local=(myProfile.photo&&/^(data:image\/|https:\/\/)/.test(myProfile.photo))?myProfile.photo:"";
@@ -7670,7 +7673,7 @@ function srvBridge(pass,fresh){
      Bukti kunci akun di HP -> sesi server -> sinkron kata sandi lama
      yang sama (tidak diganti) supaya login berikutnya langsung bisa. */
   function keyThenSync(){
-    return srvKeyLogin().then(function(ok){
+    return srvKeyLogin(pass).then(function(ok){
       if(!ok)return done(false);
       return apiFetch("/api/login/sync-password",{method:"POST",body:{password:pass}})
       .then(function(){return done(true)}).catch(function(){return done(true)});
@@ -7720,32 +7723,69 @@ function srvOnLogin(){
    minta nonce, tandatangani ECDSA P-256, server verifikasi terhadap pub.
    Tanpa popup, tanpa kata sandi. Gagal = diam, jalur relay tetap jalan,
    dicoba lagi saat event notifikasi/live berikutnya. */
-var _srvKeyBusy=false,_srvKeyLastFail=0;
-function srvKeyLogin(){
+var _srvKeyBusy=false,_srvKeyLastFail=0,_ttmBindProofMsgAt=0;
+function srvKeyLogin(proof){
   if(!SRV_BASE||!me||_srvOn||_srvKeyBusy)return Promise.resolve(_srvOn);
   if(Date.now()-_srvKeyLastFail<30000)return Promise.resolve(false);
   var pair=null;try{pair=user&&user._&&user._.sea}catch(e){}
   if(!pair||!pair.pub||!pair.priv||!window.crypto||!crypto.subtle)
     return Promise.resolve(false);
+  /* v2.8.45 backend-42: bukti hanya dikirim bila server minta
+     (403 pub_bind_proof_required), sekali kirim ulang, tanpa loop.
+     Bukti dari alur login yang sedang berjalan: kata sandi lama
+     (_pendingBridge / argumen) atau google_credential. */
+  var proofBody={};
+  if(typeof proof==="string"&&proof)proofBody.password=proof;
+  else if(proof&&typeof proof==="object"){
+    if(proof.password)proofBody.password=proof.password;
+    if(proof.google_credential)proofBody.google_credential=proof.google_credential;}
+  if(!proofBody.password&&_pendingBridge&&_pendingBridge.pass)
+    proofBody.password=_pendingBridge.pass;
+  if(!proofBody.google_credential&&typeof _gCred!=="undefined"&&_gCred)
+    proofBody.google_credential=_gCred;
+  var punyaBukti=!!(proofBody.password||proofBody.google_credential);
   _srvKeyBusy=true;
   var alias=myAlias();
   function fail(){_srvKeyBusy=false;_srvKeyLastFail=Date.now();return false}
-  return apiFetch("/api/login-key/challenge",{method:"POST",noAuth:true,
-    body:{username:alias,pub:pair.pub}}).then(function(r){
-    if(!r||!r.ok||!r.data||!r.data.nonce)throw 0;
-    var nonce=r.data.nonce,xy=String(pair.pub).split(".");
-    return crypto.subtle.importKey("jwk",
-      {kty:"EC",crv:"P-256",x:xy[0],y:xy[1],d:pair.priv,ext:true},
-      {name:"ECDSA",namedCurve:"P-256"},false,["sign"]).then(function(key){
-      return crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},key,
-        new TextEncoder().encode("TTM-LOGIN-KEY-v1|"+alias+"|"+pair.pub+"|"+nonce));
-    }).then(function(sigBuf){
-      var bin="";new Uint8Array(sigBuf).forEach(function(b){bin+=String.fromCharCode(b)});
-      var sig=btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-      return apiFetch("/api/login-key",{method:"POST",noAuth:true,
-        body:{username:alias,pub:pair.pub,epub:pair.epub||"",nonce:nonce,sig:sig}});
+  function bindMsg(r){
+    if(Date.now()-_ttmBindProofMsgAt<10*60*1000)return;
+    _ttmBindProofMsgAt=Date.now();
+    toast((r&&r.data&&r.data.error)||
+      "Akun ini sudah ada di server. Masuk sekali pakai username + kata sandi lamamu atau Google yang terhubung, sesudah itu kunci HP ini terikat ke akunmu.");}
+  function attempt(denganBukti){
+    return apiFetch("/api/login-key/challenge",{method:"POST",noAuth:true,
+      body:{username:alias,pub:pair.pub}}).then(function(r){
+      if(!r||!r.ok||!r.data||!r.data.nonce)throw 0;
+      var nonce=r.data.nonce,xy=String(pair.pub).split(".");
+      return crypto.subtle.importKey("jwk",
+        {kty:"EC",crv:"P-256",x:xy[0],y:xy[1],d:pair.priv,ext:true},
+        {name:"ECDSA",namedCurve:"P-256"},false,["sign"]).then(function(key){
+        return crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},key,
+          new TextEncoder().encode("TTM-LOGIN-KEY-v1|"+alias+"|"+pair.pub+"|"+nonce));
+      }).then(function(sigBuf){
+        var bin="";new Uint8Array(sigBuf).forEach(function(b){bin+=String.fromCharCode(b)});
+        var sig=btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+        var body={username:alias,pub:pair.pub,epub:pair.epub||"",nonce:nonce,sig:sig};
+        if(denganBukti){
+          if(proofBody.password)body.password=proofBody.password;
+          if(proofBody.google_credential)body.google_credential=proofBody.google_credential;}
+        return apiFetch("/api/login-key",{method:"POST",noAuth:true,body:body});
+      });
     });
-  }).then(function(r){
+  }
+  return attempt(false).then(function(r){
+    if(r&&r.status===403&&r.data&&r.data.code==="pub_bind_proof_required"){
+      if(!punyaBukti){bindMsg(r);return fail()}
+      return attempt(true).then(function(r2){
+        _srvKeyBusy=false;
+        if(r2&&r2.ok&&r2.data&&r2.data.token){
+          srvSaveToken(r2.data.token);srvAfterConnect(r2.data);return true;
+        }
+        if(r2&&r2.status===403&&r2.data&&r2.data.code==="pub_bind_proof_required")
+          bindMsg(r2);
+        return fail();
+      });
+    }
     _srvKeyBusy=false;
     if(r&&r.ok&&r.data&&r.data.token){
       srvSaveToken(r.data.token);srvAfterConnect(r.data);return true;
@@ -11546,7 +11586,35 @@ function statusMediaMime(data){
   var m=String(data||"").match(/^data:([a-z]+\/[a-z0-9.+-]+);base64,/i);
   return m?m[1].toLowerCase():"";
 }
+/* v2.8.45 backend-42: pub media wajib sama dgn pub profil server.
+   Sinkron profil (pub HP ini) dulu sebelum upload; bila tetap
+   403 pub_not_bound, sinkron sekali lagi lalu pesan manusiawi. */
+var _ttmPubSyncPromise=null,_ttmPubSyncAt=0,_ttmPubBoundMsgAt=0;
+function ttmSyncPubBeforeUpload(force){
+  if(typeof srvProfileUp!=="function"||!_srvToken||!me||!myProfile)
+    return Promise.resolve(false);
+  if(_ttmPubSyncPromise)return _ttmPubSyncPromise;
+  if(!force&&Date.now()-_ttmPubSyncAt<60000)return Promise.resolve(true);
+  _ttmPubSyncAt=Date.now();
+  _ttmPubSyncPromise=Promise.resolve()
+    .then(function(){return srvProfileUp(true)})
+    .then(function(r){_ttmPubSyncPromise=null;return !!(r&&r.ok)},
+          function(){_ttmPubSyncPromise=null;return false});
+  return _ttmPubSyncPromise;
+}
+function ttmPubBoundMsg(){
+  if(Date.now()-_ttmPubBoundMsgAt<5*60*1000)return;
+  _ttmPubBoundMsgAt=Date.now();
+  toast("📷 Foto/video belum bisa diupload karena kunci akun HP ini belum terikat ke akun servermu. Keluar lalu masuk lagi pakai username + kata sandi lama (atau Google yang terhubung), lalu posting lagi ya.");
+}
 function uploadStatusMediaBackend(id,item){
+  var data0=item.type==="video"?(item.video||""):(item.photo||"");
+  if(!data0||data0.length<=28000||typeof apiFetch!=="function"||!_srvToken)
+    return Promise.resolve(null);
+  return ttmSyncPubBeforeUpload(false).then(function(){
+    return uploadStatusMediaBackendInner(id,item);});
+}
+function uploadStatusMediaBackendInner(id,item){
   var data=item.type==="video"?(item.video||""):(item.photo||"");
   if(!data||data.length<=28000||typeof apiFetch!=="function"||!_srvToken)
     return Promise.resolve(null);
@@ -11562,12 +11630,19 @@ function uploadStatusMediaBackend(id,item){
       try{localStorage.setItem(flag,"1")}catch(e){}
       return {complete:true,skipped:true};
     }
-    var next=0,failed=0;
-    function attempt(idx,tries){
+    var next=0,failed=0,syncPromise=null,pubBoundFailed=false;
+    function attempt(idx,tries,afterSync){
+      if(pubBoundFailed)return Promise.resolve();
       return apiFetch("/api/status/media",{method:"POST",body:{
         pub:me.pub,sid:id,idx:idx,n:chunks.length,mime:mime,data:chunks[idx]}},20000)
       .then(function(rr){
         if(rr&&rr.ok)return;
+        if(rr&&rr.status===403&&rr.data&&rr.data.code==="pub_not_bound"){
+          if(!afterSync){
+            if(!syncPromise)syncPromise=ttmSyncPubBeforeUpload(true);
+            return syncPromise.then(function(){return attempt(idx,tries,true)});}
+          pubBoundFailed=true;failed++;ttmPubBoundMsg();return;
+        }
         if(tries<3)return new Promise(function(res){setTimeout(res,tries*1200)})
           .then(function(){return attempt(idx,tries+1)});
         failed++;
@@ -11585,7 +11660,7 @@ function uploadStatusMediaBackend(id,item){
     return Promise.all([worker(),worker(),worker(),worker()]).then(function(){
       var complete=failed===0;
       if(complete)try{localStorage.setItem(flag,"1")}catch(e){}
-      return {complete:complete,failed:failed,jobs:chunks.length};
+      return {complete:complete,failed:failed,jobs:chunks.length,pubNotBound:pubBoundFailed};
     });
   }).catch(function(){return null});
 }
@@ -11620,6 +11695,12 @@ var STATUS_BIN_CHUNK=1024*1024;
 function uploadStatusMediaBinBackend(id,item){
   if(!item||!item.mediaBin||typeof apiFetch!=="function"||!_srvToken)
     return Promise.resolve(null);
+  return ttmSyncPubBeforeUpload(false).then(function(){
+    return uploadStatusMediaBinBackendInner(id,item);});
+}
+function uploadStatusMediaBinBackendInner(id,item){
+  if(!item||!item.mediaBin||typeof apiFetch!=="function"||!_srvToken)
+    return Promise.resolve(null);
   var q="/api/status/media-bin?pub="+encodeURIComponent(me.pub)+
     "&sid="+encodeURIComponent(id);
   function meta(){return apiFetch(q+"&meta=1",{},15000).then(function(r){
@@ -11630,8 +11711,9 @@ function uploadStatusMediaBinBackend(id,item){
     function withBlob(b){
       if(!b)return {complete:false,failed:1,jobs:0,noBlob:true};
       var n=Math.max(1,Math.ceil(b.size/STATUS_BIN_CHUNK));
-      var next=0,failed=0,done=0;
-      function attempt(idx,tries){
+      var next=0,failed=0,done=0,syncPromise=null,pubBoundFailed=false;
+      function attempt(idx,tries,afterSync){
+        if(pubBoundFailed)return Promise.resolve();
         var part=b.slice(idx*STATUS_BIN_CHUNK,(idx+1)*STATUS_BIN_CHUNK);
         var url=SRV_BASE+"/api/status/media-bin?pub="+encodeURIComponent(me.pub)+
           "&sid="+encodeURIComponent(id)+"&idx="+idx+"&n="+n+
@@ -11643,8 +11725,18 @@ function uploadStatusMediaBinBackend(id,item){
             body:part,signal:ctrl?ctrl.signal:undefined,cache:"no-store"})
           .then(function(r){clearTimeout(timer);
             if(r.ok){done++;return}
-            throw new Error("http"+r.status)})
+            return r.text().then(function(tx){
+              var d=null;try{d=JSON.parse(tx)}catch(e2){}
+              if(r.status===403&&d&&d.code==="pub_not_bound"){
+                if(!afterSync){
+                  if(!syncPromise)syncPromise=ttmSyncPubBeforeUpload(true);
+                  return syncPromise.then(function(){return attempt(idx,tries,true)});}
+                pubBoundFailed=true;failed++;ttmPubBoundMsg();return;
+              }
+              throw new Error("http"+r.status);
+            });})
           .catch(function(e){clearTimeout(timer);
+            if(pubBoundFailed)return;
             if(tries<4)return new Promise(function(res){
               setTimeout(res,tries*1500)}).then(function(){
               return attempt(idx,tries+1)});
@@ -11655,7 +11747,7 @@ function uploadStatusMediaBinBackend(id,item){
         var idx=next++;return attempt(idx,1).then(worker);
       }
       return Promise.all([worker(),worker(),worker()]).then(function(){
-        return {complete:failed===0,failed:failed,jobs:n,done:done};
+        return {complete:failed===0,failed:failed,jobs:n,done:done,pubNotBound:pubBoundFailed};
       });
     }
     if(blob)return withBlob(blob);
@@ -11737,7 +11829,7 @@ function publishStatusNostr(id,item){
         jobs=savedJobs;
         var done=backendComplete||failed===0;
         return {ok:total,jobs:jobs.length,failed:done?0:Math.max(1,failed),
-          backendComplete:backendComplete};
+          backendComplete:backendComplete,pubNotBound:!!(up&&up.pubNotBound)};
       });
     });
   }).catch(function(){return {ok:0,jobs:0,failed:1}});
@@ -14785,12 +14877,17 @@ function allFeedPosts(followOnly){
   posts.sort(function(a,b){return b.st.ts-a.st.ts});
   return posts;
 }
+function retweetKeyOf(pub,st){
+  /* v2.8.45: kartu salinan retweet saya menunjuk kunci postingan asli,
+     jadi tombolnya ikut .on dan ketukan berikutnya membatalkan. */
+  if(pub===me.pub&&st&&st.repostKind==="retweet"&&st.repostOf)return st.repostOf;
+  return pub+"|"+st.id;}
 function feedCardHtml(pub,st){
   var isMine=pub===me.pub;
   var p=isMine?myProfile:(people[pub]&&people[pub].name?people[pub]:{name:st.authorName||(chats[pub]&&chats[pub].name)||"Teman",username:st.authorUsername||(people[pub]&&people[pub].username)||"",photo:(people[pub]&&people[pub].photo)||""});
   var liked=!!statusLikes()[pub+"|"+st.id];
   var likeN=feedLikeCount(pub,st,liked),rtN=feedRetweetCount(pub,st);
-  var rtOn=!!retweetedSet()[pub+"|"+st.id];
+  var rtOn=!!retweetedSet()[retweetKeyOf(pub,st)];
   var media="";
   if(st.incomplete)media='<div class="feedmedia" data-feedopen="1">'+(st.poster?'<img alt="Postingan '+esc(p.name||"teman")+'">':"")+'<div class="feedoverlay">'+(st.type==="video"?"🎬 Video":"📷 Foto")+' '+esc(p.name||"teman")+' sedang dimuat…</div></div>';
   else if(st.type==="photo")media='<div class="feedmedia" data-feedopen="1"><img alt="Foto postingan">'+(st.overlay?'<div class="feedoverlay">'+esc(st.overlay)+'</div>':"")+'</div>';
@@ -15003,7 +15100,8 @@ function renderFeedInto(box,posts,emptyHtml){
     if(like)like.onclick=function(){toggleFeedLike(pub,st)};
     var gift=card.querySelector("[data-feedgift]");
     if(gift)gift.onclick=function(){
-      var p=pub===me.pub?myProfile:(people[pub]||{});
+      if(pub===me.pub)return toast("🎁 Ini postinganmu sendiri — hadiah/sawer hanya bisa dikirim ke postingan kreator lain.");
+      var p=people[pub]||{};
       ttmGiftSheet(p.username||p.name||pub,"postingan")};
     var rt=card.querySelector("[data-feedretweet]");
     if(rt)rt.onclick=function(){retweetPost(pub,st)};
@@ -15022,7 +15120,7 @@ function feedLikeCount(pub,st,liked){
   var base=Number(st.likeCount||st.likes||0)||0;
   return base+(liked?1:0);}
 function feedRetweetCount(pub,st){
-  var k=pub+"|"+st.id,n=Number(st.retweetCount||st.retweets||0)||0,mine=0;
+  var k=retweetKeyOf(pub,st),n=Number(st.retweetCount||st.retweets||0)||0,mine=0;
   Object.keys(statuses).forEach(function(p2){
     liveStatuses(p2).forEach(function(x){
       if(x.repostKind==="retweet"&&x.repostOf===k){n++;if(p2===me.pub)mine=1}})});
@@ -15051,7 +15149,7 @@ function feedPostText(st){
   return String(st.text||st.overlay||(st.type==="photo"?"Foto postingan":st.type==="video"?"Video postingan":"Postingan di TTM TemanDekat62"));}
 function retweetedSet(){try{return JSON.parse(localStorage.getItem("td62_retweeted")||"{}")}catch(e){return{}}}
 function retweetPost(pub,st){
-  var set=retweetedSet(),k=pub+"|"+st.id;
+  var set=retweetedSet(),k=retweetKeyOf(pub,st);
   if(set[k]){delete set[k];
     try{localStorage.setItem("td62_retweeted",JSON.stringify(set))}catch(e){}
     liveStatuses(me.pub).filter(function(x){
@@ -15062,8 +15160,9 @@ function retweetPost(pub,st){
   set[k]=Date.now();try{localStorage.setItem("td62_retweeted",JSON.stringify(set))}catch(e){}
   postStatus({type:st.type==="photo"?"photo":"text",text:feedPostText(st),
     photo:st.type==="photo"?(st.photo||""):"",color:0,font:0,
-    repostName:feedAuthorName(pub),repostKind:"retweet",repostOf:k});
+    repostName:st.repostName||feedAuthorName(pub),repostKind:"retweet",repostOf:k});
   if(pub!==me.pub)sendDm(pub,"🔁 Me-retweet postinganmu: \""+feedPostText(st).slice(0,80)+"\"",function(){});
+  renderStatus();
   toast("🔁 Retweet terpasang di feed semua pengguna");}
 function openRepostComposer(pub,st){
   var author=feedAuthorName(pub),orig=feedPostText(st);
@@ -15319,7 +15418,8 @@ function postStatus(st){
   if(item.type==="video"||item.type==="photo"){
     toast("Mengirim postingan… jangan tutup aplikasi dulu ya 🎬");
     pubDone.then(function(r){
-      if(r&&!r.failed)toast("Postingan publik terpasang ✓ Permanen di feed semua pengguna");
+      if(r&&r.pubNotBound)toast("📷 Foto/video belum bisa diupload karena kunci akun HP ini belum terikat ke akun servermu. Keluar lalu masuk lagi pakai username + kata sandi lama (atau Google yang terhubung), lalu posting lagi ya.");
+      else if(r&&!r.failed)toast("Postingan publik terpasang ✓ Permanen di feed semua pengguna");
       else toast("Sebagian postingan belum diterima server — biarkan aplikasi terbuka, akan dicoba lagi otomatis.");
     });
   }
@@ -16479,6 +16579,8 @@ document.addEventListener("DOMContentLoaded",function(){
   if(mmc)mmc.onclick=function(){ttmWallet()};
   var pwr=document.getElementById("profWalletRow");
   if(pwr)pwr.onclick=function(){ttmWallet()};
+  var pmr=document.getElementById("profMonRow");
+  if(pmr)pmr.onclick=function(){ttmWallet()};
   var prr=document.getElementById("profRanselRow");
   if(prr)prr.onclick=function(){ttmGiftSheet(myAlias()||"teman","profil","ransel")};
 });
@@ -16555,6 +16657,8 @@ function ttmGiftAnim(g){
 }
 function ttmSawer(username,context){
   if(!username)return toast("Kreator belum terdaftar di server.");
+  if(typeof myAlias==="function"&&myAlias()&&String(username).toLowerCase()===myAlias())
+    return toast("🎁 Tidak bisa sawer diri sendiri — sawer hanya untuk kreator lain.");
   var _cached=_ttmMonCache[String(username).toLowerCase()];
   if(_cached&&!_cached.monetized)return ttmMonLockedSheet(username,_cached,"Sawer");
   if(!_cached){
@@ -16648,6 +16752,7 @@ function ttmCopyFallback(text,done){
 }
 function ttmTopUp(){
   var sel=TTM_TOPUP[2],method="dana",paidState=null,reqState=[],destState=TTM_DEST;
+  var tuSending=false,tuKey=null,tuCooldownUntil=0; /* v2.8.45 anti klik dobel */
   function dest(){return destState.filter(function(x){return x.method===method})[0]||TTM_DEST[0]}
   function render(pkgs,paid,reqs){if(paid!=null)paidState=paid;if(reqs&&reqs.length)reqState=reqs;paid=paidState;reqs=reqState;
     var d=dest();
@@ -16701,16 +16806,48 @@ function ttmTopUp(){
       if(typeof openAdminChat==="function"){closeSheet();openAdminChat()}
       else toast("Chat Admin belum bisa dibuka, kirim bukti lewat menu Chat Admin di Profil ya.")};
     document.getElementById("tuClose").onclick=closeSheet;
-    document.getElementById("tuSend").onclick=function(){
+    var tuBtn=document.getElementById("tuSend");
+    if(tuSending||Date.now()<tuCooldownUntil){
+      tuBtn.disabled=true;
+      tuBtn.textContent=tuSending?"Mengirim bukti…":"⏳ Tunggu dulu sebelum kirim lagi";}
+    tuBtn.onclick=function(){
+      if(tuSending)return;
+      if(Date.now()<tuCooldownUntil)
+        return toast("⏳ Tunggu dulu ya — permintaan top up barusan sudah terkirim. Tunggu 1 menit sebelum mengajukan lagi.");
       var proof=document.getElementById("tuProof").value.trim();
       if(proof.length<3)return toast("Isi bukti bayar dulu ya.");
       if(!confirm("Minta ACC top up "+ttmRp(sel.price_rp)+" = "+sel.coin.toLocaleString("id-ID")+" coin via "+d.label+" ke "+d.account_number+" a.n. "+d.account_name+"? Pastikan pembayaran sudah terkirim dan bukti dikirim di chat Admin."))return;
+      tuSending=true;
+      if(!tuKey)tuKey=ttmIdem();
+      var btnNow=document.getElementById("tuSend");
+      if(btnNow){btnNow.disabled=true;btnNow.textContent="Mengirim bukti…"}
       apiFetch("/api/topup/request",{method:"POST",body:{package_id:sel.id,price_rp:sel.price_rp,coin:sel.coin,
-        method:method,proof:proof,idempotency_key:ttmIdem()}})
-      .then(function(x){var r=x&&x.data;
-        if(r&&r.ok){toast("Bukti terkirim ✓ menunggu ACC Heri62/Admin, Admin diberi notifikasi.");ttmTopUp()}
-        else toast((r&&r.error)||"Gagal kirim bukti, coba lagi atau kirim di chat Admin.");
-      }).catch(function(){toast("Gagal kirim bukti, cek koneksi atau kirim di chat Admin.")});
+        method:method,proof:proof,idempotency_key:tuKey}})
+      .then(function(x){var r=x&&x.data;tuSending=false;
+        var b2=document.getElementById("tuSend");
+        if(r&&r.ok){tuKey=null;
+          toast("Bukti terkirim ✓ menunggu ACC Heri62/Admin, Admin diberi notifikasi.");ttmTopUp();return}
+        if(x&&x.status===429){
+          /* v2.8.45 backend-42: cooldown / batas pending */
+          if(r&&r.code==="topup_pending_limit"){
+            if(b2){b2.disabled=true;b2.textContent="⏳ Tunggu ACC Admin dulu"}
+            toast("⏳ Tunggu dulu: sudah ada 3 permintaan top up menunggu ACC. Tunggu diputuskan Admin dulu ya, jangan kirim lagi.");
+          }else{
+            tuCooldownUntil=Date.now()+60000;
+            if(b2){b2.disabled=true;b2.textContent="⏳ Tunggu 1 menit…";
+              setTimeout(function(){var b3=document.getElementById("tuSend");
+                if(b3&&Date.now()>=tuCooldownUntil){b3.disabled=false;
+                  b3.textContent="Top Up • "+ttmRp(sel.price_rp)}},60500);}
+            toast("⏳ Tunggu dulu: terlalu cepat. Tunggu 1 menit sebelum mengajukan top up lagi ya.");
+          }
+          return;
+        }
+        if(b2){b2.disabled=false;b2.textContent="Top Up • "+ttmRp(sel.price_rp)}
+        toast((r&&r.error)||"Gagal kirim bukti, coba lagi atau kirim di chat Admin.");
+      }).catch(function(){tuSending=false;
+        var b2=document.getElementById("tuSend");
+        if(b2){b2.disabled=false;b2.textContent="Top Up • "+ttmRp(sel.price_rp)}
+        toast("Gagal kirim bukti, cek koneksi atau kirim di chat Admin.")});
     };
   }
   render(TTM_TOPUP,null,[]);
@@ -17769,7 +17906,7 @@ function ttmLive(){
       }
       return '<div class="nearcard" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b>'+
       (x.status==="live"?"🔴 ":"🗓 ")+esc(x.title)+'</b><div style="font-size:12.5px;color:#6b7280">@'+
-      esc(x.host)+(x.host_badge?' '+esc(x.host_badge):(x.host_progress?' • 🔒 '+esc(x.host_progress):''))+' • '+x.viewers+' penonton nyata'+(x.status==="scheduled"&&x.scheduled_at?" • "+new Date(x.scheduled_at).toLocaleString("id-ID"):"")+
+      esc(x.host)+(x.host_badge?' '+esc(x.host_badge):(x.host_progress?' • 🔒 '+esc(x.host_progress):''))+' • '+(Number(x.viewers)||0)+' penonton nyata'+(x.status==="scheduled"&&x.scheduled_at?" • "+new Date(x.scheduled_at).toLocaleString("id-ID"):"")+
       '</div><div style="font-size:12.5px;font-weight:700;margin-top:3px">'+esc(ttmLiveBadge(x))+'</div></div>'+btn+'</div>'}).join("")
       :'<p>Belum ada yang live sekarang. Daftar ini menyegarkan sendiri — atau buat live pertamamu lewat tombol di bawah.</p>';
     Array.prototype.forEach.call(el.querySelectorAll("[data-join-live]"),function(b){
@@ -17799,6 +17936,36 @@ function ttmLive(){
       .then(function(x){var r=x&&x.data;
         if(r&&r.ok&&r.status==="live"){toast("Live dimulai 🔴 "+ttmLiveBadge(r));ttmLiveRoom(r.room_id,myAlias(),r)}
         else if(r&&r.ok){toast("Live terjadwal 🗓 "+ttmLiveBadge(r));ttmLive()}
+        else if(x&&x.status===409&&r&&r.code==="live_already_active"){
+          /* v2.8.45 backend-42: maks 1 room aktif — beri pilihan
+             jelas, jangan error mentah. */
+          btn.disabled=false;
+          var oldId=r.room_id,oldStatus=r.status||"live";
+          if(window._ttmLiveListTimer)clearInterval(window._ttmLiveListTimer);
+          openSheet('<h3>🔴 Kamu masih punya room live</h3>'+
+           '<p>'+(oldStatus==="scheduled"
+             ?"Ada live <b>terjadwal</b> yang belum mulai. Tutup jadwal itu dulu bila mau mulai live baru sekarang."
+             :"Room live lamamu masih aktif. Masuk lagi ke room itu, atau tutup room lama dulu bila mau mulai live baru.")+'</p>'+
+           (oldStatus==="scheduled"
+             ?'<button class="btn" id="ttmLiveOldList" type="button">Lihat room terjadwal di daftar live</button>'
+             :'<button class="btn" id="ttmLiveOldEnter" type="button">▶ Masuk room live itu</button>')+
+           '<button class="btn ghost" id="ttmLiveOldClose" type="button">Tutup room lama</button>'+
+           '<button class="btn ghost" id="ttmLiveOldBack" type="button">Kembali ke daftar live</button>');
+          var _oe=document.getElementById("ttmLiveOldEnter");
+          if(_oe)_oe.onclick=function(){
+            ttmLiveRoom(oldId,myAlias(),{is_host:true,status:"live",title:"Live saya",access_mode:"free",entry_price_coin:0,viewers:0});};
+          var _ol=document.getElementById("ttmLiveOldList");
+          if(_ol)_ol.onclick=function(){ttmLive()};
+          document.getElementById("ttmLiveOldBack").onclick=function(){ttmLive()};
+          document.getElementById("ttmLiveOldClose").onclick=function(){
+            var cb=this;cb.disabled=true;cb.textContent="Menutup room lama…";
+            apiFetch("/api/live/close",{method:"POST",body:{room_id:oldId}})
+            .then(function(y){var d=y&&y.data;
+              if(d&&d.ok){toast("Room lama ditutup ✓ Sekarang kamu bisa mulai live baru.");ttmLive();ttmLiveHomeBadge()}
+              else{cb.disabled=false;cb.textContent="Tutup room lama";
+                toast((d&&d.error)||"Gagal menutup room lama, coba lagi ya.")}});
+          };
+        }
         else if(x&&x.status===401&&myAlias()&&!sudahRetry){
           srvSaveToken("");_srvOn=false;btn.disabled=false;
           srvKeyLogin().then(function(ok){
@@ -17880,7 +18047,7 @@ function ttmLiveRoom(roomId,host,meta){
    '<div class="lf-top"><div class="lf-host"><div class="lf-ava">'+esc(String(host||"?").charAt(0).toUpperCase())+'</div>'+
    '<div style="min-width:0"><b>@'+esc(host||"kreator")+'</b><small>'+esc(meta.title||"Live TTM")+'</small></div></div>'+
    '<span class="lf-livepill">LIVE</span>'+
-   '<span class="lf-viewers" id="ttmLiveViewers">👀 …</span>'+
+   '<span class="lf-viewers" id="ttmLiveViewers">👀 '+(Number(meta.viewers)||0)+' penonton</span>'+
    '<button class="lf-x" id="ttmLiveLeave" type="button" aria-label="Keluar live">✕</button></div>'+
    '<div class="lf-stat" id="ttmLiveRtcStat">'+(isHost?"Menyiapkan kamera…":"Menghubungkan ke live @"+esc(host||"host")+"…")+'</div>'+
    '<div class="lf-rail">'+
@@ -17985,7 +18152,7 @@ function ttmLiveRoom(roomId,host,meta){
       }
       meta=Object.assign({},meta,r);
       var bd=document.getElementById("ttmLiveBadge");if(bd)bd.textContent=ttmLiveBadge(r);
-      var v=document.getElementById("ttmLiveViewers");if(v)v.textContent="👀 "+r.viewers+" penonton nyata";
+      var v=document.getElementById("ttmLiveViewers");if(v)v.textContent="👀 "+(Number(r.viewers)||0)+" penonton";
       var c=document.getElementById("ttmLiveChat");
       if(c){c.innerHTML=(r.chat||[]).map(function(m){return '<div><b>@'+esc(m.username)+':</b> '+esc(m.text)+'</div>'}).join("");c.scrollTop=c.scrollHeight}
       if(isHost)renderViewers(r.viewers_list||[]);
@@ -18524,6 +18691,12 @@ try{
   if(_fr&&_fr.until>Date.now())document.body.setAttribute("data-frame",_fr.id);
 }catch(e){}
 function ttmGiftSheet(username,context,startTab){
+  /* v2.8.45: jangan buka sheet sawer target diri sendiri
+     (tab ransel/bingkai untuk diri sendiri tetap boleh). */
+  if(username&&typeof myAlias==="function"&&myAlias()&&
+     String(username).toLowerCase()===myAlias()&&
+     (!startTab||startTab==="hadiah"))
+    return toast("🎁 Tidak bisa kirim hadiah ke diri sendiri — pilih postingan kreator lain ya.");
   var tab=startTab||"hadiah",selGift=TTM_GIFTS[0],selFrame=TTM_FRAMES[1],days=7,paid=null,mine=[],active="";
   function framePrice(f){return days===30?f.price30:f.price7}
   function sisaTx(){return paid!=null?Number(paid).toLocaleString("id-ID")+" coin topup":(isOwner()?"∞ pemilik":"…")}
@@ -21536,13 +21709,13 @@ header.top{background:linear-gradient(180deg,#fff7f3 92%,rgba(255,247,243,0))!im
 .ttm-livefs video#ttmLiveVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .ttm-livefs .lf-grad-t{position:absolute;top:0;left:0;right:0;height:130px;background:linear-gradient(rgba(0,0,0,.55),transparent);pointer-events:none}
 .ttm-livefs .lf-grad-b{position:absolute;bottom:0;left:0;right:0;height:300px;background:linear-gradient(transparent,rgba(0,0,0,.62));pointer-events:none}
-.ttm-livefs .lf-top{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:flex-start;gap:8px}
-.ttm-livefs .lf-host{background:rgba(0,0,0,.42);border-radius:999px;padding:6px 12px 6px 8px;display:flex;align-items:center;gap:8px;max-width:62%}
+.ttm-livefs .lf-top{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:flex-start;gap:6px;box-sizing:border-box}
+.ttm-livefs .lf-host{background:rgba(0,0,0,.42);border-radius:999px;padding:6px 12px 6px 8px;display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0}
 .ttm-livefs .lf-ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff2e63,#8b5cf6);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex:none}
 .ttm-livefs .lf-host b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttm-livefs .lf-host small{display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttm-livefs .lf-livepill{background:#ff2e63;border-radius:6px;padding:3px 8px;font-weight:900;font-size:11.5px;letter-spacing:.4px;flex:none;margin-top:8px}
-.ttm-livefs .lf-viewers{background:rgba(0,0,0,.42);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;flex:none;margin-top:4px}
+.ttm-livefs .lf-viewers{background:rgba(0,0,0,.42);border-radius:999px;padding:6px 9px;font-size:12px;font-weight:700;flex:none;margin-top:4px;white-space:nowrap}
 .ttm-livefs .lf-x{margin-left:auto;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.42);color:#fff;font-size:19px;font-weight:800;flex:none;cursor:pointer}
 .ttm-livefs .lf-stat{position:absolute;top:calc(64px + env(safe-area-inset-top));left:14px;right:14px;text-align:center;font-weight:800;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.8);pointer-events:none}
 .ttm-livefs .lf-rail{position:absolute;right:10px;bottom:calc(118px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;align-items:center}
